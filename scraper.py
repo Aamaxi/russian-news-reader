@@ -38,6 +38,13 @@ AI_TARGET = 5
 MIN_ARTICLE_CHARS = 200
 REQUEST_TIMEOUT = 20
 DEFAULT_MODEL = "gemini-3.8-flash"
+FALLBACK_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+]
 OUTPUT_PATH = Path("public/data/edition.json")
 
 HEADERS = {
@@ -268,7 +275,21 @@ def extract_article_content(url: str) -> tuple[str, str, str, str]:
     return final_url, title, body, date_str
 
 
-def translate_article(client, model: str, title: str, body: str) -> tuple[str, list[str]]:
+def get_model_candidates(primary_model: str) -> list[str]:
+    """Return an ordered deduplicated list of Gemini models to try."""
+    models = [primary_model, *FALLBACK_MODELS]
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for m in models:
+        if m and m not in seen:
+            seen.add(m)
+            ordered.append(m)
+    return ordered
+
+
+def translate_article(
+    client, model: str, title: str, body: str
+) -> tuple[str, list[str], str]:
     """Translate an article's title and body into natural journalistic Russian."""
     from google.genai import types
 
@@ -282,21 +303,35 @@ def translate_article(client, model: str, title: str, body: str) -> tuple[str, l
         f"BODY:\n{body}"
     )
 
-    response = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
-        ),
-    )
+    last_exc: Exception | None = None
+    for candidate in get_model_candidates(model):
+        try:
+            response = client.models.generate_content(
+                model=candidate,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    thinking_config=types.ThinkingConfig(thinking_level="LOW"),
+                ),
+            )
+            data = json.loads(response.text)
+            ru_title = str(data.get("title", "")).strip()
+            ru_paragraphs = [
+                str(p).strip() for p in data.get("paragraphs", []) if str(p).strip()
+            ]
+            if not ru_title or not ru_paragraphs:
+                raise ValueError("Translation response missing title or paragraphs")
+            return ru_title, ru_paragraphs, candidate
+        except Exception as exc:
+            last_exc = exc
+            msg = str(exc)
+            if any(code in msg for code in ("503", "429", "404", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
+                print(f"  Model {candidate} unavailable ({msg[:120]}); trying next model...")
+                continue
+            raise
 
-    data = json.loads(response.text)
-    ru_title = str(data.get("title", "")).strip()
-    ru_paragraphs = [str(p).strip() for p in data.get("paragraphs", []) if str(p).strip()]
-    if not ru_title or not ru_paragraphs:
-        raise ValueError("Translation response missing title or paragraphs")
-    return ru_title, ru_paragraphs
+    assert last_exc is not None
+    raise last_exc
 
 
 def fetch_fallback_ai_news_items(limit: int = AI_TARGET) -> list[dict]:
@@ -391,7 +426,10 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
             if not title:
                 title = Path(urlparse(url).path).name.replace("-", " ").capitalize()
 
-            ru_title, ru_paragraphs = translate_article(client, model, title, body)
+            ru_title, ru_paragraphs, used_model = translate_article(client, model, title, body)
+            if used_model != model:
+                print(f"  Switched active Gemini model to: {used_model}")
+                model = used_model
             articles.append(
                 {
                     "title": ru_title,
@@ -410,7 +448,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
     seen_ai_urls: set[str] = set()
 
     def process_ai_candidates(candidates: list[dict]) -> None:
-        nonlocal ai_added
+        nonlocal ai_added, model
         for item in candidates:
             if len(articles) >= MAX_TOTAL_ARTICLES or ai_added >= remaining_for_ai:
                 break
@@ -423,7 +461,10 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
                     print(f"  Skipping {item['url']}: no/short article text extracted.")
                     continue
                 title = extracted_title or item["title"]
-                ru_title, ru_paragraphs = translate_article(client, model, title, body)
+                ru_title, ru_paragraphs, used_model = translate_article(client, model, title, body)
+                if used_model != model:
+                    print(f"  Switched active Gemini model to: {used_model}")
+                    model = used_model
                 articles.append(
                     {
                         "title": ru_title,
