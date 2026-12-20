@@ -17,10 +17,15 @@
         <span class="brand-title">Читалка</span>
         <span class="brand-sub">Russian News Reader</span>
       </a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light mode">
-        <span id="theme-icon" aria-hidden="true">☾</span>
-        <span id="theme-label">Dark</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="sync-btn" aria-label="Sign in to sync reading progress">
+          <span id="sync-btn-label">Sign in</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light mode">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -89,6 +94,34 @@
     </dl>
 
     <p id="popover-error" class="popover-error" hidden></p>
+  </div>
+
+  <div id="sync-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" hidden>
+    <div class="modal-card">
+      <div class="popover-header">
+        <strong class="modal-title" id="sync-modal-title">Sync across devices</strong>
+        <button type="button" class="popover-close" id="sync-modal-close" aria-label="Close sync dialog">✕</button>
+      </div>
+      <p class="modal-desc">
+        Enter any personal sync code (min. 3 characters). Use the same code on your phone and computer to sync read articles and bookmarks.
+      </p>
+      <form id="sync-form" class="sync-form">
+        <input
+          type="password"
+          id="sync-key-input"
+          class="sync-input"
+          placeholder="e.g. max-russian-news"
+          autocomplete="current-password"
+          minlength="3"
+          required
+        >
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn" id="sync-submit-btn">Sign in &amp; Sync</button>
+          <button type="button" class="secondary-btn" id="sync-signout-btn" hidden>Sign out</button>
+        </div>
+      </form>
+      <p id="sync-status" class="modal-status" hidden></p>
+    </div>
   </div>
 
   <script src="app.js" defer></script>
