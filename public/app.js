@@ -3053,6 +3053,78 @@
       }
     }, { passive: true });
 
+    // Reliable native-feeling left-to-right swipe-back gesture on mobile/iOS PWA
+    let swipeState = null;
+    els.readerView.addEventListener("touchstart", (event) => {
+      if (state.activeView !== "reader" || event.touches.length !== 1) {
+        swipeState = null;
+        return;
+      }
+      const t = event.touches[0];
+      if (t.clientX <= 56) {
+        swipeState = {
+          startX: t.clientX,
+          startY: t.clientY,
+          lastX: t.clientX,
+          startTime: Date.now(),
+          dragging: false,
+        };
+      } else {
+        swipeState = null;
+      }
+    }, { passive: true });
+
+    els.readerView.addEventListener("touchmove", (event) => {
+      if (!swipeState || event.touches.length !== 1) return;
+      const t = event.touches[0];
+      const dx = t.clientX - swipeState.startX;
+      const dy = t.clientY - swipeState.startY;
+      swipeState.lastX = t.clientX;
+
+      if (!swipeState.dragging) {
+        if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
+          swipeState = null;
+          return;
+        }
+        if (dx > 12 && dx > Math.abs(dy) * 1.25) {
+          swipeState.dragging = true;
+          els.readerView.style.transition = "none";
+          clearSelectedWord();
+        } else {
+          return;
+        }
+      }
+
+      if (swipeState.dragging) {
+        event.preventDefault();
+        const offset = Math.max(0, dx);
+        els.readerView.style.transform = `translateX(${offset}px)`;
+      }
+    }, { passive: false });
+
+    const finishSwipe = () => {
+      if (!swipeState) return;
+      const wasDragging = swipeState.dragging;
+      const dx = swipeState.lastX - swipeState.startX;
+      const elapsed = Math.max(1, Date.now() - swipeState.startTime);
+      const velocity = dx / elapsed;
+      swipeState = null;
+
+      if (!wasDragging) return;
+      els.readerView.style.transition = "";
+      els.readerView.style.transform = "";
+
+      if (dx > 80 || (dx > 36 && velocity > 0.35)) {
+        if (window.location.hash.startsWith("#article-") && window.history.length > 1) {
+          window.history.back();
+        } else {
+          closeArticle(true);
+        }
+      }
+    };
+    els.readerView.addEventListener("touchend", finishSwipe, { passive: true });
+    els.readerView.addEventListener("touchcancel", finishSwipe, { passive: true });
+
     if (els.lbInfoBtn) {
       els.lbInfoBtn.addEventListener("click", () => {
         state.lbShowInfo = !state.lbShowInfo;
