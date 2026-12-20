@@ -1,7 +1,7 @@
 (() => {
   const THEME_KEY = "russian-reader-theme";
   const READ_KEY = "russian-reader-read-v1";
-  const BOOKMARKS_KEY = "russian-reader-bookmarks-v1";
+  const SEEN_KEY = "russian-reader-seen-v1";
   const CARDS_KEY = "russian-reader-cards-v1";
   const DAILY_STATS_KEY = "russian-reader-daily-v1";
   const TUTOR_KEY = "russian-reader-tutor-v1";
@@ -83,7 +83,7 @@
     abortController: null,
     cache: new Map(),
     readMap: loadJsonStorage(READ_KEY, {}),
-    bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
+    seenMap: loadJsonStorage(SEEN_KEY, {}),
     cards: loadJsonStorage(CARDS_KEY, {}),
     dailyStats: loadJsonStorage(DAILY_STATS_KEY, {}),
     tutor: loadJsonStorage(TUTOR_KEY, null),
@@ -275,7 +275,7 @@
         },
         body: JSON.stringify({
           readMap: state.readMap,
-          bookmarks: state.bookmarks,
+          seenMap: state.seenMap,
           cards: state.cards,
           dailyStats: state.dailyStats,
           tutor: state.tutor,
@@ -318,7 +318,7 @@
     }
 
     state.readMap = { ...(data.readMap || {}), ...state.readMap };
-    state.bookmarks = { ...(data.bookmarks || {}), ...state.bookmarks };
+    state.seenMap = { ...(data.seenMap || {}), ...state.seenMap };
     state.cards = mergeCards(data.cards, state.cards);
     state.dailyStats = mergeDailyStats(data.dailyStats, state.dailyStats);
     if (data.tutor && (!state.tutor || (data.tutor.updatedAt || 0) > (state.tutor.updatedAt || 0))) {
@@ -328,7 +328,7 @@
       state.study = data.study;
     }
     saveJsonStorage(READ_KEY, state.readMap);
-    saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+    saveJsonStorage(SEEN_KEY, state.seenMap);
     saveJsonStorage(CARDS_KEY, state.cards);
     saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
     if (state.tutor) saveJsonStorage(TUTOR_KEY, state.tutor);
@@ -354,7 +354,6 @@
         const active = state.edition.articles?.[state.activeIndex];
         if (active) {
           updateReadButton(active);
-          applyParagraphBookmarkUI(getBookmark(active));
         }
       }
     }
@@ -372,21 +371,17 @@
     pushStateToCloud();
   }
 
-  function getBookmark(article) {
-    const val = state.bookmarks[getArticleId(article)];
-    return typeof val === "number" ? val : null;
+  function isSeen(article) {
+    return Boolean(state.seenMap[getArticleId(article)]);
   }
 
-  function setBookmark(article, paragraphIndex) {
+  function markSeen(article) {
     const id = getArticleId(article);
-    if (!id) return;
-    if (paragraphIndex === null) {
-      delete state.bookmarks[id];
-    } else {
-      state.bookmarks[id] = paragraphIndex;
-    }
-    saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+    if (!id || state.seenMap[id]) return false;
+    state.seenMap[id] = Date.now();
+    saveJsonStorage(SEEN_KEY, state.seenMap);
     pushStateToCloud();
+    return true;
   }
 
   function getInitialTheme() {
@@ -526,10 +521,10 @@
         pill.className = "status-pill";
         pill.textContent = "Read";
         row.appendChild(pill);
-      } else if (getBookmark(article) !== null) {
+      } else if (isSeen(article)) {
         const pill = document.createElement("span");
-        pill.className = "status-pill is-progress";
-        pill.textContent = "Saved spot";
+        pill.className = "status-pill is-seen";
+        pill.textContent = "Seen";
         row.appendChild(pill);
       }
     }
@@ -1248,6 +1243,9 @@
     if (!article) return;
 
     state.activeIndex = index;
+    if (markSeen(article)) {
+      renderList();
+    }
     clearSelectedWord();
     updateReadButton(article);
 
@@ -1274,40 +1272,13 @@
 
     els.readerBody.innerHTML = "";
     const paragraphs = Array.isArray(article.paragraphs) ? article.paragraphs : [];
-    const savedBookmark = getBookmark(article);
 
-    paragraphs.forEach((text, pIdx) => {
+    paragraphs.forEach((text) => {
       if (!text) return;
-
-      const row = document.createElement("div");
-      row.className = "paragraph-row";
-      row.dataset.paragraphIndex = String(pIdx);
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "bookmark-btn";
-      btn.setAttribute("aria-label", "Bookmark reading position");
-      btn.innerHTML = BOOKMARK_SVG;
-      btn.addEventListener("click", () => {
-        const current = getBookmark(article);
-        const next = current === pIdx ? null : pIdx;
-        setBookmark(article, next);
-        applyParagraphBookmarkUI(next);
-      });
-
-      const contentWrap = document.createElement("div");
-      contentWrap.className = "paragraph-content";
-
       const p = document.createElement("p");
       renderClickableWords(p, text);
-      contentWrap.appendChild(p);
-
-      row.appendChild(btn);
-      row.appendChild(contentWrap);
-      els.readerBody.appendChild(row);
+      els.readerBody.appendChild(p);
     });
-
-    applyParagraphBookmarkUI(savedBookmark);
 
     if (article.url) {
       els.originalLink.href = article.url;
@@ -3026,11 +2997,8 @@
       if (!article) return;
       const nextRead = !isRead(article);
       setRead(article, nextRead);
-      if (nextRead) {
-        setBookmark(article, null);
-        applyParagraphBookmarkUI(null);
-      }
       updateReadButton(article);
+      renderList();
     });
 
     els.backBtn.addEventListener("click", () => {
