@@ -411,6 +411,11 @@
     el.classList.remove("is-entering");
     void el.offsetWidth;
     el.classList.add("is-entering");
+    el.addEventListener(
+      "animationend",
+      () => el.classList.remove("is-entering"),
+      { once: true }
+    );
   }
 
   function getArticleCategory(article) {
@@ -1018,19 +1023,21 @@
     els.cardsView.hidden = true;
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
+    els.listView.classList.remove("is-entering");
     els.listView.hidden = false;
     updateActiveNavUI("list");
-    triggerEnterAnimation(els.listView);
     renderList();
     if (clearHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
     }
     if (returningFromReader && savedScrollY > 0) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: savedScrollY, behavior: "instant" });
-      });
+      const restore = () => window.scrollTo(0, savedScrollY);
+      restore();
+      requestAnimationFrame(restore);
+      setTimeout(restore, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerEnterAnimation(els.listView);
+      window.scrollTo(0, 0);
     }
   }
 
@@ -3806,6 +3813,9 @@
   }
 
   async function init() {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
     applyTheme(getInitialTheme());
     updateSyncUI();
     updateDueBadge();
