@@ -27,6 +27,7 @@ AFTONBLADET_RSS_URL = "https://rss.aftonbladet.se/rss2/small/pages/sections/nyhe
 TLDR_AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
 BENCHLM_OVERALL_URL = "https://benchlm.ai/"
 BENCHLM_CODING_URL = "https://benchlm.ai/coding"
+BENCHLEADER_ERDOS_URL = "https://www.benchleader.com/benchmarks/frontiermath_erdos"
 HPS_ROBOTS_URL = "https://humanoid.press/hps-global-leaderboard/"
 AI_RSS_FEEDS = [
     ("The Decoder", "https://the-decoder.com/feed/"),
@@ -1118,6 +1119,59 @@ def _fetch_benchlm_coding(existing_notes: dict[str, str]) -> list[dict]:
     return items
 
 
+def _fetch_frontiermath_erdos(
+    existing_notes: dict[str, str],
+    existing_urls: dict[str, str],
+) -> list[dict]:
+    """Fetch live FrontierMath Erdos (open research math problems) leaderboard from BenchLeader."""
+    resp = requests.get(BENCHLEADER_ERDOS_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    items: list[dict] = []
+    seen: set[str] = set()
+    for table in soup.find_all("table"):
+        headers = [th.get_text(" ", strip=True).lower() for th in table.find_all("th")]
+        if not headers or not any("score" in h for h in headers):
+            continue
+        score_idx = next((i for i, h in enumerate(headers) if "score" in h), 2)
+        model_idx = next((i for i, h in enumerate(headers) if "model" in h), 1)
+        for tr in table.find_all("tr")[1:]:
+            cells = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+            if len(cells) <= max(score_idx, model_idx):
+                continue
+            m = re.search(r"(\d{1,3}(?:\.\d)?)%", cells[score_idx])
+            if not m:
+                continue
+            score_val = float(m.group(1))
+            if score_val <= 0:
+                continue
+            raw_model = re.sub(r"^New\s+", "", cells[model_idx]).strip()
+            name, org = _clean_benchlm_model_cell(raw_model)
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            items.append(
+                {
+                    "rank": len(items) + 1,
+                    "name": name,
+                    "org": org or "AI Lab",
+                    "score": f"{score_val:.1f}%",
+                    "badge": "Closed",
+                    "url": existing_urls.get(name, BENCHLEADER_ERDOS_URL),
+                    "note_ru": existing_notes.get(
+                        name,
+                        f"Решает {score_val:.1f}% из 68 открытых математических проблем Эрдёша.",
+                    ),
+                }
+            )
+            if len(items) >= 8:
+                break
+        if items:
+            break
+    return items
+
+
 def _fetch_hps_robots_board(existing_items: list[dict]) -> list[dict]:
     """Refresh HPS Global humanoid robot scores/deltas from Humanoid Press while keeping Russian notes."""
     resp = requests.get(HPS_ROBOTS_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
@@ -1161,10 +1215,21 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
 
     boards_by_id = {b["id"]: b for b in current.get("boards", []) if "id" in b}
     existing_notes: dict[str, str] = {}
+    existing_urls: dict[str, str] = {}
     for board in boards_by_id.values():
         for item in board.get("items", []):
-            if item.get("name") and item.get("note_ru"):
-                existing_notes[item["name"]] = item["note_ru"]
+            if item.get("name"):
+                if item.get("note_ru"):
+                    existing_notes[item["name"]] = item["note_ru"]
+                if item.get("url"):
+                    existing_urls[item["name"]] = item["url"]
+
+    def _attach_urls(items: list[dict], fallback_url: str) -> list[dict]:
+        for it in items:
+            if not it.get("url"):
+                slug = re.sub(r"[^a-z0-9]+", "-", it["name"].lower()).strip("-")
+                it["url"] = existing_urls.get(it["name"], f"https://benchlm.ai/models/{slug}" if slug else fallback_url)
+        return items
 
     before_snapshot = json.dumps(
         {"boards": current.get("boards", []), "recent_releases": current.get("recent_releases", [])},
@@ -1175,9 +1240,9 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     try:
         overall, open_models, recent_releases = _fetch_benchlm_overall(existing_notes)
         if overall and "ai_overall" in boards_by_id:
-            boards_by_id["ai_overall"]["items"] = overall
+            boards_by_id["ai_overall"]["items"] = _attach_urls(overall, BENCHLM_OVERALL_URL)
         if len(open_models) >= 3 and "ai_open" in boards_by_id:
-            boards_by_id["ai_open"]["items"] = open_models
+            boards_by_id["ai_open"]["items"] = _attach_urls(open_models, BENCHLM_OVERALL_URL)
         if recent_releases:
             current["recent_releases"] = recent_releases
         print(
@@ -1188,9 +1253,17 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
         print(f"BenchLM Overall fetch failed (keeping cached): {exc}")
 
     try:
+        math_items = _fetch_frontiermath_erdos(existing_notes, existing_urls)
+        if math_items and "ai_math" in boards_by_id:
+            boards_by_id["ai_math"]["items"] = math_items
+        print(f"Updated FrontierMath Erdos leaderboard ({len(math_items)} entries).")
+    except Exception as exc:
+        print(f"FrontierMath Erdos fetch failed (keeping cached): {exc}")
+
+    try:
         coding_items = _fetch_benchlm_coding(existing_notes)
         if coding_items and "ai_coding" in boards_by_id:
-            boards_by_id["ai_coding"]["items"] = coding_items
+            boards_by_id["ai_coding"]["items"] = _attach_urls(coding_items, BENCHLM_CODING_URL)
         print(f"Updated BenchLM Coding leaderboard ({len(coding_items)} entries).")
     except Exception as exc:
         print(f"BenchLM Coding fetch failed (keeping cached): {exc}")

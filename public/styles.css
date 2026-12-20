@@ -2793,10 +2793,10 @@ html {
 
 .lb-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2rem;
   padding: 0.22rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
   border-radius: 10px;
   background: var(--surface-subtle);
 }
@@ -3118,6 +3118,108 @@ html {
 .lb-level-text {
   color: var(--ink-secondary);
 }
+
+.lb-tier-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lb-meter {
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.lb-meter-btn {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-meter-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.38rem;
+}
+
+.lb-meter-title {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lb-meter-val {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.lb-meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  overflow: hidden;
+  margin-bottom: 0.38rem;
+}
+
+.lb-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #f59e0b);
+  transition: width 0.35s ease;
+}
+
+.lb-meter-fill.is-robots {
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+}
+
+.lb-meter-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.lb-meter-chevron {
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lb-meter-details {
+  padding: 0.55rem 0.72rem 0.72rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  animation: ios-subtab-in 0.16s ease-out both;
+}
+
+.lb-item-link {
+  display: inline-block;
+  margin-top: 0.42rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lb-item-link:hover {
+  text-decoration: underline;
+}
+
 
 
 
