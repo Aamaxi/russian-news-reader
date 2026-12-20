@@ -128,7 +128,6 @@
     feedMain: document.getElementById("feed-main"),
     leaderboardPanel: document.getElementById("leaderboard-panel"),
     lbInfoBtn: document.getElementById("lb-info-btn"),
-    lbReleases: document.getElementById("lb-releases"),
     lbTabs: document.getElementById("lb-tabs"),
     lbMeter: document.getElementById("lb-meter"),
     lbBoardTitle: document.getElementById("lb-board-title"),
@@ -818,27 +817,6 @@
     const activeBoard = boards.find((b) => b.id === state.activeBoardId) || boards[0];
     state.activeBoardId = activeBoard.id;
 
-    // Recent confirmed releases strip
-    const releases = state.leaderboards?.recent_releases || [];
-    if (els.lbReleases) {
-      if (releases.length) {
-        els.lbReleases.hidden = false;
-        els.lbReleases.innerHTML = "";
-        const label = document.createElement("span");
-        label.className = "lb-releases-label";
-        label.textContent = "NEW";
-        els.lbReleases.appendChild(label);
-        for (const rel of releases.slice(0, 4)) {
-          const chip = document.createElement("span");
-          chip.className = "lb-release-chip";
-          chip.textContent = `${rel.name} · ${rel.date}`;
-          els.lbReleases.appendChild(chip);
-        }
-      } else {
-        els.lbReleases.hidden = true;
-      }
-    }
-
     // Board selector tabs
     els.lbTabs.innerHTML = "";
     for (const board of boards) {
@@ -1028,14 +1006,32 @@
       const info = document.createElement("div");
       info.className = "lb-item-info";
 
+      const nameRow = document.createElement("div");
+      nameRow.className = "lb-item-name-row";
+
       const nameEl = document.createElement("span");
       nameEl.className = "lb-item-name";
       nameEl.textContent = item.name || "";
-      info.appendChild(nameEl);
+      nameRow.appendChild(nameEl);
+
+      if (item.date) {
+        const ts = Date.parse(item.date);
+        if (!Number.isNaN(ts)) {
+          const ageDays = (Date.now() - ts) / (1000 * 60 * 60 * 24);
+          if (ageDays >= -1 && ageDays <= 14) {
+            const newTag = document.createElement("span");
+            newTag.className = "lb-new-tag";
+            newTag.textContent = "NEW";
+            nameRow.appendChild(newTag);
+          }
+        }
+      }
+      info.appendChild(nameRow);
 
       const subRow = document.createElement("span");
       subRow.className = "lb-item-sub";
-      subRow.textContent = item.org || "";
+      const shortDate = item.date ? formatDate(item.date) : "";
+      subRow.textContent = shortDate ? `${item.org || ""} · ${shortDate}` : (item.org || "");
       if (item.badge) {
         const badge = document.createElement("span");
         const bLower = item.badge.toLowerCase();
@@ -1063,7 +1059,8 @@
         const deltaEl = document.createElement("span");
         const isUp = String(item.delta).startsWith("+");
         deltaEl.className = `lb-delta ${isUp ? "is-up" : "is-down"}`;
-        deltaEl.textContent = `${isUp ? "▲" : "▼"} ${item.delta}`;
+        deltaEl.title = "7-day HPS score change";
+        deltaEl.textContent = `${isUp ? "▲" : "▼"} ${item.delta} / wk`;
         scoreWrap.appendChild(deltaEl);
       }
       rowBtn.appendChild(scoreWrap);
