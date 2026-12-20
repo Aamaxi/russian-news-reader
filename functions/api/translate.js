@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.8-flash";
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -14,7 +14,7 @@ export async function onRequestPost(context) {
   const apiKey = context.env?.GEMINI_API_KEY;
   if (!apiKey) {
     return jsonResponse(
-      { error: "GEMINI_API_KEY is not configured in Cloudflare Pages environment variables." },
+      { error: "GEMINI_API_KEY is not configured in Cloudflare environment variables." },
       500
     );
   }
@@ -62,7 +62,6 @@ export async function onRequestPost(context) {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          temperature: 0.1,
           maxOutputTokens: 256,
         },
       }),

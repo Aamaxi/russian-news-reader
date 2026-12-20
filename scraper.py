@@ -26,13 +26,18 @@ AI_NEWS_RSS_URL = (
     "https://news.google.com/rss/search"
     "?q=artificial+intelligence&hl=en-US&gl=US&ceid=US:en"
 )
+AI_FALLBACK_RSS_URLS = [
+    ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+    ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+    ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed/"),
+]
 
 MAX_TOTAL_ARTICLES = 10
 SVT_TARGET = 6
 AI_TARGET = 5
 MIN_ARTICLE_CHARS = 200
 REQUEST_TIMEOUT = 20
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 OUTPUT_PATH = Path("public/data/edition.json")
 
 HEADERS = {
@@ -265,7 +270,6 @@ def translate_article(client, model: str, title: str, body: str) -> tuple[str, l
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
-            temperature=0.2,
         ),
     )
 
@@ -275,6 +279,46 @@ def translate_article(client, model: str, title: str, body: str) -> tuple[str, l
     if not ru_title or not ru_paragraphs:
         raise ValueError("Translation response missing title or paragraphs")
     return ru_title, ru_paragraphs
+
+
+def fetch_fallback_ai_news_items(limit: int = AI_TARGET) -> list[dict]:
+    """Fetch AI news entries from direct publisher RSS feeds if Google News links fail."""
+    items: list[dict] = []
+    seen: set[str] = set()
+
+    for default_source, feed_url in AI_FALLBACK_RSS_URLS:
+        try:
+            feed = feedparser.parse(feed_url)
+        except Exception as exc:
+            print(f"  Fallback RSS error ({default_source}): {exc}")
+            continue
+
+        for entry in feed.entries[:3]:
+            url = (getattr(entry, "link", "") or "").strip()
+            if not url or url in seen:
+                continue
+            seen.add(url)
+
+            date_str = ""
+            published = getattr(entry, "published", "") or getattr(entry, "updated", "")
+            if published:
+                try:
+                    date_str = parsedate_to_datetime(published).date().isoformat()
+                except (TypeError, ValueError):
+                    date_str = published[:10]
+
+            items.append(
+                {
+                    "title": (getattr(entry, "title", "") or "").strip(),
+                    "url": url,
+                    "date": date_str,
+                    "source": default_source,
+                }
+            )
+            if len(items) >= limit:
+                return items
+
+    return items
 
 
 def collect_articles(dry_run: bool = False) -> list[dict]:
@@ -307,6 +351,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
 
     client = genai.Client(api_key=api_key)
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+    print(f"Using Gemini model: {model}")
     today = datetime.now(timezone.utc).date().isoformat()
 
     # 1. Process SVT articles first, preserving exact homepage editorial order.
@@ -338,29 +383,43 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         except Exception as exc:  # pragma: no cover - network/API runtime guard
             print(f"  Error processing SVT article {url}: {exc}")
 
-    # 2. Process AI news articles.
-    for item in ai_items:
-        if len(articles) >= MAX_TOTAL_ARTICLES:
-            break
-        try:
-            final_url, extracted_title, body, date_str = extract_article_content(item["url"])
-            if not body:
-                print(f"  Skipping {item['url']}: no article text extracted.")
+    # 2. Process AI news articles (try Google News RSS first, then direct publisher feeds).
+    ai_added = 0
+    seen_ai_urls: set[str] = set()
+
+    def process_ai_candidates(candidates: list[dict]) -> None:
+        nonlocal ai_added
+        for item in candidates:
+            if len(articles) >= MAX_TOTAL_ARTICLES or ai_added >= remaining_for_ai:
+                break
+            if item["url"] in seen_ai_urls:
                 continue
-            title = extracted_title or item["title"]
-            ru_title, ru_paragraphs = translate_article(client, model, title, body)
-            articles.append(
-                {
-                    "title": ru_title,
-                    "source": item["source"],
-                    "url": final_url,
-                    "date": date_str or item["date"] or today,
-                    "paragraphs": ru_paragraphs,
-                }
-            )
-            print(f"  Translated AI: {ru_title}")
-        except Exception as exc:  # pragma: no cover - network/API runtime guard
-            print(f"  Error processing AI article {item['url']}: {exc}")
+            seen_ai_urls.add(item["url"])
+            try:
+                final_url, extracted_title, body, date_str = extract_article_content(item["url"])
+                if not body or len(body) < MIN_ARTICLE_CHARS:
+                    print(f"  Skipping {item['url']}: no/short article text extracted.")
+                    continue
+                title = extracted_title or item["title"]
+                ru_title, ru_paragraphs = translate_article(client, model, title, body)
+                articles.append(
+                    {
+                        "title": ru_title,
+                        "source": item["source"],
+                        "url": final_url,
+                        "date": date_str or item["date"] or today,
+                        "paragraphs": ru_paragraphs,
+                    }
+                )
+                ai_added += 1
+                print(f"  Translated AI: {ru_title}")
+            except Exception as exc:  # pragma: no cover - network/API runtime guard
+                print(f"  Error processing AI article {item['url']}: {exc}")
+
+    process_ai_candidates(ai_items)
+    if ai_added < remaining_for_ai and len(articles) < MAX_TOTAL_ARTICLES:
+        print(f"  Only {ai_added}/{remaining_for_ai} AI articles extracted from Google News; trying direct AI RSS feeds...")
+        process_ai_candidates(fetch_fallback_ai_news_items(limit=remaining_for_ai * 2))
 
     return articles
 
@@ -392,6 +451,10 @@ def main() -> None:
 
     articles = collect_articles(dry_run=args.dry_run)
     if not args.dry_run:
+        if not articles:
+            raise RuntimeError(
+                "0 articles were scraped and translated; refusing to overwrite edition.json."
+            )
         save_edition(articles)
 
 
