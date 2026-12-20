@@ -133,9 +133,20 @@ def fetch_svt_urls(limit: int = SVT_TARGET) -> list[str]:
     return extract_svt_article_urls(html, limit=limit)
 
 
+def parse_rss_with_timeout(url: str):
+    """Fetch an RSS feed with an explicit timeout before parsing."""
+    resp = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    return feedparser.parse(resp.content)
+
+
 def fetch_ai_news_items(limit: int = AI_TARGET) -> list[dict]:
     """Fetch top AI news entries from the Google News RSS feed."""
-    feed = feedparser.parse(AI_NEWS_RSS_URL)
+    try:
+        feed = parse_rss_with_timeout(AI_NEWS_RSS_URL)
+    except Exception as exc:
+        print(f"  Google News RSS fetch failed: {exc}")
+        return []
     items: list[dict] = []
     seen: set[str] = set()
 
@@ -221,7 +232,13 @@ def fetch_svt_subtitles(url: str) -> str:
             output_template,
             url,
         ]
-        result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        try:
+            result = subprocess.run(
+                cmd, capture_output=True, text=True, check=False, timeout=30
+            )
+        except subprocess.TimeoutExpired:
+            print(f"  yt-dlp timed out for {url}")
+            return ""
         vtt_files = sorted(Path(tmpdir).glob("*.vtt"))
         if not vtt_files:
             if result.returncode != 0:
@@ -270,6 +287,7 @@ def translate_article(client, model: str, title: str, body: str) -> tuple[str, l
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
+            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
         ),
     )
 
@@ -288,7 +306,7 @@ def fetch_fallback_ai_news_items(limit: int = AI_TARGET) -> list[dict]:
 
     for default_source, feed_url in AI_FALLBACK_RSS_URLS:
         try:
-            feed = feedparser.parse(feed_url)
+            feed = parse_rss_with_timeout(feed_url)
         except Exception as exc:
             print(f"  Fallback RSS error ({default_source}): {exc}")
             continue
@@ -348,8 +366,12 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         )
 
     from google import genai
+    from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=45_000),
+    )
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     print(f"Using Gemini model: {model}")
     today = datetime.now(timezone.utc).date().isoformat()
