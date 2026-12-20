@@ -5,6 +5,7 @@
   const CARDS_KEY = "russian-reader-cards-v1";
   const DAILY_STATS_KEY = "russian-reader-daily-v1";
   const TUTOR_KEY = "russian-reader-tutor-v1";
+  const STUDY_KEY = "russian-reader-study-v1";
   const SYNC_KEY = "russian-reader-sync-key";
   const DAILY_CARD_GOAL = 15;
   const DAY_MS = 24 * 60 * 60 * 1000;
@@ -57,6 +58,20 @@
     }).format(d);
   }
 
+  function createDefaultStudyState() {
+    const now = Date.now();
+    return {
+      subjects: [
+        { id: "subj-russian", name: "Russian", color: "#c84b31", archived: false, createdAt: now },
+        { id: "subj-math", name: "Multivariable Calculus", color: "#3b82f6", archived: false, createdAt: now },
+      ],
+      sessions: [],
+      activeTimer: null,
+      useFocusShortcut: false,
+      updatedAt: 0,
+    };
+  }
+
   const state = {
     edition: null,
     filter: "all",
@@ -73,6 +88,7 @@
     cards: loadJsonStorage(CARDS_KEY, {}),
     dailyStats: loadJsonStorage(DAILY_STATS_KEY, {}),
     tutor: loadJsonStorage(TUTOR_KEY, null),
+    study: loadJsonStorage(STUDY_KEY, null) || createDefaultStudyState(),
     syncKey: localStorage.getItem(SYNC_KEY) || "",
     briefingCollapsed: false,
     cardMode: "vocab",
@@ -91,6 +107,9 @@
     menuToggle: document.getElementById("menu-toggle"),
     menuDueDot: document.getElementById("menu-due-dot"),
     headerActions: document.getElementById("header-actions"),
+    studyBtn: document.getElementById("study-btn"),
+    studyLiveDot: document.getElementById("study-live-dot"),
+    studyView: document.getElementById("study-view"),
     tutorBtn: document.getElementById("tutor-btn"),
     cardsBtn: document.getElementById("cards-btn"),
     cardsDueBadge: document.getElementById("cards-due-badge"),
@@ -248,6 +267,7 @@
           cards: state.cards,
           dailyStats: state.dailyStats,
           tutor: state.tutor,
+          study: state.study,
         }),
       });
     } catch {
@@ -292,21 +312,30 @@
     if (data.tutor && (!state.tutor || (data.tutor.updatedAt || 0) > (state.tutor.updatedAt || 0))) {
       state.tutor = data.tutor;
     }
+    if (data.study && (!state.study || (data.study.updatedAt || 0) > (state.study.updatedAt || 0))) {
+      state.study = data.study;
+    }
     saveJsonStorage(READ_KEY, state.readMap);
     saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
     saveJsonStorage(CARDS_KEY, state.cards);
     saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
     if (state.tutor) saveJsonStorage(TUTOR_KEY, state.tutor);
+    if (state.study) saveJsonStorage(STUDY_KEY, state.study);
 
     if (pushAfter) {
       await pushStateToCloud();
     }
 
     updateDueBadge();
+    if (typeof window.__renderStudyView === "function") {
+      window.__renderStudyView();
+    }
     if (state.activeView === "cards") {
       renderCardsView();
     } else if (state.activeView === "tutor") {
       renderTutorView();
+    } else if (state.activeView === "study") {
+      // Already rendered above
     } else if (state.edition) {
       renderList();
       if (state.activeIndex !== null) {
@@ -930,6 +959,7 @@
     els.listView.hidden = true;
     els.cardsView.hidden = true;
     els.tutorView.hidden = true;
+    els.studyView.hidden = true;
     els.readerView.hidden = false;
 
     if (savedBookmark !== null) {
@@ -957,6 +987,7 @@
     els.readerView.hidden = true;
     els.cardsView.hidden = true;
     els.tutorView.hidden = true;
+    els.studyView.hidden = true;
     els.listView.hidden = false;
     renderList();
     if (clearHash && window.location.hash) {
@@ -1303,6 +1334,7 @@
     els.listView.hidden = true;
     els.readerView.hidden = true;
     els.tutorView.hidden = true;
+    els.studyView.hidden = true;
     els.cardsView.hidden = false;
     renderCardsView();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -2328,6 +2360,7 @@
     els.listView.hidden = true;
     els.readerView.hidden = true;
     els.cardsView.hidden = true;
+    els.studyView.hidden = true;
     els.tutorView.hidden = false;
     renderTutorView();
     ensureRollingSchedule();
@@ -2413,6 +2446,10 @@
   }
 
   function syncFromHash() {
+    if (window.location.hash === "#study") {
+      if (typeof window.__openStudyView === "function") window.__openStudyView(false);
+      return;
+    }
     if (window.location.hash === "#cards") {
       openCardsView(false);
       return;
@@ -2701,164 +2738,836 @@
     window.addEventListener("hashchange", syncFromHash);
   }
 
-  // --- TEMPORARY TEST LAB (remove on next feature request) ---
-  function initTemporaryTestLab() {
-    const toggleBtn = document.getElementById("test-lab-toggle");
-    const closeBtn = document.getElementById("test-lab-close");
-    const panel = document.getElementById("test-lab-panel");
-    const notifStatus = document.getElementById("test-notif-status");
-    const notifBtn = document.getElementById("test-notif-btn");
-    const timerDisplay = document.getElementById("test-timer-display");
-    const timerToday = document.getElementById("test-timer-today");
-    const timerBtn = document.getElementById("test-timer-btn");
-    const shortcutToggle = document.getElementById("test-shortcut-toggle");
-    if (!toggleBtn || !panel) return;
+  // --- YPT-Style Study Timer, Statistics & Session Logger ---
+  function initStudyModule() {
+    const SUBJECT_COLORS = [
+      "#f97316", "#c84b31", "#3b82f6", "#10b981", "#8b5cf6",
+      "#ec4899", "#eab308", "#06b6d4", "#6366f1", "#64748b",
+    ];
+    const DAILY_GOAL_SEC = 4 * 3600;
 
-    let swReg = null;
+    const studyBackBtn = document.getElementById("study-back-btn");
+    const subTabBtns = Array.from(document.querySelectorAll("[data-study-tab]"));
+    const tabPanels = {
+      timer: document.getElementById("study-tab-timer"),
+      stats: document.getElementById("study-tab-stats"),
+      log: document.getElementById("study-tab-log"),
+    };
+
+    const heroCard = document.querySelector(".study-hero-card");
+    const todayDateEl = document.getElementById("study-today-date");
+    const mainClockEl = document.getElementById("study-main-clock");
+    const activeLabelEl = document.getElementById("study-active-label");
+    const goalFillEl = document.getElementById("study-goal-fill");
+    const goalCaptionEl = document.getElementById("study-goal-caption");
+    const shortcutToggle = document.getElementById("study-shortcut-toggle");
+
+    const addToggleBtn = document.getElementById("study-add-toggle");
+    const addForm = document.getElementById("study-add-form");
+    const subjectInput = document.getElementById("study-subject-input");
+    const colorPickerEl = document.getElementById("study-color-picker");
+    const subjectListEl = document.getElementById("study-subject-list");
+    const archivedDetails = document.getElementById("study-archived-details");
+    const archivedSummary = document.getElementById("study-archived-summary");
+    const archivedListEl = document.getElementById("study-archived-list");
+
+    const statsModeBtns = Array.from(document.querySelectorAll("[data-stats-mode]"));
+    const statsNavArrows = document.getElementById("stats-nav-arrows");
+    const statsPrevBtn = document.getElementById("stats-prev-btn");
+    const statsNextBtn = document.getElementById("stats-next-btn");
+    const statsRangeLabel = document.getElementById("stats-range-label");
+    const statsPeriodControls = document.getElementById("stats-period-controls");
+    const statsPeriodStart = document.getElementById("stats-period-start");
+    const statsPeriodEnd = document.getElementById("stats-period-end");
+    const statsMonthWrap = document.getElementById("stats-month-wrap");
+    const heatmapGrid = document.getElementById("stats-heatmap-grid");
+    const statsWeekWrap = document.getElementById("stats-week-wrap");
+    const barChartEl = document.getElementById("stats-bar-chart");
+    const detailKicker = document.getElementById("stats-detail-kicker");
+    const detailTitle = document.getElementById("stats-detail-title");
+    const scopeToggleBtn = document.getElementById("stats-scope-toggle");
+    const kpiRowEl = document.getElementById("stats-kpi-row");
+    const breakdownEl = document.getElementById("stats-breakdown");
+
+    const logForm = document.getElementById("study-log-form");
+    const logSubjectSelect = document.getElementById("log-subject-select");
+    const logDateInput = document.getElementById("log-date-input");
+    const logStartInput = document.getElementById("log-start-input");
+    const logEndInput = document.getElementById("log-end-input");
+    const logDurationPreview = document.getElementById("log-duration-preview");
+    const logListEl = document.getElementById("study-log-list");
+
+    const nowDate = new Date();
+    const ui = {
+      subTab: "timer",
+      selectedColor: SUBJECT_COLORS[0],
+      statsMode: "month",
+      viewYear: nowDate.getFullYear(),
+      viewMonth: nowDate.getMonth(), // 0-indexed
+      weekOffset: 0,
+      selectedDay: todayIso(),
+      periodStart: addDaysIso(todayIso(), -13),
+      periodEnd: todayIso(),
+    };
+
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").then((reg) => {
-        swReg = reg;
-      }).catch(() => {});
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    function updateNotifStatus() {
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || Boolean(window.navigator.standalone);
-      if (!("Notification" in window)) {
-        notifStatus.textContent = isStandalone
-          ? "Notifications API not available in this browser."
-          : "Open from your iPhone Home Screen icon (not a regular browser tab) to enable iOS notifications.";
-        return;
+    function ensureStudyState() {
+      if (!state.study || !Array.isArray(state.study.subjects)) {
+        state.study = createDefaultStudyState();
       }
-      notifStatus.textContent = `Permission: ${Notification.permission}${isStandalone ? " · Home Screen app ✓" : " · Browser tab"}`;
+      if (!Array.isArray(state.study.sessions)) state.study.sessions = [];
+      return state.study;
     }
 
-    function urlBase64ToUint8Array(base64String) {
-      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-      const rawData = atob(base64);
-      const output = new Uint8Array(rawData.length);
-      for (let i = 0; i < rawData.length; i += 1) {
-        output[i] = rawData.charCodeAt(i);
-      }
-      return output;
+    function saveStudyState() {
+      const s = ensureStudyState();
+      s.updatedAt = Date.now();
+      saveJsonStorage(STUDY_KEY, s);
+      pushStateToCloud();
     }
-
-    notifBtn.addEventListener("click", async () => {
-      if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
-        notifStatus.textContent = "Web Push isn't available here — open from your iPhone Home Screen icon!";
-        return;
-      }
-
-      notifBtn.disabled = true;
-      notifBtn.textContent = "Scheduling push…";
-      try {
-        let perm = Notification.permission;
-        if (perm === "default") {
-          perm = await Notification.requestPermission();
-        }
-        updateNotifStatus();
-        if (perm !== "granted") {
-          notifStatus.textContent = "Permission denied — enable notifications for Читалка in iOS Settings.";
-          return;
-        }
-
-        const reg = swReg || (await navigator.serviceWorker.ready);
-        const keyRes = await fetch("/api/push", { cache: "no-store" });
-        const keyData = await keyRes.json().catch(() => ({}));
-        if (!keyRes.ok || !keyData.publicKey) {
-          throw new Error(keyData.error || "Could not get Web Push key from server.");
-        }
-
-        let sub = await reg.pushManager.getSubscription();
-        if (!sub) {
-          sub = await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(keyData.publicKey),
-          });
-        }
-
-        const pushRes = await fetch("/api/push", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            subscription: sub.toJSON(),
-            delaySeconds: 10,
-          }),
-        });
-        const pushData = await pushRes.json().catch(() => ({}));
-        if (!pushRes.ok) {
-          throw new Error(pushData.error || `Push schedule failed (HTTP ${pushRes.status}).`);
-        }
-
-        notifStatus.textContent = "Push scheduled on Cloudflare! ✓ Lock your iPhone or close the app right now — it will arrive in ~10 seconds.";
-      } catch (err) {
-        notifStatus.textContent = `Push error: ${err.message}`;
-      } finally {
-        notifBtn.disabled = false;
-        notifBtn.textContent = "Notify me in 10s";
-      }
-    });
-
-    const TIMER_KEY = "temp-study-timer-v1";
-    let timerState = loadJsonStorage(TIMER_KEY, { runningSince: null, today: todayIso(), todaySec: 0, useShortcut: false });
-    if (timerState.today !== todayIso()) {
-      timerState.today = todayIso();
-      timerState.todaySec = 0;
-    }
-    shortcutToggle.checked = Boolean(timerState.useShortcut);
-    shortcutToggle.addEventListener("change", () => {
-      timerState.useShortcut = shortcutToggle.checked;
-      saveJsonStorage(TIMER_KEY, timerState);
-    });
 
     function formatHms(totalSec) {
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
+      const sec = Math.max(0, Math.floor(totalSec));
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
       return `${h}:${m}:${s}`;
     }
 
-    function renderTimer() {
-      const liveSec = timerState.runningSince
-        ? Math.max(0, Math.floor((Date.now() - timerState.runningSince) / 1000))
-        : 0;
-      timerDisplay.textContent = formatHms(liveSec);
-      const totalTodayMin = Math.floor((timerState.todaySec + liveSec) / 60);
-      timerToday.textContent = `Studied today: ${totalTodayMin}m${timerState.runningSince ? " (Focus running…)" : ""}`;
-      timerBtn.textContent = timerState.runningSince ? "Stop Study Timer" : "Start Study Timer";
+    function formatHm(totalSec) {
+      const sec = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      if (h === 0) return `${m}m`;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}m`;
     }
 
-    timerBtn.addEventListener("click", () => {
-      if (timerState.runningSince) {
-        const elapsed = Math.max(0, Math.floor((Date.now() - timerState.runningSince) / 1000));
-        timerState.todaySec += elapsed;
-        timerState.runningSince = null;
-        saveJsonStorage(TIMER_KEY, timerState);
-        renderTimer();
-        if (timerState.useShortcut) {
-          window.location.href = "shortcuts://run-shortcut?name=Stop%20Study%20Focus";
+    function formatShortHours(totalSec) {
+      if (!totalSec) return "";
+      const hrs = totalSec / 3600;
+      return hrs >= 1 ? `${hrs.toFixed(1).replace(/\.0$/, "")}h` : `${Math.max(1, Math.round(totalSec / 60))}m`;
+    }
+
+    function getHeatLevel(totalSec) {
+      if (totalSec <= 0) return "";
+      const h = totalSec / 3600;
+      if (h < 2) return "hm-l1";
+      if (h < 3) return "hm-l2";
+      if (h < 4) return "hm-l3";
+      if (h < 5) return "hm-l4";
+      if (h < 6) return "hm-l5";
+      return "hm-l6";
+    }
+
+    function getSubjectMap() {
+      const s = ensureStudyState();
+      return new Map(s.subjects.map((sub) => [sub.id, sub]));
+    }
+
+    function getAllSessionsWithLive() {
+      const s = ensureStudyState();
+      const list = s.sessions.slice();
+      if (s.activeTimer?.subjectId && s.activeTimer?.startedAt) {
+        const elapsed = Math.max(0, Math.floor((Date.now() - s.activeTimer.startedAt) / 1000));
+        if (elapsed > 0) {
+          list.push({
+            id: "__live__",
+            subjectId: s.activeTimer.subjectId,
+            date: todayIso(),
+            startTs: s.activeTimer.startedAt,
+            endTs: Date.now(),
+            durationSec: elapsed,
+            isLive: true,
+          });
         }
+      }
+      return list;
+    }
+
+    function stopActiveTimer(triggerShortcut = true) {
+      const s = ensureStudyState();
+      if (!s.activeTimer) return;
+      const elapsed = Math.max(0, Math.floor((Date.now() - s.activeTimer.startedAt) / 1000));
+      if (elapsed >= 5) {
+        const startDate = new Date(s.activeTimer.startedAt);
+        const dateIso = `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}`;
+        s.sessions.push({
+          id: `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          subjectId: s.activeTimer.subjectId,
+          date: dateIso,
+          startTs: s.activeTimer.startedAt,
+          endTs: Date.now(),
+          durationSec: elapsed,
+        });
+      }
+      s.activeTimer = null;
+      saveStudyState();
+      updateLiveDot();
+      if (triggerShortcut && s.useFocusShortcut) {
+        window.location.href = "shortcuts://run-shortcut?name=Stop%20Study%20Focus";
+      }
+    }
+
+    function toggleSubjectTimer(subjectId) {
+      const s = ensureStudyState();
+      if (s.activeTimer?.subjectId === subjectId) {
+        stopActiveTimer(true);
       } else {
-        timerState.runningSince = Date.now();
-        saveJsonStorage(TIMER_KEY, timerState);
-        renderTimer();
-        if (timerState.useShortcut) {
+        const wasRunning = Boolean(s.activeTimer);
+        if (wasRunning) stopActiveTimer(false);
+        s.activeTimer = { subjectId, startedAt: Date.now() };
+        saveStudyState();
+        updateLiveDot();
+        if (!wasRunning && s.useFocusShortcut) {
           window.location.href = "shortcuts://run-shortcut?name=Start%20Study%20Focus";
         }
       }
+      renderStudyView();
+    }
+
+    function updateLiveDot() {
+      const s = ensureStudyState();
+      if (els.studyLiveDot) {
+        els.studyLiveDot.hidden = !s.activeTimer;
+      }
+    }
+
+    function renderColorPicker() {
+      colorPickerEl.innerHTML = "";
+      for (const color of SUBJECT_COLORS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `color-swatch${ui.selectedColor === color ? " is-selected" : ""}`;
+        btn.style.backgroundColor = color;
+        btn.setAttribute("aria-label", `Select color ${color}`);
+        btn.addEventListener("click", () => {
+          ui.selectedColor = color;
+          renderColorPicker();
+        });
+        colorPickerEl.appendChild(btn);
+      }
+    }
+
+    function renderTimerTab() {
+      const s = ensureStudyState();
+      const today = todayIso();
+      const sessionsToday = getAllSessionsWithLive().filter((sess) => sess.date === today);
+      const secBySubject = new Map();
+      let totalTodaySec = 0;
+      for (const sess of sessionsToday) {
+        totalTodaySec += sess.durationSec || 0;
+        secBySubject.set(sess.subjectId, (secBySubject.get(sess.subjectId) || 0) + (sess.durationSec || 0));
+      }
+
+      todayDateEl.textContent = `Today · ${formatCalendarDate(today)}`;
+      mainClockEl.textContent = formatHms(totalTodaySec);
+
+      const subjMap = getSubjectMap();
+      const activeSubj = s.activeTimer ? subjMap.get(s.activeTimer.subjectId) : null;
+      heroCard.classList.toggle("is-running", Boolean(activeSubj));
+      if (activeSubj) {
+        activeLabelEl.textContent = `Studying: ${activeSubj.name}`;
+      } else {
+        activeLabelEl.textContent = "Tap any subject below to start studying";
+      }
+
+      const pct = Math.min(100, Math.round((totalTodaySec / DAILY_GOAL_SEC) * 100));
+      goalFillEl.style.width = `${pct}%`;
+      goalCaptionEl.textContent = `${pct}% of 4h daily goal (${formatHm(totalTodaySec)} / 4h)`;
+      shortcutToggle.checked = Boolean(s.useFocusShortcut);
+
+      const activeSubjects = s.subjects.filter((sub) => !sub.archived);
+      const archivedSubjects = s.subjects.filter((sub) => sub.archived);
+
+      subjectListEl.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      for (const sub of activeSubjects) {
+        const isActive = s.activeTimer?.subjectId === sub.id;
+        const row = document.createElement("div");
+        row.className = `study-subject-row${isActive ? " is-active" : ""}`;
+        row.style.setProperty("--subject-color", sub.color);
+
+        const left = document.createElement("div");
+        left.className = "study-subject-left";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "study-play-btn";
+        playBtn.style.backgroundColor = sub.color;
+        playBtn.setAttribute("aria-label", isActive ? `Stop ${sub.name}` : `Start ${sub.name}`);
+        playBtn.textContent = isActive ? "■" : "▶";
+        playBtn.addEventListener("click", () => toggleSubjectTimer(sub.id));
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "study-subject-name";
+        nameEl.textContent = sub.name;
+
+        left.appendChild(playBtn);
+        left.appendChild(nameEl);
+
+        const right = document.createElement("div");
+        right.className = "study-subject-right";
+
+        const timeEl = document.createElement("span");
+        timeEl.className = "study-subject-time";
+        timeEl.textContent = formatHms(secBySubject.get(sub.id) || 0);
+
+        const archiveBtn = document.createElement("button");
+        archiveBtn.type = "button";
+        archiveBtn.className = "study-archive-btn";
+        archiveBtn.title = "Archive subject";
+        archiveBtn.textContent = "Archive";
+        archiveBtn.addEventListener("click", () => {
+          if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
+          sub.archived = true;
+          saveStudyState();
+          renderStudyView();
+        });
+
+        right.appendChild(timeEl);
+        right.appendChild(archiveBtn);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        frag.appendChild(row);
+      }
+      subjectListEl.appendChild(frag);
+
+      if (archivedSubjects.length) {
+        archivedDetails.hidden = false;
+        archivedSummary.textContent = `Archived subjects (${archivedSubjects.length})`;
+        archivedListEl.innerHTML = "";
+        for (const sub of archivedSubjects) {
+          const row = document.createElement("div");
+          row.className = "study-subject-row";
+          const left = document.createElement("div");
+          left.className = "study-subject-left";
+          const dot = document.createElement("span");
+          dot.className = "breakdown-dot";
+          dot.style.backgroundColor = sub.color;
+          const nameEl = document.createElement("span");
+          nameEl.className = "study-subject-name";
+          nameEl.textContent = sub.name;
+          left.appendChild(dot);
+          left.appendChild(nameEl);
+
+          const restoreBtn = document.createElement("button");
+          restoreBtn.type = "button";
+          restoreBtn.className = "study-archive-btn";
+          restoreBtn.textContent = "Restore";
+          restoreBtn.addEventListener("click", () => {
+            sub.archived = false;
+            saveStudyState();
+            renderStudyView();
+          });
+
+          row.appendChild(left);
+          row.appendChild(restoreBtn);
+          archivedListEl.appendChild(row);
+        }
+      } else {
+        archivedDetails.hidden = true;
+      }
+    }
+
+    function renderSummaryCard(kickerText, sessions, dayCount, showScopeReset) {
+      const subjMap = getSubjectMap();
+      let totalSec = 0;
+      let maxFocusSec = 0;
+      const bySubj = new Map();
+
+      for (const sess of sessions) {
+        const dur = sess.durationSec || 0;
+        totalSec += dur;
+        if (dur > maxFocusSec) maxFocusSec = dur;
+        bySubj.set(sess.subjectId, (bySubj.get(sess.subjectId) || 0) + dur);
+      }
+
+      detailKicker.textContent = kickerText;
+      detailTitle.textContent = formatHm(totalSec);
+      scopeToggleBtn.hidden = !showScopeReset;
+
+      const avgSec = dayCount > 1 ? Math.round(totalSec / dayCount) : null;
+      kpiRowEl.innerHTML = "";
+      const kpis = [
+        { label: "Total Study", val: formatHm(totalSec) },
+        { label: "Max Focus", val: formatHm(maxFocusSec) },
+        ...(avgSec !== null ? [{ label: "Daily Avg", val: formatHm(avgSec) }] : []),
+        { label: "Sessions", val: String(sessions.length) },
+      ];
+      for (const k of kpis) {
+        const box = document.createElement("div");
+        box.className = "stats-kpi";
+        const lbl = document.createElement("div");
+        lbl.className = "stats-kpi-label";
+        lbl.textContent = k.label;
+        const val = document.createElement("div");
+        val.className = "stats-kpi-val";
+        val.textContent = k.val;
+        box.appendChild(lbl);
+        box.appendChild(val);
+        kpiRowEl.appendChild(box);
+      }
+
+      breakdownEl.innerHTML = "";
+      if (totalSec === 0) {
+        const empty = document.createElement("p");
+        empty.className = "tutor-panel-sub";
+        empty.textContent = "No study sessions recorded for this selection yet.";
+        breakdownEl.appendChild(empty);
+        return;
+      }
+
+      const sorted = Array.from(bySubj.entries()).sort((a, b) => b[1] - a[1]);
+      for (const [subjId, sec] of sorted) {
+        const sub = subjMap.get(subjId) || { name: "Other", color: "#64748b" };
+        const pct = Math.round((sec / totalSec) * 100);
+
+        const row = document.createElement("div");
+        row.className = "breakdown-row";
+
+        const top = document.createElement("div");
+        top.className = "breakdown-top";
+
+        const nameWrap = document.createElement("span");
+        nameWrap.className = "breakdown-name";
+        const dot = document.createElement("span");
+        dot.className = "breakdown-dot";
+        dot.style.backgroundColor = sub.color;
+        nameWrap.appendChild(dot);
+        nameWrap.appendChild(document.createTextNode(sub.name));
+
+        const meta = document.createElement("span");
+        meta.className = "breakdown-meta";
+        meta.textContent = `${pct}% · ${formatHm(sec)}`;
+
+        top.appendChild(nameWrap);
+        top.appendChild(meta);
+
+        const track = document.createElement("div");
+        track.className = "breakdown-track";
+        const fill = document.createElement("div");
+        fill.className = "breakdown-fill";
+        fill.style.width = `${pct}%`;
+        fill.style.backgroundColor = sub.color;
+        track.appendChild(fill);
+
+        row.appendChild(top);
+        row.appendChild(track);
+        breakdownEl.appendChild(row);
+      }
+    }
+
+    function getMondayOfWeek(baseIso, offsetWeeks) {
+      const d = new Date(`${baseIso}T12:00:00Z`);
+      const dow = (d.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+      return addDaysIso(baseIso, -dow + offsetWeeks * 7);
+    }
+
+    function renderStatsTab() {
+      const allSessions = getAllSessionsWithLive();
+      const subjMap = getSubjectMap();
+      const today = todayIso();
+
+      statsModeBtns.forEach((btn) => {
+        const active = btn.dataset.statsMode === ui.statsMode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      statsNavArrows.hidden = ui.statsMode === "period";
+      statsPeriodControls.hidden = ui.statsMode !== "period";
+      statsMonthWrap.hidden = ui.statsMode !== "month";
+      statsWeekWrap.hidden = ui.statsMode !== "week";
+
+      if (ui.statsMode === "month") {
+        const monthDate = new Date(Date.UTC(ui.viewYear, ui.viewMonth, 1, 12));
+        const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate);
+        statsRangeLabel.textContent = monthLabel;
+
+        const yearStr = String(ui.viewYear);
+        const monthStr = String(ui.viewMonth + 1).padStart(2, "0");
+        const prefix = `${yearStr}-${monthStr}-`;
+        const daysInMonth = new Date(Date.UTC(ui.viewYear, ui.viewMonth + 1, 0)).getUTCDate();
+        const firstDow = (new Date(Date.UTC(ui.viewYear, ui.viewMonth, 1)).getUTCDay() + 6) % 7; // Mon=0
+
+        const secByDay = new Map();
+        const monthSessions = [];
+        for (const sess of allSessions) {
+          if (sess.date && sess.date.startsWith(prefix)) {
+            monthSessions.push(sess);
+            secByDay.set(sess.date, (secByDay.get(sess.date) || 0) + (sess.durationSec || 0));
+          }
+        }
+
+        heatmapGrid.innerHTML = "";
+        for (let i = 0; i < firstDow; i += 1) {
+          const empty = document.createElement("div");
+          empty.className = "hm-cell is-empty";
+          heatmapGrid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const iso = `${prefix}${String(day).padStart(2, "0")}`;
+          const sec = secByDay.get(iso) || 0;
+          const level = getHeatLevel(sec);
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = `hm-cell ${level}${iso === ui.selectedDay ? " is-selected" : ""}${iso === today ? " is-today" : ""}`;
+          const num = document.createElement("span");
+          num.textContent = String(day);
+          cell.appendChild(num);
+          if (sec > 0) {
+            const hrs = document.createElement("span");
+            hrs.className = "hm-cell-hrs";
+            hrs.textContent = formatShortHours(sec);
+            cell.appendChild(hrs);
+          }
+          cell.addEventListener("click", () => {
+            ui.selectedDay = ui.selectedDay === iso ? null : iso;
+            renderStatsTab();
+          });
+          heatmapGrid.appendChild(cell);
+        }
+
+        if (ui.selectedDay && ui.selectedDay.startsWith(prefix)) {
+          const daySessions = monthSessions.filter((s) => s.date === ui.selectedDay);
+          scopeToggleBtn.textContent = "Show full month";
+          renderSummaryCard(formatCalendarDate(ui.selectedDay), daySessions, 1, true);
+        } else {
+          renderSummaryCard(`Full Month · ${monthLabel}`, monthSessions, daysInMonth, false);
+        }
+      } else if (ui.statsMode === "week") {
+        const monday = getMondayOfWeek(today, ui.weekOffset);
+        const weekDates = Array.from({ length: 7 }, (_, i) => addDaysIso(monday, i));
+        const sunday = weekDates[6];
+        statsRangeLabel.textContent = `${formatCalendarDate(monday, false)} – ${formatCalendarDate(sunday, false)}`;
+
+        const weekSet = new Set(weekDates);
+        const weekSessions = allSessions.filter((s) => weekSet.has(s.date));
+        const dayTotals = weekDates.map((d) => {
+          const ds = weekSessions.filter((s) => s.date === d);
+          const bySubj = new Map();
+          let total = 0;
+          for (const sess of ds) {
+            total += sess.durationSec || 0;
+            bySubj.set(sess.subjectId, (bySubj.get(sess.subjectId) || 0) + (sess.durationSec || 0));
+          }
+          return { date: d, total, bySubj };
+        });
+
+        const maxDaySec = Math.max(DAILY_GOAL_SEC, ...dayTotals.map((d) => d.total));
+        const dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        barChartEl.innerHTML = "";
+
+        dayTotals.forEach((d, idx) => {
+          const col = document.createElement("button");
+          col.type = "button";
+          col.className = `stacked-col${ui.selectedDay === d.date ? " is-selected" : ""}`;
+
+          const hrs = document.createElement("span");
+          hrs.className = "stacked-col-hrs";
+          hrs.textContent = formatShortHours(d.total);
+
+          const track = document.createElement("div");
+          track.className = "stacked-bar-track";
+          for (const [subjId, sec] of d.bySubj.entries()) {
+            const sub = subjMap.get(subjId) || { color: "#64748b" };
+            const seg = document.createElement("div");
+            seg.className = "stacked-seg";
+            seg.style.height = `${Math.max(2, (sec / maxDaySec) * 100)}%`;
+            seg.style.backgroundColor = sub.color;
+            track.appendChild(seg);
+          }
+
+          const lbl = document.createElement("span");
+          lbl.className = "stacked-col-label";
+          lbl.textContent = dayLabels[idx];
+
+          col.appendChild(hrs);
+          col.appendChild(track);
+          col.appendChild(lbl);
+          col.addEventListener("click", () => {
+            ui.selectedDay = ui.selectedDay === d.date ? null : d.date;
+            renderStatsTab();
+          });
+          barChartEl.appendChild(col);
+        });
+
+        if (ui.selectedDay && weekSet.has(ui.selectedDay)) {
+          const daySessions = weekSessions.filter((s) => s.date === ui.selectedDay);
+          scopeToggleBtn.textContent = "Show full week";
+          renderSummaryCard(formatCalendarDate(ui.selectedDay), daySessions, 1, true);
+        } else {
+          renderSummaryCard(`Week · ${statsRangeLabel.textContent}`, weekSessions, 7, false);
+        }
+      } else {
+        statsPeriodStart.value = ui.periodStart;
+        statsPeriodEnd.value = ui.periodEnd;
+        const start = ui.periodStart <= ui.periodEnd ? ui.periodStart : ui.periodEnd;
+        const end = ui.periodStart <= ui.periodEnd ? ui.periodEnd : ui.periodStart;
+        const periodSessions = allSessions.filter((s) => s.date >= start && s.date <= end);
+        const dayDiff = Math.max(1, Math.round((new Date(`${end}T12:00:00Z`) - new Date(`${start}T12:00:00Z`)) / DAY_MS) + 1);
+        renderSummaryCard(`Period · ${formatCalendarDate(start, false)} – ${formatCalendarDate(end, false)}`, periodSessions, dayDiff, false);
+      }
+    }
+
+    function updateLogDurationPreview() {
+      const [sh, sm] = String(logStartInput.value || "0:0").split(":").map(Number);
+      const [eh, em] = String(logEndInput.value || "0:0").split(":").map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins += 24 * 60;
+      logDurationPreview.textContent = `Duration: ${formatHm(mins * 60)}`;
+    }
+
+    function renderLogTab() {
+      const s = ensureStudyState();
+      const subjMap = getSubjectMap();
+      const activeSubjects = s.subjects.filter((sub) => !sub.archived);
+
+      const prevVal = logSubjectSelect.value;
+      logSubjectSelect.innerHTML = "";
+      for (const sub of activeSubjects) {
+        const opt = document.createElement("option");
+        opt.value = sub.id;
+        opt.textContent = sub.name;
+        logSubjectSelect.appendChild(opt);
+      }
+      if (prevVal && activeSubjects.some((sub) => sub.id === prevVal)) {
+        logSubjectSelect.value = prevVal;
+      }
+      if (!logDateInput.value) logDateInput.value = todayIso();
+      updateLogDurationPreview();
+
+      logListEl.innerHTML = "";
+      const recent = s.sessions.slice().sort((a, b) => (b.startTs || 0) - (a.startTs || 0)).slice(0, 30);
+      if (!recent.length) {
+        const p = document.createElement("p");
+        p.className = "tutor-panel-sub";
+        p.textContent = "No study sessions logged yet.";
+        logListEl.appendChild(p);
+        return;
+      }
+
+      for (const sess of recent) {
+        const sub = subjMap.get(sess.subjectId) || { name: "Subject", color: "#64748b" };
+        const row = document.createElement("div");
+        row.className = "deck-item";
+
+        const main = document.createElement("div");
+        main.className = "deck-item-main";
+
+        const titleLine = document.createElement("div");
+        titleLine.className = "breakdown-name";
+        const dot = document.createElement("span");
+        dot.className = "breakdown-dot";
+        dot.style.backgroundColor = sub.color;
+        titleLine.appendChild(dot);
+        titleLine.appendChild(document.createTextNode(`${sub.name} · ${formatHm(sess.durationSec)}`));
+
+        const subLine = document.createElement("p");
+        subLine.className = "deck-item-sub";
+        const startStr = sess.startTs
+          ? new Date(sess.startTs).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
+          : "";
+        const endStr = sess.endTs
+          ? new Date(sess.endTs).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
+          : "";
+        subLine.textContent = `${formatCalendarDate(sess.date)}${startStr && endStr ? ` · ${startStr} – ${endStr}` : ""}`;
+
+        main.appendChild(titleLine);
+        main.appendChild(subLine);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "deck-delete-btn";
+        delBtn.setAttribute("aria-label", "Delete session");
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", () => {
+          s.sessions = s.sessions.filter((item) => item.id !== sess.id);
+          saveStudyState();
+          renderStudyView();
+        });
+
+        row.appendChild(main);
+        row.appendChild(delBtn);
+        logListEl.appendChild(row);
+      }
+    }
+
+    function renderStudyView() {
+      updateLiveDot();
+      subTabBtns.forEach((btn) => {
+        const active = btn.dataset.studyTab === ui.subTab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      tabPanels.timer.hidden = ui.subTab !== "timer";
+      tabPanels.stats.hidden = ui.subTab !== "stats";
+      tabPanels.log.hidden = ui.subTab !== "log";
+
+      if (ui.subTab === "timer") renderTimerTab();
+      else if (ui.subTab === "stats") renderStatsTab();
+      else renderLogTab();
+    }
+
+    function openStudyView(pushHash = false) {
+      state.activeIndex = null;
+      state.activeView = "study";
+      clearSelectedWord();
+      els.listView.hidden = true;
+      els.readerView.hidden = true;
+      els.cardsView.hidden = true;
+      els.tutorView.hidden = true;
+      els.studyView.hidden = false;
+      renderStudyView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (pushHash) {
+        window.location.hash = "study";
+      }
+    }
+
+    window.__openStudyView = openStudyView;
+    window.__renderStudyView = renderStudyView;
+
+    els.studyBtn.addEventListener("click", () => openStudyView(true));
+    studyBackBtn.addEventListener("click", () => closeArticle(true));
+
+    subTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.subTab = btn.dataset.studyTab || "timer";
+        renderStudyView();
+      });
     });
 
-    setInterval(renderTimer, 1000);
-    renderTimer();
-    updateNotifStatus();
+    shortcutToggle.addEventListener("change", () => {
+      const s = ensureStudyState();
+      s.useFocusShortcut = shortcutToggle.checked;
+      saveStudyState();
+    });
 
-    toggleBtn.addEventListener("click", () => {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) updateNotifStatus();
+    addToggleBtn.addEventListener("click", () => {
+      addForm.hidden = !addForm.hidden;
+      if (!addForm.hidden) {
+        renderColorPicker();
+        subjectInput.focus();
+      }
     });
-    closeBtn.addEventListener("click", () => {
-      panel.hidden = true;
+
+    addForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = subjectInput.value.trim();
+      if (!name) return;
+      const s = ensureStudyState();
+      s.subjects.push({
+        id: `subj-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        name,
+        color: ui.selectedColor,
+        archived: false,
+        createdAt: Date.now(),
+      });
+      subjectInput.value = "";
+      addForm.hidden = true;
+      saveStudyState();
+      renderStudyView();
     });
+
+    statsModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.statsMode = btn.dataset.statsMode || "month";
+        renderStatsTab();
+      });
+    });
+
+    statsPrevBtn.addEventListener("click", () => {
+      if (ui.statsMode === "month") {
+        ui.viewMonth -= 1;
+        if (ui.viewMonth < 0) {
+          ui.viewMonth = 11;
+          ui.viewYear -= 1;
+        }
+        ui.selectedDay = null;
+      } else {
+        ui.weekOffset -= 1;
+        ui.selectedDay = null;
+      }
+      renderStatsTab();
+    });
+
+    statsNextBtn.addEventListener("click", () => {
+      if (ui.statsMode === "month") {
+        ui.viewMonth += 1;
+        if (ui.viewMonth > 11) {
+          ui.viewMonth = 0;
+          ui.viewYear += 1;
+        }
+        ui.selectedDay = null;
+      } else {
+        ui.weekOffset += 1;
+        ui.selectedDay = null;
+      }
+      renderStatsTab();
+    });
+
+    scopeToggleBtn.addEventListener("click", () => {
+      ui.selectedDay = null;
+      renderStatsTab();
+    });
+
+    statsPeriodStart.addEventListener("change", () => {
+      if (statsPeriodStart.value) {
+        ui.periodStart = statsPeriodStart.value;
+        renderStatsTab();
+      }
+    });
+    statsPeriodEnd.addEventListener("change", () => {
+      if (statsPeriodEnd.value) {
+        ui.periodEnd = statsPeriodEnd.value;
+        renderStatsTab();
+      }
+    });
+
+    logStartInput.addEventListener("input", updateLogDurationPreview);
+    logEndInput.addEventListener("input", updateLogDurationPreview);
+    logForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const subjectId = logSubjectSelect.value;
+      const dateStr = logDateInput.value || todayIso();
+      if (!subjectId || !dateStr) return;
+
+      const [sh, sm] = String(logStartInput.value || "0:0").split(":").map(Number);
+      const [eh, em] = String(logEndInput.value || "0:0").split(":").map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins += 24 * 60;
+
+      const startTs = new Date(`${dateStr}T${logStartInput.value}:00`).getTime();
+      const durationSec = mins * 60;
+      const s = ensureStudyState();
+      s.sessions.push({
+        id: `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        subjectId,
+        date: dateStr,
+        startTs: Number.isNaN(startTs) ? Date.now() : startTs,
+        endTs: Number.isNaN(startTs) ? Date.now() : startTs + durationSec * 1000,
+        durationSec,
+      });
+      saveStudyState();
+      renderStudyView();
+    });
+
+    setInterval(() => {
+      const s = ensureStudyState();
+      if (s.activeTimer && state.activeView === "study" && ui.subTab === "timer") {
+        renderTimerTab();
+      }
+    }, 1000);
+
+    renderColorPicker();
+    updateLiveDot();
   }
 
   async function init() {
@@ -2866,7 +3575,7 @@
     updateSyncUI();
     updateDueBadge();
     bindEvents();
-    initTemporaryTestLab();
+    initStudyModule();
 
     try {
       const response = await fetch("data/edition.json", { cache: "no-store" });

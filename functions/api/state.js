@@ -45,6 +45,7 @@ export async function onRequestGet(context) {
     cards: saved?.cards && typeof saved.cards === "object" ? saved.cards : {},
     dailyStats: saved?.dailyStats && typeof saved.dailyStats === "object" ? saved.dailyStats : {},
     tutor: saved?.tutor && typeof saved.tutor === "object" ? saved.tutor : null,
+    study: saved?.study && typeof saved.study === "object" ? saved.study : null,
     updatedAt: saved?.updatedAt || null,
   });
 }
@@ -75,6 +76,7 @@ export async function onRequestPost(context) {
   const cards = body?.cards && typeof body.cards === "object" ? body.cards : {};
   const dailyStats = body?.dailyStats && typeof body.dailyStats === "object" ? body.dailyStats : {};
   const tutor = body?.tutor && typeof body.tutor === "object" ? body.tutor : null;
+  const study = body?.study && typeof body.study === "object" ? body.study : null;
 
   const record = {
     readMap,
@@ -82,6 +84,7 @@ export async function onRequestPost(context) {
     cards,
     dailyStats,
     tutor,
+    study,
     updatedAt: new Date().toISOString(),
   };
 
