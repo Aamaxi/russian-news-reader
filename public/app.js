@@ -406,6 +406,13 @@
     if (els.cardsBtn) els.cardsBtn.classList.toggle("is-active", activeTab === "cards");
   }
 
+  function triggerEnterAnimation(el) {
+    if (!el) return;
+    el.classList.remove("is-entering");
+    void el.offsetWidth;
+    el.classList.add("is-entering");
+  }
+
   function getArticleCategory(article) {
     if (article.category === "world") return "world";
     if (article.category === "sweden") return "sweden";
@@ -977,6 +984,7 @@
     els.studyView.hidden = true;
     els.readerView.hidden = false;
     updateActiveNavUI("reader");
+    triggerEnterAnimation(els.readerView);
 
     if (savedBookmark !== null) {
       const targetRow = els.readerBody.querySelector(
@@ -1006,6 +1014,7 @@
     els.studyView.hidden = true;
     els.listView.hidden = false;
     updateActiveNavUI("list");
+    triggerEnterAnimation(els.listView);
     renderList();
     if (clearHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
@@ -1359,6 +1368,7 @@
     els.studyView.hidden = true;
     els.cardsView.hidden = false;
     updateActiveNavUI("cards");
+    triggerEnterAnimation(els.cardsView);
     renderCardsView();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (pushHash) {
@@ -2386,6 +2396,7 @@
     els.studyView.hidden = true;
     els.tutorView.hidden = false;
     updateActiveNavUI("tutor");
+    triggerEnterAnimation(els.tutorView);
     renderTutorView();
     ensureRollingSchedule();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -3596,6 +3607,7 @@
       els.tutorView.hidden = true;
       els.studyView.hidden = false;
       updateActiveNavUI("study");
+      triggerEnterAnimation(els.studyView);
       renderStudyView();
       window.scrollTo({ top: 0, behavior: "instant" });
       if (pushHash) {
@@ -3621,8 +3633,11 @@
 
     subTabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        ui.subTab = btn.dataset.studyTab || "timer";
+        const nextTab = btn.dataset.studyTab || "timer";
+        if (nextTab === ui.subTab) return;
+        ui.subTab = nextTab;
         renderStudyView();
+        triggerEnterAnimation(tabPanels[ui.subTab]);
       });
     });
 
@@ -3673,8 +3688,16 @@
 
     statsModeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        ui.statsMode = btn.dataset.statsMode || "month";
+        const nextMode = btn.dataset.statsMode || "month";
+        if (nextMode === ui.statsMode) return;
+        ui.statsMode = nextMode;
         renderStatsTab();
+        const activeWrap = nextMode === "month"
+          ? statsMonthWrap
+          : nextMode === "week"
+            ? statsWeekWrap
+            : statsPeriodControls;
+        triggerEnterAnimation(activeWrap);
       });
     });
 
