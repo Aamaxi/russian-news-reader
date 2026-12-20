@@ -98,6 +98,10 @@
     activeDrillTaskId: null,
     tutorShowHistory: false,
     preferredPace: "normal",
+    leaderboards: null,
+    activeBoardId: "ai_overall",
+    lbShowInfo: false,
+    lbExpandedKey: null,
   };
 
   const els = {
@@ -119,6 +123,17 @@
     listView: document.getElementById("list-view"),
     editionMeta: document.getElementById("edition-meta"),
     filterButtons: Array.from(document.querySelectorAll(".filter-btn[data-filter]")),
+    feedLayout: document.getElementById("feed-layout"),
+    feedMain: document.getElementById("feed-main"),
+    leaderboardPanel: document.getElementById("leaderboard-panel"),
+    lbInfoBtn: document.getElementById("lb-info-btn"),
+    lbTabs: document.getElementById("lb-tabs"),
+    lbBoardTitle: document.getElementById("lb-board-title"),
+    lbBoardUnit: document.getElementById("lb-board-unit"),
+    lbExplainer: document.getElementById("lb-explainer"),
+    lbList: document.getElementById("lb-list"),
+    lbUpdated: document.getElementById("lb-updated"),
+    lbSourceLink: document.getElementById("lb-source-link"),
     articleList: document.getElementById("article-list"),
     statusMessage: document.getElementById("status-message"),
     readerView: document.getElementById("reader-view"),
@@ -778,7 +793,165 @@
     return map;
   }
 
+  async function loadLeaderboards() {
+    try {
+      const resp = await fetch("data/leaderboards.json", { cache: "no-store" });
+      if (!resp.ok) return;
+      state.leaderboards = await resp.json();
+      renderLeaderboards();
+    } catch (err) {
+      console.warn("Could not load leaderboards.json:", err);
+    }
+  }
+
+  function renderLeaderboards() {
+    const boards = state.leaderboards?.boards;
+    if (!Array.isArray(boards) || !boards.length || !els.leaderboardPanel) {
+      if (els.leaderboardPanel) els.leaderboardPanel.hidden = true;
+      return;
+    }
+
+    els.leaderboardPanel.hidden = false;
+    const activeBoard = boards.find((b) => b.id === state.activeBoardId) || boards[0];
+    state.activeBoardId = activeBoard.id;
+
+    // Board selector tabs
+    els.lbTabs.innerHTML = "";
+    for (const board of boards) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = board.id === activeBoard.id;
+      btn.className = `lb-tab-btn${isActive ? " active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.textContent = board.tab || board.title;
+      btn.addEventListener("click", () => {
+        if (state.activeBoardId === board.id) return;
+        state.activeBoardId = board.id;
+        state.lbExpandedKey = null;
+        renderLeaderboards();
+        triggerEnterAnimation(els.lbList);
+      });
+      els.lbTabs.appendChild(btn);
+    }
+
+    els.lbBoardTitle.textContent = activeBoard.title || "";
+    els.lbBoardUnit.textContent = activeBoard.unit || "";
+
+    // Benchmark Russian explainer (clickable words for tap-to-translate!)
+    els.lbInfoBtn.setAttribute("aria-expanded", String(state.lbShowInfo));
+    els.lbInfoBtn.classList.toggle("is-open", state.lbShowInfo);
+    els.lbExplainer.hidden = !state.lbShowInfo;
+    if (state.lbShowInfo && activeBoard.description_ru) {
+      els.lbExplainer.innerHTML = "";
+      renderClickableWords(els.lbExplainer, activeBoard.description_ru);
+    }
+
+    // Ranked items
+    els.lbList.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    for (const item of activeBoard.items || []) {
+      const key = `${activeBoard.id}:${item.name}`;
+      const isExpanded = state.lbExpandedKey === key;
+
+      const wrap = document.createElement("div");
+      wrap.className = `lb-item${isExpanded ? " is-expanded" : ""}`;
+
+      const rowBtn = document.createElement("button");
+      rowBtn.type = "button";
+      rowBtn.className = "lb-row";
+      rowBtn.setAttribute("aria-expanded", String(isExpanded));
+      rowBtn.addEventListener("click", () => {
+        state.lbExpandedKey = state.lbExpandedKey === key ? null : key;
+        renderLeaderboards();
+      });
+
+      const rankEl = document.createElement("span");
+      rankEl.className = `lb-rank${item.rank <= 3 ? ` is-top-${item.rank}` : ""}`;
+      rankEl.textContent = String(item.rank);
+      rowBtn.appendChild(rankEl);
+
+      const info = document.createElement("div");
+      info.className = "lb-item-info";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "lb-item-name";
+      nameEl.textContent = item.name || "";
+      info.appendChild(nameEl);
+
+      const subRow = document.createElement("span");
+      subRow.className = "lb-item-sub";
+      subRow.textContent = item.org || "";
+      if (item.badge) {
+        const badge = document.createElement("span");
+        const bLower = item.badge.toLowerCase();
+        const bCls = bLower === "open" || bLower === "live" || bLower === "on sale"
+          ? "is-positive"
+          : bLower === "pilot" || bLower === "early access"
+            ? "is-warn"
+            : "";
+        badge.className = `lb-badge ${bCls}`;
+        badge.textContent = item.badge;
+        subRow.appendChild(badge);
+      }
+      info.appendChild(subRow);
+      rowBtn.appendChild(info);
+
+      const scoreWrap = document.createElement("div");
+      scoreWrap.className = "lb-score-wrap";
+
+      const scoreEl = document.createElement("span");
+      scoreEl.className = "lb-score";
+      scoreEl.textContent = item.score || "";
+      scoreWrap.appendChild(scoreEl);
+
+      if (item.delta) {
+        const deltaEl = document.createElement("span");
+        const isUp = String(item.delta).startsWith("+");
+        deltaEl.className = `lb-delta ${isUp ? "is-up" : "is-down"}`;
+        deltaEl.textContent = `${isUp ? "▲" : "▼"} ${item.delta}`;
+        scoreWrap.appendChild(deltaEl);
+      }
+      rowBtn.appendChild(scoreWrap);
+      wrap.appendChild(rowBtn);
+
+      if (isExpanded && item.note_ru) {
+        const note = document.createElement("div");
+        note.className = "lb-item-note";
+        renderClickableWords(note, item.note_ru);
+        wrap.appendChild(note);
+      }
+
+      fragment.appendChild(wrap);
+    }
+    els.lbList.appendChild(fragment);
+
+    // Footer metadata
+    if (state.leaderboards.updated_at) {
+      els.lbUpdated.textContent = `Updated ${formatDate(state.leaderboards.updated_at)}`;
+    } else {
+      els.lbUpdated.textContent = "";
+    }
+    if (activeBoard.source_url) {
+      els.lbSourceLink.href = activeBoard.source_url;
+      els.lbSourceLink.textContent = `${activeBoard.source_name || "Source"} ↗`;
+      els.lbSourceLink.hidden = false;
+    } else {
+      els.lbSourceLink.hidden = true;
+    }
+  }
+
   function renderList() {
+    const isRankingsTab = state.filter === "rankings";
+    if (els.feedLayout) {
+      els.feedLayout.classList.toggle("is-rankings-mode", isRankingsTab);
+    }
+    if (isRankingsTab) {
+      els.editionMeta.textContent = "Live AI Models & Humanoid Robotics Rankings";
+      renderLeaderboards();
+      return;
+    }
+
     const articles = state.edition?.articles || [];
     const summaryMap = getBriefingSummaryMap();
     els.articleList.innerHTML = "";
@@ -2672,6 +2845,17 @@
       }
     }, { passive: true });
 
+    if (els.lbInfoBtn) {
+      els.lbInfoBtn.addEventListener("click", () => {
+        state.lbShowInfo = !state.lbShowInfo;
+        renderLeaderboards();
+      });
+    }
+    if (els.leaderboardPanel) {
+      els.leaderboardPanel.addEventListener("click", handleWordInteraction);
+      els.leaderboardPanel.addEventListener("keydown", handleWordInteraction);
+    }
+
     els.popoverClose.addEventListener("click", clearSelectedWord);
 
     document.addEventListener("click", (event) => {
@@ -3787,6 +3971,7 @@
     updateDueBadge();
     bindEvents();
     initStudyModule();
+    loadLeaderboards();
 
     try {
       const response = await fetch("data/edition.json", { cache: "no-store" });

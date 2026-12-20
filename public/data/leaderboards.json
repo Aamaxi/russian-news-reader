@@ -1,0 +1,346 @@
+{
+  "updated_at": "2026-12-20T21:58:00+00:00",
+  "boards": [
+    {
+      "id": "ai_overall",
+      "tab": "AI Overall",
+      "title": "Epoch Capabilities Index (ECI)",
+      "unit": "ECI",
+      "source_name": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "description_ru": "Общий рейтинг самых мощных ИИ-моделей мира на основе десятков независимых тестов. Это не IQ: шкала привязана к моделям-ориентирам (Claude 3.5 Sonnet = 130, GPT-5 = 150). Чем выше балл, тем лучше модель справляется со сложными задачами по математике, логике, коду и науке.",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Claude Fable 5.2",
+          "org": "Anthropic",
+          "score": "172.9",
+          "badge": "Closed",
+          "date": "2026-11-09",
+          "note_ru": "Флагманская модель Anthropic с глубоким рассуждением; лидирует в общем индексе Epoch ECI."
+        },
+        {
+          "rank": 2,
+          "name": "Gemini 4 Neon",
+          "org": "Google DeepMind",
+          "score": "171.6",
+          "badge": "Closed",
+          "date": "2026-11-18",
+          "note_ru": "Новейшая модель Google DeepMind; отстаёт от лидера всего на 1.3 балла."
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.2 Astra",
+          "org": "OpenAI",
+          "score": "171.4",
+          "badge": "Closed",
+          "date": "2026-11-17",
+          "note_ru": "Флагман OpenAI для сложных аналитических и научных задач."
+        },
+        {
+          "rank": 4,
+          "name": "Gemini 4 Carbon",
+          "org": "Google DeepMind",
+          "score": "168.9",
+          "badge": "Closed",
+          "date": "2026-11-10",
+          "note_ru": "Сильная модель Google DeepMind для работы с большим контекстом и кодом."
+        },
+        {
+          "rank": 5,
+          "name": "GPT-6 Astra",
+          "org": "OpenAI",
+          "score": "168.9",
+          "badge": "Closed",
+          "date": "2026-09-03",
+          "note_ru": "Базовый флагман линейки GPT-6."
+        },
+        {
+          "rank": 6,
+          "name": "GPT-6.1 Sol",
+          "org": "OpenAI",
+          "score": "168.3",
+          "badge": "Closed",
+          "date": "2026-09-29",
+          "note_ru": "Универсальная рабочая модель OpenAI с высоким балансом скорости и качества."
+        },
+        {
+          "rank": 7,
+          "name": "Claude Opus 5.5",
+          "org": "Anthropic",
+          "score": "168.3",
+          "badge": "Closed",
+          "date": "2026-09-22",
+          "note_ru": "Модель Anthropic, известная сильным программированием и агентными задачами."
+        },
+        {
+          "rank": 8,
+          "name": "Muse Wonder",
+          "org": "Meta AI",
+          "score": "161.7",
+          "badge": "Closed",
+          "date": "2026-10-12",
+          "note_ru": "Ведущая закрытая модель Meta AI."
+        },
+        {
+          "rank": 9,
+          "name": "Kimi K3.1 Pro",
+          "org": "Moonshot",
+          "score": "160.9",
+          "badge": "Open",
+          "date": "2026-10-23",
+          "note_ru": "Сильнейшая открытая модель в мире (open weights), которую можно скачать и запускать локально."
+        },
+        {
+          "rank": 10,
+          "name": "Qwen4-Max",
+          "org": "Alibaba",
+          "score": "159.8",
+          "badge": "Closed",
+          "date": "2026-11-16",
+          "note_ru": "Флагманская модель Alibaba Cloud."
+        }
+      ]
+    },
+    {
+      "id": "ai_open",
+      "tab": "Open AI",
+      "title": "Top Open-Weight Models (ECI)",
+      "unit": "ECI",
+      "source_name": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "description_ru": "Лучшие модели с открытыми весами (open weights). В отличие от закрытых моделей вроде GPT или Claude, их можно бесплатно скачать, изучать и запускать на собственных серверах или мощных компьютерах.",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Kimi K3.1 Pro",
+          "org": "Moonshot",
+          "score": "160.9",
+          "badge": "Open",
+          "date": "2026-10-23",
+          "note_ru": "Лидер среди открытых моделей; отстаёт от лучших закрытых примерно на 9 месяцев."
+        },
+        {
+          "rank": 2,
+          "name": "DeepSeek V4.1 Flash",
+          "org": "DeepSeek",
+          "score": "159.2",
+          "badge": "Open",
+          "date": "2026-10-17",
+          "note_ru": "Быстрая полностью открытая модель от DeepSeek без коммерческих ограничений."
+        },
+        {
+          "rank": 3,
+          "name": "Kimi K3",
+          "org": "Moonshot",
+          "score": "158.4",
+          "badge": "Open",
+          "date": "2026-07-16",
+          "note_ru": "Предыдущее поколение открытой модели Moonshot."
+        },
+        {
+          "rank": 4,
+          "name": "GLM-5.3",
+          "org": "Z.ai (Zhipu AI)",
+          "score": "156.9",
+          "badge": "Open",
+          "date": "2026-08-14",
+          "note_ru": "Крупная открытая модель от китайской лаборатории Zhipu AI."
+        },
+        {
+          "rank": 5,
+          "name": "DeepSeek V4 Pro",
+          "org": "DeepSeek",
+          "score": "155.9",
+          "badge": "Open",
+          "date": "2026-08-13",
+          "note_ru": "Модель DeepSeek с открытой лицензией для сложных рассуждений."
+        },
+        {
+          "rank": 6,
+          "name": "Muse Spark Open",
+          "org": "Meta AI",
+          "score": "155.4",
+          "badge": "Open",
+          "date": "2026-10-15",
+          "note_ru": "Открытая модель Meta AI нового поколения."
+        },
+        {
+          "rank": 7,
+          "name": "Mistral Large 4",
+          "org": "Mistral AI",
+          "score": "154.5",
+          "badge": "Open",
+          "date": "2026-10-29",
+          "note_ru": "Лучшая европейская (французская) открытая модель."
+        },
+        {
+          "rank": 8,
+          "name": "Qwen 3.8 27B",
+          "org": "Alibaba",
+          "score": "152.6",
+          "badge": "Open",
+          "date": "2026-08-14",
+          "note_ru": "Компактная открытая модель (27B параметров), которая работает даже на одном GPU."
+        }
+      ]
+    },
+    {
+      "id": "ai_coding",
+      "tab": "Coding",
+      "title": "SWE-bench Verified",
+      "unit": "% solved",
+      "source_name": "SWE-bench",
+      "source_url": "https://www.swebench.com/",
+      "description_ru": "Главный тест для ИИ-программистов. Моделям дают 500 реальных багов и задач из настоящих проектов на GitHub. Процент показывает, какую долю реальных задач ИИ-агент смог самостоятельно исправить и пройти все тесты без помощи человека.",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Sonar Agent + Claude 4.5 Opus",
+          "org": "Sonar / Anthropic",
+          "score": "79.2%",
+          "badge": "Agent",
+          "date": "2025-12-05",
+          "note_ru": "Решает почти 8 из 10 реальных задач из репозиториев GitHub."
+        },
+        {
+          "rank": 2,
+          "name": "live-SWE-agent + Claude 4.5 Opus",
+          "org": "Anthropic",
+          "score": "79.2%",
+          "badge": "Agent",
+          "date": "2025-12-15",
+          "note_ru": "Открытый агент на базе Claude 4.5 Opus с аналогичным рекордным результатом."
+        },
+        {
+          "rank": 3,
+          "name": "TRAE + Doubao-Seed-Code",
+          "org": "ByteDance",
+          "score": "78.8%",
+          "badge": "Agent",
+          "date": "2025-09-28",
+          "note_ru": "Специализированный агент ByteDance для разработки программного обеспечения."
+        },
+        {
+          "rank": 4,
+          "name": "live-SWE-agent + Gemini 3 Pro",
+          "org": "Google DeepMind",
+          "score": "77.4%",
+          "badge": "Agent",
+          "date": "2025-11-20",
+          "note_ru": "Результат модели Gemini 3 Pro в связке с открытым агентом."
+        },
+        {
+          "rank": 5,
+          "name": "EPAM Agent + Claude 4 Sonnet",
+          "org": "EPAM / Anthropic",
+          "score": "76.8%",
+          "badge": "Agent",
+          "date": "2025-08-04",
+          "note_ru": "Корпоративный агент для автоматического исправления кода."
+        }
+      ]
+    },
+    {
+      "id": "robots",
+      "tab": "Robots",
+      "title": "Humanoid Robots (HPS Global)",
+      "unit": "HPS",
+      "source_name": "Humanoid Press",
+      "source_url": "https://humanoid.press/hps-global-leaderboard/",
+      "description_ru": "Глобальный рейтинг человекоподобных роботов по индексу HPS (Humanoid Performance Score, до 100 баллов). Учитывает реальную работу на заводах, грузоподъёмность, автономность, встроенный ИИ («мозг» робота) и стадию производства (Live = уже работает, Pilot = испытания, On sale = в продаже).",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Figure 03",
+          "org": "Figure AI",
+          "score": "94.2",
+          "delta": "+1.1",
+          "badge": "Live",
+          "note_ru": "ИИ-мозг Helix. Уже работает на заводе BMW в Спартанберге; 173 см, грузоподъёмность 20 кг, батарея на 5 часов."
+        },
+        {
+          "rank": 2,
+          "name": "Atlas (Electric)",
+          "org": "Boston Dynamics",
+          "score": "91.8",
+          "delta": "+0.4",
+          "badge": "Pilot",
+          "note_ru": "ИИ-мозг Gemini Robotics. Серийная версия 2026 года для Hyundai и DeepMind; 56 степеней свободы, нагрузка до 50 кг."
+        },
+        {
+          "rank": 3,
+          "name": "Optimus Gen 3",
+          "org": "Tesla",
+          "score": "87.5",
+          "delta": "+2.3",
+          "badge": "Pilot",
+          "note_ru": "Нейросети FSD от Tesla. Готовится к выпуску во Фримонте; целевая цена $20–30K, 22 степени свободы в каждой кисти."
+        },
+        {
+          "rank": 4,
+          "name": "Digit 5",
+          "org": "Agility Robotics",
+          "score": "83.4",
+          "delta": "+4.0",
+          "badge": "Pre",
+          "note_ru": "Логистический робот для складов Amazon, GXO и Toyota; грузоподъёмность 22.7 кг, быстрая зарядка за 9 минут."
+        },
+        {
+          "rank": 5,
+          "name": "Unitree H2",
+          "org": "Unitree Robotics",
+          "score": "82.1",
+          "delta": "-0.6",
+          "badge": "On sale",
+          "note_ru": "Полноразмерный гуманоид (182 см) в открытой продаже в Китае за $29,900; около 3 часов работы."
+        },
+        {
+          "rank": 6,
+          "name": "Apollo 2",
+          "org": "Apptronik",
+          "score": "77.0",
+          "delta": "+0.2",
+          "badge": "Pilot",
+          "note_ru": "Испытания на заводах Mercedes-Benz и GXO; поднимает до 25 кг, сменная батарея на 4 часа."
+        },
+        {
+          "rank": 7,
+          "name": "Walker S2",
+          "org": "UBTECH Robotics",
+          "score": "74.3",
+          "delta": "+1.5",
+          "badge": "Live",
+          "note_ru": "Работает на автозаводах BYD, Geely и Foxconn; сам меняет батарею за 3 минуты."
+        },
+        {
+          "rank": 8,
+          "name": "Unitree G1",
+          "org": "Unitree Robotics",
+          "score": "71.8",
+          "delta": "-0.1",
+          "badge": "Live",
+          "note_ru": "Самый популярный компактный робот для лабораторий (132 см, 35 кг, $13,500) с открытым SDK и 3D-лидаром."
+        },
+        {
+          "rank": 9,
+          "name": "1X NEO",
+          "org": "1X Technologies",
+          "score": "69.2",
+          "delta": "+3.1",
+          "badge": "Early access",
+          "note_ru": "Норвежско-американский домашний робот с ИИ Redwood; очень тихий (22 дБ), цена $20K или $499/мес."
+        },
+        {
+          "rank": 10,
+          "name": "GR-2",
+          "org": "Fourier Intelligence",
+          "score": "67.0",
+          "delta": "+0.8",
+          "badge": "Live",
+          "note_ru": "Китайский гуманоид для медицины и реабилитации; 53 степени свободы."
+        }
+      ]
+    }
+  ]
+}

@@ -38,10 +38,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/edition.json
+          git add public/data/edition.json public/data/leaderboards.json
           if git diff --staged --quiet; then
-            echo "No changes to public/data/edition.json"
+            echo "No changes to edition or leaderboards"
           else
-            git commit -m "Update daily Russian news edition"
+            git commit -m "Update Russian news edition and AI/robotics leaderboards"
             git push
           fi
