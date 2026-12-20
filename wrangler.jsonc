@@ -4,5 +4,11 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "READER_STATE",
+      "id": "338fecaf5306428a97eb54f026f14885"
+    }
+  ]
 }
