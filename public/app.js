@@ -101,6 +101,7 @@
     leaderboards: null,
     activeBoardId: "ai_overall",
     lbShowInfo: false,
+    lbShowMeter: false,
     lbExpandedKey: null,
   };
 
@@ -129,6 +130,7 @@
     lbInfoBtn: document.getElementById("lb-info-btn"),
     lbReleases: document.getElementById("lb-releases"),
     lbTabs: document.getElementById("lb-tabs"),
+    lbMeter: document.getElementById("lb-meter"),
     lbBoardTitle: document.getElementById("lb-board-title"),
     lbBoardUnit: document.getElementById("lb-board-unit"),
     lbExplainer: document.getElementById("lb-explainer"),
@@ -857,6 +859,97 @@
       els.lbTabs.appendChild(btn);
     }
 
+    // Visual Reality Meter (0-300 AGI -> Superintelligence OR 0-100% Human Physical Capability)
+    const scale = activeBoard.scale_id ? state.leaderboards?.scales?.[activeBoard.scale_id] : null;
+    if (els.lbMeter) {
+      if (scale) {
+        els.lbMeter.hidden = false;
+        els.lbMeter.innerHTML = "";
+        const pct = Math.max(2, Math.min(100, Math.round((scale.current / scale.max) * 100)));
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "lb-meter-btn";
+        toggleBtn.setAttribute("aria-expanded", String(state.lbShowMeter));
+        toggleBtn.addEventListener("click", () => {
+          state.lbShowMeter = !state.lbShowMeter;
+          renderLeaderboards();
+        });
+
+        const topRow = document.createElement("div");
+        topRow.className = "lb-meter-top";
+        const titleEl = document.createElement("span");
+        titleEl.className = "lb-meter-title";
+        titleEl.textContent = scale.title || "";
+        const valEl = document.createElement("span");
+        valEl.className = "lb-meter-val";
+        valEl.textContent = scale.max === 100
+          ? `${scale.current}% / 100%`
+          : `${scale.current} / ${scale.max}`;
+        topRow.append(titleEl, valEl);
+        toggleBtn.appendChild(topRow);
+
+        const track = document.createElement("div");
+        track.className = "lb-meter-track";
+        const fill = document.createElement("div");
+        fill.className = `lb-meter-fill${activeBoard.scale_id === "robots_human" ? " is-robots" : ""}`;
+        fill.style.width = `${pct}%`;
+        track.appendChild(fill);
+        toggleBtn.appendChild(track);
+
+        const subRow = document.createElement("div");
+        subRow.className = "lb-meter-sub";
+        const badgeTxt = document.createElement("span");
+        badgeTxt.textContent = scale.badge_ru || "";
+        const chevron = document.createElement("span");
+        chevron.className = "lb-meter-chevron";
+        chevron.textContent = state.lbShowMeter ? "Скрыть ▲" : "Уровни ▼";
+        subRow.append(badgeTxt, chevron);
+        toggleBtn.appendChild(subRow);
+
+        els.lbMeter.appendChild(toggleBtn);
+
+        if (state.lbShowMeter) {
+          const details = document.createElement("div");
+          details.className = "lb-meter-details";
+          if (scale.summary_ru) {
+            const p = document.createElement("p");
+            p.className = "lb-explainer-desc";
+            renderClickableWords(p, scale.summary_ru);
+            details.appendChild(p);
+          }
+          if (Array.isArray(scale.tiers_ru)) {
+            const list = document.createElement("div");
+            list.className = "lb-levels-list";
+            for (const tier of scale.tiers_ru) {
+              const row = document.createElement("div");
+              row.className = "lb-level-row";
+              const range = document.createElement("span");
+              range.className = "lb-level-range";
+              range.textContent = tier.range || "";
+              const body = document.createElement("div");
+              body.className = "lb-level-text";
+              if (tier.label) {
+                const strong = document.createElement("strong");
+                strong.className = "lb-tier-label";
+                strong.textContent = `${tier.label} — `;
+                body.appendChild(strong);
+              }
+              const span = document.createElement("span");
+              renderClickableWords(span, tier.text || "");
+              body.appendChild(span);
+              row.append(range, body);
+              list.appendChild(row);
+            }
+            details.appendChild(list);
+          }
+          els.lbMeter.appendChild(details);
+        }
+      } else {
+        els.lbMeter.hidden = true;
+      }
+    }
+
     els.lbBoardTitle.textContent = activeBoard.title || "";
     els.lbBoardUnit.textContent = activeBoard.unit || "";
 
@@ -968,10 +1061,23 @@
       rowBtn.appendChild(scoreWrap);
       wrap.appendChild(rowBtn);
 
-      if (isExpanded && item.note_ru) {
+      if (isExpanded && (item.note_ru || item.url)) {
         const note = document.createElement("div");
         note.className = "lb-item-note";
-        renderClickableWords(note, item.note_ru);
+        if (item.note_ru) {
+          const noteText = document.createElement("div");
+          renderClickableWords(noteText, item.note_ru);
+          note.appendChild(noteText);
+        }
+        if (item.url) {
+          const link = document.createElement("a");
+          link.className = "lb-item-link";
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Подробнее / Сайт ↗";
+          note.appendChild(link);
+        }
         wrap.appendChild(note);
       }
 
