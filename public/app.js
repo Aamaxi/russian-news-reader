@@ -127,6 +127,7 @@
     feedMain: document.getElementById("feed-main"),
     leaderboardPanel: document.getElementById("leaderboard-panel"),
     lbInfoBtn: document.getElementById("lb-info-btn"),
+    lbReleases: document.getElementById("lb-releases"),
     lbTabs: document.getElementById("lb-tabs"),
     lbBoardTitle: document.getElementById("lb-board-title"),
     lbBoardUnit: document.getElementById("lb-board-unit"),
@@ -815,6 +816,27 @@
     const activeBoard = boards.find((b) => b.id === state.activeBoardId) || boards[0];
     state.activeBoardId = activeBoard.id;
 
+    // Recent confirmed releases strip
+    const releases = state.leaderboards?.recent_releases || [];
+    if (els.lbReleases) {
+      if (releases.length) {
+        els.lbReleases.hidden = false;
+        els.lbReleases.innerHTML = "";
+        const label = document.createElement("span");
+        label.className = "lb-releases-label";
+        label.textContent = "NEW";
+        els.lbReleases.appendChild(label);
+        for (const rel of releases.slice(0, 4)) {
+          const chip = document.createElement("span");
+          chip.className = "lb-release-chip";
+          chip.textContent = `${rel.name} · ${rel.date}`;
+          els.lbReleases.appendChild(chip);
+        }
+      } else {
+        els.lbReleases.hidden = true;
+      }
+    }
+
     // Board selector tabs
     els.lbTabs.innerHTML = "";
     for (const board of boards) {
@@ -838,13 +860,44 @@
     els.lbBoardTitle.textContent = activeBoard.title || "";
     els.lbBoardUnit.textContent = activeBoard.unit || "";
 
-    // Benchmark Russian explainer (clickable words for tap-to-translate!)
+    // Benchmark Russian explainer + real-world milestone levels (clickable words!)
     els.lbInfoBtn.setAttribute("aria-expanded", String(state.lbShowInfo));
     els.lbInfoBtn.classList.toggle("is-open", state.lbShowInfo);
     els.lbExplainer.hidden = !state.lbShowInfo;
-    if (state.lbShowInfo && activeBoard.description_ru) {
+    if (state.lbShowInfo) {
       els.lbExplainer.innerHTML = "";
-      renderClickableWords(els.lbExplainer, activeBoard.description_ru);
+      if (activeBoard.description_ru) {
+        const desc = document.createElement("p");
+        desc.className = "lb-explainer-desc";
+        renderClickableWords(desc, activeBoard.description_ru);
+        els.lbExplainer.appendChild(desc);
+      }
+      if (Array.isArray(activeBoard.levels_ru) && activeBoard.levels_ru.length) {
+        const levelsTitle = document.createElement("p");
+        levelsTitle.className = "lb-levels-heading";
+        levelsTitle.textContent = "Что означают баллы:";
+        els.lbExplainer.appendChild(levelsTitle);
+
+        const list = document.createElement("div");
+        list.className = "lb-levels-list";
+        for (const lvl of activeBoard.levels_ru) {
+          const row = document.createElement("div");
+          row.className = "lb-level-row";
+
+          const range = document.createElement("span");
+          range.className = "lb-level-range";
+          range.textContent = lvl.range || "";
+          row.appendChild(range);
+
+          const txt = document.createElement("span");
+          txt.className = "lb-level-text";
+          renderClickableWords(txt, lvl.text || "");
+          row.appendChild(txt);
+
+          list.appendChild(row);
+        }
+        els.lbExplainer.appendChild(list);
+      }
     }
 
     // Ranked items

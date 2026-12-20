@@ -25,8 +25,8 @@ OMNI_RSS_URL = "https://omni.se/rss.xml"
 SVD_RSS_URL = "https://www.svd.se/feed/articles.rss"
 AFTONBLADET_RSS_URL = "https://rss.aftonbladet.se/rss2/small/pages/sections/nyheter/"
 TLDR_AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
-EPOCH_ECI_CSV_URL = "https://epoch.ai/data/eci_scores.csv"
-SWEBENCH_JSON_URL = "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
+BENCHLM_OVERALL_URL = "https://benchlm.ai/"
+BENCHLM_CODING_URL = "https://benchlm.ai/coding"
 HPS_ROBOTS_URL = "https://humanoid.press/hps-global-leaderboard/"
 AI_RSS_FEEDS = [
     ("The Decoder", "https://the-decoder.com/feed/"),
@@ -967,115 +967,153 @@ def save_edition(
     print(f"Saved {len(articles)} articles to {output_path}")
 
 
-def _fetch_epoch_eci_boards(existing_notes: dict[str, str]) -> tuple[list[dict], list[dict]]:
-    """Fetch live Epoch Capabilities Index (ECI) CSV for Top Overall and Top Open-Weight AI models."""
-    resp = requests.get(EPOCH_ECI_CSV_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-    resp.raise_for_status()
-    rows = list(csv.DictReader(io.StringIO(resp.text)))
+def _clean_benchlm_model_cell(raw: str) -> tuple[str, str]:
+    """Extract (model_name, org) from a BenchLM table Model cell."""
+    text = re.sub(r"^#?\d+\s*", "", raw).strip()
+    text = re.sub(r"\s*(Supported|Estimated)\b.*$", "", text).strip()
+    text = re.sub(r"\s*Self-host\b.*$", "", text).strip()
+    known_orgs = [
+        "OpenAI", "Anthropic", "Google", "DeepSeek", "Meta", "Alibaba",
+        "Moonshot", "Mistral AI", "Mistral", "Amazon", "MiniMax", "StepFun",
+        "xAI", "Z.ai", "Zhipu AI", "Nvidia", "Microsoft", "ByteDance",
+    ]
+    for org in known_orgs:
+        if text.endswith(org) and len(text) > len(org):
+            return text[: -len(org)].strip(" ·-"), org
+    return text, ""
 
-    parsed: list[dict] = []
-    seen: set[str] = set()
-    for row in rows:
-        name = (row.get("Display name") or row.get("Model") or "").strip()
-        eci_raw = (row.get("eci") or "").strip()
-        if not name or not eci_raw or name in seen:
+
+def _fetch_benchlm_overall(
+    existing_notes: dict[str, str],
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Fetch live BenchLM Overall, Open-Weight, and Latest Confirmed Releases from benchlm.ai."""
+    resp = requests.get(BENCHLM_OVERALL_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    # 1. Extract recent confirmed releases ("<Model> released <Org> · <Mon DD, YYYY>")
+    page_text = soup.get_text(" ", strip=True)
+    recent_releases: list[dict] = []
+    rel_seen: set[str] = set()
+    for m in re.finditer(
+        r"([A-Za-z0-9][A-Za-z0-9.\- ]{2,34}?)\s+released\s+([A-Za-z][A-Za-z0-9. ]{1,20}?)\s*·\s*([A-Z][a-z]{2}\s+\d{1,2}),\s*20\d\d",
+        page_text,
+    ):
+        name, org, short_date = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+        if name not in rel_seen:
+            rel_seen.add(name)
+            recent_releases.append({"name": name, "org": org, "date": short_date})
+        if len(recent_releases) >= 5:
+            break
+
+    # 2. Parse main LLM leaderboard table
+    overall: list[dict] = []
+    open_models: list[dict] = []
+    seen_overall: set[str] = set()
+    seen_open: set[str] = set()
+
+    for table in soup.find_all("table"):
+        headers = [th.get_text(" ", strip=True).lower() for th in table.find_all("th")]
+        if not headers or "model" not in headers[0]:
             continue
-        try:
-            score_val = float(eci_raw)
-        except ValueError:
-            continue
-        seen.add(name)
-        org = (row.get("Organization") or "").strip() or "Unknown"
-        date_str = (row.get("date") or "").strip()
-        acc_group = (row.get("Accessibility group") or "").strip().lower()
-        is_open = "open" in acc_group
-        default_note = (
-            f"Открытая модель от {org} ({date_str}); веса доступны для скачивания."
-            if is_open
-            else f"Модель от {org} ({date_str}); доступ через API."
-        )
-        parsed.append(
-            {
+        score_idx = next((i for i, h in enumerate(headers) if h == "score"), 1)
+        access_idx = next((i for i, h in enumerate(headers) if "open" in h), -1)
+        price_idx = next((i for i, h in enumerate(headers) if "price" in h), -1)
+
+        for tr in table.find_all("tr")[1:]:
+            cells = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+            if len(cells) <= score_idx:
+                continue
+            score_match = re.search(r"\b(\d{2,3}(?:\.\d)?)\b", cells[score_idx])
+            if not score_match:
+                continue
+            score_val = float(score_match.group(1))
+            if score_val < 40 or score_val > 100:
+                continue
+            name, org = _clean_benchlm_model_cell(cells[0])
+            if not name:
+                continue
+            is_open = (
+                access_idx >= 0
+                and access_idx < len(cells)
+                and "open" in cells[access_idx].lower()
+            ) or ("self-host" in cells[0].lower())
+            price_str = cells[price_idx] if 0 <= price_idx < len(cells) else ""
+            default_note = (
+                f"Открытая модель от {org or 'разработчиков'}; цена API {price_str}."
+                if is_open and "$" in price_str
+                else (
+                    f"Открытая модель от {org or 'разработчиков'}; веса доступны для скачивания."
+                    if is_open
+                    else f"Модель от {org or 'лаборатории'}; цена API {price_str or 'по запросу'}."
+                )
+            )
+            entry = {
                 "name": name,
-                "org": org,
-                "score_val": score_val,
+                "org": org or "AI Lab",
                 "score": f"{score_val:.1f}",
                 "badge": "Open" if is_open else "Closed",
-                "is_open": is_open,
-                "date": date_str,
                 "note_ru": existing_notes.get(name, default_note),
             }
-        )
+            if name not in seen_overall and len(overall) < 10:
+                seen_overall.add(name)
+                overall.append({"rank": len(overall) + 1, **entry})
+            if is_open and name not in seen_open and len(open_models) < 8:
+                seen_open.add(name)
+                open_models.append({"rank": len(open_models) + 1, **entry})
+        if overall:
+            break
 
-    parsed.sort(key=lambda x: x["score_val"], reverse=True)
-    overall = [
-        {
-            "rank": idx,
-            "name": m["name"],
-            "org": m["org"],
-            "score": m["score"],
-            "badge": m["badge"],
-            "date": m["date"],
-            "note_ru": m["note_ru"],
-        }
-        for idx, m in enumerate(parsed[:10], start=1)
-    ]
-    open_models = [
-        {
-            "rank": idx,
-            "name": m["name"],
-            "org": m["org"],
-            "score": m["score"],
-            "badge": "Open",
-            "date": m["date"],
-            "note_ru": m["note_ru"],
-        }
-        for idx, m in enumerate([m for m in parsed if m["is_open"]][:8], start=1)
-    ]
-    return overall, open_models
+    return overall, open_models, recent_releases
 
 
-def _fetch_swebench_board(existing_notes: dict[str, str]) -> list[dict]:
-    """Fetch live SWE-bench Verified coding leaderboard from official GitHub JSON."""
-    resp = requests.get(SWEBENCH_JSON_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+def _fetch_benchlm_coding(existing_notes: dict[str, str]) -> list[dict]:
+    """Fetch live BenchLM Coding leaderboard (SWE-bench Pro + LiveCodeBench + CursorBench)."""
+    resp = requests.get(BENCHLM_CODING_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
     resp.raise_for_status()
-    data = resp.json()
-    verified = next(
-        (b for b in data.get("leaderboards", []) if b.get("name") == "Verified"),
-        None,
-    )
-    if not verified:
-        return []
-    results = sorted(
-        verified.get("results", []),
-        key=lambda r: float(r.get("resolved") or 0),
-        reverse=True,
-    )
+    soup = BeautifulSoup(resp.text, "html.parser")
+
     items: list[dict] = []
     seen: set[str] = set()
-    for r in results:
-        name = str(r.get("name") or "").strip()
-        if not name or name in seen:
+    for table in soup.find_all("table"):
+        headers = [th.get_text(" ", strip=True).lower() for th in table.find_all("th")]
+        coding_idx = next((i for i, h in enumerate(headers) if "coding" in h), -1)
+        if coding_idx == -1:
             continue
-        seen.add(name)
-        score = float(r.get("resolved") or 0)
-        date_str = str(r.get("date") or "").strip()
-        org = str(r.get("org") or "").strip() or "SWE-bench"
-        items.append(
-            {
-                "rank": len(items) + 1,
-                "name": name,
-                "org": org,
-                "score": f"{score:.1f}%",
-                "badge": "Agent",
-                "date": date_str,
-                "note_ru": existing_notes.get(
-                    name,
-                    f"Самостоятельно решает {score:.1f}% реальных задач из репозиториев GitHub.",
-                ),
-            }
-        )
-        if len(items) >= 8:
+        access_idx = next((i for i, h in enumerate(headers) if "open" in h), -1)
+        for tr in table.find_all("tr")[1:]:
+            cells = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+            if len(cells) <= coding_idx:
+                continue
+            m = re.search(r"(\d{2,3}(?:\.\d)?)%", cells[coding_idx])
+            if not m:
+                continue
+            score_val = float(m.group(1))
+            name, org = _clean_benchlm_model_cell(cells[0])
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            is_open = (
+                access_idx >= 0
+                and access_idx < len(cells)
+                and "open" in cells[access_idx].lower()
+            ) or ("self-host" in cells[0].lower())
+            items.append(
+                {
+                    "rank": len(items) + 1,
+                    "name": name,
+                    "org": org or "AI Lab",
+                    "score": f"{score_val:.1f}%",
+                    "badge": "Open" if is_open else "Closed",
+                    "note_ru": existing_notes.get(
+                        name,
+                        f"Набирает {score_val:.1f}% в сводном рейтинге программирования BenchLM Coding.",
+                    ),
+                }
+            )
+            if len(items) >= 8:
+                break
+        if items:
             break
     return items
 
@@ -1091,7 +1129,6 @@ def _fetch_hps_robots_board(existing_items: list[dict]) -> list[dict]:
     updated: list[dict] = []
     for item in existing_items:
         copy = dict(item)
-        # Look for "<robot name> ... <score 50.0-99.9> ... (▲ +X.X | ▼ -X.X)" near the robot entry
         short_name = copy["name"].replace(" (Electric)", "").replace("Unitree ", "").replace("Apollo 2", "Apollo")
         pattern = re.compile(
             re.escape(short_name) + r".{0,260}?(\d{2}\.\d)\s*(?:▲\s*(\+\d+\.\d)|▼\s*[−-](\d+\.\d))",
@@ -1112,7 +1149,7 @@ def _fetch_hps_robots_board(existing_items: list[dict]) -> list[dict]:
 
 
 def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
-    """Refresh AI model and humanoid robotics leaderboards in public/data/leaderboards.json."""
+    """Refresh real-time AI model and humanoid robotics leaderboards in public/data/leaderboards.json."""
     if not output_path.exists():
         print(f"Skipping leaderboards update: {output_path} not found.")
         return
@@ -1129,25 +1166,34 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
             if item.get("name") and item.get("note_ru"):
                 existing_notes[item["name"]] = item["note_ru"]
 
-    before_snapshot = json.dumps(current.get("boards", []), ensure_ascii=False, sort_keys=True)
+    before_snapshot = json.dumps(
+        {"boards": current.get("boards", []), "recent_releases": current.get("recent_releases", [])},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
 
     try:
-        overall, open_models = _fetch_epoch_eci_boards(existing_notes)
+        overall, open_models, recent_releases = _fetch_benchlm_overall(existing_notes)
         if overall and "ai_overall" in boards_by_id:
             boards_by_id["ai_overall"]["items"] = overall
-        if open_models and "ai_open" in boards_by_id:
+        if len(open_models) >= 3 and "ai_open" in boards_by_id:
             boards_by_id["ai_open"]["items"] = open_models
-        print(f"Updated Epoch ECI leaderboards ({len(overall)} overall, {len(open_models)} open).")
+        if recent_releases:
+            current["recent_releases"] = recent_releases
+        print(
+            f"Updated BenchLM Overall ({len(overall)} overall, {len(open_models)} open, "
+            f"{len(recent_releases)} recent releases)."
+        )
     except Exception as exc:
-        print(f"Epoch ECI leaderboard fetch failed (keeping cached): {exc}")
+        print(f"BenchLM Overall fetch failed (keeping cached): {exc}")
 
     try:
-        coding_items = _fetch_swebench_board(existing_notes)
+        coding_items = _fetch_benchlm_coding(existing_notes)
         if coding_items and "ai_coding" in boards_by_id:
             boards_by_id["ai_coding"]["items"] = coding_items
-        print(f"Updated SWE-bench Verified leaderboard ({len(coding_items)} entries).")
+        print(f"Updated BenchLM Coding leaderboard ({len(coding_items)} entries).")
     except Exception as exc:
-        print(f"SWE-bench leaderboard fetch failed (keeping cached): {exc}")
+        print(f"BenchLM Coding fetch failed (keeping cached): {exc}")
 
     try:
         if "robots" in boards_by_id:
@@ -1158,7 +1204,11 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     except Exception as exc:
         print(f"HPS robots leaderboard fetch failed (keeping cached): {exc}")
 
-    after_snapshot = json.dumps(current.get("boards", []), ensure_ascii=False, sort_keys=True)
+    after_snapshot = json.dumps(
+        {"boards": current.get("boards", []), "recent_releases": current.get("recent_releases", [])},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
     if after_snapshot == before_snapshot:
         print("Leaderboards unchanged; keeping existing leaderboards.json.")
         return
