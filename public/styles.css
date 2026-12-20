@@ -42,6 +42,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -51,6 +53,8 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -72,11 +76,12 @@ body {
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 60px;
+  gap: 0.75rem;
+  min-height: 56px;
 }
 
 .brand {
@@ -85,6 +90,7 @@ body {
   gap: 0.6rem;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
 .brand-title {
@@ -98,6 +104,26 @@ body {
   font-size: 0.8rem;
   color: var(--ink-muted);
   font-weight: 500;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .header-actions {
@@ -1497,13 +1523,69 @@ body {
   color: var(--ink-muted);
 }
 
-@media (max-width: 520px) {
+.reader-title,
+.reader-body,
+.article-title,
+.article-excerpt,
+.briefing-item,
+.exam-q-prompt {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
   .container {
     padding: 0 1rem;
   }
 
+  .header-inner {
+    min-height: 50px;
+  }
+
   .brand-sub {
     display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 1rem;
+    z-index: 35;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    min-width: 185px;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .header-actions.is-open {
+    display: flex;
+  }
+
+  .header-actions .theme-toggle {
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 8px;
+    border-color: transparent;
+    background: transparent;
+    padding: 0.52rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .header-actions .theme-toggle:hover {
+    background: var(--surface-subtle);
+  }
+
+  .header-actions .theme-toggle.is-synced {
+    background: var(--accent-soft);
   }
 
   .edition-bar {
@@ -1512,7 +1594,7 @@ body {
   }
 
   .main-content {
-    padding-top: 1.25rem;
+    padding-top: 1.15rem;
   }
 
   .article-thumb {

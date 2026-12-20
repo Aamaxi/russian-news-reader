@@ -67,6 +67,9 @@
 
   const els = {
     brandHome: document.getElementById("brand-home"),
+    menuToggle: document.getElementById("menu-toggle"),
+    menuDueDot: document.getElementById("menu-due-dot"),
+    headerActions: document.getElementById("header-actions"),
     tutorBtn: document.getElementById("tutor-btn"),
     cardsBtn: document.getElementById("cards-btn"),
     cardsDueBadge: document.getElementById("cards-due-badge"),
@@ -951,6 +954,10 @@
     const due = getDueCards().length;
     els.cardsDueBadge.textContent = String(due);
     els.cardsDueBadge.hidden = due === 0;
+    if (els.menuDueDot) {
+      els.menuDueDot.textContent = String(due);
+      els.menuDueDot.hidden = due === 0;
+    }
   }
 
   function computeNextSchedule(card, quality) {
@@ -1774,6 +1781,29 @@
   }
 
   function bindEvents() {
+    function closeMobileMenu() {
+      els.headerActions.classList.remove("is-open");
+      els.menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    els.menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const isOpen = els.headerActions.classList.toggle("is-open");
+      els.menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    els.headerActions.addEventListener("click", (event) => {
+      if (event.target.closest("button")) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!els.headerActions.classList.contains("is-open")) return;
+      if (els.headerActions.contains(event.target) || els.menuToggle.contains(event.target)) return;
+      closeMobileMenu();
+    });
+
     els.themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "light";
       applyTheme(current === "dark" ? "light" : "dark");
