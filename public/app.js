@@ -64,6 +64,8 @@
     originalLink: document.getElementById("original-link"),
     readerMeta: document.getElementById("reader-meta"),
     readerTitle: document.getElementById("reader-title"),
+    readerHeroWrap: document.getElementById("reader-hero-wrap"),
+    readerHero: document.getElementById("reader-hero"),
     readerBody: document.getElementById("reader-body"),
     popover: document.getElementById("word-popover"),
     popoverWord: document.getElementById("popover-word"),
@@ -603,21 +605,45 @@
       if (isRead(article)) card.classList.add("is-read");
       card.addEventListener("click", () => openArticle(index, true));
 
-      card.appendChild(createMetaRow(article, true));
+      const row = document.createElement("div");
+      row.className = "article-card-row";
+
+      const textCol = document.createElement("div");
+      textCol.className = "article-card-text";
+      textCol.appendChild(createMetaRow(article, true));
 
       const title = document.createElement("h2");
       title.className = "article-title";
       title.textContent = article.title || "Untitled article";
-      card.appendChild(title);
+      textCol.appendChild(title);
 
       const firstParagraph = (article.paragraphs || []).find(Boolean);
       if (firstParagraph) {
         const excerpt = document.createElement("p");
         excerpt.className = "article-excerpt";
         excerpt.textContent = firstParagraph;
-        card.appendChild(excerpt);
+        textCol.appendChild(excerpt);
       }
 
+      row.appendChild(textCol);
+
+      if (article.image) {
+        const thumb = document.createElement("img");
+        thumb.className = "article-thumb";
+        thumb.src = article.image;
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.referrerPolicy = "no-referrer";
+        thumb.addEventListener("error", () => thumb.remove());
+        thumb.addEventListener("load", () => {
+          if (thumb.naturalWidth < 120 || thumb.naturalHeight < 80) {
+            thumb.remove();
+          }
+        });
+        row.appendChild(thumb);
+      }
+
+      card.appendChild(row);
       fragment.appendChild(card);
     }
 
@@ -635,6 +661,23 @@
     els.readerMeta.replaceChildren(...createMetaRow(article, false).childNodes);
     els.readerTitle.innerHTML = "";
     renderClickableWords(els.readerTitle, article.title || "Untitled article");
+
+    if (article.image) {
+      els.readerHero.src = article.image;
+      els.readerHero.alt = article.title || "";
+      els.readerHeroWrap.hidden = false;
+      els.readerHero.onerror = () => {
+        els.readerHeroWrap.hidden = true;
+      };
+      els.readerHero.onload = () => {
+        if (els.readerHero.naturalWidth < 200 || els.readerHero.naturalHeight < 120) {
+          els.readerHeroWrap.hidden = true;
+        }
+      };
+    } else {
+      els.readerHero.removeAttribute("src");
+      els.readerHeroWrap.hidden = true;
+    }
 
     els.readerBody.innerHTML = "";
     const paragraphs = Array.isArray(article.paragraphs) ? article.paragraphs : [];
