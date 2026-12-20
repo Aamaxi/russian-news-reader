@@ -2701,11 +2701,158 @@
     window.addEventListener("hashchange", syncFromHash);
   }
 
+  // --- TEMPORARY TEST LAB (remove on next feature request) ---
+  function initTemporaryTestLab() {
+    const toggleBtn = document.getElementById("test-lab-toggle");
+    const closeBtn = document.getElementById("test-lab-close");
+    const panel = document.getElementById("test-lab-panel");
+    const notifStatus = document.getElementById("test-notif-status");
+    const notifBtn = document.getElementById("test-notif-btn");
+    const timerDisplay = document.getElementById("test-timer-display");
+    const timerToday = document.getElementById("test-timer-today");
+    const timerBtn = document.getElementById("test-timer-btn");
+    const shortcutToggle = document.getElementById("test-shortcut-toggle");
+    if (!toggleBtn || !panel) return;
+
+    let swReg = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").then((reg) => {
+        swReg = reg;
+      }).catch(() => {});
+    }
+
+    function updateNotifStatus() {
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || Boolean(window.navigator.standalone);
+      if (!("Notification" in window)) {
+        notifStatus.textContent = isStandalone
+          ? "Notifications API not available in this browser."
+          : "Open from your iPhone Home Screen icon (not a regular browser tab) to enable iOS notifications.";
+        return;
+      }
+      notifStatus.textContent = `Permission: ${Notification.permission}${isStandalone ? " · Home Screen app ✓" : " · Browser tab"}`;
+    }
+
+    let notifCountdown = null;
+    notifBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        notifStatus.textContent = "Notifications aren't available here — open from your iPhone Home Screen icon!";
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm === "default") {
+        perm = await Notification.requestPermission();
+      }
+      updateNotifStatus();
+      if (perm !== "granted") {
+        notifStatus.textContent = "Permission denied — enable notifications for Читалка in iOS Settings.";
+        return;
+      }
+
+      if (notifCountdown) clearInterval(notifCountdown);
+      let secs = 10;
+      notifBtn.disabled = true;
+      notifBtn.textContent = `Sending in ${secs}s…`;
+      notifStatus.textContent = "Countdown started — keep app open or switch briefly; notification fires in 10s.";
+
+      notifCountdown = setInterval(async () => {
+        secs -= 1;
+        if (secs > 0) {
+          notifBtn.textContent = `Sending in ${secs}s…`;
+          return;
+        }
+        clearInterval(notifCountdown);
+        notifCountdown = null;
+        notifBtn.disabled = false;
+        notifBtn.textContent = "Notify me in 10s";
+
+        const title = "Читалка · Test Notification";
+        const opts = {
+          body: "It works! Native notification from your web app.",
+          icon: "/apple-touch-icon.png",
+          badge: "/apple-touch-icon.png",
+        };
+        try {
+          const reg = swReg || (navigator.serviceWorker ? await navigator.serviceWorker.ready : null);
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification(title, opts);
+          } else {
+            new Notification(title, opts);
+          }
+          notifStatus.textContent = "Notification sent! ✓";
+        } catch (err) {
+          notifStatus.textContent = `Failed to send: ${err.message}`;
+        }
+      }, 1000);
+    });
+
+    const TIMER_KEY = "temp-study-timer-v1";
+    let timerState = loadJsonStorage(TIMER_KEY, { runningSince: null, today: todayIso(), todaySec: 0, useShortcut: false });
+    if (timerState.today !== todayIso()) {
+      timerState.today = todayIso();
+      timerState.todaySec = 0;
+    }
+    shortcutToggle.checked = Boolean(timerState.useShortcut);
+    shortcutToggle.addEventListener("change", () => {
+      timerState.useShortcut = shortcutToggle.checked;
+      saveJsonStorage(TIMER_KEY, timerState);
+    });
+
+    function formatHms(totalSec) {
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderTimer() {
+      const liveSec = timerState.runningSince
+        ? Math.max(0, Math.floor((Date.now() - timerState.runningSince) / 1000))
+        : 0;
+      timerDisplay.textContent = formatHms(liveSec);
+      const totalTodayMin = Math.floor((timerState.todaySec + liveSec) / 60);
+      timerToday.textContent = `Studied today: ${totalTodayMin}m${timerState.runningSince ? " (Focus running…)" : ""}`;
+      timerBtn.textContent = timerState.runningSince ? "Stop Study Timer" : "Start Study Timer";
+    }
+
+    timerBtn.addEventListener("click", () => {
+      if (timerState.runningSince) {
+        const elapsed = Math.max(0, Math.floor((Date.now() - timerState.runningSince) / 1000));
+        timerState.todaySec += elapsed;
+        timerState.runningSince = null;
+        saveJsonStorage(TIMER_KEY, timerState);
+        renderTimer();
+        if (timerState.useShortcut) {
+          window.location.href = "shortcuts://run-shortcut?name=Stop%20Study%20Focus";
+        }
+      } else {
+        timerState.runningSince = Date.now();
+        saveJsonStorage(TIMER_KEY, timerState);
+        renderTimer();
+        if (timerState.useShortcut) {
+          window.location.href = "shortcuts://run-shortcut?name=Start%20Study%20Focus";
+        }
+      }
+    });
+
+    setInterval(renderTimer, 1000);
+    renderTimer();
+    updateNotifStatus();
+
+    toggleBtn.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) updateNotifStatus();
+    });
+    closeBtn.addEventListener("click", () => {
+      panel.hidden = true;
+    });
+  }
+
   async function init() {
     applyTheme(getInitialTheme());
     updateSyncUI();
     updateDueBadge();
     bindEvents();
+    initTemporaryTestLab();
 
     try {
       const response = await fetch("data/edition.json", { cache: "no-store" });

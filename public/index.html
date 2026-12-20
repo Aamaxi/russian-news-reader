@@ -58,9 +58,46 @@
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="world" id="filter-world">World &amp; US</button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sweden" id="filter-sweden">Sweden</button>
           </div>
-          <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle date sort order">Newest ↓</button>
+          <div class="edition-controls-right">
+            <button type="button" class="sort-btn" id="test-lab-toggle">🧪 Test</button>
+            <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle date sort order">Newest ↓</button>
+          </div>
         </div>
       </div>
+
+      <!-- TEMPORARY TEST LAB (remove on next feature request) -->
+      <section id="test-lab-panel" class="tutor-panel test-lab-panel" hidden aria-label="Temporary iOS Notification and Study Focus Test Lab">
+        <div class="tutor-panel-header">
+          <div>
+            <p class="briefing-kicker">Temporary Test Lab</p>
+            <h2 class="tutor-panel-title">iOS Notifications &amp; Study Focus</h2>
+          </div>
+          <button type="button" class="briefing-toggle" id="test-lab-close">Hide</button>
+        </div>
+
+        <div class="test-lab-grid">
+          <div class="test-lab-box">
+            <h3 class="test-lab-subhead">1. Notification Test (10s delay)</h3>
+            <p class="tutor-panel-sub" id="test-notif-status">Checking notification support…</p>
+            <div class="today-actions">
+              <button type="button" class="primary-btn" id="test-notif-btn">Notify me in 10s</button>
+            </div>
+          </div>
+
+          <div class="test-lab-box">
+            <h3 class="test-lab-subhead">2. YPT-Style Study Timer + iOS Focus</h3>
+            <div class="test-timer-display" id="test-timer-display">00:00:00</div>
+            <p class="tutor-panel-sub" id="test-timer-today">Studied today: 0m</p>
+            <label class="plan-task-label test-shortcut-opt">
+              <input type="checkbox" id="test-shortcut-toggle">
+              <span>Also run Apple Shortcut (<code>Start Study Focus</code> / <code>Stop Study Focus</code>)</span>
+            </label>
+            <div class="today-actions">
+              <button type="button" class="primary-btn" id="test-timer-btn">Start Study Timer</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="briefing-card" class="briefing-card" aria-label="Daily news briefing" hidden>
         <div class="briefing-header">

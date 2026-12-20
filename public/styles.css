@@ -1745,3 +1745,52 @@ body {
     height: 68px;
   }
 }
+
+/* TEMPORARY TEST LAB (remove on next feature request) */
+.edition-controls-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.test-lab-panel {
+  margin-top: 0.75rem;
+  border-color: var(--accent);
+}
+
+.test-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.test-lab-box {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.test-lab-subhead {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.test-timer-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 0.35rem 0 0.2rem;
+}
+
+.test-shortcut-opt {
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
