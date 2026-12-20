@@ -1,15 +1,42 @@
 (() => {
   const THEME_KEY = "russian-reader-theme";
+  const READ_KEY = "russian-reader-read-v1";
+  const BOOKMARKS_KEY = "russian-reader-bookmarks-v1";
   const WORD_PATTERN = /[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*/gu;
+
+  const BOOKMARK_SVG =
+    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M4 2.25h8a.75.75 0 0 1 .75.75v11.15a.35.35 0 0 1-.57.27L8 11.1l-4.18 3.32a.35.35 0 0 1-.57-.27V3a.75.75 0 0 1 .75-.75Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="var(--bm-fill, 0)"/>' +
+    "</svg>";
+
+  function loadJsonStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJsonStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota / private-mode errors.
+    }
+  }
 
   const state = {
     edition: null,
     filter: "all",
+    sortOrder: "newest",
     activeIndex: null,
     selectedWordEl: null,
     selectedWord: "",
     abortController: null,
     cache: new Map(),
+    readMap: loadJsonStorage(READ_KEY, {}),
+    bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
   };
 
   const els = {
@@ -20,10 +47,12 @@
     listView: document.getElementById("list-view"),
     editionMeta: document.getElementById("edition-meta"),
     filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
+    sortToggle: document.getElementById("sort-toggle"),
     articleList: document.getElementById("article-list"),
     statusMessage: document.getElementById("status-message"),
     readerView: document.getElementById("reader-view"),
     backBtn: document.getElementById("back-to-list"),
+    markReadBtn: document.getElementById("mark-read-btn"),
     originalLink: document.getElementById("original-link"),
     readerMeta: document.getElementById("reader-meta"),
     readerTitle: document.getElementById("reader-title"),
@@ -38,6 +67,45 @@
     popoverGrammar: document.getElementById("popover-grammar"),
     popoverError: document.getElementById("popover-error"),
   };
+
+  function getArticleId(article) {
+    if (!article) return "";
+    if (article.url && article.source !== "Сводка дня · Швеция") {
+      return article.url;
+    }
+    return `${article.source || ""}::${article.date || ""}::${article.title || ""}`;
+  }
+
+  function isRead(article) {
+    return Boolean(state.readMap[getArticleId(article)]);
+  }
+
+  function setRead(article, read) {
+    const id = getArticleId(article);
+    if (!id) return;
+    if (read) {
+      state.readMap[id] = Date.now();
+    } else {
+      delete state.readMap[id];
+    }
+    saveJsonStorage(READ_KEY, state.readMap);
+  }
+
+  function getBookmark(article) {
+    const val = state.bookmarks[getArticleId(article)];
+    return typeof val === "number" ? val : null;
+  }
+
+  function setBookmark(article, paragraphIndex) {
+    const id = getArticleId(article);
+    if (!id) return;
+    if (paragraphIndex === null) {
+      delete state.bookmarks[id];
+    } else {
+      state.bookmarks[id] = paragraphIndex;
+    }
+    saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+  }
 
   function getInitialTheme() {
     const saved = localStorage.getItem(THEME_KEY);
@@ -66,6 +134,12 @@
     return true;
   }
 
+  function parseDateValue(dateStr) {
+    if (!dateStr) return 0;
+    const ts = Date.parse(dateStr);
+    return Number.isNaN(ts) ? 0 : ts;
+  }
+
   function formatDate(dateStr) {
     if (!dateStr) return "";
     const parsed = new Date(dateStr);
@@ -89,7 +163,7 @@
     })}`;
   }
 
-  function createMetaRow(article) {
+  function createMetaRow(article, showStatus = false) {
     const row = document.createElement("div");
     row.className = "article-meta";
 
@@ -113,7 +187,28 @@
       row.appendChild(date);
     }
 
+    if (showStatus) {
+      if (isRead(article)) {
+        const pill = document.createElement("span");
+        pill.className = "status-pill";
+        pill.textContent = "Read";
+        row.appendChild(pill);
+      } else if (getBookmark(article) !== null) {
+        const pill = document.createElement("span");
+        pill.className = "status-pill is-progress";
+        pill.textContent = "Saved spot";
+        row.appendChild(pill);
+      }
+    }
+
     return row;
+  }
+
+  function updateReadButton(article) {
+    const read = isRead(article);
+    els.markReadBtn.classList.toggle("is-read", read);
+    els.markReadBtn.setAttribute("aria-pressed", String(read));
+    els.markReadBtn.textContent = read ? "Read ✓" : "Mark as read";
   }
 
   function extractSentence(wordEl) {
@@ -123,7 +218,6 @@
     const fullText = (block.textContent || "").replace(/\s+/g, " ").trim();
     if (!fullText) return "";
 
-    // Find the character offset of this exact span inside its paragraph/title.
     const range = document.createRange();
     range.setStart(block, 0);
     range.setEndBefore(wordEl);
@@ -289,6 +383,33 @@
     }
   }
 
+  function applyParagraphBookmarkUI(bookmarkedIdx) {
+    const rows = els.readerBody.querySelectorAll(".paragraph-row");
+    rows.forEach((row) => {
+      const idx = Number(row.dataset.paragraphIndex);
+      const isMarked = bookmarkedIdx !== null && idx === bookmarkedIdx;
+      row.classList.toggle("is-bookmarked", isMarked);
+
+      const btn = row.querySelector(".bookmark-btn");
+      if (btn) {
+        btn.style.setProperty("--bm-fill", isMarked ? "1" : "0");
+        btn.setAttribute("aria-pressed", String(isMarked));
+        btn.title = isMarked ? "Clear saved reading spot" : "Mark where you stopped reading";
+      }
+
+      const existingTag = row.querySelector(".bookmark-tag");
+      if (isMarked && !existingTag) {
+        const tag = document.createElement("div");
+        tag.className = "bookmark-tag";
+        tag.textContent = "Stopped here";
+        const contentWrap = row.querySelector(".paragraph-content");
+        if (contentWrap) contentWrap.prepend(tag);
+      } else if (!isMarked && existingTag) {
+        existingTag.remove();
+      }
+    });
+  }
+
   function renderList() {
     const articles = state.edition?.articles || [];
     els.articleList.innerHTML = "";
@@ -296,11 +417,19 @@
 
     const visible = articles
       .map((article, index) => ({ article, index }))
-      .filter(({ article }) => matchesFilter(article, state.filter));
+      .filter(({ article }) => matchesFilter(article, state.filter))
+      .sort((a, b) => {
+        const diff = parseDateValue(b.article.date) - parseDateValue(a.article.date);
+        if (diff !== 0) {
+          return state.sortOrder === "newest" ? diff : -diff;
+        }
+        return state.sortOrder === "newest" ? a.index - b.index : b.index - a.index;
+      });
 
     const total = articles.length;
+    const unreadCount = articles.filter((a) => !isRead(a)).length;
     const countLabel = state.filter === "all"
-      ? `${total} ${total === 1 ? "article" : "articles"}`
+      ? `${total} ${total === 1 ? "article" : "articles"} · ${unreadCount} unread`
       : `${visible.length} of ${total} shown`;
     els.editionMeta.textContent = `${formatEditionTimestamp(state.edition?.generated_at)} · ${countLabel}`;
 
@@ -315,9 +444,10 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "article-card";
+      if (isRead(article)) card.classList.add("is-read");
       card.addEventListener("click", () => openArticle(index, true));
 
-      card.appendChild(createMetaRow(article));
+      card.appendChild(createMetaRow(article, true));
 
       const title = document.createElement("h2");
       title.className = "article-title";
@@ -344,19 +474,48 @@
 
     state.activeIndex = index;
     clearSelectedWord();
+    updateReadButton(article);
 
-    els.readerMeta.replaceChildren(...createMetaRow(article).childNodes);
+    els.readerMeta.replaceChildren(...createMetaRow(article, false).childNodes);
     els.readerTitle.innerHTML = "";
     renderClickableWords(els.readerTitle, article.title || "Untitled article");
 
     els.readerBody.innerHTML = "";
     const paragraphs = Array.isArray(article.paragraphs) ? article.paragraphs : [];
-    for (const text of paragraphs) {
-      if (!text) continue;
+    const savedBookmark = getBookmark(article);
+
+    paragraphs.forEach((text, pIdx) => {
+      if (!text) return;
+
+      const row = document.createElement("div");
+      row.className = "paragraph-row";
+      row.dataset.paragraphIndex = String(pIdx);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bookmark-btn";
+      btn.setAttribute("aria-label", "Bookmark reading position");
+      btn.innerHTML = BOOKMARK_SVG;
+      btn.addEventListener("click", () => {
+        const current = getBookmark(article);
+        const next = current === pIdx ? null : pIdx;
+        setBookmark(article, next);
+        applyParagraphBookmarkUI(next);
+      });
+
+      const contentWrap = document.createElement("div");
+      contentWrap.className = "paragraph-content";
+
       const p = document.createElement("p");
       renderClickableWords(p, text);
-      els.readerBody.appendChild(p);
-    }
+      contentWrap.appendChild(p);
+
+      row.appendChild(btn);
+      row.appendChild(contentWrap);
+      els.readerBody.appendChild(row);
+    });
+
+    applyParagraphBookmarkUI(savedBookmark);
 
     if (article.url) {
       els.originalLink.href = article.url;
@@ -367,7 +526,19 @@
 
     els.listView.hidden = true;
     els.readerView.hidden = false;
-    window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (savedBookmark !== null) {
+      const targetRow = els.readerBody.querySelector(
+        `.paragraph-row[data-paragraph-index="${savedBookmark}"]`
+      );
+      if (targetRow) {
+        requestAnimationFrame(() => {
+          targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     if (pushHash) {
       window.location.hash = `article-${index}`;
@@ -379,6 +550,7 @@
     clearSelectedWord();
     els.readerView.hidden = true;
     els.listView.hidden = false;
+    renderList();
     if (clearHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
     }
@@ -420,6 +592,25 @@
         });
         renderList();
       });
+    });
+
+    els.sortToggle.addEventListener("click", () => {
+      state.sortOrder = state.sortOrder === "newest" ? "oldest" : "newest";
+      els.sortToggle.textContent = state.sortOrder === "newest" ? "Newest ↓" : "Oldest ↑";
+      renderList();
+    });
+
+    els.markReadBtn.addEventListener("click", () => {
+      if (state.activeIndex === null) return;
+      const article = state.edition?.articles?.[state.activeIndex];
+      if (!article) return;
+      const nextRead = !isRead(article);
+      setRead(article, nextRead);
+      if (nextRead) {
+        setBookmark(article, null);
+        applyParagraphBookmarkUI(null);
+      }
+      updateReadButton(article);
     });
 
     els.backBtn.addEventListener("click", () => closeArticle(true));
