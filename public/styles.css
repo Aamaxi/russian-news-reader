@@ -225,9 +225,10 @@ body {
 }
 
 .filter-btn.active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
 
 .sort-btn,
@@ -2435,12 +2436,18 @@ button,
   animation: ios-reader-push 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+html {
+  background-color: var(--bg);
+}
+
 #study-tab-timer.is-entering,
 #study-tab-stats.is-entering,
 #study-tab-log.is-entering,
 #stats-month-wrap.is-entering,
 #stats-week-wrap.is-entering,
-#stats-period-controls.is-entering {
+#stats-period-controls.is-entering,
+#article-list.is-entering,
+#briefing-card.is-entering {
   animation: ios-subtab-in 0.18s ease-out both;
 }
 

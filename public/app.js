@@ -977,6 +977,10 @@
       els.originalLink.hidden = true;
     }
 
+    if (state.activeView === "list") {
+      state.listScrollY = window.scrollY;
+    }
+
     state.activeView = "reader";
     els.listView.hidden = true;
     els.cardsView.hidden = true;
@@ -1005,6 +1009,8 @@
   }
 
   function closeArticle(clearHash = false) {
+    const returningFromReader = state.activeView === "reader";
+    const savedScrollY = Number(state.listScrollY || 0);
     state.activeIndex = null;
     state.activeView = "list";
     clearSelectedWord();
@@ -1018,6 +1024,13 @@
     renderList();
     if (clearHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
+    }
+    if (returningFromReader && savedScrollY > 0) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedScrollY, behavior: "instant" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
@@ -2637,13 +2650,17 @@
 
     els.filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.filter = btn.dataset.filter || "all";
+        const nextFilter = btn.dataset.filter || "all";
+        if (nextFilter === state.filter) return;
+        state.filter = nextFilter;
         els.filterButtons.forEach((b) => {
           const isActive = b === btn;
           b.classList.toggle("active", isActive);
           b.setAttribute("aria-selected", String(isActive));
         });
         renderList();
+        triggerEnterAnimation(els.briefingCard);
+        triggerEnterAnimation(els.articleList);
       });
     });
 
