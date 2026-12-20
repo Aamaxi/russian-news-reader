@@ -554,25 +554,25 @@
       "id": "robots_brains",
       "tab": "Robots",
       "subtab_group": "robots",
-      "subtab_label": "Robot Brains",
+      "subtab_label": "Physical Work",
       "scale_id": "robots_gdpval",
-      "title": "Robot Intelligence Index (Arms & Brains)",
-      "unit": "Elo",
-      "source_name": "Playground",
-      "source_url": "https://www.withplayground.ai/leaderboard",
-      "description_ru": "Рейтинг ИИ-«мозгов», управляющих любыми роботами — от кухонных и настольных манипуляторов до двуруких роботов на колёсах и гуманоидов. Объединяет 29 реальных и симуляционных тестов (RoboArena, RoboDojo, RoboLab-120) по шкале Elo (база = 1500).",
+      "title": "GDPval-Real (% of U.S. Physical Work)",
+      "unit": "% work",
+      "source_name": "Playground GDPval-Real",
+      "source_url": "https://www.withplayground.ai/",
+      "description_ru": "Исследование Playground (16 декабря 2026): какую долю реального физического труда в США (по зарплатам и задачам на настоящих роботах-манипуляторах любых форм — не только гуманоидах) способна выполнить каждая модель. Все роботы вместе покрывают 2.4% ($63 млрд/год), а для 79% физического труда пока вообще нет тестов.",
       "levels_ru": [
         {
-          "range": "1900+",
-          "text": "Абсолютный фронтир планирования (GPT-6.3 Astra, Claude Fable 5.2): лучше всех понимают сложные команды, но работают медленнее (4–6 мин на задачу)."
+          "range": "0.3–1.1%",
+          "text": "Текущий фронтир (декабрь 2026): простые задачи перекладывания, сортировки и базовой сборки на реальных роботах."
         },
         {
-          "range": "1700–1900",
-          "text": "Специализированные «мозги» для роботов (FLUX-mimic-x, SLA-Preview, Dream-1): быстрые (30–60 сек) и дешёвые ($0.03–$0.10 за задачу)."
+          "range": "5–15%",
+          "text": "Надёжная автоматизация складов, простых кухонь и повторяющейся заводской работы."
         },
         {
-          "range": "1400–1700",
-          "text": "Открытые модели для манипуляторов (NVIDIA DreamZero, Physical Intelligence π0.5): базовый стандарт для лабораторий и кухонных роботов."
+          "range": "50%+",
+          "text": "Универсальный физический ИИ, способный выполнять большинство человеческих ручных профессий."
         }
       ],
       "items": [
@@ -580,101 +580,81 @@
           "rank": 1,
           "name": "GPT-6.3 Astra",
           "org": "OpenAI · LLM",
-          "score": "2075",
+          "score": "1.1%",
           "badge": "Closed",
           "date": "2026-12-11",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Лидер по общему управлению роботами-манипуляторами (~6 мин и $6 за задачу; сильное планирование, но медленнее спецмоделей)."
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Лучшая одиночная модель на тесте GDPval-Real: выполняет 1.1% экономически ценного физического труда."
         },
         {
           "rank": 2,
           "name": "GPT-6.2 Astra",
           "org": "OpenAI · LLM",
-          "score": "2047",
+          "score": "1.0%",
           "badge": "Closed",
           "date": "2026-11-17",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Второе место по 11 тестам на реальных и симулированных манипуляторах."
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Предыдущий флагман OpenAI — 1.0% реальных физических задач."
         },
         {
           "rank": 3,
-          "name": "Claude Fable 5.2",
-          "org": "Anthropic · LLM",
-          "score": "1923",
+          "name": "GPT-6 Astra",
+          "org": "OpenAI · LLM",
+          "score": "0.6%",
           "badge": "Closed",
-          "date": "2026-11-09",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Топ-3 среди универсальных ИИ, управляющих физическими роботами через код и зрение."
+          "date": "2026-09-03",
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Показывает, как быстро вырос результат: за 3 месяца доля почти удвоилась с 0.6% до 1.1%."
         },
         {
           "rank": 4,
           "name": "FLUX-mimic-x",
           "org": "mimic robotics · WAM",
-          "score": "1847",
+          "score": "0.4%",
           "badge": "Closed",
           "date": "2026-11-16",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Лучший специализированный робо-мозг (World-Action Model): в 60 раз дешевле LLM ($0.10 за задачу) и заметно быстрее."
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Лучшая специализированная робо-модель (World-Action Model): 0.4% физического труда, работает быстро и в 60 раз дешевле LLM (29.4 задачи/час, ~36% скорости оператора-человека)."
         },
         {
           "rank": 5,
-          "name": "Gemini 4 Neon",
-          "org": "Google · LLM",
-          "score": "1830",
-          "badge": "Closed",
-          "date": "2026-11-18",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Модель Google для визуального планирования и управления руками-манипуляторами."
+          "name": "Praxis-1",
+          "org": "Runway · WAM",
+          "score": "0.3%",
+          "badge": "Open",
+          "date": "2026-09-30",
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Открытая модель действий от Runway для управления роботами-манипуляторами."
         },
         {
           "rank": 6,
-          "name": "SLA-Preview",
-          "org": "HKUST & OLA · VLA",
-          "score": "1791",
-          "badge": "Open",
-          "date": "2026-11-05",
-          "url": "https://www.withplayground.ai/leaderboard/models/sla-preview",
-          "note_ru": "Лучший открытый робо-мозг (VLA на базе π0.5): #1 на реальном тесте RoboDojo Real, всего $0.04 и 45 сек на задачу."
+          "name": "Claude Fable 5.2",
+          "org": "Anthropic · LLM",
+          "score": "0.3%",
+          "badge": "Closed",
+          "date": "2026-11-09",
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Флагман Anthropic в реальных физических тестах GDPval-Real."
         },
         {
           "rank": 7,
-          "name": "Dream-1",
-          "org": "Dream Labs · WAM",
-          "score": "1790",
-          "badge": "Closed",
-          "date": "2026-10-19",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Сверхбыстрая модель прогнозирования видео-действий (37 сек, $0.03 за задачу)."
+          "name": "Cosmos3-Nano-Policy",
+          "org": "NVIDIA · WAM",
+          "score": "0.3%",
+          "badge": "Open",
+          "date": "2026-05-31",
+          "url": "https://www.withplayground.ai/",
+          "note_ru": "Открытая физическая модель NVIDIA Cosmos 3 для роботов-манипуляторов."
         },
         {
           "rank": 8,
-          "name": "MWA-Phoenix",
-          "org": "Anyverse · WAM",
-          "score": "1775",
-          "badge": "Open",
-          "date": "2026-10-21",
-          "url": "https://www.withplayground.ai/leaderboard",
-          "note_ru": "Открытая модель для точной манипуляции предметами ($0.04 за задачу)."
-        },
-        {
-          "rank": 9,
           "name": "FLUX 3 Action",
           "org": "Black Forest Labs · WAM",
-          "score": "1714",
+          "score": "0.3%",
           "badge": "Open",
           "date": "2026-09-23",
-          "url": "https://www.withplayground.ai/leaderboard",
+          "url": "https://www.withplayground.ai/",
           "note_ru": "Открытая модель действий от создателей FLUX для управления робо-руками."
-        },
-        {
-          "rank": 10,
-          "name": "π0.5",
-          "org": "Physical Intelligence · VLA",
-          "score": "1441",
-          "badge": "Open",
-          "date": "2025-04-22",
-          "url": "https://www.pi.website/blog/pi0",
-          "note_ru": "Знаменитая модель для кухонных и домашних роботов (складывание белья, уборка стола); проверена на 19 тестах."
         }
       ]
     }
