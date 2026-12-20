@@ -2461,8 +2461,13 @@ button,
 
 /* On PC/desktop (mouse), keep top header visible and fade cleanly instead of sliding sideways */
 @media (min-width: 641px) and (hover: hover) {
+  .site-header {
+    z-index: 55;
+    background: var(--bg);
+  }
+
   .reader-view {
-    top: 61px;
+    top: 57px;
     padding-top: 1.5rem;
     transform: none !important;
     transition: opacity 0.16s ease;
