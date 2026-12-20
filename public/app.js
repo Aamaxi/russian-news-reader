@@ -39,6 +39,7 @@
     readMap: loadJsonStorage(READ_KEY, {}),
     bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
     syncKey: localStorage.getItem(SYNC_KEY) || "",
+    briefingCollapsed: false,
   };
 
   const els = {
@@ -52,6 +53,9 @@
     editionMeta: document.getElementById("edition-meta"),
     filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
     sortToggle: document.getElementById("sort-toggle"),
+    briefingCard: document.getElementById("briefing-card"),
+    briefingToggle: document.getElementById("briefing-toggle"),
+    briefingColumns: document.getElementById("briefing-columns"),
     articleList: document.getElementById("article-list"),
     statusMessage: document.getElementById("status-message"),
     readerView: document.getElementById("reader-view"),
@@ -488,7 +492,81 @@
     });
   }
 
+  function renderBriefing() {
+    const briefings = state.edition?.briefings;
+    const articles = state.edition?.articles || [];
+    if (!briefings || typeof briefings !== "object") {
+      els.briefingCard.hidden = true;
+      return;
+    }
+
+    const groups = [];
+    if ((state.filter === "all" || state.filter === "ai") && Array.isArray(briefings.ai) && briefings.ai.length) {
+      groups.push({ title: "ИИ и технологии", items: briefings.ai });
+    }
+    if ((state.filter === "all" || state.filter === "sweden") && Array.isArray(briefings.sweden) && briefings.sweden.length) {
+      groups.push({ title: "Швеция и мир", items: briefings.sweden });
+    }
+
+    if (groups.length === 0) {
+      els.briefingCard.hidden = true;
+      return;
+    }
+
+    els.briefingCard.hidden = false;
+    els.briefingCard.classList.toggle("is-collapsed", state.briefingCollapsed);
+    els.briefingColumns.hidden = state.briefingCollapsed;
+    els.briefingToggle.textContent = state.briefingCollapsed ? "Show" : "Hide";
+    els.briefingToggle.setAttribute("aria-expanded", String(!state.briefingCollapsed));
+
+    els.briefingColumns.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    for (const group of groups) {
+      const section = document.createElement("div");
+      section.className = "briefing-group";
+
+      const heading = document.createElement("h3");
+      heading.className = "briefing-group-title";
+      heading.textContent = group.title;
+      section.appendChild(heading);
+
+      const list = document.createElement("ul");
+      list.className = "briefing-list";
+
+      for (const bullet of group.items) {
+        if (!bullet?.text) continue;
+        const li = document.createElement("li");
+        li.className = "briefing-item";
+
+        const textSpan = document.createElement("span");
+        renderClickableWords(textSpan, bullet.text);
+        li.appendChild(textSpan);
+
+        const matchIndex = bullet.article_url
+          ? articles.findIndex((a) => a.url === bullet.article_url)
+          : -1;
+        if (matchIndex !== -1) {
+          const jumpBtn = document.createElement("button");
+          jumpBtn.type = "button";
+          jumpBtn.className = "briefing-jump";
+          jumpBtn.textContent = "Читать →";
+          jumpBtn.addEventListener("click", () => openArticle(matchIndex, true));
+          li.appendChild(jumpBtn);
+        }
+
+        list.appendChild(li);
+      }
+
+      section.appendChild(list);
+      fragment.appendChild(section);
+    }
+
+    els.briefingColumns.appendChild(fragment);
+  }
+
   function renderList() {
+    renderBriefing();
     const articles = state.edition?.articles || [];
     els.articleList.innerHTML = "";
     els.statusMessage.hidden = true;
@@ -699,6 +777,13 @@
 
     els.readerView.addEventListener("click", handleWordInteraction);
     els.readerView.addEventListener("keydown", handleWordInteraction);
+    els.briefingCard.addEventListener("click", handleWordInteraction);
+    els.briefingCard.addEventListener("keydown", handleWordInteraction);
+
+    els.briefingToggle.addEventListener("click", () => {
+      state.briefingCollapsed = !state.briefingCollapsed;
+      renderBriefing();
+    });
 
     els.popoverClose.addEventListener("click", clearSelectedWord);
 

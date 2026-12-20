@@ -518,51 +518,61 @@ def select_distinct_stories(
     return enforce_source_diversity(candidates, target, max_per_source=max_per_source), model
 
 
-def build_swedish_daily_briefing(
-    client, model: str, sweden_pool: list[dict], today: str
-) -> tuple[dict | None, str]:
-    """Synthesize a complete daily Swedish news summary in Russian from Omni, SVT, and Aftonbladet."""
-    if not sweden_pool:
-        return None, model
+def build_category_briefing(
+    client, model: str, category_articles: list[dict], label: str
+) -> tuple[list[dict], str]:
+    """Generate concise Russian bullet points linked directly to each translated article."""
+    if not category_articles:
+        return [], model
 
-    digest_lines = []
-    for item in sweden_pool[:14]:
-        snippet = item["body"][:450].replace("\n", " ")
-        digest_lines.append(f"- [{item['source']}] {item['title']}: {snippet}")
+    lines = []
+    for idx, art in enumerate(category_articles):
+        lead = (art.get("paragraphs") or [""])[0][:280].replace("\n", " ")
+        lines.append(f"{idx}. [{art['source']}] {art['title']} — {lead}")
 
     prompt = (
-        "You are a Russian news editor writing a complete, cohesive daily news briefing for Sweden.\n"
-        "Using the Swedish news items below (from Omni, SVT Nyheter, and Aftonbladet), write ONE "
-        "comprehensive Russian briefing summarizing the biggest Swedish and international stories of the day.\n"
+        f"You are a Russian news editor writing a crisp bullet-point overview of today's {label}.\n"
+        "For the most important stories below (up to 6 bullets), write ONE punchy, informative "
+        "Russian sentence (15-28 words) summarizing the key takeaway.\n"
         "Rules:\n"
-        "- Group related items together and NEVER repeat the same story twice.\n"
-        "- Write 5 to 7 crisp, natural journalistic Russian paragraphs (each covering one major topic).\n"
-        "- Both the title and all paragraphs MUST be in Russian.\n"
-        "- Ignore any website boilerplate, JavaScript/cookie warnings, or ads.\n"
-        '- Return ONLY valid JSON with keys "title" (string) and "paragraphs" (list of non-empty strings).\n\n'
-        "ITEMS:\n" + "\n".join(digest_lines)
+        "- Each bullet MUST reference the exact integer index of the matching article so the reader can click through.\n"
+        "- Do not repeat the same article index twice.\n"
+        "- Write in natural journalistic Russian.\n"
+        '- Return ONLY valid JSON: {"bullets": [{"article_index": 0, "text": "..."}]}.\n\n'
+        "ARTICLES:\n" + "\n".join(lines)
     )
 
     try:
         data, used_model = call_gemini_json(client, model, prompt)
-        ru_title = str(data.get("title", "")).strip() or "Главные новости Швеции за день"
-        ru_paragraphs = [str(p).strip() for p in data.get("paragraphs", []) if str(p).strip()]
-        if ru_paragraphs:
-            return (
-                {
-                    "title": ru_title,
-                    "source": "Сводка дня · Швеция",
-                    "category": "sweden",
-                    "url": "https://omni.se/",
-                    "date": today,
-                    "paragraphs": ru_paragraphs,
-                },
-                used_model,
-            )
+        bullets: list[dict] = []
+        seen_idx: set[int] = set()
+        for item in data.get("bullets", []):
+            idx = item.get("article_index")
+            text = str(item.get("text", "")).strip()
+            if (
+                isinstance(idx, int)
+                and 0 <= idx < len(category_articles)
+                and idx not in seen_idx
+                and text
+            ):
+                seen_idx.add(idx)
+                bullets.append(
+                    {
+                        "text": text,
+                        "article_url": category_articles[idx]["url"],
+                    }
+                )
+        if bullets:
+            return bullets[:6], used_model
     except Exception as exc:
-        print(f"  Daily Swedish briefing generation failed: {exc}")
+        print(f"  Briefing generation failed for {label}: {exc}")
 
-    return None, model
+    # Graceful fallback: use article titles as bullets.
+    fallback = [
+        {"text": art["title"], "article_url": art["url"]}
+        for art in category_articles[:5]
+    ]
+    return fallback, model
 
 
 def translate_and_summarize(
@@ -606,8 +616,8 @@ def translate_and_summarize(
     return ru_title, ru_paragraphs, used_model
 
 
-def collect_articles(dry_run: bool = False) -> list[dict]:
-    """Collect, deduplicate, and translate diverse AI and Swedish news articles."""
+def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
+    """Collect, deduplicate, translate, and summarize diverse AI and Swedish news articles."""
     print("Fetching AI publisher RSS stories...")
     ai_rss_items = fetch_ai_rss_candidates(per_feed=3)
     print(f"Found {len(ai_rss_items)} AI RSS stories across publishers.")
@@ -637,7 +647,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
             print(f"  [AI {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
         for i, item in enumerate(sweden_pool, start=1):
             print(f"  [SE {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
-        return []
+        return [], {"ai": [], "sweden": []}
 
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
@@ -664,7 +674,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         client,
         model,
         sweden_pool,
-        SWEDEN_INDIVIDUAL_TARGET,
+        SWEDEN_INDIVIDUAL_TARGET + 1,
         "Swedish and world news",
         max_per_source=2,
     )
@@ -673,9 +683,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         f"{len(selected_sweden)} Sweden ({len({i['source'] for i in selected_sweden})} sources)."
     )
 
-    articles: list[dict] = []
-
-    # 1. Translate diverse AI stories first.
+    ai_articles: list[dict] = []
     for item in selected_ai:
         try:
             ru_title, ru_paragraphs, used_model = translate_and_summarize(
@@ -684,7 +692,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
             if used_model != model:
                 print(f"  Switched active Gemini model to: {used_model}")
                 model = used_model
-            articles.append(
+            ai_articles.append(
                 {
                     "title": ru_title,
                     "source": item["source"],
@@ -698,18 +706,9 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         except Exception as exc:
             print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
 
-    # 2. Add one complete Daily Swedish News Summary at the top of the Sweden section.
-    briefing, used_model = build_swedish_daily_briefing(client, model, sweden_pool, today)
-    if used_model != model:
-        print(f"  Switched active Gemini model to: {used_model}")
-        model = used_model
-    if briefing:
-        articles.append(briefing)
-        print(f"  Generated Swedish daily briefing: {briefing['title']}")
-
-    # 3. Translate individual diverse Swedish stories (Omni, SVT, Aftonbladet).
+    sweden_articles: list[dict] = []
     for item in selected_sweden:
-        if len(articles) >= MAX_TOTAL_ARTICLES:
+        if len(ai_articles) + len(sweden_articles) >= MAX_TOTAL_ARTICLES:
             break
         try:
             ru_title, ru_paragraphs, used_model = translate_and_summarize(
@@ -718,7 +717,7 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
             if used_model != model:
                 print(f"  Switched active Gemini model to: {used_model}")
                 model = used_model
-            articles.append(
+            sweden_articles.append(
                 {
                     "title": ru_title,
                     "source": item["source"],
@@ -732,14 +731,26 @@ def collect_articles(dry_run: bool = False) -> list[dict]:
         except Exception as exc:
             print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
 
-    return articles
+    print("Generating top-of-page Russian bullet briefings...")
+    ai_briefing, model = build_category_briefing(client, model, ai_articles, "AI news")
+    sweden_briefing, model = build_category_briefing(
+        client, model, sweden_articles, "Swedish and world news"
+    )
+    print(f"Generated {len(ai_briefing)} AI bullets and {len(sweden_briefing)} Sweden bullets.")
+
+    articles = ai_articles + sweden_articles
+    briefings = {"ai": ai_briefing, "sweden": sweden_briefing}
+    return articles, briefings
 
 
-def save_edition(articles: list[dict], output_path: Path = OUTPUT_PATH) -> None:
+def save_edition(
+    articles: list[dict], briefings: dict, output_path: Path = OUTPUT_PATH
+) -> None:
     """Write the translated edition JSON file."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "briefings": briefings,
         "articles": articles,
     }
     output_path.write_text(
@@ -760,13 +771,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    articles = collect_articles(dry_run=args.dry_run)
+    articles, briefings = collect_articles(dry_run=args.dry_run)
     if not args.dry_run:
         if not articles:
             raise RuntimeError(
                 "0 articles were scraped and translated; refusing to overwrite edition.json."
             )
-        save_edition(articles)
+        save_edition(articles, briefings)
 
 
 if __name__ == "__main__":
