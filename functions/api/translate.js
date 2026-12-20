@@ -1,9 +1,9 @@
-const DEFAULT_MODEL = "gemini-3.8-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODELS = [
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-3.8-flash",
   "gemini-4-hydrogen",
 ];
 
@@ -49,8 +49,8 @@ export async function onRequestPost(context) {
     sentence ? `Sentence context: "${sentence}"` : "",
     "Return ONLY valid JSON with exactly these three string keys:",
     '- "translation": concise contextual English translation of the target word as used here',
-    '- "base_form": base dictionary form in Russian (nominative singular for nouns/adjectives, infinitive for verbs)',
-    '- "grammar": brief grammar note (e.g., case/number/gender for nouns/adjectives, or tense/aspect/person for verbs)',
+    '- "base_form": base dictionary form in Russian (nominative singular for nouns/adjectives, infinitive for verbs; or the word itself if a proper name/loanword)',
+    '- "grammar": brief grammar note (e.g., case/number/gender for nouns/adjectives, tense/aspect/person for verbs, or "proper noun")',
   ]
     .filter(Boolean)
     .join("\n");
@@ -73,12 +73,16 @@ export async function onRequestPost(context) {
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: {
             responseMimeType: "application/json",
-            maxOutputTokens: 256,
+            maxOutputTokens: 512,
+            thinkingConfig: {
+              thinkingLevel: "LOW",
+            },
           },
         }),
+        signal: AbortSignal.timeout(8000),
       });
     } catch (err) {
-      lastError = `Failed to reach Gemini API: ${err.message}`;
+      lastError = `Request to ${model} timed out or failed: ${err.message}`;
       continue;
     }
 
@@ -106,7 +110,8 @@ export async function onRequestPost(context) {
         grammar: String(parsed.grammar || "").trim(),
       });
     } catch {
-      return jsonResponse({ error: "Gemini returned invalid JSON." }, 502);
+      lastError = `Gemini (${model}) returned invalid JSON.`;
+      continue;
     }
   }
 
