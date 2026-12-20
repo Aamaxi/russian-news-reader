@@ -42,6 +42,8 @@ export async function onRequestGet(context) {
   return jsonResponse({
     readMap: saved?.readMap && typeof saved.readMap === "object" ? saved.readMap : {},
     bookmarks: saved?.bookmarks && typeof saved.bookmarks === "object" ? saved.bookmarks : {},
+    cards: saved?.cards && typeof saved.cards === "object" ? saved.cards : {},
+    dailyStats: saved?.dailyStats && typeof saved.dailyStats === "object" ? saved.dailyStats : {},
     updatedAt: saved?.updatedAt || null,
   });
 }
@@ -69,10 +71,14 @@ export async function onRequestPost(context) {
 
   const readMap = body?.readMap && typeof body.readMap === "object" ? body.readMap : {};
   const bookmarks = body?.bookmarks && typeof body.bookmarks === "object" ? body.bookmarks : {};
+  const cards = body?.cards && typeof body.cards === "object" ? body.cards : {};
+  const dailyStats = body?.dailyStats && typeof body.dailyStats === "object" ? body.dailyStats : {};
 
   const record = {
     readMap,
     bookmarks,
+    cards,
+    dailyStats,
     updatedAt: new Date().toISOString(),
   };
 

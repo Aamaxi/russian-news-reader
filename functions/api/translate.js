@@ -47,10 +47,12 @@ export async function onRequestPost(context) {
     "You are a concise Russian-to-English dictionary assistant for news readers.",
     `Target word: "${word}"`,
     sentence ? `Sentence context: "${sentence}"` : "",
-    "Return ONLY valid JSON with exactly these three string keys:",
+    "Return ONLY valid JSON with exactly these five string keys:",
     '- "translation": concise contextual English translation of the target word as used here',
     '- "base_form": base dictionary form in Russian (nominative singular for nouns/adjectives, infinitive for verbs; or the word itself if a proper name/loanword)',
+    '- "stressed": the target word in Russian with a Unicode combining acute accent (U+0301) on the stressed vowel (e.g. "дефици́том")',
     '- "grammar": brief grammar note (e.g., case/number/gender for nouns/adjectives, tense/aspect/person for verbs, or "proper noun")',
+    '- "aspect_pair": if the word is a Russian verb, its imperfective/perfective pair (e.g. "сталкиваться / столкнуться"); otherwise ""',
   ]
     .filter(Boolean)
     .join("\n");
@@ -107,7 +109,9 @@ export async function onRequestPost(context) {
       return jsonResponse({
         translation: String(parsed.translation || "").trim(),
         base_form: String(parsed.base_form || "").trim(),
+        stressed: String(parsed.stressed || "").trim(),
         grammar: String(parsed.grammar || "").trim(),
+        aspect_pair: String(parsed.aspect_pair || "").trim(),
       });
     } catch {
       lastError = `Gemini (${model}) returned invalid JSON.`;

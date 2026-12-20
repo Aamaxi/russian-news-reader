@@ -2,7 +2,11 @@
   const THEME_KEY = "russian-reader-theme";
   const READ_KEY = "russian-reader-read-v1";
   const BOOKMARKS_KEY = "russian-reader-bookmarks-v1";
+  const CARDS_KEY = "russian-reader-cards-v1";
+  const DAILY_STATS_KEY = "russian-reader-daily-v1";
   const SYNC_KEY = "russian-reader-sync-key";
+  const DAILY_CARD_GOAL = 15;
+  const DAY_MS = 24 * 60 * 60 * 1000;
   const WORD_PATTERN = /[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*/gu;
 
   const BOOKMARK_SVG =
@@ -27,23 +31,37 @@
     }
   }
 
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
   const state = {
     edition: null,
     filter: "all",
     sortOrder: "newest",
     activeIndex: null,
+    activeView: "list",
     selectedWordEl: null,
     selectedWord: "",
+    selectedContext: null,
     abortController: null,
     cache: new Map(),
     readMap: loadJsonStorage(READ_KEY, {}),
     bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
+    cards: loadJsonStorage(CARDS_KEY, {}),
+    dailyStats: loadJsonStorage(DAILY_STATS_KEY, {}),
     syncKey: localStorage.getItem(SYNC_KEY) || "",
     briefingCollapsed: false,
+    cardMode: "vocab",
+    practiceAll: false,
+    reviewCardId: null,
+    cardRevealed: false,
   };
 
   const els = {
     brandHome: document.getElementById("brand-home"),
+    cardsBtn: document.getElementById("cards-btn"),
+    cardsDueBadge: document.getElementById("cards-due-badge"),
     syncBtn: document.getElementById("sync-btn"),
     syncBtnLabel: document.getElementById("sync-btn-label"),
     themeToggle: document.getElementById("theme-toggle"),
@@ -51,7 +69,7 @@
     themeLabel: document.getElementById("theme-label"),
     listView: document.getElementById("list-view"),
     editionMeta: document.getElementById("edition-meta"),
-    filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
+    filterButtons: Array.from(document.querySelectorAll(".filter-btn[data-filter]")),
     sortToggle: document.getElementById("sort-toggle"),
     briefingCard: document.getElementById("briefing-card"),
     briefingToggle: document.getElementById("briefing-toggle"),
@@ -67,6 +85,34 @@
     readerHeroWrap: document.getElementById("reader-hero-wrap"),
     readerHero: document.getElementById("reader-hero"),
     readerBody: document.getElementById("reader-body"),
+    cardsView: document.getElementById("cards-view"),
+    cardsBackBtn: document.getElementById("cards-back-btn"),
+    cardModeButtons: Array.from(document.querySelectorAll(".filter-btn[data-card-mode]")),
+    exportCsvBtn: document.getElementById("export-csv-btn"),
+    cardsGoalText: document.getElementById("cards-goal-text"),
+    cardsDueText: document.getElementById("cards-due-text"),
+    cardsProgressFill: document.getElementById("cards-progress-fill"),
+    flashcard: document.getElementById("flashcard"),
+    flashcardKicker: document.getElementById("flashcard-kicker"),
+    flashcardFront: document.getElementById("flashcard-front"),
+    flashcardContext: document.getElementById("flashcard-context"),
+    flashcardBack: document.getElementById("flashcard-back"),
+    flashcardAnswer: document.getElementById("flashcard-answer"),
+    flashcardMeta: document.getElementById("flashcard-meta"),
+    flashcardAspect: document.getElementById("flashcard-aspect"),
+    flashcardFullSentence: document.getElementById("flashcard-full-sentence"),
+    revealCardBtn: document.getElementById("reveal-card-btn"),
+    rateButtons: document.getElementById("rate-buttons"),
+    rateBtnItems: Array.from(document.querySelectorAll(".rate-btn")),
+    intAgain: document.getElementById("int-again"),
+    intHard: document.getElementById("int-hard"),
+    intGood: document.getElementById("int-good"),
+    intEasy: document.getElementById("int-easy"),
+    reviewEmpty: document.getElementById("review-empty"),
+    reviewEmptyText: document.getElementById("review-empty-text"),
+    practiceAllBtn: document.getElementById("practice-all-btn"),
+    savedDeckTitle: document.getElementById("saved-deck-title"),
+    savedDeckList: document.getElementById("saved-deck-list"),
     popover: document.getElementById("word-popover"),
     popoverWord: document.getElementById("popover-word"),
     popoverClose: document.getElementById("popover-close"),
@@ -75,6 +121,10 @@
     popoverTranslation: document.getElementById("popover-translation"),
     popoverBaseForm: document.getElementById("popover-base-form"),
     popoverGrammar: document.getElementById("popover-grammar"),
+    popoverAspectRow: document.getElementById("popover-aspect-row"),
+    popoverAspect: document.getElementById("popover-aspect"),
+    popoverFooter: document.getElementById("popover-footer"),
+    saveCardBtn: document.getElementById("save-card-btn"),
     popoverError: document.getElementById("popover-error"),
     syncModal: document.getElementById("sync-modal"),
     syncModalClose: document.getElementById("sync-modal-close"),
@@ -123,11 +173,32 @@
         body: JSON.stringify({
           readMap: state.readMap,
           bookmarks: state.bookmarks,
+          cards: state.cards,
+          dailyStats: state.dailyStats,
         }),
       });
     } catch {
       // Keep local state intact if offline.
     }
+  }
+
+  function mergeCards(remoteCards, localCards) {
+    const merged = { ...(remoteCards || {}) };
+    for (const [id, localCard] of Object.entries(localCards || {})) {
+      const remoteCard = merged[id];
+      if (!remoteCard || (localCard.updatedAt || 0) >= (remoteCard.updatedAt || 0)) {
+        merged[id] = localCard;
+      }
+    }
+    return merged;
+  }
+
+  function mergeDailyStats(remoteStats, localStats) {
+    const merged = { ...(remoteStats || {}) };
+    for (const [day, count] of Object.entries(localStats || {})) {
+      merged[day] = Math.max(Number(merged[day] || 0), Number(count || 0));
+    }
+    return merged;
   }
 
   async function pullAndMergeState(syncKey, pushAfter = true) {
@@ -143,14 +214,21 @@
 
     state.readMap = { ...(data.readMap || {}), ...state.readMap };
     state.bookmarks = { ...(data.bookmarks || {}), ...state.bookmarks };
+    state.cards = mergeCards(data.cards, state.cards);
+    state.dailyStats = mergeDailyStats(data.dailyStats, state.dailyStats);
     saveJsonStorage(READ_KEY, state.readMap);
     saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+    saveJsonStorage(CARDS_KEY, state.cards);
+    saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
 
     if (pushAfter) {
       await pushStateToCloud();
     }
 
-    if (state.edition) {
+    updateDueBadge();
+    if (state.activeView === "cards") {
+      renderCardsView();
+    } else if (state.edition) {
       renderList();
       if (state.activeIndex !== null) {
         const active = state.edition.articles?.[state.activeIndex];
@@ -342,6 +420,22 @@
     els.popover.style.top = `${Math.round(top)}px`;
   }
 
+  function getCardId(word, baseForm) {
+    return (baseForm || word || "").trim().toLowerCase();
+  }
+
+  function updateSaveCardButton() {
+    if (!state.selectedContext) {
+      els.popoverFooter.hidden = true;
+      return;
+    }
+    const id = getCardId(state.selectedContext.word, state.selectedContext.base_form);
+    const exists = Boolean(id && state.cards[id]);
+    els.saveCardBtn.classList.toggle("is-saved", exists);
+    els.saveCardBtn.textContent = exists ? "Saved ✓" : "+ Save card";
+    els.popoverFooter.hidden = false;
+  }
+
   function clearSelectedWord() {
     if (state.abortController) {
       state.abortController.abort();
@@ -352,25 +446,45 @@
       state.selectedWordEl = null;
     }
     state.selectedWord = "";
+    state.selectedContext = null;
     els.popover.hidden = true;
     els.popoverLoading.hidden = true;
     els.popoverResult.hidden = true;
+    els.popoverFooter.hidden = true;
     els.popoverError.hidden = true;
   }
 
-  function showPopoverResult(wordEl, data) {
+  function showPopoverResult(wordEl, data, word, sentence) {
     els.popoverLoading.hidden = true;
     els.popoverError.hidden = true;
+    els.popoverWord.textContent = data.stressed || word;
     els.popoverTranslation.textContent = data.translation || "—";
     els.popoverBaseForm.textContent = data.base_form || "—";
     els.popoverGrammar.textContent = data.grammar || "—";
+    if (data.aspect_pair) {
+      els.popoverAspect.textContent = data.aspect_pair;
+      els.popoverAspectRow.hidden = false;
+    } else {
+      els.popoverAspectRow.hidden = true;
+    }
     els.popoverResult.hidden = false;
+    state.selectedContext = {
+      word,
+      stressed: data.stressed || word,
+      base_form: data.base_form || word,
+      translation: data.translation || "",
+      grammar: data.grammar || "",
+      aspect_pair: data.aspect_pair || "",
+      sentence,
+    };
+    updateSaveCardButton();
     positionPopover(wordEl);
   }
 
   function showPopoverError(wordEl, message) {
     els.popoverLoading.hidden = true;
     els.popoverResult.hidden = true;
+    els.popoverFooter.hidden = true;
     els.popoverError.textContent = message;
     els.popoverError.hidden = false;
     positionPopover(wordEl);
@@ -394,13 +508,14 @@
 
     els.popoverWord.textContent = word;
     els.popoverResult.hidden = true;
+    els.popoverFooter.hidden = true;
     els.popoverError.hidden = true;
     els.popoverLoading.hidden = false;
     els.popover.hidden = false;
     positionPopover(wordEl);
 
     if (state.cache.has(cacheKey)) {
-      showPopoverResult(wordEl, state.cache.get(cacheKey));
+      showPopoverResult(wordEl, state.cache.get(cacheKey), word, sentence);
       return;
     }
 
@@ -422,7 +537,7 @@
 
       state.cache.set(cacheKey, data);
       if (state.selectedWordEl === wordEl) {
-        showPopoverResult(wordEl, data);
+        showPopoverResult(wordEl, data, word, sentence);
       }
     } catch (err) {
       if (err.name === "AbortError") return;
@@ -723,7 +838,9 @@
       els.originalLink.hidden = true;
     }
 
+    state.activeView = "reader";
     els.listView.hidden = true;
+    els.cardsView.hidden = true;
     els.readerView.hidden = false;
 
     if (savedBookmark !== null) {
@@ -746,8 +863,10 @@
 
   function closeArticle(clearHash = false) {
     state.activeIndex = null;
+    state.activeView = "list";
     clearSelectedWord();
     els.readerView.hidden = true;
+    els.cardsView.hidden = true;
     els.listView.hidden = false;
     renderList();
     if (clearHash && window.location.hash) {
@@ -755,10 +874,296 @@
     }
   }
 
+  // --- Flashcards & SM-2 Spaced Repetition ---
+
+  function getAllCards() {
+    return Object.values(state.cards).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  function getDueCards() {
+    const now = Date.now();
+    return Object.values(state.cards)
+      .filter((c) => (c.dueAt || 0) <= now)
+      .sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+  }
+
+  function updateDueBadge() {
+    const due = getDueCards().length;
+    els.cardsDueBadge.textContent = String(due);
+    els.cardsDueBadge.hidden = due === 0;
+  }
+
+  function computeNextSchedule(card, quality) {
+    let reps = card.reps || 0;
+    let interval = card.interval || 0;
+    let ease = card.ease || 2.5;
+
+    if (quality < 3) {
+      return { reps: 0, interval: 0, ease: Math.max(1.3, ease - 0.2), dueAt: Date.now() + 60 * 1000 };
+    }
+
+    if (reps === 0) {
+      interval = quality === 5 ? 4 : 1;
+    } else if (reps === 1) {
+      interval = quality === 3 ? 2 : quality === 5 ? 6 : 3;
+    } else {
+      const mult = quality === 3 ? 1.2 : quality === 5 ? ease * 1.3 : ease;
+      interval = Math.max(1, Math.round(interval * mult));
+    }
+
+    reps += 1;
+    ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
+    return {
+      reps,
+      interval,
+      ease: Number(ease.toFixed(2)),
+      dueAt: Date.now() + interval * DAY_MS,
+    };
+  }
+
+  function formatInterval(days) {
+    if (days <= 0) return "1m";
+    if (days === 1) return "1d";
+    if (days < 30) return `${days}d`;
+    return `${Math.round(days / 30)}mo`;
+  }
+
+  function buildClozeSentenceHtml(sentence, word, baseForm) {
+    if (!sentence) return "";
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escaped, "i");
+    const hint = baseForm && baseForm.toLowerCase() !== word.toLowerCase() ? ` (${baseForm})` : "";
+    const safeSentence = sentence.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const safeHint = hint.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const safeRegex = new RegExp(
+      word.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+      "i"
+    );
+    if (safeRegex.test(safeSentence)) {
+      return safeSentence.replace(safeRegex, `<span class="cloze-blank">_____${safeHint}</span>`);
+    }
+    return `${safeSentence} <span class="cloze-blank">_____${safeHint}</span>`;
+  }
+
+  function renderSavedDeckList() {
+    const all = getAllCards();
+    els.savedDeckTitle.textContent = `Saved words (${all.length})`;
+    els.savedDeckList.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+    const now = Date.now();
+
+    for (const card of all) {
+      const row = document.createElement("div");
+      row.className = "deck-item";
+
+      const main = document.createElement("div");
+      main.className = "deck-item-main";
+
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "deck-item-word";
+      wordSpan.textContent = card.stressed || card.base_form || card.word;
+
+      const transSpan = document.createElement("span");
+      transSpan.className = "deck-item-trans";
+      transSpan.textContent = `— ${card.translation || ""}`;
+
+      const sub = document.createElement("p");
+      sub.className = "deck-item-sub";
+      const dueLabel = (card.dueAt || 0) <= now
+        ? "Due now"
+        : `Due in ${formatInterval(Math.max(1, Math.ceil((card.dueAt - now) / DAY_MS)))}`;
+      sub.textContent = [card.grammar, card.aspect_pair, dueLabel].filter(Boolean).join(" · ");
+
+      main.appendChild(wordSpan);
+      main.appendChild(transSpan);
+      main.appendChild(sub);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "deck-delete-btn";
+      delBtn.setAttribute("aria-label", `Delete ${card.word}`);
+      delBtn.textContent = "✕";
+      delBtn.addEventListener("click", () => {
+        delete state.cards[card.id];
+        saveJsonStorage(CARDS_KEY, state.cards);
+        pushStateToCloud();
+        updateDueBadge();
+        renderCardsView();
+      });
+
+      row.appendChild(main);
+      row.appendChild(delBtn);
+      fragment.appendChild(row);
+    }
+
+    els.savedDeckList.appendChild(fragment);
+  }
+
+  function renderCardsView() {
+    const all = getAllCards();
+    const due = getDueCards();
+    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
+    const pct = Math.min(100, Math.round((reviewedToday / DAILY_CARD_GOAL) * 100));
+
+    els.cardsGoalText.textContent = `Today: ${reviewedToday} / ${DAILY_CARD_GOAL} cards reviewed`;
+    els.cardsDueText.textContent = `${due.length} due`;
+    els.cardsProgressFill.style.width = `${pct}%`;
+
+    const pool = state.practiceAll ? all : due;
+    const current = pool.find((c) => c.id === state.reviewCardId) || pool[0] || null;
+    state.reviewCardId = current ? current.id : null;
+    state.cardRevealed = false;
+
+    if (!current) {
+      els.flashcard.hidden = true;
+      els.reviewEmpty.hidden = false;
+      if (all.length === 0) {
+        els.reviewEmptyText.innerHTML =
+          "No saved cards yet. Tap any Russian word in an article and click <strong>+ Save card</strong> to start building your deck!";
+        els.practiceAllBtn.hidden = true;
+      } else {
+        els.reviewEmptyText.textContent =
+          `All caught up! You've reviewed ${reviewedToday} ${reviewedToday === 1 ? "card" : "cards"} today.`;
+        els.practiceAllBtn.hidden = false;
+      }
+    } else {
+      els.reviewEmpty.hidden = true;
+      els.flashcard.hidden = false;
+      els.flashcardBack.hidden = true;
+      els.revealCardBtn.hidden = false;
+      els.rateButtons.hidden = true;
+
+      if (state.cardMode === "cloze" && current.sentence) {
+        els.flashcardKicker.textContent = "Cloze · Fill in the right form";
+        els.flashcardFront.textContent = "";
+        els.flashcardContext.innerHTML = buildClozeSentenceHtml(
+          current.sentence,
+          current.word,
+          current.base_form
+        );
+        els.flashcardAnswer.textContent = current.stressed || current.word;
+        els.flashcardMeta.textContent = [current.translation, current.grammar].filter(Boolean).join(" · ");
+        els.flashcardFullSentence.textContent = current.sentence;
+        els.flashcardFullSentence.hidden = false;
+      } else {
+        els.flashcardKicker.textContent = "Vocab";
+        els.flashcardFront.textContent = current.word;
+        els.flashcardContext.textContent = current.sentence || "";
+        els.flashcardAnswer.textContent = current.translation || "—";
+        const metaParts = [
+          current.stressed && current.stressed !== current.word ? current.stressed : "",
+          current.base_form ? `Base: ${current.base_form}` : "",
+          current.grammar || "",
+        ].filter(Boolean);
+        els.flashcardMeta.textContent = metaParts.join(" · ");
+        els.flashcardFullSentence.hidden = true;
+      }
+
+      if (current.aspect_pair) {
+        els.flashcardAspect.textContent = `Aspect pair: ${current.aspect_pair}`;
+        els.flashcardAspect.hidden = false;
+      } else {
+        els.flashcardAspect.hidden = true;
+      }
+
+      els.intAgain.textContent = "1m";
+      els.intHard.textContent = formatInterval(computeNextSchedule(current, 3).interval);
+      els.intGood.textContent = formatInterval(computeNextSchedule(current, 4).interval);
+      els.intEasy.textContent = formatInterval(computeNextSchedule(current, 5).interval);
+    }
+
+    renderSavedDeckList();
+  }
+
+  function openCardsView(pushHash = false) {
+    state.activeIndex = null;
+    state.activeView = "cards";
+    state.practiceAll = false;
+    clearSelectedWord();
+    els.listView.hidden = true;
+    els.readerView.hidden = true;
+    els.cardsView.hidden = false;
+    renderCardsView();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (pushHash) {
+      window.location.hash = "cards";
+    }
+  }
+
+  function revealCurrentCard() {
+    if (!state.reviewCardId || state.cardRevealed) return;
+    state.cardRevealed = true;
+    els.flashcardBack.hidden = false;
+    els.revealCardBtn.hidden = true;
+    els.rateButtons.hidden = false;
+  }
+
+  function rateCurrentCard(quality) {
+    if (!state.reviewCardId) return;
+    const card = state.cards[state.reviewCardId];
+    if (!card) return;
+
+    const next = computeNextSchedule(card, quality);
+    state.cards[card.id] = {
+      ...card,
+      ...next,
+      updatedAt: Date.now(),
+    };
+    const today = todayIso();
+    state.dailyStats[today] = Number(state.dailyStats[today] || 0) + 1;
+
+    saveJsonStorage(CARDS_KEY, state.cards);
+    saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
+    pushStateToCloud();
+
+    state.reviewCardId = null;
+    updateDueBadge();
+    renderCardsView();
+  }
+
+  function exportCardsCsv() {
+    const all = getAllCards();
+    if (all.length === 0) return;
+
+    const escapeCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+    const header = ["Front", "Back", "Base Form", "Grammar", "Aspect Pair", "Sentence"];
+    const rows = [header.map(escapeCsv).join(",")];
+
+    for (const c of all) {
+      rows.push(
+        [
+          c.stressed || c.word,
+          c.translation,
+          c.base_form,
+          c.grammar,
+          c.aspect_pair,
+          c.sentence,
+        ]
+          .map(escapeCsv)
+          .join(",")
+      );
+    }
+
+    const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `russian-flashcards-${todayIso()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   function syncFromHash() {
+    if (window.location.hash === "#cards") {
+      openCardsView(false);
+      return;
+    }
     const match = window.location.hash.match(/^#article-(\d+)$/);
     if (!match) {
-      if (state.activeIndex !== null) closeArticle(false);
+      if (state.activeView !== "list") closeArticle(false);
       return;
     }
     const index = Number(match[1]);
@@ -779,6 +1184,64 @@
     els.themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "light";
       applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    els.cardsBtn.addEventListener("click", () => openCardsView(true));
+    els.cardsBackBtn.addEventListener("click", () => closeArticle(true));
+
+    els.cardModeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cardMode = btn.dataset.cardMode || "vocab";
+        els.cardModeButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        renderCardsView();
+      });
+    });
+
+    els.revealCardBtn.addEventListener("click", revealCurrentCard);
+    els.rateBtnItems.forEach((btn) => {
+      btn.addEventListener("click", () => rateCurrentCard(Number(btn.dataset.quality)));
+    });
+    els.practiceAllBtn.addEventListener("click", () => {
+      state.practiceAll = true;
+      renderCardsView();
+    });
+    els.exportCsvBtn.addEventListener("click", exportCardsCsv);
+
+    els.saveCardBtn.addEventListener("click", () => {
+      if (!state.selectedContext) return;
+      const ctx = state.selectedContext;
+      const id = getCardId(ctx.word, ctx.base_form);
+      if (!id) return;
+
+      if (state.cards[id]) {
+        delete state.cards[id];
+      } else {
+        const now = Date.now();
+        state.cards[id] = {
+          id,
+          word: ctx.word,
+          stressed: ctx.stressed,
+          base_form: ctx.base_form,
+          translation: ctx.translation,
+          grammar: ctx.grammar,
+          aspect_pair: ctx.aspect_pair,
+          sentence: ctx.sentence,
+          interval: 0,
+          ease: 2.5,
+          reps: 0,
+          dueAt: now,
+          createdAt: now,
+          updatedAt: now,
+        };
+      }
+      saveJsonStorage(CARDS_KEY, state.cards);
+      pushStateToCloud();
+      updateSaveCardButton();
+      updateDueBadge();
     });
 
     els.filterButtons.forEach((btn) => {
@@ -888,6 +1351,19 @@
       if (event.key === "Escape") {
         if (!els.syncModal.hidden) els.syncModal.hidden = true;
         if (!els.popover.hidden) clearSelectedWord();
+        return;
+      }
+      if (state.activeView === "cards" && els.syncModal.hidden && state.reviewCardId) {
+        if ((event.key === " " || event.key === "Enter") && !state.cardRevealed) {
+          event.preventDefault();
+          revealCurrentCard();
+        } else if (state.cardRevealed) {
+          const map = { "1": 1, "2": 3, "3": 4, "4": 5 };
+          if (map[event.key]) {
+            event.preventDefault();
+            rateCurrentCard(map[event.key]);
+          }
+        }
       }
     });
 
@@ -909,6 +1385,7 @@
   async function init() {
     applyTheme(getInitialTheme());
     updateSyncUI();
+    updateDueBadge();
     bindEvents();
 
     try {
