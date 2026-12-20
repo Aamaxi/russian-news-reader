@@ -883,9 +883,8 @@
         titleEl.textContent = scale.title || "";
         const valEl = document.createElement("span");
         valEl.className = "lb-meter-val";
-        valEl.textContent = scale.max === 100
-          ? `${scale.current}% / 100%`
-          : `${scale.current} / ${scale.max}`;
+        valEl.textContent = scale.display_val
+          || (scale.max === 100 ? `${scale.current}% / 100%` : `${scale.current} / ${scale.max}`);
         topRow.append(titleEl, valEl);
         toggleBtn.appendChild(topRow);
 
@@ -942,6 +941,15 @@
               list.appendChild(row);
             }
             details.appendChild(list);
+          }
+          if (scale.source_url) {
+            const srcLink = document.createElement("a");
+            srcLink.className = "lb-item-link";
+            srcLink.href = scale.source_url;
+            srcLink.target = "_blank";
+            srcLink.rel = "noopener noreferrer";
+            srcLink.textContent = `Источник: ${scale.source_name || "Source"} ↗`;
+            details.appendChild(srcLink);
           }
           els.lbMeter.appendChild(details);
         }
