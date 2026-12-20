@@ -157,6 +157,54 @@ def extract_svt_article_urls(html: str, limit: int = 8) -> list[str]:
     return urls
 
 
+BAD_IMAGE_PATTERNS = (
+    ".svg",
+    ".ico",
+    "favicon",
+    "logo",
+    "avatar",
+    "placeholder",
+    "default-image",
+    "sprite",
+    "1x1",
+    "pixel",
+    "blank.",
+    "gravatar",
+)
+
+
+def clean_image_url(url: str | None, base_url: str = "") -> str:
+    """Validate and normalize an article hero image URL, filtering out logos/icons."""
+    if not url:
+        return ""
+    candidate = urljoin(base_url, url.strip()) if base_url else url.strip()
+    parsed = urlparse(candidate)
+    if parsed.scheme != "https" or not parsed.netloc:
+        return ""
+    lowered = candidate.lower()
+    if any(bad in lowered for bad in BAD_IMAGE_PATTERNS):
+        return ""
+    return candidate
+
+
+def extract_rss_image(entry, base_url: str = "") -> str:
+    """Extract an image URL from RSS media_content, media_thumbnail, or enclosures."""
+    for media in getattr(entry, "media_content", None) or []:
+        img = clean_image_url(media.get("url"), base_url)
+        if img:
+            return img
+    for thumb in getattr(entry, "media_thumbnail", None) or []:
+        img = clean_image_url(thumb.get("url"), base_url)
+        if img:
+            return img
+    for enc in getattr(entry, "enclosures", None) or []:
+        if str(enc.get("type", "")).startswith("image/"):
+            img = clean_image_url(enc.get("href") or enc.get("url"), base_url)
+            if img:
+                return img
+    return ""
+
+
 def fetch_svt_candidates(limit: int = 6) -> list[dict]:
     """Fetch top SVT Nyheter text articles."""
     try:
@@ -169,7 +217,7 @@ def fetch_svt_candidates(limit: int = 6) -> list[dict]:
     candidates: list[dict] = []
     for url in urls:
         try:
-            final_url, title, body, date_str = extract_article_content(url)
+            final_url, title, body, date_str, image_url = extract_article_content(url)
             if len(body) < MIN_ARTICLE_CHARS:
                 continue
             if not title:
@@ -182,6 +230,7 @@ def fetch_svt_candidates(limit: int = 6) -> list[dict]:
                     "url": final_url,
                     "date": date_str,
                     "body": body,
+                    "image": image_url,
                 }
             )
         except Exception as exc:
@@ -212,14 +261,17 @@ def fetch_swedish_rss_candidates(source_name: str, feed_url: str, limit: int = 5
         date_str = parse_rss_date(entry)
         summary_html = getattr(entry, "summary", "") or getattr(entry, "description", "") or ""
         rss_summary = BeautifulSoup(summary_html, "html.parser").get_text(" ", strip=True)
+        image_url = extract_rss_image(entry, url)
 
         body = ""
         try:
-            _, extracted_title, extracted_body, extracted_date = extract_article_content(url)
+            _, extracted_title, extracted_body, extracted_date, extracted_image = extract_article_content(url)
             if len(extracted_body) >= MIN_ARTICLE_CHARS:
                 body = extracted_body
                 title = extracted_title or title
                 date_str = extracted_date or date_str
+            if extracted_image:
+                image_url = extracted_image
         except Exception:
             pass
 
@@ -236,6 +288,7 @@ def fetch_swedish_rss_candidates(source_name: str, feed_url: str, limit: int = 5
                 "url": url,
                 "date": date_str,
                 "body": body,
+                "image": image_url,
             }
         )
         if len(candidates) >= limit:
@@ -364,9 +417,10 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
             seen.add(url)
 
             try:
-                final_url, extracted_title, body, extracted_date = extract_article_content(url)
+                final_url, extracted_title, body, extracted_date, extracted_image = extract_article_content(url)
                 if len(body) < MIN_ARTICLE_CHARS:
                     continue
+                image_url = extracted_image or extract_rss_image(entry, final_url)
                 candidates.append(
                     {
                         "category": "ai",
@@ -375,6 +429,7 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
                         "url": final_url,
                         "date": extracted_date or parse_rss_date(entry),
                         "body": body,
+                        "image": image_url,
                     }
                 )
                 added_from_feed += 1
@@ -386,8 +441,8 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
     return candidates
 
 
-def extract_article_content(url: str) -> tuple[str, str, str, str]:
-    """Return (final_url, title, clean_body, date) extracted with trafilatura."""
+def extract_article_content(url: str) -> tuple[str, str, str, str, str]:
+    """Return (final_url, title, clean_body, date, image_url) extracted with trafilatura."""
     final_url, html = fetch_html(url)
     metadata = trafilatura.extract_metadata(html, default_url=final_url)
     body = (
@@ -403,7 +458,8 @@ def extract_article_content(url: str) -> tuple[str, str, str, str]:
 
     title = (metadata.title or "").strip() if metadata else ""
     date_str = (metadata.date or "").strip() if metadata else ""
-    return final_url, title, clean_extracted_text(body), date_str
+    image_url = clean_image_url(metadata.image, final_url) if metadata and metadata.image else ""
+    return final_url, title, clean_extracted_text(body), date_str, image_url
 
 
 def get_model_candidates(primary_model: str) -> list[str]:
@@ -699,6 +755,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
                     "category": "ai",
                     "url": item["url"],
                     "date": item["date"] or today,
+                    "image": item.get("image", ""),
                     "paragraphs": ru_paragraphs,
                 }
             )
@@ -724,6 +781,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
                     "category": "sweden",
                     "url": item["url"],
                     "date": item["date"] or today,
+                    "image": item.get("image", ""),
                     "paragraphs": ru_paragraphs,
                 }
             )
