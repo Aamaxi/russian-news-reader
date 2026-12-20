@@ -2732,57 +2732,71 @@
       notifStatus.textContent = `Permission: ${Notification.permission}${isStandalone ? " · Home Screen app ✓" : " · Browser tab"}`;
     }
 
-    let notifCountdown = null;
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = atob(base64);
+      const output = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i += 1) {
+        output[i] = rawData.charCodeAt(i);
+      }
+      return output;
+    }
+
     notifBtn.addEventListener("click", async () => {
-      if (!("Notification" in window)) {
-        notifStatus.textContent = "Notifications aren't available here — open from your iPhone Home Screen icon!";
-        return;
-      }
-      let perm = Notification.permission;
-      if (perm === "default") {
-        perm = await Notification.requestPermission();
-      }
-      updateNotifStatus();
-      if (perm !== "granted") {
-        notifStatus.textContent = "Permission denied — enable notifications for Читалка in iOS Settings.";
+      if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+        notifStatus.textContent = "Web Push isn't available here — open from your iPhone Home Screen icon!";
         return;
       }
 
-      if (notifCountdown) clearInterval(notifCountdown);
-      let secs = 10;
       notifBtn.disabled = true;
-      notifBtn.textContent = `Sending in ${secs}s…`;
-      notifStatus.textContent = "Countdown started — keep app open or switch briefly; notification fires in 10s.";
-
-      notifCountdown = setInterval(async () => {
-        secs -= 1;
-        if (secs > 0) {
-          notifBtn.textContent = `Sending in ${secs}s…`;
+      notifBtn.textContent = "Scheduling push…";
+      try {
+        let perm = Notification.permission;
+        if (perm === "default") {
+          perm = await Notification.requestPermission();
+        }
+        updateNotifStatus();
+        if (perm !== "granted") {
+          notifStatus.textContent = "Permission denied — enable notifications for Читалка in iOS Settings.";
           return;
         }
-        clearInterval(notifCountdown);
-        notifCountdown = null;
+
+        const reg = swReg || (await navigator.serviceWorker.ready);
+        const keyRes = await fetch("/api/push", { cache: "no-store" });
+        const keyData = await keyRes.json().catch(() => ({}));
+        if (!keyRes.ok || !keyData.publicKey) {
+          throw new Error(keyData.error || "Could not get Web Push key from server.");
+        }
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(keyData.publicKey),
+          });
+        }
+
+        const pushRes = await fetch("/api/push", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subscription: sub.toJSON(),
+            delaySeconds: 10,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (!pushRes.ok) {
+          throw new Error(pushData.error || `Push schedule failed (HTTP ${pushRes.status}).`);
+        }
+
+        notifStatus.textContent = "Push scheduled on Cloudflare! ✓ Lock your iPhone or close the app right now — it will arrive in ~10 seconds.";
+      } catch (err) {
+        notifStatus.textContent = `Push error: ${err.message}`;
+      } finally {
         notifBtn.disabled = false;
         notifBtn.textContent = "Notify me in 10s";
-
-        const title = "Читалка · Test Notification";
-        const opts = {
-          body: "It works! Native notification from your web app.",
-          icon: "/apple-touch-icon.png",
-          badge: "/apple-touch-icon.png",
-        };
-        try {
-          const reg = swReg || (navigator.serviceWorker ? await navigator.serviceWorker.ready : null);
-          if (reg && typeof reg.showNotification === "function") {
-            await reg.showNotification(title, opts);
-          } else {
-            new Notification(title, opts);
-          }
-          notifStatus.textContent = "Notification sent! ✓";
-        } catch (err) {
-          notifStatus.textContent = `Failed to send: ${err.message}`;
-        }
-      }, 1000);
+      }
     });
 
     const TIMER_KEY = "temp-study-timer-v1";
