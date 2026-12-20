@@ -25,6 +25,10 @@
         <span class="brand-sub">Russian News Reader</span>
       </a>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="cards-btn" aria-label="Open flashcard review">
+          <span>Cards</span>
+          <span id="cards-due-badge" class="due-badge" hidden>0</span>
+        </button>
         <button type="button" class="theme-toggle" id="sync-btn" aria-label="Sign in to sync reading progress">
           <span id="sync-btn-label">Sign in</span>
         </button>
@@ -87,6 +91,64 @@
 
       <div class="reader-body" id="reader-body"></div>
     </article>
+
+    <section id="cards-view" class="cards-view" hidden aria-label="Flashcard review">
+      <div class="reader-nav">
+        <button type="button" class="back-btn" id="cards-back-btn">← Back to edition</button>
+        <div class="reader-nav-actions">
+          <div class="filters" role="tablist" aria-label="Flashcard review mode">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-card-mode="vocab" id="mode-vocab">Vocab</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-card-mode="cloze" id="mode-cloze">Cloze</button>
+          </div>
+          <button type="button" class="read-toggle-btn" id="export-csv-btn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="cards-progress-card">
+        <div class="cards-progress-top">
+          <span id="cards-goal-text">Today: 0 / 15 cards</span>
+          <span id="cards-due-text" class="cards-due-text">0 due</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="cards-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="review-stage" class="review-stage">
+        <div id="flashcard" class="flashcard" hidden>
+          <p class="flashcard-kicker" id="flashcard-kicker">Vocab</p>
+          <div class="flashcard-front" id="flashcard-front"></div>
+          <p class="flashcard-context" id="flashcard-context"></p>
+
+          <div id="flashcard-back" class="flashcard-back" hidden>
+            <div class="flashcard-answer" id="flashcard-answer"></div>
+            <p class="flashcard-meta" id="flashcard-meta"></p>
+            <p class="flashcard-aspect" id="flashcard-aspect" hidden></p>
+            <p class="flashcard-full-sentence" id="flashcard-full-sentence" hidden></p>
+          </div>
+
+          <div class="flashcard-actions">
+            <button type="button" class="primary-btn flashcard-reveal-btn" id="reveal-card-btn">Show answer</button>
+            <div id="rate-buttons" class="rate-buttons" hidden>
+              <button type="button" class="rate-btn rate-again" data-quality="1">Again<span id="int-again">1m</span></button>
+              <button type="button" class="rate-btn rate-hard" data-quality="3">Hard<span id="int-hard">1d</span></button>
+              <button type="button" class="rate-btn rate-good" data-quality="4">Good<span id="int-good">1d</span></button>
+              <button type="button" class="rate-btn rate-easy" data-quality="5">Easy<span id="int-easy">4d</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="review-empty" class="review-empty" hidden>
+          <p id="review-empty-text">No cards due right now. Tap any Russian word in an article and click <strong>+ Save card</strong> to build your deck!</p>
+          <button type="button" class="secondary-btn" id="practice-all-btn" hidden>Practice all saved cards</button>
+        </div>
+      </div>
+
+      <div class="saved-deck-header">
+        <h2 class="saved-deck-title" id="saved-deck-title">Saved words (0)</h2>
+      </div>
+      <div id="saved-deck-list" class="saved-deck-list"></div>
+    </section>
   </main>
 
   <div id="word-popover" class="word-popover" role="dialog" aria-live="polite" aria-label="Word translation" hidden>
@@ -113,7 +175,15 @@
         <dt>Grammar</dt>
         <dd id="popover-grammar"></dd>
       </div>
+      <div class="popover-row" id="popover-aspect-row" hidden>
+        <dt>Aspect pair</dt>
+        <dd id="popover-aspect" class="popover-ru"></dd>
+      </div>
     </dl>
+
+    <div id="popover-footer" class="popover-footer" hidden>
+      <button type="button" class="save-card-btn" id="save-card-btn">+ Save card</button>
+    </div>
 
     <p id="popover-error" class="popover-error" hidden></p>
   </div>
