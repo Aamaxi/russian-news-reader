@@ -1,11 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#b44332"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#000000"/>
   <path
-    d="M19 16v13c0 5.5 4 8.5 11.5 8.5H45M45 16v33"
+    d="M19 14.5v12c0 5 4 9 9 9h17M45 14.5v32"
     fill="none"
-    stroke="#faf8f5"
-    stroke-width="7.5"
+    stroke="#ffffff"
+    stroke-width="7.2"
     stroke-linecap="round"
     stroke-linejoin="round"
+  />
+  <line
+    x1="19.5"
+    y1="52.5"
+    x2="34"
+    y2="52.5"
+    stroke="#e07663"
+    stroke-width="4.2"
+    stroke-linecap="round"
   />
 </svg>
