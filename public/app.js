@@ -1208,15 +1208,117 @@
     return data;
   }
 
-  function buildTaskListElement(tasks, completedMap) {
+  function getAvailableArticlesSummary() {
+    const articles = state.edition?.articles || [];
+    return articles.slice(0, 12).map((a) => ({
+      title: a.title || "",
+      category: isSwedenArticle(a) ? "sweden" : "ai",
+      url: a.url || "",
+      paragraphs: Array.isArray(a.paragraphs) ? a.paragraphs.length : 3,
+    }));
+  }
+
+  function getTargetWordCount(task) {
+    if (!task) return 0;
+    const explicit = Number(task.targetWords);
+    if (Number.isFinite(explicit) && explicit > 0) return explicit;
+    const match = String(task.label || "").match(/\b(\d+)\s+(?:new\s+|unfamiliar\s+|unknown\s+)?words?\b/i);
+    if (match) return Number(match[1]);
+    return task.type === "read" ? 3 : 0;
+  }
+
+  function countWordsSavedToday() {
+    const today = todayIso();
+    let count = 0;
+    for (const card of Object.values(state.cards || {})) {
+      if (!card?.createdAt) continue;
+      const d = new Date(card.createdAt);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      if (iso === today) count += 1;
+    }
+    return count;
+  }
+
+  function resolveRecommendedArticles(datedDays) {
+    const articles = state.edition?.articles || [];
+    const recMap = new Map();
+    if (!articles.length) return recMap;
+
+    const candidates = articles.map((article, index) => ({
+      index,
+      article,
+      isSweden: isSwedenArticle(article),
+      unread: !isRead(article),
+      paraCount: Array.isArray(article.paragraphs) ? article.paragraphs.length : 3,
+    }));
+    const usedIndices = new Set();
+
+    for (const day of datedDays || []) {
+      for (const task of day.tasks || []) {
+        if (task.type !== "read") continue;
+
+        if (task.articleUrl) {
+          const exact = candidates.find((c) => c.article.url === task.articleUrl);
+          if (exact) {
+            usedIndices.add(exact.index);
+            recMap.set(task.id, exact);
+            continue;
+          }
+        }
+
+        const labelLower = String(task.label || "").toLowerCase();
+        let pref = task.sourcePref || "any";
+        if (pref === "any") {
+          if (/swed|svt|omni|aftonbladet/.test(labelLower)) pref = "sweden";
+          else if (/\bai\b|tech|artificial/.test(labelLower)) pref = "ai";
+        }
+        const wantsShort = /\bshort\b|\bbrief\b|\bquick\b/.test(labelLower);
+
+        const ranked = candidates.slice().sort((a, b) => {
+          const aUsed = usedIndices.has(a.index) ? 1 : 0;
+          const bUsed = usedIndices.has(b.index) ? 1 : 0;
+          if (aUsed !== bUsed) return aUsed - bUsed;
+
+          if (a.unread !== b.unread) return a.unread ? -1 : 1;
+
+          if (pref !== "any") {
+            const aMatch = pref === "sweden" ? a.isSweden : !a.isSweden;
+            const bMatch = pref === "sweden" ? b.isSweden : !b.isSweden;
+            if (aMatch !== bMatch) return aMatch ? -1 : 1;
+          }
+
+          if (wantsShort && a.paraCount !== b.paraCount) {
+            return a.paraCount - b.paraCount;
+          }
+          return a.index - b.index;
+        });
+
+        if (ranked.length) {
+          usedIndices.add(ranked[0].index);
+          recMap.set(task.id, ranked[0]);
+        }
+      }
+    }
+
+    return recMap;
+  }
+
+  function buildTaskListElement(tasks, completedMap, options = {}) {
+    const { articleRecs = new Map(), isToday = false } = options;
+    const savedToday = isToday ? countWordsSavedToday() : 0;
     const taskList = document.createElement("div");
     taskList.className = "plan-task-list";
 
     for (const task of tasks || []) {
       const isDone = Boolean(completedMap[task.id]);
+      const rec = task.type === "read" ? articleRecs.get(task.id) : null;
+      const targetWords = task.type === "read" ? getTargetWordCount(task) : 0;
 
       const row = document.createElement("div");
       row.className = `plan-task${isDone ? " is-done" : ""}`;
+
+      const content = document.createElement("div");
+      content.className = "plan-task-content";
 
       const label = document.createElement("label");
       label.className = "plan-task-label";
@@ -1238,7 +1340,34 @@
       text.textContent = task.label || "";
       label.appendChild(checkbox);
       label.appendChild(text);
-      row.appendChild(label);
+      content.appendChild(label);
+
+      if (rec) {
+        const recBtn = document.createElement("button");
+        recBtn.type = "button";
+        recBtn.className = "plan-article-link";
+        const catLabel = rec.isSweden ? "Sweden" : "AI News";
+        const readTag = isRead(rec.article) ? " · Read ✓" : "";
+        recBtn.innerHTML =
+          `<span class="plan-article-title">${escapeHtml(rec.article.title || "Open article")}</span>`
+          + `<span class="plan-article-meta">${escapeHtml(catLabel)} · ${rec.paraCount} ¶${readTag}</span>`;
+        recBtn.addEventListener("click", () => openArticle(rec.index, true));
+        content.appendChild(recBtn);
+      }
+
+      if (targetWords > 0) {
+        const goalNote = document.createElement("span");
+        const met = isToday && savedToday >= targetWords;
+        goalNote.className = `plan-word-goal${met ? " is-met" : ""}`;
+        goalNote.textContent = isToday
+          ? (met
+            ? `✓ ${savedToday} / ${targetWords} new words saved today`
+            : `Words saved today: ${savedToday} / ${targetWords} — tap unfamiliar words & click + Save card`)
+          : `Goal: tap & save ${targetWords} unfamiliar words`;
+        content.appendChild(goalNote);
+      }
+
+      row.appendChild(content);
 
       const actionBtn = document.createElement("button");
       actionBtn.type = "button";
@@ -1249,6 +1378,9 @@
       } else if (task.type === "cards") {
         actionBtn.textContent = "Cards →";
         actionBtn.addEventListener("click", () => openCardsView(true));
+      } else if (rec) {
+        actionBtn.textContent = "Open →";
+        actionBtn.addEventListener("click", () => openArticle(rec.index, true));
       } else {
         actionBtn.textContent = "Read →";
         actionBtn.addEventListener("click", () => closeArticle(true));
@@ -1377,7 +1509,7 @@
     els.examHistoryList.appendChild(fragment);
   }
 
-  function renderTodaySpotlight(tutor, datedDays, today, completedMap) {
+  function renderTodaySpotlight(tutor, datedDays, today, completedMap, articleRecs) {
     els.todayPanel.innerHTML = "";
     const examToday = (tutor.examHistory || []).slice().reverse().find((e) => e.date === today);
     const todayPlanDay = datedDays.find((d) => d.date === today);
@@ -1413,7 +1545,7 @@
       head.appendChild(left);
       head.appendChild(badge);
       els.todayPanel.appendChild(head);
-      els.todayPanel.appendChild(buildTaskListElement(tasks, completedMap));
+      els.todayPanel.appendChild(buildTaskListElement(tasks, completedMap, { articleRecs, isToday: true }));
       els.todayPanel.hidden = false;
       return todayPlanDay.date;
     }
@@ -1582,8 +1714,9 @@
     const completedMap = t.completedTasks || {};
     const today = todayIso();
     const tomorrow = addDaysIso(today, 1);
+    const articleRecs = resolveRecommendedArticles(datedDays);
 
-    const spotlightDate = renderTodaySpotlight(t, datedDays, today, completedMap);
+    const spotlightDate = renderTodaySpotlight(t, datedDays, today, completedMap, articleRecs);
 
     if (datedDays.length) {
       els.planPanel.hidden = false;
@@ -1664,7 +1797,7 @@
         head.appendChild(titleWrap);
         head.appendChild(dayFocus);
         card.appendChild(head);
-        card.appendChild(buildTaskListElement(tasks, completedMap));
+        card.appendChild(buildTaskListElement(tasks, completedMap, { articleRecs, isToday: false }));
         fragment.appendChild(card);
       }
 
@@ -1784,6 +1917,7 @@
         answers,
         previousExam,
         pace,
+        availableArticles: getAvailableArticlesSummary(),
       });
 
       const report = {
@@ -1843,6 +1977,7 @@
         tutorState: state.tutor,
         pace,
         isNextWeek,
+        availableArticles: getAvailableArticlesSummary(),
       });
       state.tutor.pace = pace;
       state.tutor.weeklyPlan = {
