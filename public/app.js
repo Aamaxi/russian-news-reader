@@ -2,6 +2,7 @@
   const THEME_KEY = "russian-reader-theme";
   const READ_KEY = "russian-reader-read-v1";
   const BOOKMARKS_KEY = "russian-reader-bookmarks-v1";
+  const SYNC_KEY = "russian-reader-sync-key";
   const WORD_PATTERN = /[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*/gu;
 
   const BOOKMARK_SVG =
@@ -37,10 +38,13 @@
     cache: new Map(),
     readMap: loadJsonStorage(READ_KEY, {}),
     bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
+    syncKey: localStorage.getItem(SYNC_KEY) || "",
   };
 
   const els = {
     brandHome: document.getElementById("brand-home"),
+    syncBtn: document.getElementById("sync-btn"),
+    syncBtnLabel: document.getElementById("sync-btn-label"),
     themeToggle: document.getElementById("theme-toggle"),
     themeIcon: document.getElementById("theme-icon"),
     themeLabel: document.getElementById("theme-label"),
@@ -66,6 +70,13 @@
     popoverBaseForm: document.getElementById("popover-base-form"),
     popoverGrammar: document.getElementById("popover-grammar"),
     popoverError: document.getElementById("popover-error"),
+    syncModal: document.getElementById("sync-modal"),
+    syncModalClose: document.getElementById("sync-modal-close"),
+    syncForm: document.getElementById("sync-form"),
+    syncKeyInput: document.getElementById("sync-key-input"),
+    syncSubmitBtn: document.getElementById("sync-submit-btn"),
+    syncSignoutBtn: document.getElementById("sync-signout-btn"),
+    syncStatus: document.getElementById("sync-status"),
   };
 
   function getArticleId(article) {
@@ -80,6 +91,71 @@
     return Boolean(state.readMap[getArticleId(article)]);
   }
 
+  function updateSyncUI() {
+    const signedIn = Boolean(state.syncKey);
+    els.syncBtn.classList.toggle("is-synced", signedIn);
+    els.syncBtnLabel.textContent = signedIn ? "Synced ✓" : "Sign in";
+    els.syncSignoutBtn.hidden = !signedIn;
+    els.syncSubmitBtn.textContent = signedIn ? "Sync now" : "Sign in & Sync";
+  }
+
+  function showSyncStatus(message, isError = false) {
+    els.syncStatus.textContent = message;
+    els.syncStatus.classList.toggle("is-error", isError);
+    els.syncStatus.hidden = !message;
+  }
+
+  async function pushStateToCloud() {
+    if (!state.syncKey) return;
+    try {
+      await fetch("/api/state", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Sync-Key": state.syncKey,
+        },
+        body: JSON.stringify({
+          readMap: state.readMap,
+          bookmarks: state.bookmarks,
+        }),
+      });
+    } catch {
+      // Keep local state intact if offline.
+    }
+  }
+
+  async function pullAndMergeState(syncKey, pushAfter = true) {
+    const response = await fetch("/api/state", {
+      method: "GET",
+      headers: { "X-Sync-Key": syncKey },
+      cache: "no-store",
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || `Sync failed (HTTP ${response.status}).`);
+    }
+
+    state.readMap = { ...(data.readMap || {}), ...state.readMap };
+    state.bookmarks = { ...(data.bookmarks || {}), ...state.bookmarks };
+    saveJsonStorage(READ_KEY, state.readMap);
+    saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+
+    if (pushAfter) {
+      await pushStateToCloud();
+    }
+
+    if (state.edition) {
+      renderList();
+      if (state.activeIndex !== null) {
+        const active = state.edition.articles?.[state.activeIndex];
+        if (active) {
+          updateReadButton(active);
+          applyParagraphBookmarkUI(getBookmark(active));
+        }
+      }
+    }
+  }
+
   function setRead(article, read) {
     const id = getArticleId(article);
     if (!id) return;
@@ -89,6 +165,7 @@
       delete state.readMap[id];
     }
     saveJsonStorage(READ_KEY, state.readMap);
+    pushStateToCloud();
   }
 
   function getBookmark(article) {
@@ -105,6 +182,7 @@
       state.bookmarks[id] = paragraphIndex;
     }
     saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
+    pushStateToCloud();
   }
 
   function getInitialTheme() {
@@ -630,9 +708,58 @@
       clearSelectedWord();
     });
 
+    els.syncBtn.addEventListener("click", () => {
+      els.syncKeyInput.value = state.syncKey;
+      showSyncStatus("");
+      els.syncModal.hidden = false;
+      els.syncKeyInput.focus();
+    });
+
+    els.syncModalClose.addEventListener("click", () => {
+      els.syncModal.hidden = true;
+    });
+
+    els.syncModal.addEventListener("click", (event) => {
+      if (event.target === els.syncModal) {
+        els.syncModal.hidden = true;
+      }
+    });
+
+    els.syncForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const key = els.syncKeyInput.value.trim();
+      if (key.length < 3) {
+        showSyncStatus("Sync code must be at least 3 characters.", true);
+        return;
+      }
+
+      els.syncSubmitBtn.disabled = true;
+      showSyncStatus("Syncing…");
+      try {
+        state.syncKey = key;
+        localStorage.setItem(SYNC_KEY, key);
+        await pullAndMergeState(key, true);
+        updateSyncUI();
+        showSyncStatus("Synced! Use the same code on your other devices.");
+      } catch (err) {
+        showSyncStatus(err.message || "Could not sync right now.", true);
+      } finally {
+        els.syncSubmitBtn.disabled = false;
+      }
+    });
+
+    els.syncSignoutBtn.addEventListener("click", () => {
+      state.syncKey = "";
+      localStorage.removeItem(SYNC_KEY);
+      els.syncKeyInput.value = "";
+      updateSyncUI();
+      showSyncStatus("Signed out. Progress stays saved locally on this device.");
+    });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !els.popover.hidden) {
-        clearSelectedWord();
+      if (event.key === "Escape") {
+        if (!els.syncModal.hidden) els.syncModal.hidden = true;
+        if (!els.popover.hidden) clearSelectedWord();
       }
     });
 
@@ -653,6 +780,7 @@
 
   async function init() {
     applyTheme(getInitialTheme());
+    updateSyncUI();
     bindEvents();
 
     try {
@@ -663,6 +791,10 @@
       state.edition = await response.json();
       renderList();
       syncFromHash();
+
+      if (state.syncKey) {
+        pullAndMergeState(state.syncKey, false).catch(() => {});
+      }
     } catch (error) {
       els.editionMeta.textContent = "Unable to load edition";
       els.statusMessage.textContent =
