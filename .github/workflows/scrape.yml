@@ -14,6 +14,7 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
 
     steps:
       - name: Check out repository
@@ -32,7 +33,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
-        run: python scraper.py
+        run: python -u scraper.py
 
       - name: Commit updated edition
         run: |
