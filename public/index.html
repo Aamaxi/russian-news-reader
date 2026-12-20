@@ -295,10 +295,24 @@
 
         <div id="study-subject-list" class="study-subject-list"></div>
 
-        <details id="study-archived-details" class="report-details study-archived-details" hidden>
-          <summary id="study-archived-summary">Archived subjects (0)</summary>
-          <div id="study-archived-list" class="study-subject-list study-archived-list"></div>
-        </details>
+        <div class="study-edit-footer">
+          <button type="button" class="study-edit-trigger" id="study-edit-toggle">Edit subjects</button>
+        </div>
+
+        <div id="study-edit-panel" class="tutor-panel study-edit-panel" hidden>
+          <div class="tutor-panel-header">
+            <div>
+              <p class="briefing-kicker">Manage Subjects</p>
+              <h3 class="tutor-panel-title">Rename, recolor, reorder or archive</h3>
+            </div>
+            <button type="button" class="briefing-toggle" id="study-edit-done">Done</button>
+          </div>
+          <div id="study-edit-list" class="study-edit-list"></div>
+          <div id="study-archived-section" class="study-archived-section" hidden>
+            <h4 class="report-subhead" id="study-archived-summary">Archived subjects (0)</h4>
+            <div id="study-archived-list" class="study-subject-list study-archived-list"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Sub-tab 2: Statistics -->
