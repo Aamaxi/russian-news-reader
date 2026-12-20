@@ -2459,6 +2459,21 @@ button,
   pointer-events: none;
 }
 
+/* On PC/desktop (mouse), keep top header visible and fade cleanly instead of sliding sideways */
+@media (min-width: 641px) and (hover: hover) {
+  .reader-view {
+    top: 61px;
+    padding-top: 1.5rem;
+    transform: none !important;
+    transition: opacity 0.16s ease;
+  }
+
+  .reader-view.is-slide-out {
+    transform: none !important;
+    opacity: 0;
+  }
+}
+
 html {
   background-color: var(--bg);
 }
@@ -2514,7 +2529,7 @@ html {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 45;
+    z-index: 60;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 0.42rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
