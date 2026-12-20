@@ -161,6 +161,7 @@
       <div class="reader-nav">
         <button type="button" class="back-btn" id="tutor-back-btn">← Back to edition</button>
         <div class="reader-nav-actions">
+          <button type="button" class="read-toggle-btn" id="tutor-exams-btn" hidden>Past exams (0)</button>
           <button type="button" class="read-toggle-btn" id="tutor-pace-btn">Pace: Normal</button>
           <button type="button" class="read-toggle-btn" id="tutor-next-week-btn" hidden>Next week's plan</button>
         </div>
@@ -200,31 +201,12 @@
         </form>
       </div>
 
-      <div id="exam-report-panel" class="tutor-panel" hidden>
-        <div class="tutor-panel-header">
-          <div>
-            <p class="briefing-kicker" id="report-date-kicker">Latest Exam Report</p>
-            <h3 class="tutor-panel-title" id="report-headline"></h3>
-          </div>
-          <button type="button" class="briefing-toggle" id="toggle-report-btn">Hide</button>
+      <div id="exam-history-panel" class="exam-history-panel" hidden>
+        <div class="saved-deck-header">
+          <h2 class="saved-deck-title" id="exam-history-title">Past Exams</h2>
+          <button type="button" class="briefing-toggle" id="close-history-btn">← Back to Today</button>
         </div>
-        <div id="exam-report-body">
-          <p class="report-summary" id="report-summary"></p>
-          <div class="report-lists">
-            <div id="report-improved-wrap" hidden>
-              <h4 class="report-subhead">Strengths &amp; Improvements</h4>
-              <ul id="report-improved-list" class="report-bullets"></ul>
-            </div>
-            <div id="report-weak-wrap" hidden>
-              <h4 class="report-subhead">Focus Next</h4>
-              <ul id="report-weak-list" class="report-bullets"></ul>
-            </div>
-          </div>
-          <details id="report-feedback-details" class="report-details" hidden>
-            <summary>View question-by-question feedback</summary>
-            <div id="report-feedback-list" class="report-feedback-list"></div>
-          </details>
-        </div>
+        <div id="exam-history-list" class="exam-history-list"></div>
       </div>
 
       <div id="drill-panel" class="tutor-panel" hidden>
@@ -244,6 +226,8 @@
         </form>
         <p id="drill-score" class="drill-score" hidden></p>
       </div>
+
+      <div id="today-panel" class="tutor-panel today-panel" hidden></div>
 
       <div id="plan-panel" class="plan-panel" hidden>
         <div class="saved-deck-header">

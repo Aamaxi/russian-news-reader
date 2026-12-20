@@ -33,7 +33,28 @@
   }
 
   function todayIso() {
-    return new Date().toISOString().slice(0, 10);
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function addDaysIso(isoDate, offsetDays) {
+    const base = new Date(`${isoDate}T12:00:00Z`);
+    if (Number.isNaN(base.getTime())) return isoDate;
+    return new Date(base.getTime() + offsetDays * DAY_MS).toISOString().slice(0, 10);
+  }
+
+  function formatCalendarDate(isoDate, includeWeekday = true) {
+    const d = new Date(`${isoDate}T12:00:00Z`);
+    if (Number.isNaN(d.getTime())) return isoDate;
+    return new Intl.DateTimeFormat("en-GB", {
+      weekday: includeWeekday ? "short" : undefined,
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    }).format(d);
   }
 
   const state = {
@@ -61,7 +82,7 @@
     activeExam: null,
     activeDrill: null,
     activeDrillTaskId: null,
-    reportCollapsed: false,
+    tutorShowHistory: false,
     preferredPace: "normal",
   };
 
@@ -126,6 +147,7 @@
     savedDeckList: document.getElementById("saved-deck-list"),
     tutorView: document.getElementById("tutor-view"),
     tutorBackBtn: document.getElementById("tutor-back-btn"),
+    tutorExamsBtn: document.getElementById("tutor-exams-btn"),
     tutorPaceBtn: document.getElementById("tutor-pace-btn"),
     tutorNextWeekBtn: document.getElementById("tutor-next-week-btn"),
     tutorLevelHeading: document.getElementById("tutor-level-heading"),
@@ -142,18 +164,10 @@
     examForm: document.getElementById("exam-form"),
     examQuestions: document.getElementById("exam-questions"),
     submitExamBtn: document.getElementById("submit-exam-btn"),
-    examReportPanel: document.getElementById("exam-report-panel"),
-    reportDateKicker: document.getElementById("report-date-kicker"),
-    reportHeadline: document.getElementById("report-headline"),
-    toggleReportBtn: document.getElementById("toggle-report-btn"),
-    examReportBody: document.getElementById("exam-report-body"),
-    reportSummary: document.getElementById("report-summary"),
-    reportImprovedWrap: document.getElementById("report-improved-wrap"),
-    reportImprovedList: document.getElementById("report-improved-list"),
-    reportWeakWrap: document.getElementById("report-weak-wrap"),
-    reportWeakList: document.getElementById("report-weak-list"),
-    reportFeedbackDetails: document.getElementById("report-feedback-details"),
-    reportFeedbackList: document.getElementById("report-feedback-list"),
+    examHistoryPanel: document.getElementById("exam-history-panel"),
+    examHistoryTitle: document.getElementById("exam-history-title"),
+    closeHistoryBtn: document.getElementById("close-history-btn"),
+    examHistoryList: document.getElementById("exam-history-list"),
     drillPanel: document.getElementById("drill-panel"),
     drillTitle: document.getElementById("drill-title"),
     drillTip: document.getElementById("drill-tip"),
@@ -162,6 +176,7 @@
     drillQuestions: document.getElementById("drill-questions"),
     checkDrillBtn: document.getElementById("check-drill-btn"),
     drillScore: document.getElementById("drill-score"),
+    todayPanel: document.getElementById("today-panel"),
     planPanel: document.getElementById("plan-panel"),
     planTitle: document.getElementById("plan-title"),
     planProgressLabel: document.getElementById("plan-progress-label"),
@@ -1193,6 +1208,308 @@
     return data;
   }
 
+  function buildTaskListElement(tasks, completedMap) {
+    const taskList = document.createElement("div");
+    taskList.className = "plan-task-list";
+
+    for (const task of tasks || []) {
+      const isDone = Boolean(completedMap[task.id]);
+
+      const row = document.createElement("div");
+      row.className = `plan-task${isDone ? " is-done" : ""}`;
+
+      const label = document.createElement("label");
+      label.className = "plan-task-label";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = isDone;
+      checkbox.addEventListener("change", () => {
+        if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
+        if (checkbox.checked) {
+          state.tutor.completedTasks[task.id] = true;
+        } else {
+          delete state.tutor.completedTasks[task.id];
+        }
+        saveTutorState();
+        renderTutorView();
+      });
+
+      const text = document.createElement("span");
+      text.textContent = task.label || "";
+      label.appendChild(checkbox);
+      label.appendChild(text);
+      row.appendChild(label);
+
+      const actionBtn = document.createElement("button");
+      actionBtn.type = "button";
+      actionBtn.className = "briefing-jump";
+      if (task.type === "drill") {
+        actionBtn.textContent = "Start drill";
+        actionBtn.addEventListener("click", () => startGrammarDrill(task.topic || task.label, task.id));
+      } else if (task.type === "cards") {
+        actionBtn.textContent = "Cards →";
+        actionBtn.addEventListener("click", () => openCardsView(true));
+      } else {
+        actionBtn.textContent = "Read →";
+        actionBtn.addEventListener("click", () => closeArticle(true));
+      }
+      row.appendChild(actionBtn);
+      taskList.appendChild(row);
+    }
+
+    return taskList;
+  }
+
+  function getDatedPlanDays(tutor) {
+    const plan = tutor?.weeklyPlan;
+    if (!plan || !Array.isArray(plan.days) || !plan.days.length) return [];
+    const startDate = plan.startedAt || todayIso();
+    const examOnStartDate = (tutor.examHistory || []).some((e) => e.date === startDate);
+    const startOffset = examOnStartDate ? 1 : 0;
+    return plan.days.map((day, idx) => ({
+      ...day,
+      dayNumber: day.day || idx + 1,
+      date: day.date || addDaysIso(startDate, startOffset + idx),
+    }));
+  }
+
+  function renderExamHistory(examHistory) {
+    els.examHistoryTitle.textContent = `Past Exams (${examHistory.length})`;
+    els.examHistoryList.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    // Show newest exam first
+    const ordered = examHistory.map((exam, idx) => ({ exam, number: idx + 1 })).reverse();
+    for (const { exam, number } of ordered) {
+      const card = document.createElement("div");
+      card.className = "tutor-panel";
+
+      const header = document.createElement("div");
+      header.className = "tutor-panel-header";
+      const headerLeft = document.createElement("div");
+
+      const kicker = document.createElement("p");
+      kicker.className = "briefing-kicker";
+      const label = number === 1 ? "Placement Exam" : `Milestone Exam #${number}`;
+      kicker.textContent = `${label} · ${formatDate(exam.date)}`;
+
+      const headline = document.createElement("h3");
+      headline.className = "tutor-panel-title";
+      headline.textContent = `Estimated Level: ${exam.cefr_level} (${exam.score}/${exam.max_score})`;
+
+      headerLeft.appendChild(kicker);
+      headerLeft.appendChild(headline);
+      header.appendChild(headerLeft);
+      card.appendChild(header);
+
+      if (exam.summary) {
+        const summary = document.createElement("p");
+        summary.className = "report-summary";
+        summary.textContent = exam.summary;
+        card.appendChild(summary);
+      }
+
+      const hasImproved = Array.isArray(exam.improved) && exam.improved.length;
+      const hasWeak = Array.isArray(exam.weak_areas) && exam.weak_areas.length;
+      if (hasImproved || hasWeak) {
+        const lists = document.createElement("div");
+        lists.className = "report-lists";
+
+        if (hasImproved) {
+          const wrap = document.createElement("div");
+          const h4 = document.createElement("h4");
+          h4.className = "report-subhead";
+          h4.textContent = "Strengths & Improvements";
+          const ul = document.createElement("ul");
+          ul.className = "report-bullets";
+          for (const item of exam.improved) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          }
+          wrap.appendChild(h4);
+          wrap.appendChild(ul);
+          lists.appendChild(wrap);
+        }
+
+        if (hasWeak) {
+          const wrap = document.createElement("div");
+          const h4 = document.createElement("h4");
+          h4.className = "report-subhead";
+          h4.textContent = "Focus Next";
+          const ul = document.createElement("ul");
+          ul.className = "report-bullets";
+          for (const item of exam.weak_areas) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          }
+          wrap.appendChild(h4);
+          wrap.appendChild(ul);
+          lists.appendChild(wrap);
+        }
+
+        card.appendChild(lists);
+      }
+
+      if (Array.isArray(exam.feedback) && exam.feedback.length) {
+        const details = document.createElement("details");
+        details.className = "report-details";
+        const summaryEl = document.createElement("summary");
+        summaryEl.textContent = "View question-by-question feedback";
+        details.appendChild(summaryEl);
+
+        const fbList = document.createElement("div");
+        fbList.className = "report-feedback-list";
+        for (const fb of exam.feedback) {
+          const row = document.createElement("div");
+          row.className = `feedback-row ${fb.correct ? "is-correct" : "is-wrong"}`;
+          row.textContent = `${fb.correct ? "✓" : "✕"} ${String(fb.id || "").toUpperCase()}: ${fb.explanation}`;
+          fbList.appendChild(row);
+        }
+        details.appendChild(fbList);
+        card.appendChild(details);
+      }
+
+      fragment.appendChild(card);
+    }
+
+    els.examHistoryList.appendChild(fragment);
+  }
+
+  function renderTodaySpotlight(tutor, datedDays, today, completedMap) {
+    els.todayPanel.innerHTML = "";
+    const examToday = (tutor.examHistory || []).slice().reverse().find((e) => e.date === today);
+    const todayPlanDay = datedDays.find((d) => d.date === today);
+    const firstPlanDay = datedDays[0] || null;
+    const lastPlanDay = datedDays[datedDays.length - 1] || null;
+
+    if (todayPlanDay) {
+      const head = document.createElement("div");
+      head.className = "tutor-panel-header";
+      const left = document.createElement("div");
+
+      const kicker = document.createElement("p");
+      kicker.className = "briefing-kicker";
+      kicker.textContent = `Today · ${formatCalendarDate(today)}`;
+
+      const title = document.createElement("h3");
+      title.className = "tutor-panel-title";
+      title.textContent = todayPlanDay.focus
+        ? `Today's Focus: ${todayPlanDay.focus}`
+        : `Today's Study Tasks (Day ${todayPlanDay.dayNumber})`;
+
+      left.appendChild(kicker);
+      left.appendChild(title);
+
+      const tasks = todayPlanDay.tasks || [];
+      const doneCount = tasks.filter((tk) => completedMap[tk.id]).length;
+      const badge = document.createElement("span");
+      badge.className = `day-badge ${tasks.length && doneCount === tasks.length ? "is-done" : "is-today"}`;
+      badge.textContent = tasks.length && doneCount === tasks.length
+        ? "All done ✓"
+        : `${doneCount} / ${tasks.length} done`;
+
+      head.appendChild(left);
+      head.appendChild(badge);
+      els.todayPanel.appendChild(head);
+      els.todayPanel.appendChild(buildTaskListElement(tasks, completedMap));
+      els.todayPanel.hidden = false;
+      return todayPlanDay.date;
+    }
+
+    if (examToday) {
+      const head = document.createElement("div");
+      head.className = "tutor-panel-header";
+      const left = document.createElement("div");
+
+      const kicker = document.createElement("p");
+      kicker.className = "briefing-kicker";
+      kicker.textContent = `Today · ${formatCalendarDate(today)}`;
+
+      const title = document.createElement("h3");
+      title.className = "tutor-panel-title";
+      title.textContent = `Exam Completed — ${examToday.cefr_level} (${examToday.score}/${examToday.max_score})`;
+
+      left.appendChild(kicker);
+      left.appendChild(title);
+
+      const badge = document.createElement("span");
+      badge.className = "day-badge is-done";
+      badge.textContent = "Done ✓";
+
+      head.appendChild(left);
+      head.appendChild(badge);
+      els.todayPanel.appendChild(head);
+
+      if (examToday.summary) {
+        const summary = document.createElement("p");
+        summary.className = "report-summary";
+        summary.textContent = examToday.summary;
+        els.todayPanel.appendChild(summary);
+      }
+
+      if (firstPlanDay) {
+        const nextNote = document.createElement("p");
+        nextNote.className = "tutor-panel-sub";
+        nextNote.textContent = `Your 7-day study plan starts ${formatCalendarDate(firstPlanDay.date)} — preview the schedule below.`;
+        els.todayPanel.appendChild(nextNote);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "today-actions";
+      const reportBtn = document.createElement("button");
+      reportBtn.type = "button";
+      reportBtn.className = "secondary-btn";
+      reportBtn.textContent = "View full exam report";
+      reportBtn.addEventListener("click", () => {
+        state.tutorShowHistory = true;
+        renderTutorView();
+      });
+      actions.appendChild(reportBtn);
+      els.todayPanel.appendChild(actions);
+      els.todayPanel.hidden = false;
+      return null;
+    }
+
+    if (lastPlanDay && today > lastPlanDay.date) {
+      const head = document.createElement("div");
+      head.className = "tutor-panel-header";
+      const left = document.createElement("div");
+
+      const kicker = document.createElement("p");
+      kicker.className = "briefing-kicker";
+      kicker.textContent = `Today · ${formatCalendarDate(today)}`;
+
+      const title = document.createElement("h3");
+      title.className = "tutor-panel-title";
+      title.textContent = `Week ${tutor.weeklyPlan?.weekNumber || 1} finished!`;
+
+      const sub = document.createElement("p");
+      sub.className = "tutor-panel-sub";
+      sub.textContent = "Ready for a fresh set of 7 daily assignments tailored to your progress?";
+
+      left.appendChild(kicker);
+      left.appendChild(title);
+      left.appendChild(sub);
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "primary-btn";
+      nextBtn.textContent = "Start Next Week's Plan";
+      nextBtn.addEventListener("click", () => regeneratePlan(true));
+
+      head.appendChild(left);
+      head.appendChild(nextBtn);
+      els.todayPanel.appendChild(head);
+      els.todayPanel.hidden = false;
+      return null;
+    }
+
+    els.todayPanel.hidden = true;
+    return null;
+  }
+
   function renderTutorView() {
     const t = state.tutor;
     const pace = t?.pace || state.preferredPace || "normal";
@@ -1203,8 +1520,10 @@
       els.tutorCountdown.textContent = "10 short questions (A1–C1) to find your level and generate a custom 7-day study plan.";
       els.startExamBtn.textContent = "Take Placement Exam";
       els.tutorWeakAreas.hidden = true;
+      els.tutorExamsBtn.hidden = true;
       els.tutorNextWeekBtn.hidden = true;
-      els.examReportPanel.hidden = true;
+      els.examHistoryPanel.hidden = true;
+      els.todayPanel.hidden = true;
       els.planPanel.hidden = true;
       return;
     }
@@ -1221,6 +1540,11 @@
       els.startExamBtn.textContent = "Take Re-Exam";
     }
 
+    const examHistory = Array.isArray(t.examHistory) ? t.examHistory : [];
+    els.tutorExamsBtn.hidden = examHistory.length === 0;
+    els.tutorExamsBtn.textContent = state.tutorShowHistory
+      ? "← Today's plan"
+      : `Past exams (${examHistory.length})`;
     els.tutorNextWeekBtn.hidden = false;
 
     if (Array.isArray(t.weakAreas) && t.weakAreas.length) {
@@ -1236,63 +1560,35 @@
       els.tutorWeakAreas.hidden = true;
     }
 
-    // Latest exam report
-    const latest = Array.isArray(t.examHistory) && t.examHistory.length
-      ? t.examHistory[t.examHistory.length - 1]
-      : null;
-    if (latest && !state.activeExam) {
-      els.examReportPanel.hidden = false;
-      els.reportDateKicker.textContent = `Exam Report · ${formatDate(latest.date)}`;
-      els.reportHeadline.textContent = `Estimated Level: ${latest.cefr_level} (${latest.score}/${latest.max_score})`;
-      els.reportSummary.textContent = latest.summary || "";
-      els.examReportBody.hidden = state.reportCollapsed;
-      els.toggleReportBtn.textContent = state.reportCollapsed ? "Show" : "Hide";
-
-      els.reportImprovedList.innerHTML = "";
-      if (Array.isArray(latest.improved) && latest.improved.length) {
-        for (const item of latest.improved) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          els.reportImprovedList.appendChild(li);
-        }
-        els.reportImprovedWrap.hidden = false;
-      } else {
-        els.reportImprovedWrap.hidden = true;
-      }
-
-      els.reportWeakList.innerHTML = "";
-      if (Array.isArray(latest.weak_areas) && latest.weak_areas.length) {
-        for (const item of latest.weak_areas) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          els.reportWeakList.appendChild(li);
-        }
-        els.reportWeakWrap.hidden = false;
-      } else {
-        els.reportWeakWrap.hidden = true;
-      }
-
-      els.reportFeedbackList.innerHTML = "";
-      if (Array.isArray(latest.feedback) && latest.feedback.length) {
-        for (const fb of latest.feedback) {
-          const row = document.createElement("div");
-          row.className = `feedback-row ${fb.correct ? "is-correct" : "is-wrong"}`;
-          row.textContent = `${fb.correct ? "✓" : "✕"} ${fb.id.toUpperCase()}: ${fb.explanation}`;
-          els.reportFeedbackList.appendChild(row);
-        }
-        els.reportFeedbackDetails.hidden = false;
-      } else {
-        els.reportFeedbackDetails.hidden = true;
-      }
-    } else {
-      els.examReportPanel.hidden = true;
+    if (state.activeExam) {
+      els.examHistoryPanel.hidden = true;
+      els.todayPanel.hidden = true;
+      els.planPanel.hidden = true;
+      return;
     }
 
-    // Weekly study plan
+    if (state.tutorShowHistory && examHistory.length) {
+      renderExamHistory(examHistory);
+      els.examHistoryPanel.hidden = false;
+      els.todayPanel.hidden = true;
+      els.planPanel.hidden = true;
+      return;
+    }
+
+    els.examHistoryPanel.hidden = true;
+
     const plan = t.weeklyPlan;
-    if (plan && Array.isArray(plan.days) && plan.days.length && !state.activeExam) {
+    const datedDays = getDatedPlanDays(t);
+    const completedMap = t.completedTasks || {};
+    const today = todayIso();
+    const tomorrow = addDaysIso(today, 1);
+
+    const spotlightDate = renderTodaySpotlight(t, datedDays, today, completedMap);
+
+    if (datedDays.length) {
       els.planPanel.hidden = false;
-      els.planTitle.textContent = `Week ${plan.weekNumber || 1} Study Plan`;
+      const rangeLabel = `${formatCalendarDate(datedDays[0].date, false)} – ${formatCalendarDate(datedDays[datedDays.length - 1].date, false)}`;
+      els.planTitle.textContent = `Week ${plan.weekNumber || 1} Schedule · ${rangeLabel}`;
       if (plan.note) {
         els.planNote.textContent = plan.note;
         els.planNote.hidden = false;
@@ -1300,79 +1596,75 @@
         els.planNote.hidden = true;
       }
 
-      const completedMap = t.completedTasks || {};
       let totalTasks = 0;
       let doneTasks = 0;
+      for (const day of datedDays) {
+        for (const task of day.tasks || []) {
+          totalTasks += 1;
+          if (completedMap[task.id]) doneTasks += 1;
+        }
+      }
+
       els.planDays.innerHTML = "";
       const fragment = document.createDocumentFragment();
 
-      for (const day of plan.days) {
+      for (const day of datedDays) {
+        // Avoid duplicating today's tasks when already featured in the Today spotlight
+        if (spotlightDate && day.date === spotlightDate) continue;
+
+        const tasks = day.tasks || [];
+        const dayDoneCount = tasks.filter((tk) => completedMap[tk.id]).length;
+        const isAllDone = tasks.length > 0 && dayDoneCount === tasks.length;
+        const isTomorrow = day.date === tomorrow;
+        const isPast = day.date < today;
+
         const card = document.createElement("div");
-        card.className = "plan-day-card";
+        card.className = "plan-day-card"
+          + (isTomorrow ? " is-tomorrow" : "")
+          + (isPast ? " is-past" : "");
 
         const head = document.createElement("div");
         head.className = "plan-day-head";
+
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "plan-day-title-wrap";
+
         const dayTitle = document.createElement("h4");
         dayTitle.className = "plan-day-title";
-        dayTitle.textContent = day.title || `Day ${day.day}`;
+        dayTitle.textContent = formatCalendarDate(day.date);
+
+        const daySub = document.createElement("span");
+        daySub.className = "plan-day-sub";
+        daySub.textContent = `Day ${day.dayNumber}`;
+
+        titleWrap.appendChild(dayTitle);
+        titleWrap.appendChild(daySub);
+
+        if (isTomorrow) {
+          const badge = document.createElement("span");
+          badge.className = "day-badge is-tomorrow";
+          badge.textContent = "Tomorrow";
+          titleWrap.appendChild(badge);
+        } else if (isAllDone) {
+          const badge = document.createElement("span");
+          badge.className = "day-badge is-done";
+          badge.textContent = "Done ✓";
+          titleWrap.appendChild(badge);
+        } else if (isPast) {
+          const badge = document.createElement("span");
+          badge.className = "day-badge";
+          badge.textContent = "Past";
+          titleWrap.appendChild(badge);
+        }
+
         const dayFocus = document.createElement("span");
         dayFocus.className = "plan-day-focus";
         dayFocus.textContent = day.focus || "";
-        head.appendChild(dayTitle);
+
+        head.appendChild(titleWrap);
         head.appendChild(dayFocus);
         card.appendChild(head);
-
-        const taskList = document.createElement("div");
-        taskList.className = "plan-task-list";
-
-        for (const task of day.tasks || []) {
-          totalTasks += 1;
-          const isDone = Boolean(completedMap[task.id]);
-          if (isDone) doneTasks += 1;
-
-          const row = document.createElement("div");
-          row.className = `plan-task${isDone ? " is-done" : ""}`;
-
-          const label = document.createElement("label");
-          label.className = "plan-task-label";
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = isDone;
-          checkbox.addEventListener("change", () => {
-            if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
-            if (checkbox.checked) {
-              state.tutor.completedTasks[task.id] = true;
-            } else {
-              delete state.tutor.completedTasks[task.id];
-            }
-            saveTutorState();
-            renderTutorView();
-          });
-
-          const text = document.createElement("span");
-          text.textContent = task.label || "";
-          label.appendChild(checkbox);
-          label.appendChild(text);
-          row.appendChild(label);
-
-          const actionBtn = document.createElement("button");
-          actionBtn.type = "button";
-          actionBtn.className = "briefing-jump";
-          if (task.type === "drill") {
-            actionBtn.textContent = "Start drill";
-            actionBtn.addEventListener("click", () => startGrammarDrill(task.topic || task.label, task.id));
-          } else if (task.type === "cards") {
-            actionBtn.textContent = "Cards →";
-            actionBtn.addEventListener("click", () => openCardsView(true));
-          } else {
-            actionBtn.textContent = "Read →";
-            actionBtn.addEventListener("click", () => closeArticle(true));
-          }
-          row.appendChild(actionBtn);
-          taskList.appendChild(row);
-        }
-
-        card.appendChild(taskList);
+        card.appendChild(buildTaskListElement(tasks, completedMap));
         fragment.appendChild(card);
       }
 
@@ -1440,7 +1732,8 @@
 
     els.examQuestions.appendChild(fragment);
     els.examPanel.hidden = false;
-    els.examReportPanel.hidden = true;
+    els.examHistoryPanel.hidden = true;
+    els.todayPanel.hidden = true;
     els.planPanel.hidden = true;
     els.drillPanel.hidden = true;
   }
@@ -1458,6 +1751,7 @@
         isReexam: Boolean(state.tutor?.cefrLevel),
       });
       state.activeExam = exam;
+      state.tutorShowHistory = false;
       setTutorLoading("");
       renderExamForm(exam);
     } catch (err) {
@@ -1522,7 +1816,7 @@
         updatedAt: Date.now(),
       };
       state.activeExam = null;
-      state.reportCollapsed = false;
+      state.tutorShowHistory = false;
       els.examPanel.hidden = true;
       saveTutorState();
       setTutorLoading("");
@@ -1818,8 +2112,12 @@
       renderTutorView();
     });
     els.examForm.addEventListener("submit", submitExam);
-    els.toggleReportBtn.addEventListener("click", () => {
-      state.reportCollapsed = !state.reportCollapsed;
+    els.tutorExamsBtn.addEventListener("click", () => {
+      state.tutorShowHistory = !state.tutorShowHistory;
+      renderTutorView();
+    });
+    els.closeHistoryBtn.addEventListener("click", () => {
+      state.tutorShowHistory = false;
       renderTutorView();
     });
     els.tutorNextWeekBtn.addEventListener("click", () => regeneratePlan(true));
