@@ -1681,63 +1681,34 @@ body {
   }
 
   .header-inner {
-    min-height: 50px;
+    min-height: 48px;
   }
 
-  .brand-sub {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
+  .brand-sub,
+  .menu-toggle,
+  .desktop-nav-btn {
+    display: none !important;
   }
 
   .header-actions {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 1rem;
-    z-index: 35;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
-    min-width: 185px;
-    padding: 0.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-  }
-
-  .header-actions.is-open {
     display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .header-actions .theme-toggle {
-    justify-content: space-between;
-    width: 100%;
-    border-radius: 8px;
-    border-color: transparent;
-    background: transparent;
-    padding: 0.52rem 0.65rem;
-    font-size: 0.88rem;
-  }
-
-  .header-actions .theme-toggle:hover {
-    background: var(--surface-subtle);
-  }
-
-  .header-actions .theme-toggle.is-synced {
-    background: var(--accent-soft);
+    padding: 0.32rem 0.65rem;
+    font-size: 0.78rem;
   }
 
   .edition-bar {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .main-content {
-    padding-top: 1.15rem;
+    padding-top: 1.05rem;
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
   }
 
   .article-thumb {
@@ -2347,6 +2318,198 @@ select.sync-input {
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
+
+/* Native iOS App Feel */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+header,
+button,
+.ios-tab-bar,
+.filters,
+.study-hero-card,
+.hm-cell,
+.stacked-col {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Tactile iOS spring press micro-interactions */
+.primary-btn,
+.secondary-btn,
+.theme-toggle,
+.filter-btn,
+.sort-btn,
+.read-toggle-btn,
+.back-btn,
+.briefing-jump,
+.briefing-toggle,
+.study-play-btn,
+.rate-btn,
+.plan-article-link,
+.hm-cell:not(.is-empty),
+.stacked-col,
+.article-card {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.theme-toggle:active,
+.filter-btn:active,
+.sort-btn:active,
+.read-toggle-btn:active,
+.back-btn:active,
+.briefing-jump:active,
+.briefing-toggle:active,
+.rate-btn:active,
+.plan-article-link:active,
+.hm-cell:not(.is-empty):active,
+.stacked-col:active {
+  transform: scale(0.95);
+}
+
+.study-play-btn:active {
+  transform: scale(0.9);
+}
+
+.article-card:active {
+  transform: scale(0.985);
+}
+
+/* Smooth view entrance transitions */
+@keyframes ios-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#list-view:not([hidden]),
+#reader-view:not([hidden]),
+#cards-view:not([hidden]),
+#tutor-view:not([hidden]),
+#study-view:not([hidden]) {
+  animation: ios-view-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Desktop active state highlight for top nav */
+.desktop-nav-btn.is-active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* Frosted-glass Native iOS Bottom Tab Bar (mobile only) */
+.ios-tab-bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .ios-tab-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.42rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+    border-top: 0.5px solid var(--border);
+  }
+
+  .ios-tab-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+  }
+
+  .ios-tab-item:active {
+    transform: scale(0.88);
+  }
+
+  .ios-tab-item.is-active {
+    color: var(--accent);
+  }
+
+  .ios-tab-item.is-active .ios-tab-icon {
+    transform: translateY(-1px) scale(1.06);
+  }
+
+  .ios-tab-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ios-tab-label {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  .ios-tab-badge {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .ios-tab-live-dot {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f97316;
+    box-shadow: 0 0 0 2px var(--surface);
+    animation: study-pulse 1.5s infinite;
+  }
+}
+
 
 
 

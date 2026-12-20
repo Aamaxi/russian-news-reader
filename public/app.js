@@ -389,6 +389,21 @@
     const isDark = theme === "dark";
     els.themeIcon.textContent = isDark ? "☀" : "☾";
     els.themeLabel.textContent = isDark ? "Light" : "Dark";
+    const meta = document.getElementById("theme-color-meta");
+    if (meta) meta.setAttribute("content", isDark ? "#141312" : "#faf9f6");
+  }
+
+  function updateActiveNavUI(view) {
+    const activeTab = view === "reader" ? "list" : view;
+    document.querySelectorAll(".ios-tab-item[data-nav-tab]").forEach((btn) => {
+      const active = btn.dataset.navTab === activeTab;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    if (els.studyBtn) els.studyBtn.classList.toggle("is-active", activeTab === "study");
+    if (els.tutorBtn) els.tutorBtn.classList.toggle("is-active", activeTab === "tutor");
+    if (els.cardsBtn) els.cardsBtn.classList.toggle("is-active", activeTab === "cards");
   }
 
   function getArticleCategory(article) {
@@ -961,6 +976,7 @@
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
     els.readerView.hidden = false;
+    updateActiveNavUI("reader");
 
     if (savedBookmark !== null) {
       const targetRow = els.readerBody.querySelector(
@@ -989,6 +1005,7 @@
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
     els.listView.hidden = false;
+    updateActiveNavUI("list");
     renderList();
     if (clearHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
@@ -1060,6 +1077,11 @@
     if (els.menuDueDot) {
       els.menuDueDot.textContent = String(remaining);
       els.menuDueDot.hidden = remaining === 0;
+    }
+    const tabCardsBadge = document.getElementById("tab-cards-badge");
+    if (tabCardsBadge) {
+      tabCardsBadge.textContent = String(remaining);
+      tabCardsBadge.hidden = remaining === 0;
     }
   }
 
@@ -1336,6 +1358,7 @@
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
     els.cardsView.hidden = false;
+    updateActiveNavUI("cards");
     renderCardsView();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (pushHash) {
@@ -2362,6 +2385,7 @@
     els.cardsView.hidden = true;
     els.studyView.hidden = true;
     els.tutorView.hidden = false;
+    updateActiveNavUI("tutor");
     renderTutorView();
     ensureRollingSchedule();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -2938,6 +2962,10 @@
       const s = ensureStudyState();
       if (els.studyLiveDot) {
         els.studyLiveDot.hidden = !s.activeTimer;
+      }
+      const tabStudyDot = document.getElementById("tab-study-dot");
+      if (tabStudyDot) {
+        tabStudyDot.hidden = !s.activeTimer;
       }
     }
 
@@ -3567,6 +3595,7 @@
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = false;
+      updateActiveNavUI("study");
       renderStudyView();
       window.scrollTo({ top: 0, behavior: "instant" });
       if (pushHash) {
@@ -3576,6 +3605,16 @@
 
     window.__openStudyView = openStudyView;
     window.__renderStudyView = renderStudyView;
+
+    document.querySelectorAll(".ios-tab-item[data-nav-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.navTab;
+        if (target === "study") openStudyView(true);
+        else if (target === "tutor") openTutorView(true);
+        else if (target === "cards") openCardsView(true);
+        else closeArticle(true);
+      });
+    });
 
     els.studyBtn.addEventListener("click", () => openStudyView(true));
     studyBackBtn.addEventListener("click", () => closeArticle(true));
