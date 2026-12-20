@@ -53,13 +53,16 @@
     els.themeLabel.textContent = isDark ? "Light" : "Dark";
   }
 
-  function isSvtArticle(article) {
-    return (article.source || "").toLowerCase().includes("svt");
+  function isSwedenArticle(article) {
+    if (article.category === "sweden") return true;
+    if (article.category === "ai") return false;
+    const src = (article.source || "").toLowerCase();
+    return src.includes("svt") || src.includes("omni");
   }
 
   function matchesFilter(article, filter) {
-    if (filter === "svt") return isSvtArticle(article);
-    if (filter === "ai") return !isSvtArticle(article);
+    if (filter === "sweden") return isSwedenArticle(article);
+    if (filter === "ai") return !isSwedenArticle(article);
     return true;
   }
 
