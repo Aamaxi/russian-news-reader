@@ -1184,6 +1184,7 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "article-card";
+      card.dataset.articleId = getArticleId(article);
       if (isRead(article)) card.classList.add("is-read");
       card.addEventListener("click", () => openArticle(index, true));
 
@@ -1238,13 +1239,49 @@
     els.articleList.appendChild(fragment);
   }
 
+  function updateArticleCardStatusInPlace(article) {
+    const id = getArticleId(article);
+    if (!id) return;
+    const card = els.articleList.querySelector(`.article-card[data-article-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    const read = isRead(article);
+    const seen = isSeen(article);
+    card.classList.toggle("is-read", read);
+    const meta = card.querySelector(".article-meta");
+    if (!meta) return;
+    const existing = meta.querySelector(".status-pill");
+    if (read) {
+      if (existing) {
+        existing.className = "status-pill";
+        existing.textContent = "Read";
+      } else {
+        const pill = document.createElement("span");
+        pill.className = "status-pill";
+        pill.textContent = "Read";
+        meta.appendChild(pill);
+      }
+    } else if (seen) {
+      if (existing) {
+        existing.className = "status-pill is-seen";
+        existing.textContent = "Seen";
+      } else {
+        const pill = document.createElement("span");
+        pill.className = "status-pill is-seen";
+        pill.textContent = "Seen";
+        meta.appendChild(pill);
+      }
+    } else if (existing) {
+      existing.remove();
+    }
+  }
+
   function openArticle(index, pushHash = false) {
     const article = state.edition?.articles?.[index];
     if (!article) return;
 
     state.activeIndex = index;
     if (markSeen(article)) {
-      renderList();
+      updateArticleCardStatusInPlace(article);
     }
     clearSelectedWord();
     updateReadButton(article);
@@ -1298,23 +1335,13 @@
     els.studyView.hidden = true;
     els.listView.hidden = false;
 
+    els.readerView.style.overflowY = "";
     els.readerView.classList.add("is-slide-out");
     els.readerView.hidden = false;
     els.readerView.scrollTop = 0;
     void els.readerView.offsetWidth;
     els.readerView.classList.remove("is-slide-out");
     updateActiveNavUI("reader");
-
-    if (savedBookmark !== null) {
-      const targetRow = els.readerBody.querySelector(
-        `.paragraph-row[data-paragraph-index="${savedBookmark}"]`
-      );
-      if (targetRow) {
-        requestAnimationFrame(() => {
-          targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      }
-    }
 
     if (pushHash) {
       window.location.hash = `article-${index}`;
@@ -1327,14 +1354,18 @@
     state.activeView = "list";
     clearSelectedWord();
 
+    // Immediately release iOS Safari's fixed-container scroll lock so the feed never freezes on back.
+    els.readerView.style.overflowY = "hidden";
+
     if (returningFromReader && !els.readerView.hidden) {
       els.readerView.classList.add("is-slide-out");
       if (state.readerCloseTimer) clearTimeout(state.readerCloseTimer);
       state.readerCloseTimer = setTimeout(() => {
         els.readerView.hidden = true;
         els.readerView.classList.remove("is-slide-out");
+        els.readerView.style.overflowY = "";
         state.readerCloseTimer = null;
-      }, 270);
+      }, 240);
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = true;
@@ -1347,6 +1378,7 @@
       }
       els.readerView.hidden = true;
       els.readerView.classList.remove("is-slide-out");
+      els.readerView.style.overflowY = "";
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = true;
@@ -2998,7 +3030,7 @@
       const nextRead = !isRead(article);
       setRead(article, nextRead);
       updateReadButton(article);
-      renderList();
+      updateArticleCardStatusInPlace(article);
     });
 
     els.backBtn.addEventListener("click", () => {
