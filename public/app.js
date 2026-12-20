@@ -62,6 +62,7 @@
     activeDrill: null,
     activeDrillTaskId: null,
     reportCollapsed: false,
+    preferredPace: "normal",
   };
 
   const els = {
@@ -1187,7 +1188,7 @@
 
   function renderTutorView() {
     const t = state.tutor;
-    const pace = t?.pace || "normal";
+    const pace = t?.pace || state.preferredPace || "normal";
     els.tutorPaceBtn.textContent = pace === "lighter" ? "Pace: Lighter" : "Pace: Normal";
 
     if (!t || !t.cefrLevel) {
@@ -1471,7 +1472,7 @@
 
     const prevHistory = state.tutor?.examHistory || [];
     const previousExam = prevHistory.length ? prevHistory[prevHistory.length - 1] : null;
-    const pace = state.tutor?.pace || "normal";
+    const pace = state.tutor?.pace || state.preferredPace || "normal";
 
     els.submitExamBtn.disabled = true;
     setTutorLoading("Grading your exam and building your personalized 7-day study plan…");
@@ -1793,7 +1794,9 @@
     });
     els.tutorNextWeekBtn.addEventListener("click", () => regeneratePlan(true));
     els.tutorPaceBtn.addEventListener("click", () => {
-      const nextPace = (state.tutor?.pace || "normal") === "normal" ? "lighter" : "normal";
+      const currentPace = state.tutor?.pace || state.preferredPace || "normal";
+      const nextPace = currentPace === "normal" ? "lighter" : "normal";
+      state.preferredPace = nextPace;
       if (state.tutor?.weeklyPlan) {
         regeneratePlan(false, nextPace);
       } else {
