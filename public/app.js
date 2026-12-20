@@ -982,18 +982,23 @@
       els.originalLink.hidden = true;
     }
 
-    if (state.activeView === "list") {
-      state.listScrollY = window.scrollY;
+    if (state.readerCloseTimer) {
+      clearTimeout(state.readerCloseTimer);
+      state.readerCloseTimer = null;
     }
 
     state.activeView = "reader";
-    els.listView.hidden = true;
     els.cardsView.hidden = true;
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
+    els.listView.hidden = false;
+
+    els.readerView.classList.add("is-slide-out");
     els.readerView.hidden = false;
+    els.readerView.scrollTop = 0;
+    void els.readerView.offsetWidth;
+    els.readerView.classList.remove("is-slide-out");
     updateActiveNavUI("reader");
-    triggerEnterAnimation(els.readerView);
 
     if (savedBookmark !== null) {
       const targetRow = els.readerBody.querySelector(
@@ -1004,8 +1009,6 @@
           targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       }
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     if (pushHash) {
@@ -1015,29 +1018,42 @@
 
   function closeArticle(clearHash = false) {
     const returningFromReader = state.activeView === "reader";
-    const savedScrollY = Number(state.listScrollY || 0);
     state.activeIndex = null;
     state.activeView = "list";
     clearSelectedWord();
-    els.readerView.hidden = true;
-    els.cardsView.hidden = true;
-    els.tutorView.hidden = true;
-    els.studyView.hidden = true;
-    els.listView.classList.remove("is-entering");
-    els.listView.hidden = false;
-    updateActiveNavUI("list");
-    renderList();
-    if (clearHash && window.location.hash) {
-      history.pushState(null, "", window.location.pathname + window.location.search);
-    }
-    if (returningFromReader && savedScrollY > 0) {
-      const restore = () => window.scrollTo(0, savedScrollY);
-      restore();
-      requestAnimationFrame(restore);
-      setTimeout(restore, 60);
+
+    if (returningFromReader && !els.readerView.hidden) {
+      els.readerView.classList.add("is-slide-out");
+      if (state.readerCloseTimer) clearTimeout(state.readerCloseTimer);
+      state.readerCloseTimer = setTimeout(() => {
+        els.readerView.hidden = true;
+        els.readerView.classList.remove("is-slide-out");
+        state.readerCloseTimer = null;
+      }, 270);
+      els.cardsView.hidden = true;
+      els.tutorView.hidden = true;
+      els.studyView.hidden = true;
+      els.listView.hidden = false;
+      updateActiveNavUI("list");
     } else {
+      if (state.readerCloseTimer) {
+        clearTimeout(state.readerCloseTimer);
+        state.readerCloseTimer = null;
+      }
+      els.readerView.hidden = true;
+      els.readerView.classList.remove("is-slide-out");
+      els.cardsView.hidden = true;
+      els.tutorView.hidden = true;
+      els.studyView.hidden = true;
+      els.listView.hidden = false;
+      updateActiveNavUI("list");
+      renderList();
       triggerEnterAnimation(els.listView);
       window.scrollTo(0, 0);
+    }
+
+    if (clearHash && window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
     }
   }
 
@@ -2690,7 +2706,13 @@
       updateReadButton(article);
     });
 
-    els.backBtn.addEventListener("click", () => closeArticle(true));
+    els.backBtn.addEventListener("click", () => {
+      if (window.location.hash.startsWith("#article-") && window.history.length > 1) {
+        window.history.back();
+      } else {
+        closeArticle(true);
+      }
+    });
     els.brandHome.addEventListener("click", (event) => {
       event.preventDefault();
       closeArticle(true);
@@ -2698,6 +2720,11 @@
 
     els.readerView.addEventListener("click", handleWordInteraction);
     els.readerView.addEventListener("keydown", handleWordInteraction);
+    els.readerView.addEventListener("scroll", () => {
+      if (state.selectedWordEl && !els.popover.hidden) {
+        positionPopover(state.selectedWordEl);
+      }
+    }, { passive: true });
     els.briefingCard.addEventListener("click", handleWordInteraction);
     els.briefingCard.addEventListener("keydown", handleWordInteraction);
 
