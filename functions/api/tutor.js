@@ -268,6 +268,42 @@ function buildExtendPlanPrompt(payload) {
   ].join("\n");
 }
 
+function buildVocabPrompt(payload) {
+  const count = Math.max(1, Math.min(12, Number(payload.count) || 5));
+  const level = String(payload.level || "B1.1").trim();
+  const targetLevel = String(payload.targetLevel || "B1.2").trim();
+  const weakAreas = Array.isArray(payload.weakAreas) && payload.weakAreas.length
+    ? payload.weakAreas.join(", ")
+    : "journalistic Russian vocabulary";
+  const existingWords = Array.isArray(payload.existingWords) && payload.existingWords.length
+    ? payload.existingWords.slice(0, 40).join(", ")
+    : "";
+
+  return [
+    `You are a Russian language tutor picking ${count} high-utility, slightly challenging Russian vocabulary words for a student moving from CEFR ${level} to ${targetLevel}.`,
+    `Focus areas: ${weakAreas}.`,
+    "Prefer useful modern journalistic/everyday Russian words (verbs, nouns, adjectives, connectors) that the student is likely to encounter in news articles.",
+    existingWords ? `Do NOT repeat any of these already-saved words: ${existingWords}` : "",
+    "",
+    "Return ONLY valid JSON with this exact schema:",
+    "{",
+    '  "words": [',
+    "    {",
+    '      "word": "обнародовать",',
+    '      "stressed": "обнаро́довать",',
+    '      "base_form": "обнародовать",',
+    '      "translation": "to make public / disclose",',
+    '      "grammar": "verb, perfective/imperfective",',
+    '      "aspect_pair": "обнародовать (impf/pf)",',
+    '      "sentence": "Компания решила обнародовать результаты исследования в понедельник."',
+    "    }",
+    "  ]",
+    "}",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 function buildDrillPrompt(payload) {
   const topic = String(payload.topic || "Russian cases").trim();
   const level = String(payload.level || "B1").trim();
@@ -329,6 +365,10 @@ export async function onRequestPost(context) {
     }
     if (action === "extend_plan") {
       const result = await callGeminiJson(apiKey, model, buildExtendPlanPrompt(payload), 2560);
+      return jsonResponse(result);
+    }
+    if (action === "generate_vocab") {
+      const result = await callGeminiJson(apiKey, model, buildVocabPrompt(payload), 2048);
       return jsonResponse(result);
     }
     if (action === "generate_drill") {
