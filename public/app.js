@@ -74,8 +74,7 @@
 
   const state = {
     edition: null,
-    filter: "all",
-    sortOrder: "newest",
+    filter: "ai",
     activeIndex: null,
     activeView: "list",
     selectedWordEl: null,
@@ -120,7 +119,6 @@
     listView: document.getElementById("list-view"),
     editionMeta: document.getElementById("edition-meta"),
     filterButtons: Array.from(document.querySelectorAll(".filter-btn[data-filter]")),
-    sortToggle: document.getElementById("sort-toggle"),
     articleList: document.getElementById("article-list"),
     statusMessage: document.getElementById("status-message"),
     readerView: document.getElementById("reader-view"),
@@ -791,26 +789,20 @@
       .filter(({ article }) => matchesFilter(article, state.filter))
       .sort((a, b) => {
         const diff = parseDateValue(b.article.date) - parseDateValue(a.article.date);
-        if (diff !== 0) {
-          return state.sortOrder === "newest" ? diff : -diff;
-        }
-        return state.sortOrder === "newest" ? a.index - b.index : b.index - a.index;
+        return diff !== 0 ? diff : a.index - b.index;
       });
 
-    const total = articles.length;
-    const unreadCount = articles.filter((a) => !isRead(a)).length;
-    const countLabel = state.filter === "all"
-      ? `${total} ${total === 1 ? "article" : "articles"} · ${unreadCount} unread`
-      : `${visible.length} of ${total} shown`;
+    const unreadCount = visible.filter(({ article }) => !isRead(article)).length;
+    const countLabel = `${visible.length} ${visible.length === 1 ? "article" : "articles"} · ${unreadCount} unread`;
     els.editionMeta.textContent = `${formatEditionTimestamp(state.edition?.generated_at)} · ${countLabel}`;
 
     if (visible.length === 0) {
-      els.statusMessage.textContent = "No articles match this filter yet.";
+      els.statusMessage.textContent = "No articles in this section yet.";
       els.statusMessage.hidden = false;
       return;
     }
 
-    const showCategory = state.filter === "all";
+    const showCategory = false;
     const fragment = document.createDocumentFragment();
     for (const { article, index } of visible) {
       const card = document.createElement("button");
@@ -2634,7 +2626,7 @@
 
     els.filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const nextFilter = btn.dataset.filter || "all";
+        const nextFilter = btn.dataset.filter || "ai";
         if (nextFilter === state.filter) return;
         state.filter = nextFilter;
         els.filterButtons.forEach((b) => {
@@ -2645,12 +2637,6 @@
         renderList();
         triggerEnterAnimation(els.articleList);
       });
-    });
-
-    els.sortToggle.addEventListener("click", () => {
-      state.sortOrder = state.sortOrder === "newest" ? "oldest" : "newest";
-      els.sortToggle.textContent = state.sortOrder === "newest" ? "Newest ↓" : "Oldest ↑";
-      renderList();
     });
 
     els.markReadBtn.addEventListener("click", () => {

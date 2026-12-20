@@ -2,10 +2,9 @@ name: Scrape and Translate News
 
 on:
   schedule:
-    # 07:00 CET (UTC+1) and 18:00 CET (UTC+1)
-    # Note: During summer time (CEST, UTC+2) these run at 08:00 and 19:00 local time.
-    - cron: "0 6 * * *"
-    - cron: "0 17 * * *"
+    # Every 3 hours during Swedish daytime: 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 CET (UTC+1)
+    # Note: During summer time (CEST, UTC+2) these run at 08:00, 11:00, 14:00, 17:00, 20:00, 23:00.
+    - cron: "0 6,9,12,15,18,21 * * *"
   workflow_dispatch:
 
 permissions:
