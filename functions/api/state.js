@@ -41,7 +41,7 @@ export async function onRequestGet(context) {
   const saved = await kv.get(kvKey, "json");
   return jsonResponse({
     readMap: saved?.readMap && typeof saved.readMap === "object" ? saved.readMap : {},
-    bookmarks: saved?.bookmarks && typeof saved.bookmarks === "object" ? saved.bookmarks : {},
+    seenMap: saved?.seenMap && typeof saved.seenMap === "object" ? saved.seenMap : {},
     cards: saved?.cards && typeof saved.cards === "object" ? saved.cards : {},
     dailyStats: saved?.dailyStats && typeof saved.dailyStats === "object" ? saved.dailyStats : {},
     tutor: saved?.tutor && typeof saved.tutor === "object" ? saved.tutor : null,
@@ -72,7 +72,7 @@ export async function onRequestPost(context) {
   }
 
   const readMap = body?.readMap && typeof body.readMap === "object" ? body.readMap : {};
-  const bookmarks = body?.bookmarks && typeof body.bookmarks === "object" ? body.bookmarks : {};
+  const seenMap = body?.seenMap && typeof body.seenMap === "object" ? body.seenMap : {};
   const cards = body?.cards && typeof body.cards === "object" ? body.cards : {};
   const dailyStats = body?.dailyStats && typeof body.dailyStats === "object" ? body.dailyStats : {};
   const tutor = body?.tutor && typeof body.tutor === "object" ? body.tutor : null;
@@ -80,7 +80,7 @@ export async function onRequestPost(context) {
 
   const record = {
     readMap,
-    bookmarks,
+    seenMap,
     cards,
     dailyStats,
     tutor,

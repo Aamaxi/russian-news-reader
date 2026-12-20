@@ -120,7 +120,6 @@
       <div class="reader-nav">
         <button type="button" class="back-btn" id="back-to-list">← Back to edition</button>
         <div class="reader-nav-actions">
-          <button type="button" class="read-toggle-btn" id="mark-read-btn" aria-pressed="false">Mark as read</button>
           <a id="original-link" class="original-link" href="#" target="_blank" rel="noopener noreferrer">Original ↗</a>
         </div>
       </div>
@@ -134,9 +133,13 @@
         <img id="reader-hero" alt="" loading="lazy" referrerpolicy="no-referrer">
       </figure>
 
-      <p class="reader-hint">Tap any Russian word to translate · Click the bookmark next to a paragraph to save your spot.</p>
+      <p class="reader-hint">Tap any Russian word to translate.</p>
 
       <div class="reader-body" id="reader-body"></div>
+
+      <footer class="reader-footer">
+        <button type="button" class="read-toggle-btn reader-footer-read-btn" id="mark-read-btn" aria-pressed="false">Mark as read</button>
+      </footer>
     </article>
 
     <section id="cards-view" class="cards-view" hidden aria-label="Flashcard review">
