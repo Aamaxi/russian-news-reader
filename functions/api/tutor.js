@@ -229,6 +229,45 @@ function buildPlanPrompt(payload) {
   ].join("\n");
 }
 
+function buildExtendPlanPrompt(payload) {
+  const tutor = payload.tutorState || {};
+  const pace = payload.pace === "lighter" ? "lighter (1-2 tiny tasks/day, ~10-15 min)" : "normal (2-3 tasks/day, ~20-30 min)";
+  const missingDates = Array.isArray(payload.missingDates) ? payload.missingDates.slice(0, 7) : [];
+  const recentFocuses = Array.isArray(payload.recentFocuses) && payload.recentFocuses.length
+    ? payload.recentFocuses.slice(-5).join("; ")
+    : "none";
+  const articlesBlock = formatAvailableArticles(payload.availableArticles);
+
+  return [
+    "You are a Russian language tutor extending a student's rolling 7-day study schedule.",
+    "Student context: University student who studies ~4 hours/day on average (some days less, some days more).",
+    `Current CEFR level: ${tutor.cefrLevel || "B1.1"} -> Target: ${tutor.targetLevel || "B1.2"}`,
+    `Weak areas: ${(tutor.weakAreas || ["Russian cases", "Verb aspect"]).join(", ")}`,
+    `Requested pace: ${pace}`,
+    `Recent day focuses (vary the new days so they feel fresh): ${recentFocuses}`,
+    `Generate study tasks ONLY for these exact calendar dates: ${missingDates.join(", ")}`,
+    articlesBlock ? `\nCurrent articles available in the reader right now:\n${articlesBlock}` : "",
+    "",
+    'Use task types "read", "cards", and "drill" (include "topic" for every "drill" task).',
+    'IMPORTANT for "read" tasks: This reader ONLY contains AI/Tech news ("ai") and Swedish news ("sweden") — NEVER mention culture, business, or sports! Always include "sourcePref" ("ai", "sweden", or "any") and "targetWords" (integer 3-5 unfamiliar words to tap & save), and mention that word goal in "label".',
+    'Use unique task ids prefixed with "d-<YYYY-MM-DD>-t<num>".',
+    "",
+    "Return ONLY valid JSON:",
+    "{",
+    '  "days": [',
+    "    {",
+    `      "date": "${missingDates[0] || "2026-12-28"}",`,
+    '      "focus": "Short focus label",',
+    '      "tasks": [',
+    '        {"id": "d-2026-12-28-t1", "type": "read", "sourcePref": "ai", "targetWords": 4, "label": "Read an AI news article and save 4 unfamiliar words"},',
+    '        {"id": "d-2026-12-28-t2", "type": "drill", "label": "5-question grammar drill", "topic": "..."}',
+    "      ]",
+    "    }",
+    "  ]",
+    "}",
+  ].join("\n");
+}
+
 function buildDrillPrompt(payload) {
   const topic = String(payload.topic || "Russian cases").trim();
   const level = String(payload.level || "B1").trim();
@@ -286,6 +325,10 @@ export async function onRequestPost(context) {
     }
     if (action === "generate_plan") {
       const result = await callGeminiJson(apiKey, model, buildPlanPrompt(payload), 2560);
+      return jsonResponse(result);
+    }
+    if (action === "extend_plan") {
+      const result = await callGeminiJson(apiKey, model, buildExtendPlanPrompt(payload), 2560);
       return jsonResponse(result);
     }
     if (action === "generate_drill") {

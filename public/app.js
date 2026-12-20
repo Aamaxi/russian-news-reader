@@ -1348,9 +1348,14 @@
         recBtn.className = "plan-article-link";
         const catLabel = rec.isSweden ? "Sweden" : "AI News";
         const readTag = isRead(rec.article) ? " · Read ✓" : "";
-        recBtn.innerHTML =
-          `<span class="plan-article-title">${escapeHtml(rec.article.title || "Open article")}</span>`
-          + `<span class="plan-article-meta">${escapeHtml(catLabel)} · ${rec.paraCount} ¶${readTag}</span>`;
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "plan-article-title";
+        titleSpan.textContent = rec.article.title || "Open article";
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "plan-article-meta";
+        metaSpan.textContent = `${catLabel} · ${rec.paraCount} ¶${readTag}`;
+        recBtn.appendChild(titleSpan);
+        recBtn.appendChild(metaSpan);
         recBtn.addEventListener("click", () => openArticle(rec.index, true));
         content.appendChild(recBtn);
       }
@@ -1710,18 +1715,20 @@
     els.examHistoryPanel.hidden = true;
 
     const plan = t.weeklyPlan;
-    const datedDays = getDatedPlanDays(t);
+    const allDatedDays = getDatedPlanDays(t);
     const completedMap = t.completedTasks || {};
     const today = todayIso();
     const tomorrow = addDaysIso(today, 1);
-    const articleRecs = resolveRecommendedArticles(datedDays);
+    const upcomingDays = allDatedDays.filter((d) => d.date >= today).slice(0, 7);
+    const activeDays = upcomingDays.length ? upcomingDays : allDatedDays;
+    const articleRecs = resolveRecommendedArticles(activeDays);
 
-    const spotlightDate = renderTodaySpotlight(t, datedDays, today, completedMap, articleRecs);
+    const spotlightDate = renderTodaySpotlight(t, allDatedDays, today, completedMap, articleRecs);
 
-    if (datedDays.length) {
+    if (activeDays.length) {
       els.planPanel.hidden = false;
-      const rangeLabel = `${formatCalendarDate(datedDays[0].date, false)} – ${formatCalendarDate(datedDays[datedDays.length - 1].date, false)}`;
-      els.planTitle.textContent = `Week ${plan.weekNumber || 1} Schedule · ${rangeLabel}`;
+      const rangeLabel = `${formatCalendarDate(activeDays[0].date, false)} – ${formatCalendarDate(activeDays[activeDays.length - 1].date, false)}`;
+      els.planTitle.textContent = `Upcoming 7-Day Schedule · ${rangeLabel}`;
       if (plan.note) {
         els.planNote.textContent = plan.note;
         els.planNote.hidden = false;
@@ -1731,7 +1738,7 @@
 
       let totalTasks = 0;
       let doneTasks = 0;
-      for (const day of datedDays) {
+      for (const day of activeDays) {
         for (const task of day.tasks || []) {
           totalTasks += 1;
           if (completedMap[task.id]) doneTasks += 1;
@@ -1741,7 +1748,7 @@
       els.planDays.innerHTML = "";
       const fragment = document.createDocumentFragment();
 
-      for (const day of datedDays) {
+      for (const day of activeDays) {
         // Avoid duplicating today's tasks when already featured in the Today spotlight
         if (spotlightDate && day.date === spotlightDate) continue;
 
@@ -1766,12 +1773,7 @@
         dayTitle.className = "plan-day-title";
         dayTitle.textContent = formatCalendarDate(day.date);
 
-        const daySub = document.createElement("span");
-        daySub.className = "plan-day-sub";
-        daySub.textContent = `Day ${day.dayNumber}`;
-
         titleWrap.appendChild(dayTitle);
-        titleWrap.appendChild(daySub);
 
         if (isTomorrow) {
           const badge = document.createElement("span");
@@ -1968,7 +1970,7 @@
     const pace = newPace || state.tutor.pace || "normal";
     setTutorLoading(
       isNextWeek
-        ? "Creating next week's adaptive study plan…"
+        ? "Refreshing your 7-day rolling study plan…"
         : `Adjusting study plan to ${pace} pace…`
     );
     try {
@@ -1979,19 +1981,85 @@
         isNextWeek,
         availableArticles: getAvailableArticlesSummary(),
       });
+      const today = todayIso();
+      const examToday = (state.tutor.examHistory || []).some((e) => e.date === today);
+      const startOffset = examToday ? 1 : 0;
+      const stampedDays = (Array.isArray(plan.days) ? plan.days : []).map((d, idx) => ({
+        ...d,
+        date: addDaysIso(today, startOffset + idx),
+      }));
       state.tutor.pace = pace;
       state.tutor.weeklyPlan = {
         weekNumber: plan.weekNumber || ((state.tutor.weeklyPlan?.weekNumber || 1) + (isNextWeek ? 1 : 0)),
-        startedAt: todayIso(),
+        startedAt: today,
         note: plan.note || "",
-        days: Array.isArray(plan.days) ? plan.days : [],
+        days: stampedDays,
       };
       state.tutor.completedTasks = {};
       saveTutorState();
       setTutorLoading("");
       renderTutorView();
     } catch (err) {
-      showTutorError(err.message || "Could not update weekly plan.");
+      showTutorError(err.message || "Could not update study plan.");
+    }
+  }
+
+  async function ensureRollingSchedule() {
+    const t = state.tutor;
+    if (!t || !t.cefrLevel || state.activeExam || state.extendingPlan) return;
+
+    const today = todayIso();
+    const examToday = (t.examHistory || []).some((e) => e.date === today);
+    const windowStart = examToday ? addDaysIso(today, 1) : today;
+    const targetDates = Array.from({ length: 7 }, (_, i) => addDaysIso(windowStart, i));
+
+    const existingDays = getDatedPlanDays(t);
+    const existingByDate = new Map(existingDays.map((d) => [d.date, d]));
+    const missingDates = targetDates.filter((d) => !existingByDate.has(d));
+
+    if (!missingDates.length) return;
+
+    state.extendingPlan = true;
+    setTutorLoading(`Adding ${missingDates.length} new ${missingDates.length === 1 ? "day" : "days"} to keep your 7-day schedule ahead…`);
+    try {
+      const res = await callTutorApi({
+        action: "extend_plan",
+        tutorState: t,
+        pace: t.pace || state.preferredPace || "normal",
+        missingDates,
+        recentFocuses: existingDays.slice(-5).map((d) => d.focus).filter(Boolean),
+        availableArticles: getAvailableArticlesSummary(),
+      });
+
+      const newDays = Array.isArray(res.days) ? res.days : [];
+      newDays.forEach((day, idx) => {
+        const assignedDate = (day.date && missingDates.includes(day.date))
+          ? day.date
+          : missingDates[idx];
+        if (!assignedDate) return;
+        existingByDate.set(assignedDate, {
+          ...day,
+          date: assignedDate,
+        });
+      });
+
+      const cutoffDate = addDaysIso(today, -7);
+      const mergedDays = Array.from(existingByDate.values())
+        .filter((d) => d.date >= cutoffDate)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (!t.weeklyPlan) {
+        t.weeklyPlan = { weekNumber: 1, startedAt: windowStart, note: "", days: [] };
+      }
+      t.weeklyPlan.days = mergedDays;
+      saveTutorState();
+      setTutorLoading("");
+      renderTutorView();
+    } catch {
+      // Non-fatal: keep showing existing days if offline or rate-limited
+      setTutorLoading("");
+    } finally {
+      state.extendingPlan = false;
     }
   }
 
@@ -2104,12 +2172,14 @@
   function openTutorView(pushHash = false) {
     state.activeIndex = null;
     state.activeView = "tutor";
+    state.tutorShowHistory = false;
     clearSelectedWord();
     els.listView.hidden = true;
     els.readerView.hidden = true;
     els.cardsView.hidden = true;
     els.tutorView.hidden = false;
     renderTutorView();
+    ensureRollingSchedule();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (pushHash) {
       window.location.hash = "tutor";
