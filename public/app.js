@@ -2983,6 +2983,21 @@
       const activeSubjects = s.subjects.filter((sub) => !sub.archived);
       const archivedSubjects = s.subjects.filter((sub) => sub.archived);
 
+      function deleteSubject(sub) {
+        const sessCount = s.sessions.filter((item) => item.subjectId === sub.id).length;
+        if (sessCount > 0) {
+          const ok = window.confirm(
+            `Delete "${sub.name}" and its ${sessCount} logged ${sessCount === 1 ? "session" : "sessions"}? (Tip: use Archive if you want to keep its stats.)`
+          );
+          if (!ok) return;
+        }
+        if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
+        s.subjects = s.subjects.filter((item) => item.id !== sub.id);
+        s.sessions = s.sessions.filter((item) => item.subjectId !== sub.id);
+        saveStudyState();
+        renderStudyView();
+      }
+
       subjectListEl.innerHTML = "";
       const frag = document.createDocumentFragment();
       for (const sub of activeSubjects) {
@@ -3019,7 +3034,7 @@
         const archiveBtn = document.createElement("button");
         archiveBtn.type = "button";
         archiveBtn.className = "study-archive-btn";
-        archiveBtn.title = "Archive subject";
+        archiveBtn.title = "Archive subject (keeps stats)";
         archiveBtn.textContent = "Archive";
         archiveBtn.addEventListener("click", () => {
           if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
@@ -3028,8 +3043,17 @@
           renderStudyView();
         });
 
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "deck-delete-btn";
+        delBtn.title = "Delete subject";
+        delBtn.setAttribute("aria-label", `Delete ${sub.name}`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", () => deleteSubject(sub));
+
         right.appendChild(timeEl);
         right.appendChild(archiveBtn);
+        right.appendChild(delBtn);
 
         row.appendChild(left);
         row.appendChild(right);
@@ -3055,6 +3079,9 @@
           left.appendChild(dot);
           left.appendChild(nameEl);
 
+          const right = document.createElement("div");
+          right.className = "study-subject-right";
+
           const restoreBtn = document.createElement("button");
           restoreBtn.type = "button";
           restoreBtn.className = "study-archive-btn";
@@ -3065,8 +3092,18 @@
             renderStudyView();
           });
 
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "deck-delete-btn";
+          delBtn.title = "Delete subject";
+          delBtn.setAttribute("aria-label", `Delete ${sub.name}`);
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => deleteSubject(sub));
+
+          right.appendChild(restoreBtn);
+          right.appendChild(delBtn);
           row.appendChild(left);
-          row.appendChild(restoreBtn);
+          row.appendChild(right);
           archivedListEl.appendChild(row);
         }
       } else {
@@ -3452,9 +3489,9 @@
 
     addToggleBtn.addEventListener("click", () => {
       addForm.hidden = !addForm.hidden;
+      addToggleBtn.textContent = addForm.hidden ? "+ Add subject" : "Cancel";
       if (!addForm.hidden) {
         renderColorPicker();
-        subjectInput.focus();
       }
     });
 
@@ -3472,6 +3509,7 @@
       });
       subjectInput.value = "";
       addForm.hidden = true;
+      addToggleBtn.textContent = "+ Add subject";
       saveStudyState();
       renderStudyView();
     });
