@@ -2767,7 +2767,11 @@
     const subjectInput = document.getElementById("study-subject-input");
     const colorPickerEl = document.getElementById("study-color-picker");
     const subjectListEl = document.getElementById("study-subject-list");
-    const archivedDetails = document.getElementById("study-archived-details");
+    const editToggleBtn = document.getElementById("study-edit-toggle");
+    const editDoneBtn = document.getElementById("study-edit-done");
+    const editPanel = document.getElementById("study-edit-panel");
+    const editListEl = document.getElementById("study-edit-list");
+    const archivedSection = document.getElementById("study-archived-section");
     const archivedSummary = document.getElementById("study-archived-summary");
     const archivedListEl = document.getElementById("study-archived-list");
 
@@ -2801,6 +2805,7 @@
     const ui = {
       subTab: "timer",
       selectedColor: SUBJECT_COLORS[0],
+      editingSubjects: false,
       statsMode: "month",
       viewYear: nowDate.getFullYear(),
       viewMonth: nowDate.getMonth(), // 0-indexed
@@ -2983,21 +2988,6 @@
       const activeSubjects = s.subjects.filter((sub) => !sub.archived);
       const archivedSubjects = s.subjects.filter((sub) => sub.archived);
 
-      function deleteSubject(sub) {
-        const sessCount = s.sessions.filter((item) => item.subjectId === sub.id).length;
-        if (sessCount > 0) {
-          const ok = window.confirm(
-            `Delete "${sub.name}" and its ${sessCount} logged ${sessCount === 1 ? "session" : "sessions"}? (Tip: use Archive if you want to keep its stats.)`
-          );
-          if (!ok) return;
-        }
-        if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
-        s.subjects = s.subjects.filter((item) => item.id !== sub.id);
-        s.sessions = s.sessions.filter((item) => item.subjectId !== sub.id);
-        saveStudyState();
-        renderStudyView();
-      }
-
       subjectListEl.innerHTML = "";
       const frag = document.createDocumentFragment();
       for (const sub of activeSubjects) {
@@ -3030,30 +3020,7 @@
         const timeEl = document.createElement("span");
         timeEl.className = "study-subject-time";
         timeEl.textContent = formatHms(secBySubject.get(sub.id) || 0);
-
-        const archiveBtn = document.createElement("button");
-        archiveBtn.type = "button";
-        archiveBtn.className = "study-archive-btn";
-        archiveBtn.title = "Archive subject (keeps stats)";
-        archiveBtn.textContent = "Archive";
-        archiveBtn.addEventListener("click", () => {
-          if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
-          sub.archived = true;
-          saveStudyState();
-          renderStudyView();
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "deck-delete-btn";
-        delBtn.title = "Delete subject";
-        delBtn.setAttribute("aria-label", `Delete ${sub.name}`);
-        delBtn.textContent = "✕";
-        delBtn.addEventListener("click", () => deleteSubject(sub));
-
         right.appendChild(timeEl);
-        right.appendChild(archiveBtn);
-        right.appendChild(delBtn);
 
         row.appendChild(left);
         row.appendChild(right);
@@ -3061,8 +3028,147 @@
       }
       subjectListEl.appendChild(frag);
 
+      editToggleBtn.hidden = ui.editingSubjects;
+      editPanel.hidden = !ui.editingSubjects;
+    }
+
+    function renderEditSubjectsPanel() {
+      const s = ensureStudyState();
+      const activeSubjects = s.subjects.filter((sub) => !sub.archived);
+      const archivedSubjects = s.subjects.filter((sub) => sub.archived);
+
+      function deleteSubject(sub) {
+        const sessCount = s.sessions.filter((item) => item.subjectId === sub.id).length;
+        if (sessCount > 0) {
+          const ok = window.confirm(
+            `Delete "${sub.name}" and its ${sessCount} logged ${sessCount === 1 ? "session" : "sessions"}? (Tip: use Archive if you want to keep its stats.)`
+          );
+          if (!ok) return;
+        }
+        if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
+        s.subjects = s.subjects.filter((item) => item.id !== sub.id);
+        s.sessions = s.sessions.filter((item) => item.subjectId !== sub.id);
+        saveStudyState();
+        renderTimerTab();
+        renderEditSubjectsPanel();
+      }
+
+      function moveActiveSubject(activeIdx, delta) {
+        const targetIdx = activeIdx + delta;
+        if (targetIdx < 0 || targetIdx >= activeSubjects.length) return;
+        const aId = activeSubjects[activeIdx].id;
+        const bId = activeSubjects[targetIdx].id;
+        const iA = s.subjects.findIndex((item) => item.id === aId);
+        const iB = s.subjects.findIndex((item) => item.id === bId);
+        if (iA === -1 || iB === -1) return;
+        const tmp = s.subjects[iA];
+        s.subjects[iA] = s.subjects[iB];
+        s.subjects[iB] = tmp;
+        saveStudyState();
+        renderTimerTab();
+        renderEditSubjectsPanel();
+      }
+
+      editListEl.innerHTML = "";
+      activeSubjects.forEach((sub, idx) => {
+        const item = document.createElement("div");
+        item.className = "study-edit-item";
+
+        const top = document.createElement("div");
+        top.className = "study-edit-top";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "sync-input";
+        nameInput.value = sub.name;
+        nameInput.maxLength = 48;
+        nameInput.setAttribute("aria-label", `Rename ${sub.name}`);
+        nameInput.addEventListener("change", () => {
+          const nextName = nameInput.value.trim();
+          if (nextName && nextName !== sub.name) {
+            sub.name = nextName;
+            saveStudyState();
+            renderTimerTab();
+          } else {
+            nameInput.value = sub.name;
+          }
+        });
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "study-order-btn";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.setAttribute("aria-label", `Move ${sub.name} up`);
+        upBtn.addEventListener("click", () => moveActiveSubject(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "study-order-btn";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === activeSubjects.length - 1;
+        downBtn.setAttribute("aria-label", `Move ${sub.name} down`);
+        downBtn.addEventListener("click", () => moveActiveSubject(idx, 1));
+
+        top.appendChild(nameInput);
+        top.appendChild(upBtn);
+        top.appendChild(downBtn);
+
+        const bottom = document.createElement("div");
+        bottom.className = "study-edit-bottom";
+
+        const swatches = document.createElement("div");
+        swatches.className = "study-color-picker";
+        for (const color of SUBJECT_COLORS) {
+          const sw = document.createElement("button");
+          sw.type = "button";
+          sw.className = `color-swatch${sub.color === color ? " is-selected" : ""}`;
+          sw.style.backgroundColor = color;
+          sw.setAttribute("aria-label", `Set ${sub.name} color to ${color}`);
+          sw.addEventListener("click", () => {
+            sub.color = color;
+            saveStudyState();
+            renderTimerTab();
+            renderEditSubjectsPanel();
+          });
+          swatches.appendChild(sw);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "study-edit-actions";
+
+        const archiveBtn = document.createElement("button");
+        archiveBtn.type = "button";
+        archiveBtn.className = "study-archive-btn";
+        archiveBtn.textContent = "Archive";
+        archiveBtn.addEventListener("click", () => {
+          if (s.activeTimer?.subjectId === sub.id) stopActiveTimer(false);
+          sub.archived = true;
+          saveStudyState();
+          renderTimerTab();
+          renderEditSubjectsPanel();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "deck-delete-btn";
+        delBtn.setAttribute("aria-label", `Delete ${sub.name}`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", () => deleteSubject(sub));
+
+        actions.appendChild(archiveBtn);
+        actions.appendChild(delBtn);
+
+        bottom.appendChild(swatches);
+        bottom.appendChild(actions);
+
+        item.appendChild(top);
+        item.appendChild(bottom);
+        editListEl.appendChild(item);
+      });
+
       if (archivedSubjects.length) {
-        archivedDetails.hidden = false;
+        archivedSection.hidden = false;
         archivedSummary.textContent = `Archived subjects (${archivedSubjects.length})`;
         archivedListEl.innerHTML = "";
         for (const sub of archivedSubjects) {
@@ -3089,13 +3195,13 @@
           restoreBtn.addEventListener("click", () => {
             sub.archived = false;
             saveStudyState();
-            renderStudyView();
+            renderTimerTab();
+            renderEditSubjectsPanel();
           });
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "deck-delete-btn";
-          delBtn.title = "Delete subject";
           delBtn.setAttribute("aria-label", `Delete ${sub.name}`);
           delBtn.textContent = "✕";
           delBtn.addEventListener("click", () => deleteSubject(sub));
@@ -3107,7 +3213,7 @@
           archivedListEl.appendChild(row);
         }
       } else {
-        archivedDetails.hidden = true;
+        archivedSection.hidden = true;
       }
     }
 
@@ -3485,6 +3591,18 @@
       const s = ensureStudyState();
       s.useFocusShortcut = shortcutToggle.checked;
       saveStudyState();
+    });
+
+    editToggleBtn.addEventListener("click", () => {
+      ui.editingSubjects = true;
+      renderTimerTab();
+      renderEditSubjectsPanel();
+      editPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    editDoneBtn.addEventListener("click", () => {
+      ui.editingSubjects = false;
+      renderTimerTab();
     });
 
     addToggleBtn.addEventListener("click", () => {
