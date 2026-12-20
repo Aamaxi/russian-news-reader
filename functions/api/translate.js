@@ -1,4 +1,11 @@
 const DEFAULT_MODEL = "gemini-3.8-flash";
+const FALLBACK_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-4-hydrogen",
+];
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -33,10 +40,8 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Missing required field: word." }, 400);
   }
 
-  const model = context.env?.GEMINI_MODEL || DEFAULT_MODEL;
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent`;
+  const primaryModel = context.env?.GEMINI_MODEL || DEFAULT_MODEL;
+  const models = [...new Set([primaryModel, ...FALLBACK_MODELS])];
 
   const prompt = [
     "You are a concise Russian-to-English dictionary assistant for news readers.",
@@ -50,48 +55,60 @@ export async function onRequestPost(context) {
     .filter(Boolean)
     .join("\n");
 
-  let upstream;
-  try {
-    upstream = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          maxOutputTokens: 256,
+  let lastError = "Gemini API unavailable.";
+  for (const model of models) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent`;
+
+    let upstream;
+    try {
+      upstream = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-      }),
-    });
-  } catch (err) {
-    return jsonResponse({ error: `Failed to reach Gemini API: ${err.message}` }, 502);
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            maxOutputTokens: 256,
+          },
+        }),
+      });
+    } catch (err) {
+      lastError = `Failed to reach Gemini API: ${err.message}`;
+      continue;
+    }
+
+    if (!upstream.ok) {
+      const errText = await upstream.text();
+      lastError = `Gemini API (${model}) returned ${upstream.status}.`;
+      if ([404, 429, 503].includes(upstream.status)) {
+        continue;
+      }
+      return jsonResponse({ error: lastError, detail: errText.slice(0, 300) }, 502);
+    }
+
+    const data = await upstream.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) {
+      lastError = `Gemini (${model}) returned an empty response.`;
+      continue;
+    }
+
+    try {
+      const parsed = JSON.parse(rawText);
+      return jsonResponse({
+        translation: String(parsed.translation || "").trim(),
+        base_form: String(parsed.base_form || "").trim(),
+        grammar: String(parsed.grammar || "").trim(),
+      });
+    } catch {
+      return jsonResponse({ error: "Gemini returned invalid JSON." }, 502);
+    }
   }
 
-  if (!upstream.ok) {
-    const errText = await upstream.text();
-    return jsonResponse(
-      { error: `Gemini API returned ${upstream.status}.`, detail: errText.slice(0, 300) },
-      502
-    );
-  }
-
-  const data = await upstream.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    return jsonResponse({ error: "Gemini returned an empty response." }, 502);
-  }
-
-  try {
-    const parsed = JSON.parse(rawText);
-    return jsonResponse({
-      translation: String(parsed.translation || "").trim(),
-      base_form: String(parsed.base_form || "").trim(),
-      grammar: String(parsed.grammar || "").trim(),
-    });
-  } catch {
-    return jsonResponse({ error: "Gemini returned invalid JSON." }, 502);
-  }
+  return jsonResponse({ error: lastError }, 502);
 }
