@@ -73,12 +73,43 @@
             <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="ai" id="filter-ai">AI &amp; Tech</button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="world" id="filter-world">World &amp; US</button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sweden" id="filter-sweden">Sweden</button>
+            <button type="button" class="filter-btn rankings-mobile-tab" role="tab" aria-selected="false" data-filter="rankings" id="filter-rankings">AI &amp; Robots</button>
           </div>
         </div>
       </div>
 
-      <div id="article-list" class="article-list" aria-live="polite"></div>
-      <p id="status-message" class="status-message" hidden></p>
+      <div class="feed-layout" id="feed-layout">
+        <div class="feed-main" id="feed-main">
+          <div id="article-list" class="article-list" aria-live="polite"></div>
+          <p id="status-message" class="status-message" hidden></p>
+        </div>
+
+        <aside id="leaderboard-panel" class="leaderboard-panel" aria-label="AI and Robotics Leaderboards" hidden>
+          <div class="lb-header">
+            <div>
+              <p class="lb-kicker">LIVE RADAR</p>
+              <h2 class="lb-heading">AI &amp; Robots</h2>
+            </div>
+            <button type="button" class="lb-info-btn" id="lb-info-btn" aria-expanded="false" title="What does this benchmark mean?">? Что это</button>
+          </div>
+
+          <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Leaderboard category"></div>
+
+          <div class="lb-title-row">
+            <span class="lb-board-title" id="lb-board-title"></span>
+            <span class="lb-board-unit" id="lb-board-unit"></span>
+          </div>
+
+          <div class="lb-explainer" id="lb-explainer" hidden></div>
+
+          <div class="lb-list" id="lb-list"></div>
+
+          <div class="lb-footer">
+            <span id="lb-updated"></span>
+            <a id="lb-source-link" class="lb-source-link" href="#" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <article id="reader-view" class="reader-view" hidden aria-label="Article reader">

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import os
 import re
@@ -23,6 +25,9 @@ OMNI_RSS_URL = "https://omni.se/rss.xml"
 SVD_RSS_URL = "https://www.svd.se/feed/articles.rss"
 AFTONBLADET_RSS_URL = "https://rss.aftonbladet.se/rss2/small/pages/sections/nyheter/"
 TLDR_AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
+EPOCH_ECI_CSV_URL = "https://epoch.ai/data/eci_scores.csv"
+SWEBENCH_JSON_URL = "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
+HPS_ROBOTS_URL = "https://humanoid.press/hps-global-leaderboard/"
 AI_RSS_FEEDS = [
     ("The Decoder", "https://the-decoder.com/feed/"),
     ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
@@ -56,6 +61,7 @@ FALLBACK_MODELS = [
     "gemini-4-hydrogen",
 ]
 OUTPUT_PATH = Path("public/data/edition.json")
+LEADERBOARDS_PATH = Path("public/data/leaderboards.json")
 
 HEADERS = {
     "User-Agent": (
@@ -961,6 +967,210 @@ def save_edition(
     print(f"Saved {len(articles)} articles to {output_path}")
 
 
+def _fetch_epoch_eci_boards(existing_notes: dict[str, str]) -> tuple[list[dict], list[dict]]:
+    """Fetch live Epoch Capabilities Index (ECI) CSV for Top Overall and Top Open-Weight AI models."""
+    resp = requests.get(EPOCH_ECI_CSV_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    rows = list(csv.DictReader(io.StringIO(resp.text)))
+
+    parsed: list[dict] = []
+    seen: set[str] = set()
+    for row in rows:
+        name = (row.get("Display name") or row.get("Model") or "").strip()
+        eci_raw = (row.get("eci") or "").strip()
+        if not name or not eci_raw or name in seen:
+            continue
+        try:
+            score_val = float(eci_raw)
+        except ValueError:
+            continue
+        seen.add(name)
+        org = (row.get("Organization") or "").strip() or "Unknown"
+        date_str = (row.get("date") or "").strip()
+        acc_group = (row.get("Accessibility group") or "").strip().lower()
+        is_open = "open" in acc_group
+        default_note = (
+            f"Открытая модель от {org} ({date_str}); веса доступны для скачивания."
+            if is_open
+            else f"Модель от {org} ({date_str}); доступ через API."
+        )
+        parsed.append(
+            {
+                "name": name,
+                "org": org,
+                "score_val": score_val,
+                "score": f"{score_val:.1f}",
+                "badge": "Open" if is_open else "Closed",
+                "is_open": is_open,
+                "date": date_str,
+                "note_ru": existing_notes.get(name, default_note),
+            }
+        )
+
+    parsed.sort(key=lambda x: x["score_val"], reverse=True)
+    overall = [
+        {
+            "rank": idx,
+            "name": m["name"],
+            "org": m["org"],
+            "score": m["score"],
+            "badge": m["badge"],
+            "date": m["date"],
+            "note_ru": m["note_ru"],
+        }
+        for idx, m in enumerate(parsed[:10], start=1)
+    ]
+    open_models = [
+        {
+            "rank": idx,
+            "name": m["name"],
+            "org": m["org"],
+            "score": m["score"],
+            "badge": "Open",
+            "date": m["date"],
+            "note_ru": m["note_ru"],
+        }
+        for idx, m in enumerate([m for m in parsed if m["is_open"]][:8], start=1)
+    ]
+    return overall, open_models
+
+
+def _fetch_swebench_board(existing_notes: dict[str, str]) -> list[dict]:
+    """Fetch live SWE-bench Verified coding leaderboard from official GitHub JSON."""
+    resp = requests.get(SWEBENCH_JSON_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    data = resp.json()
+    verified = next(
+        (b for b in data.get("leaderboards", []) if b.get("name") == "Verified"),
+        None,
+    )
+    if not verified:
+        return []
+    results = sorted(
+        verified.get("results", []),
+        key=lambda r: float(r.get("resolved") or 0),
+        reverse=True,
+    )
+    items: list[dict] = []
+    seen: set[str] = set()
+    for r in results:
+        name = str(r.get("name") or "").strip()
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        score = float(r.get("resolved") or 0)
+        date_str = str(r.get("date") or "").strip()
+        org = str(r.get("org") or "").strip() or "SWE-bench"
+        items.append(
+            {
+                "rank": len(items) + 1,
+                "name": name,
+                "org": org,
+                "score": f"{score:.1f}%",
+                "badge": "Agent",
+                "date": date_str,
+                "note_ru": existing_notes.get(
+                    name,
+                    f"Самостоятельно решает {score:.1f}% реальных задач из репозиториев GitHub.",
+                ),
+            }
+        )
+        if len(items) >= 8:
+            break
+    return items
+
+
+def _fetch_hps_robots_board(existing_items: list[dict]) -> list[dict]:
+    """Refresh HPS Global humanoid robot scores/deltas from Humanoid Press while keeping Russian notes."""
+    resp = requests.get(HPS_ROBOTS_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+    if not existing_items or "Figure 03" not in text:
+        return existing_items
+
+    updated: list[dict] = []
+    for item in existing_items:
+        copy = dict(item)
+        # Look for "<robot name> ... <score 50.0-99.9> ... (▲ +X.X | ▼ -X.X)" near the robot entry
+        short_name = copy["name"].replace(" (Electric)", "").replace("Unitree ", "").replace("Apollo 2", "Apollo")
+        pattern = re.compile(
+            re.escape(short_name) + r".{0,260}?(\d{2}\.\d)\s*(?:▲\s*(\+\d+\.\d)|▼\s*[−-](\d+\.\d))",
+            re.IGNORECASE,
+        )
+        m = pattern.search(text)
+        if m:
+            copy["score"] = m.group(1)
+            if m.group(2):
+                copy["delta"] = m.group(2)
+            elif m.group(3):
+                copy["delta"] = f"-{m.group(3)}"
+        updated.append(copy)
+    updated.sort(key=lambda x: float(x.get("score") or 0), reverse=True)
+    for idx, item in enumerate(updated, start=1):
+        item["rank"] = idx
+    return updated
+
+
+def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
+    """Refresh AI model and humanoid robotics leaderboards in public/data/leaderboards.json."""
+    if not output_path.exists():
+        print(f"Skipping leaderboards update: {output_path} not found.")
+        return
+    try:
+        current = json.loads(output_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"Could not read {output_path}: {exc}")
+        return
+
+    boards_by_id = {b["id"]: b for b in current.get("boards", []) if "id" in b}
+    existing_notes: dict[str, str] = {}
+    for board in boards_by_id.values():
+        for item in board.get("items", []):
+            if item.get("name") and item.get("note_ru"):
+                existing_notes[item["name"]] = item["note_ru"]
+
+    before_snapshot = json.dumps(current.get("boards", []), ensure_ascii=False, sort_keys=True)
+
+    try:
+        overall, open_models = _fetch_epoch_eci_boards(existing_notes)
+        if overall and "ai_overall" in boards_by_id:
+            boards_by_id["ai_overall"]["items"] = overall
+        if open_models and "ai_open" in boards_by_id:
+            boards_by_id["ai_open"]["items"] = open_models
+        print(f"Updated Epoch ECI leaderboards ({len(overall)} overall, {len(open_models)} open).")
+    except Exception as exc:
+        print(f"Epoch ECI leaderboard fetch failed (keeping cached): {exc}")
+
+    try:
+        coding_items = _fetch_swebench_board(existing_notes)
+        if coding_items and "ai_coding" in boards_by_id:
+            boards_by_id["ai_coding"]["items"] = coding_items
+        print(f"Updated SWE-bench Verified leaderboard ({len(coding_items)} entries).")
+    except Exception as exc:
+        print(f"SWE-bench leaderboard fetch failed (keeping cached): {exc}")
+
+    try:
+        if "robots" in boards_by_id:
+            robot_items = _fetch_hps_robots_board(boards_by_id["robots"].get("items", []))
+            if robot_items:
+                boards_by_id["robots"]["items"] = robot_items
+                print(f"Updated HPS humanoid robots leaderboard ({len(robot_items)} entries).")
+    except Exception as exc:
+        print(f"HPS robots leaderboard fetch failed (keeping cached): {exc}")
+
+    after_snapshot = json.dumps(current.get("boards", []), ensure_ascii=False, sort_keys=True)
+    if after_snapshot == before_snapshot:
+        print("Leaderboards unchanged; keeping existing leaderboards.json.")
+        return
+
+    current["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    output_path.write_text(
+        json.dumps(current, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Saved updated leaderboards to {output_path}")
+
+
 def main() -> None:
     load_dotenv()
 
@@ -974,13 +1184,13 @@ def main() -> None:
 
     articles, briefings = collect_articles(dry_run=args.dry_run)
     if not args.dry_run:
-        if articles is None:
-            return
-        if not articles:
-            raise RuntimeError(
-                "0 articles were scraped and translated; refusing to overwrite edition.json."
-            )
-        save_edition(articles, briefings)
+        if articles is not None:
+            if not articles:
+                raise RuntimeError(
+                    "0 articles were scraped and translated; refusing to overwrite edition.json."
+                )
+            save_edition(articles, briefings)
+        update_leaderboards()
 
 
 if __name__ == "__main__":
