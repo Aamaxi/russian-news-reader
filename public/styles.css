@@ -683,7 +683,7 @@ body {
 /* Translation popover */
 .word-popover {
   position: fixed;
-  z-index: 40;
+  z-index: 70;
   width: min(350px, calc(100vw - 24px));
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2432,8 +2432,31 @@ button,
   animation: ios-view-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-#reader-view.is-entering {
-  animation: ios-reader-push 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Native iOS slide-over article sheet (keeps underlying list & scroll 100% untouched) */
+.reader-view {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.reader-view > * {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reader-view.is-slide-out {
+  transform: translateX(100%);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 html {
