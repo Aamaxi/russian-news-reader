@@ -749,7 +749,40 @@ def translate_and_summarize(
     return ru_title, ru_paragraphs, used_model
 
 
-def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
+def load_existing_edition(
+    output_path: Path = OUTPUT_PATH,
+) -> tuple[dict[str, dict], dict[str, str], list[str]]:
+    """Load cached translated articles and standfirst summaries from existing edition.json."""
+    articles_by_url: dict[str, dict] = {}
+    briefings_by_url: dict[str, str] = {}
+    previous_urls: list[str] = []
+    if not output_path.exists():
+        return articles_by_url, briefings_by_url, previous_urls
+    try:
+        data = json.loads(output_path.read_text(encoding="utf-8"))
+        for art in data.get("articles", []):
+            url = art.get("url")
+            title = art.get("title", "")
+            paragraphs = art.get("paragraphs") or []
+            if url and title and paragraphs and re.search(r"[А-Яа-яЁё]", title):
+                articles_by_url[url] = art
+                previous_urls.append(url)
+        briefings = data.get("briefings") or {}
+        if isinstance(briefings, dict):
+            for items in briefings.values():
+                if not isinstance(items, list):
+                    continue
+                for item in items:
+                    url = item.get("article_url")
+                    text = str(item.get("text", "")).strip()
+                    if url and text:
+                        briefings_by_url[url] = text
+    except Exception as exc:
+        print(f"Could not read existing edition cache ({exc}); translating fresh.")
+    return articles_by_url, briefings_by_url, previous_urls
+
+
+def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | None]:
     """Collect, deduplicate, translate, and summarize AI & Tech, World & US, and Swedish news."""
     print("Fetching AI publisher RSS stories...")
     ai_rss_items = fetch_multi_rss_candidates(AI_RSS_FEEDS, "ai", per_feed=2)
@@ -805,6 +838,9 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     print(f"Using Gemini model: {model}")
     today = datetime.now(timezone.utc).date().isoformat()
+    cached_articles, cached_briefings, previous_urls = load_existing_edition()
+    if cached_articles:
+        print(f"Loaded {len(cached_articles)} cached translated articles from {OUTPUT_PATH}.")
 
     selected_ai, model = select_distinct_stories(
         client,
@@ -827,10 +863,28 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
         f"Selected {len(selected_ai)} AI + {len(selected_world)} World & US + {len(selected_sweden)} Sweden."
     )
 
+    new_translations = 0
+
     def translate_batch(items: list[dict], category: str) -> list[dict]:
-        nonlocal model
+        nonlocal model, new_translations
         out: list[dict] = []
         for item in items:
+            cached = cached_articles.get(item["url"])
+            if cached:
+                out.append(
+                    {
+                        "title": cached["title"],
+                        "source": cached.get("source") or item["source"],
+                        "category": category,
+                        "url": item["url"],
+                        "date": cached.get("date") or item["date"] or today,
+                        "image": item.get("image") or cached.get("image", ""),
+                        "paragraphs": cached["paragraphs"],
+                    }
+                )
+                print(f"  Reused cached [{category} | {item['source']}]: {cached['title']}")
+                continue
+
             try:
                 ru_title, ru_paragraphs, used_model = translate_and_summarize(
                     client, model, item["title"], item["body"], item["source"]
@@ -838,6 +892,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
                 if used_model != model:
                     print(f"  Switched active Gemini model to: {used_model}")
                     model = used_model
+                new_translations += 1
                 out.append(
                     {
                         "title": ru_title,
@@ -849,7 +904,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
                         "paragraphs": ru_paragraphs,
                     }
                 )
-                print(f"  Translated [{category} | {item['source']}]: {ru_title}")
+                print(f"  Translated NEW [{category} | {item['source']}]: {ru_title}")
             except Exception as exc:
                 print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
         return out
@@ -858,16 +913,33 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
     world_articles = translate_batch(selected_world, "world")
     sweden_articles = translate_batch(selected_sweden, "sweden")
 
-    print("Generating top-of-page Russian bullet briefings...")
-    ai_briefing, model = build_category_briefing(client, model, ai_articles, "AI & Tech news")
-    world_briefing, model = build_category_briefing(client, model, world_articles, "World & US news")
-    sweden_briefing, model = build_category_briefing(client, model, sweden_articles, "Swedish news")
+    articles = ai_articles + world_articles + sweden_articles
+    current_urls = [a["url"] for a in articles]
+
+    if new_translations == 0 and previous_urls and set(current_urls) == set(previous_urls):
+        print("No new articles found since last run; keeping existing edition.json unchanged.")
+        return None, None
+
+    def get_or_build_briefing(cat_articles: list[dict], label: str) -> list[dict]:
+        nonlocal model
+        if cat_articles and all(a["url"] in cached_briefings for a in cat_articles):
+            return [
+                {"text": cached_briefings[a["url"]], "article_url": a["url"]}
+                for a in cat_articles
+            ]
+        bullets, used_model = build_category_briefing(client, model, cat_articles, label)
+        model = used_model
+        return bullets
+
+    print(f"Updating standfirst summaries ({new_translations} new articles translated)...")
+    ai_briefing = get_or_build_briefing(ai_articles, "AI & Tech news")
+    world_briefing = get_or_build_briefing(world_articles, "World & US news")
+    sweden_briefing = get_or_build_briefing(sweden_articles, "Swedish news")
     print(
-        f"Generated {len(ai_briefing)} AI, {len(world_briefing)} World & US, "
-        f"and {len(sweden_briefing)} Sweden briefing bullets."
+        f"Prepared {len(ai_briefing)} AI, {len(world_briefing)} World & US, "
+        f"and {len(sweden_briefing)} Sweden summaries."
     )
 
-    articles = ai_articles + world_articles + sweden_articles
     briefings = {"ai": ai_briefing, "world": world_briefing, "sweden": sweden_briefing}
     return articles, briefings
 
@@ -902,6 +974,8 @@ def main() -> None:
 
     articles, briefings = collect_articles(dry_run=args.dry_run)
     if not args.dry_run:
+        if articles is None:
+            return
         if not articles:
             raise RuntimeError(
                 "0 articles were scraped and translated; refusing to overwrite edition.json."
