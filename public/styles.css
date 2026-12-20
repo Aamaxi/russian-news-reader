@@ -3146,8 +3146,8 @@ html {
 
 .lb-level-row {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 0.55rem;
   align-items: baseline;
   font-size: 0.8rem;
   line-height: 1.42;
