@@ -29,6 +29,10 @@
         <span id="menu-due-dot" class="due-badge" hidden>0</span>
       </button>
       <div class="header-actions" id="header-actions">
+        <button type="button" class="theme-toggle" id="study-btn" aria-label="Open Study Timer and Statistics">
+          <span>Study</span>
+          <span id="study-live-dot" class="study-live-dot" hidden aria-hidden="true"></span>
+        </button>
         <button type="button" class="theme-toggle" id="tutor-btn" aria-label="Open Russian Tutor and Exams">
           <span>Tutor</span>
         </button>
@@ -58,46 +62,9 @@
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="world" id="filter-world">World &amp; US</button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sweden" id="filter-sweden">Sweden</button>
           </div>
-          <div class="edition-controls-right">
-            <button type="button" class="sort-btn" id="test-lab-toggle">🧪 Test</button>
-            <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle date sort order">Newest ↓</button>
-          </div>
+          <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle date sort order">Newest ↓</button>
         </div>
       </div>
-
-      <!-- TEMPORARY TEST LAB (remove on next feature request) -->
-      <section id="test-lab-panel" class="tutor-panel test-lab-panel" hidden aria-label="Temporary iOS Notification and Study Focus Test Lab">
-        <div class="tutor-panel-header">
-          <div>
-            <p class="briefing-kicker">Temporary Test Lab</p>
-            <h2 class="tutor-panel-title">iOS Notifications &amp; Study Focus</h2>
-          </div>
-          <button type="button" class="briefing-toggle" id="test-lab-close">Hide</button>
-        </div>
-
-        <div class="test-lab-grid">
-          <div class="test-lab-box">
-            <h3 class="test-lab-subhead">1. Notification Test (10s delay)</h3>
-            <p class="tutor-panel-sub" id="test-notif-status">Checking notification support…</p>
-            <div class="today-actions">
-              <button type="button" class="primary-btn" id="test-notif-btn">Notify me in 10s</button>
-            </div>
-          </div>
-
-          <div class="test-lab-box">
-            <h3 class="test-lab-subhead">2. YPT-Style Study Timer + iOS Focus</h3>
-            <div class="test-timer-display" id="test-timer-display">00:00:00</div>
-            <p class="tutor-panel-sub" id="test-timer-today">Studied today: 0m</p>
-            <label class="plan-task-label test-shortcut-opt">
-              <input type="checkbox" id="test-shortcut-toggle">
-              <span>Also run Apple Shortcut (<code>Start Study Focus</code> / <code>Stop Study Focus</code>)</span>
-            </label>
-            <div class="today-actions">
-              <button type="button" class="primary-btn" id="test-timer-btn">Start Study Timer</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section id="briefing-card" class="briefing-card" aria-label="Daily news briefing" hidden>
         <div class="briefing-header">
@@ -282,6 +249,151 @@
         </div>
         <p class="plan-note" id="plan-note" hidden></p>
         <div id="plan-days" class="plan-days"></div>
+      </div>
+    </section>
+
+    <section id="study-view" class="study-view" hidden aria-label="Study Timer and Statistics">
+      <div class="reader-nav">
+        <button type="button" class="back-btn" id="study-back-btn">← Back to edition</button>
+        <div class="filters" role="tablist" aria-label="Study sections">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-study-tab="timer">Timer</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-study-tab="stats">Statistics</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-study-tab="log">Log</button>
+        </div>
+      </div>
+
+      <!-- Sub-tab 1: Timer -->
+      <div id="study-tab-timer">
+        <div class="study-hero-card">
+          <p class="briefing-kicker" id="study-today-date">Today</p>
+          <div class="study-main-clock" id="study-main-clock">00:00:00</div>
+          <p class="study-active-label" id="study-active-label">Tap any subject below to start studying</p>
+          <div class="study-goal-bar-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="study-goal-fill" style="width: 0%"></div>
+            </div>
+            <span class="study-goal-caption" id="study-goal-caption">0% of 4h daily goal</span>
+          </div>
+          <label class="study-focus-toggle">
+            <input type="checkbox" id="study-shortcut-toggle">
+            <span>Auto-trigger iOS Focus Shortcut (<code>Start Study Focus</code> / <code>Stop Study Focus</code>)</span>
+          </label>
+        </div>
+
+        <div class="saved-deck-header">
+          <h2 class="saved-deck-title">Subjects</h2>
+          <button type="button" class="briefing-toggle" id="study-add-toggle">+ Add subject</button>
+        </div>
+
+        <form id="study-add-form" class="tutor-panel study-add-form" hidden>
+          <div class="study-add-row">
+            <input type="text" id="study-subject-input" class="sync-input" placeholder="e.g. Multivariable Calculus" maxlength="48" required>
+            <button type="submit" class="primary-btn">Add</button>
+          </div>
+          <div id="study-color-picker" class="study-color-picker" role="radiogroup" aria-label="Subject color"></div>
+        </form>
+
+        <div id="study-subject-list" class="study-subject-list"></div>
+
+        <details id="study-archived-details" class="report-details study-archived-details" hidden>
+          <summary id="study-archived-summary">Archived subjects (0)</summary>
+          <div id="study-archived-list" class="study-subject-list study-archived-list"></div>
+        </details>
+      </div>
+
+      <!-- Sub-tab 2: Statistics -->
+      <div id="study-tab-stats" hidden>
+        <div class="study-stats-toolbar">
+          <div class="filters" role="tablist" aria-label="Statistics timeframe">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-stats-mode="month">Month</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-stats-mode="week">Week</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-stats-mode="period">Period</button>
+          </div>
+          <div id="stats-nav-arrows" class="stats-nav-arrows">
+            <button type="button" class="sort-btn" id="stats-prev-btn" aria-label="Previous">‹</button>
+            <span class="stats-range-label" id="stats-range-label">December 2026</span>
+            <button type="button" class="sort-btn" id="stats-next-btn" aria-label="Next">›</button>
+          </div>
+        </div>
+
+        <div id="stats-period-controls" class="tutor-panel stats-period-controls" hidden>
+          <label class="stats-date-field">
+            <span>From</span>
+            <input type="date" id="stats-period-start" class="sync-input">
+          </label>
+          <label class="stats-date-field">
+            <span>To</span>
+            <input type="date" id="stats-period-end" class="sync-input">
+          </label>
+        </div>
+
+        <div id="stats-month-wrap" class="tutor-panel">
+          <div class="heatmap-weekdays" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div id="stats-heatmap-grid" class="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span>0h</span>
+            <span class="hm-swatch hm-l1" title="< 2h"></span>
+            <span class="hm-swatch hm-l2" title="2–3h"></span>
+            <span class="hm-swatch hm-l3" title="3–4h"></span>
+            <span class="hm-swatch hm-l4" title="4–5h (Goal)"></span>
+            <span class="hm-swatch hm-l5" title="5–6h"></span>
+            <span class="hm-swatch hm-l6" title="6h+"></span>
+            <span>6h+</span>
+          </div>
+        </div>
+
+        <div id="stats-week-wrap" class="tutor-panel" hidden>
+          <div id="stats-bar-chart" class="stacked-chart"></div>
+        </div>
+
+        <div id="stats-summary-card" class="tutor-panel">
+          <div class="tutor-panel-header">
+            <div>
+              <p class="briefing-kicker" id="stats-detail-kicker">Selected Day</p>
+              <h3 class="tutor-panel-title" id="stats-detail-title">0h 0m</h3>
+            </div>
+            <button type="button" class="briefing-toggle" id="stats-scope-toggle" hidden>Show full month</button>
+          </div>
+          <div class="stats-kpi-row" id="stats-kpi-row"></div>
+          <div class="stats-breakdown" id="stats-breakdown"></div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: Log / Planner -->
+      <div id="study-tab-log" hidden>
+        <form id="study-log-form" class="tutor-panel study-log-form">
+          <p class="briefing-kicker">Add Study Period</p>
+          <h3 class="tutor-panel-title">Log past study time</h3>
+          <div class="study-log-grid">
+            <label class="stats-date-field">
+              <span>Subject</span>
+              <select id="log-subject-select" class="sync-input" required></select>
+            </label>
+            <label class="stats-date-field">
+              <span>Date</span>
+              <input type="date" id="log-date-input" class="sync-input" required>
+            </label>
+            <label class="stats-date-field">
+              <span>Start</span>
+              <input type="time" id="log-start-input" class="sync-input" value="19:00" required>
+            </label>
+            <label class="stats-date-field">
+              <span>End</span>
+              <input type="time" id="log-end-input" class="sync-input" value="20:30" required>
+            </label>
+          </div>
+          <div class="exam-submit-row">
+            <span class="tutor-panel-sub" id="log-duration-preview">Duration: 1h 30m</span>
+            <button type="submit" class="primary-btn">Add study period</button>
+          </div>
+        </form>
+
+        <div class="saved-deck-header">
+          <h2 class="saved-deck-title" id="study-log-list-title">Recent sessions</h2>
+        </div>
+        <div id="study-log-list" class="saved-deck-list"></div>
       </div>
     </section>
   </main>
