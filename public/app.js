@@ -142,7 +142,10 @@
     intEasy: document.getElementById("int-easy"),
     reviewEmpty: document.getElementById("review-empty"),
     reviewEmptyText: document.getElementById("review-empty-text"),
+    fillTutorCardsBtn: document.getElementById("fill-tutor-cards-btn"),
     practiceAllBtn: document.getElementById("practice-all-btn"),
+    cardsTutorStatus: document.getElementById("cards-tutor-status"),
+    cardsTutorStatusText: document.getElementById("cards-tutor-status-text"),
     savedDeckTitle: document.getElementById("saved-deck-title"),
     savedDeckList: document.getElementById("saved-deck-list"),
     tutorView: document.getElementById("tutor-view"),
@@ -965,13 +968,113 @@
       .sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
   }
 
+  function getTargetCardCount(task) {
+    if (!task) return 0;
+    const explicit = Number(task.targetCards);
+    if (Number.isFinite(explicit) && explicit > 0) return Math.min(DAILY_CARD_GOAL, Math.max(3, explicit));
+    const match = String(task.label || "").match(/\b(\d+)\b/);
+    if (match) return Math.min(DAILY_CARD_GOAL, Math.max(3, Number(match[1])));
+    const pace = state.tutor?.pace || state.preferredPace || "normal";
+    return pace === "lighter" ? 6 : 10;
+  }
+
+  function getTodayTutorCardPlan() {
+    const t = state.tutor;
+    if (!t || !t.cefrLevel) {
+      return { controlledByTutor: false, target: DAILY_CARD_GOAL, taskId: null, isExamDay: false };
+    }
+    const today = todayIso();
+    const datedDays = getDatedPlanDays(t);
+    const todayPlanDay = datedDays.find((d) => d.date === today);
+    const examToday = (t.examHistory || []).some((e) => e.date === today);
+
+    if (!todayPlanDay && examToday) {
+      return { controlledByTutor: true, target: 0, taskId: null, isExamDay: true };
+    }
+    if (!todayPlanDay) {
+      return { controlledByTutor: true, target: 0, taskId: null, isExamDay: false };
+    }
+
+    const cardsTask = (todayPlanDay.tasks || []).find((tk) => tk.type === "cards");
+    if (!cardsTask) {
+      return { controlledByTutor: true, target: 0, taskId: null, isExamDay: false };
+    }
+
+    return {
+      controlledByTutor: true,
+      target: getTargetCardCount(cardsTask),
+      taskId: cardsTask.id,
+      isExamDay: false,
+    };
+  }
+
   function updateDueBadge() {
-    const due = getDueCards().length;
-    els.cardsDueBadge.textContent = String(due);
-    els.cardsDueBadge.hidden = due === 0;
+    const plan = getTodayTutorCardPlan();
+    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
+    const remaining = plan.controlledByTutor
+      ? Math.max(0, plan.target - reviewedToday)
+      : Math.min(getDueCards().length, DAILY_CARD_GOAL);
+
+    els.cardsDueBadge.textContent = String(remaining);
+    els.cardsDueBadge.hidden = remaining === 0;
     if (els.menuDueDot) {
-      els.menuDueDot.textContent = String(due);
-      els.menuDueDot.hidden = due === 0;
+      els.menuDueDot.textContent = String(remaining);
+      els.menuDueDot.hidden = remaining === 0;
+    }
+  }
+
+  async function fillTutorVocabCards() {
+    const plan = getTodayTutorCardPlan();
+    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
+    const dueCount = getDueCards().length;
+    const needed = Math.max(1, Math.min(10, (plan.target || 10) - reviewedToday - dueCount));
+
+    els.fillTutorCardsBtn.disabled = true;
+    els.cardsTutorStatusText.textContent = `Asking your Tutor for ${needed} level-matched Russian ${needed === 1 ? "word" : "words"}…`;
+    els.cardsTutorStatus.hidden = false;
+
+    try {
+      const existingWords = getAllCards().map((c) => c.base_form || c.word).filter(Boolean);
+      const res = await callTutorApi({
+        action: "generate_vocab",
+        count: needed,
+        level: state.tutor?.cefrLevel || "B1.1",
+        targetLevel: state.tutor?.targetLevel || "B1.2",
+        weakAreas: state.tutor?.weakAreas || [],
+        existingWords,
+      });
+
+      const now = Date.now();
+      for (const item of res.words || []) {
+        const id = getCardId(item.word, item.base_form);
+        if (!id || state.cards[id]) continue;
+        state.cards[id] = {
+          id,
+          word: item.word || item.base_form || "",
+          stressed: item.stressed || item.word || "",
+          base_form: item.base_form || item.word || "",
+          translation: item.translation || "",
+          grammar: item.grammar || "",
+          aspect_pair: item.aspect_pair || "",
+          sentence: item.sentence || "",
+          source: "tutor",
+          interval: 0,
+          ease: 2.5,
+          reps: 0,
+          dueAt: now,
+          createdAt: now,
+          updatedAt: now,
+        };
+      }
+      saveJsonStorage(CARDS_KEY, state.cards);
+      pushStateToCloud();
+      updateDueBadge();
+      renderCardsView();
+    } catch (err) {
+      els.reviewEmptyText.textContent = err.message || "Could not fetch Tutor words right now.";
+    } finally {
+      els.cardsTutorStatus.hidden = true;
+      els.fillTutorCardsBtn.disabled = false;
     }
   }
 
@@ -1012,8 +1115,6 @@
 
   function buildClozeSentenceHtml(sentence, word, baseForm) {
     if (!sentence) return "";
-    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(escaped, "i");
     const hint = baseForm && baseForm.toLowerCase() !== word.toLowerCase() ? ` (${baseForm})` : "";
     const safeSentence = sentence.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const safeHint = hint.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1055,7 +1156,8 @@
       const dueLabel = (card.dueAt || 0) <= now
         ? "Due now"
         : `Due in ${formatInterval(Math.max(1, Math.ceil((card.dueAt - now) / DAY_MS)))}`;
-      sub.textContent = [card.grammar, card.aspect_pair, dueLabel].filter(Boolean).join(" · ");
+      const originLabel = card.source === "tutor" ? "Tutor pick" : "";
+      sub.textContent = [originLabel, card.grammar, card.aspect_pair, dueLabel].filter(Boolean).join(" · ");
 
       main.appendChild(wordSpan);
       main.appendChild(transSpan);
@@ -1085,14 +1187,25 @@
   function renderCardsView() {
     const all = getAllCards();
     const due = getDueCards();
+    const plan = getTodayTutorCardPlan();
     const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
-    const pct = Math.min(100, Math.round((reviewedToday / DAILY_CARD_GOAL) * 100));
+    const goal = plan.target;
+    const remainingToday = Math.max(0, goal - reviewedToday);
+    const pct = goal === 0 ? 100 : Math.min(100, Math.round((reviewedToday / goal) * 100));
 
-    els.cardsGoalText.textContent = `Today: ${reviewedToday} / ${DAILY_CARD_GOAL} cards reviewed`;
-    els.cardsDueText.textContent = `${due.length} due`;
+    if (plan.controlledByTutor && goal === 0) {
+      els.cardsGoalText.textContent = plan.isExamDay
+        ? "Today: Exam Day — no flashcards assigned"
+        : "Today: Rest day for flashcards";
+      els.cardsDueText.textContent = "0 left today";
+    } else {
+      els.cardsGoalText.textContent = `Today: ${reviewedToday} / ${goal} cards reviewed`;
+      els.cardsDueText.textContent = `${remainingToday} left today`;
+    }
     els.cardsProgressFill.style.width = `${pct}%`;
 
-    const pool = state.practiceAll ? all : due;
+    const capReached = !state.practiceAll && remainingToday === 0;
+    const pool = state.practiceAll ? all : (capReached ? [] : due);
     const current = pool.find((c) => c.id === state.reviewCardId) || pool[0] || null;
     state.reviewCardId = current ? current.id : null;
     state.cardRevealed = false;
@@ -1100,14 +1213,29 @@
     if (!current) {
       els.flashcard.hidden = true;
       els.reviewEmpty.hidden = false;
-      if (all.length === 0) {
-        els.reviewEmptyText.innerHTML =
-          "No saved cards yet. Tap any Russian word in an article and click <strong>+ Save card</strong> to start building your deck!";
-        els.practiceAllBtn.hidden = true;
+      els.fillTutorCardsBtn.hidden = true;
+
+      if (plan.controlledByTutor && goal === 0) {
+        els.reviewEmptyText.textContent = plan.isExamDay
+          ? "You completed your exam today — no flashcards required! Your Tutor will schedule your next card session tomorrow."
+          : "No flashcards assigned by your Tutor today. Enjoy the break, or tap Extra practice below anytime.";
+        els.practiceAllBtn.hidden = all.length === 0;
+      } else if (remainingToday === 0) {
+        els.reviewEmptyText.textContent =
+          `All done for today! You finished your ${goal}-card Tutor goal (remaining due cards wait until tomorrow so they never pile up).`;
+        els.practiceAllBtn.hidden = all.length === 0;
+      } else if (due.length === 0) {
+        const needed = remainingToday;
+        const levelLabel = state.tutor?.cefrLevel ? ` (${state.tutor.cefrLevel})` : "";
+        els.reviewEmptyText.textContent =
+          `You have ${needed} ${needed === 1 ? "card" : "cards"} left in today's Tutor goal, but no saved cards are due right now. Let your Tutor pick ${needed} level-matched words, or save words while reading!`;
+        els.fillTutorCardsBtn.textContent = `+ Add ${needed} Tutor ${needed === 1 ? "word" : "words"}${levelLabel}`;
+        els.fillTutorCardsBtn.hidden = false;
+        els.practiceAllBtn.hidden = all.length === 0;
       } else {
         els.reviewEmptyText.textContent =
           `All caught up! You've reviewed ${reviewedToday} ${reviewedToday === 1 ? "card" : "cards"} today.`;
-        els.practiceAllBtn.hidden = false;
+        els.practiceAllBtn.hidden = all.length === 0;
       }
     } else {
       els.reviewEmpty.hidden = true;
@@ -1129,7 +1257,7 @@
         els.flashcardFullSentence.textContent = current.sentence;
         els.flashcardFullSentence.hidden = false;
       } else {
-        els.flashcardKicker.textContent = "Vocab";
+        els.flashcardKicker.textContent = current.source === "tutor" ? "Vocab · Tutor pick" : "Vocab";
         els.flashcardFront.textContent = current.word;
         els.flashcardContext.textContent = current.sentence || "";
         els.flashcardAnswer.textContent = current.translation || "—";
@@ -1180,6 +1308,7 @@
     if (!state.tutor) return;
     state.tutor.updatedAt = Date.now();
     saveJsonStorage(TUTOR_KEY, state.tutor);
+    updateDueBadge();
     pushStateToCloud();
   }
 
@@ -1370,6 +1499,18 @@
             : `Words saved today: ${savedToday} / ${targetWords} — tap unfamiliar words & click + Save card`)
           : `Goal: tap & save ${targetWords} unfamiliar words`;
         content.appendChild(goalNote);
+      }
+
+      if (task.type === "cards" && isToday) {
+        const cardTarget = getTargetCardCount(task);
+        const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
+        const met = reviewedToday >= cardTarget;
+        const cardNote = document.createElement("span");
+        cardNote.className = `plan-word-goal${met ? " is-met" : ""}`;
+        cardNote.textContent = met
+          ? `✓ ${reviewedToday} / ${cardTarget} cards reviewed today`
+          : `Reviewed today: ${reviewedToday} / ${cardTarget} (auto-checks when done)`;
+        content.appendChild(cardNote);
       }
 
       row.appendChild(content);
@@ -2208,6 +2349,16 @@
     const today = todayIso();
     state.dailyStats[today] = Number(state.dailyStats[today] || 0) + 1;
 
+    const cardPlan = getTodayTutorCardPlan();
+    if (cardPlan.taskId && state.dailyStats[today] >= cardPlan.target && state.tutor) {
+      if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
+      if (!state.tutor.completedTasks[cardPlan.taskId]) {
+        state.tutor.completedTasks[cardPlan.taskId] = true;
+        state.tutor.updatedAt = Date.now();
+        saveJsonStorage(TUTOR_KEY, state.tutor);
+      }
+    }
+
     saveJsonStorage(CARDS_KEY, state.cards);
     saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
     pushStateToCloud();
@@ -2362,6 +2513,7 @@
     els.rateBtnItems.forEach((btn) => {
       btn.addEventListener("click", () => rateCurrentCard(Number(btn.dataset.quality)));
     });
+    els.fillTutorCardsBtn.addEventListener("click", fillTutorVocabCards);
     els.practiceAllBtn.addEventListener("click", () => {
       state.practiceAll = true;
       renderCardsView();

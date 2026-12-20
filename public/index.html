@@ -113,12 +113,17 @@
 
       <div class="cards-progress-card">
         <div class="cards-progress-top">
-          <span id="cards-goal-text">Today: 0 / 15 cards</span>
-          <span id="cards-due-text" class="cards-due-text">0 due</span>
+          <span id="cards-goal-text">Today: 0 / 10 cards</span>
+          <span id="cards-due-text" class="cards-due-text">0 left today</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="cards-progress-fill" style="width: 0%"></div>
         </div>
+      </div>
+
+      <div id="cards-tutor-status" class="tutor-status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="cards-tutor-status-text">Asking your Tutor for level-matched words…</span>
       </div>
 
       <div id="review-stage" class="review-stage">
@@ -147,7 +152,10 @@
 
         <div id="review-empty" class="review-empty" hidden>
           <p id="review-empty-text">No cards due right now. Tap any Russian word in an article and click <strong>+ Save card</strong> to build your deck!</p>
-          <button type="button" class="secondary-btn" id="practice-all-btn" hidden>Practice all saved cards</button>
+          <div class="review-empty-actions">
+            <button type="button" class="primary-btn" id="fill-tutor-cards-btn" hidden>Add Tutor words</button>
+            <button type="button" class="secondary-btn" id="practice-all-btn" hidden>Extra practice</button>
+          </div>
         </div>
       </div>
 
