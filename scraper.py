@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 SVT_BASE_URL = "https://www.svt.se"
 SVT_HOME_URL = "https://www.svt.se/nyheter"
 OMNI_RSS_URL = "https://omni.se/rss.xml"
+SVD_RSS_URL = "https://www.svd.se/feed/articles.rss"
 AFTONBLADET_RSS_URL = "https://rss.aftonbladet.se/rss2/small/pages/sections/nyheter/"
 TLDR_AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
 AI_RSS_FEEDS = [
@@ -30,10 +31,18 @@ AI_RSS_FEEDS = [
     ("The Guardian AI", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
     ("VentureBeat AI", "https://venturebeat.com/category/ai/feed/"),
 ]
+WORLD_RSS_FEEDS = [
+    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC US", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"),
+    ("The Guardian World", "https://www.theguardian.com/world/rss"),
+    ("The Guardian US", "https://www.theguardian.com/us-news/rss"),
+    ("NPR World", "https://feeds.npr.org/1004/rss.xml"),
+]
 
-AI_TARGET = 9
-SWEDEN_INDIVIDUAL_TARGET = 5
-MAX_TOTAL_ARTICLES = AI_TARGET + SWEDEN_INDIVIDUAL_TARGET + 1  # +1 for daily Swedish briefing
+AI_TARGET = 6
+WORLD_TARGET = 5
+SWEDEN_TARGET = 5
+MAX_TOTAL_ARTICLES = AI_TARGET + WORLD_TARGET + SWEDEN_TARGET
 
 MIN_ARTICLE_CHARS = 180
 MAX_INPUT_CHARS = 8000
@@ -394,16 +403,18 @@ def parse_rss_date(entry) -> str:
         return published[:10]
 
 
-def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
-    """Fetch recent AI articles across all publisher RSS feeds (skipping podcasts/videos)."""
+def fetch_multi_rss_candidates(
+    feeds: list[tuple[str, str]], category: str, per_feed: int = 2
+) -> list[dict]:
+    """Fetch recent articles across publisher RSS feeds (skipping podcasts/videos/liveblogs)."""
     candidates: list[dict] = []
     seen: set[str] = set()
 
-    for source_name, feed_url in AI_RSS_FEEDS:
+    for source_name, feed_url in feeds:
         try:
             feed = parse_rss_with_timeout(feed_url)
         except Exception as exc:
-            print(f"  AI RSS error ({source_name}): {exc}")
+            print(f"  {category.upper()} RSS error ({source_name}): {exc}")
             continue
 
         added_from_feed = 0
@@ -412,7 +423,7 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
             if not url or url in seen:
                 continue
             path_lower = urlparse(url).path.lower()
-            if any(skip in path_lower for skip in ("/podcast", "/video", "/videos", "/live")):
+            if any(skip in path_lower for skip in ("/podcast", "/video", "/videos", "/live", "/audio")):
                 continue
             seen.add(url)
 
@@ -423,7 +434,7 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
                 image_url = extracted_image or extract_rss_image(entry, final_url)
                 candidates.append(
                     {
-                        "category": "ai",
+                        "category": category,
                         "source": source_name,
                         "title": extracted_title or (getattr(entry, "title", "") or "").strip(),
                         "url": final_url,
@@ -436,7 +447,7 @@ def fetch_ai_rss_candidates(per_feed: int = 3) -> list[dict]:
                 if added_from_feed >= per_feed:
                     break
             except Exception as exc:
-                print(f"  Skipping AI {url}: {exc}")
+                print(f"  Skipping {category} {url}: {exc}")
 
     return candidates
 
@@ -535,22 +546,24 @@ def select_distinct_stories(
     target: int,
     label: str,
     max_per_source: int = 2,
+    extra_rules: str = "",
 ) -> tuple[list[dict], str]:
     """Use Gemini to pick the biggest, freshest, non-duplicate stories across diverse sources."""
     if len(candidates) <= target:
         return enforce_source_diversity(candidates, target, max_per_source=max_per_source), model
 
     numbered = "\n".join(
-        f"{idx}. [{c['source']}] ({c['date'] or 'recent'}) {c['title']}"
+        f"{idx}. [{c['source']} | {len(c.get('body', ''))} chars] ({c['date'] or 'recent'}) {c['title']}"
         for idx, c in enumerate(candidates)
     )
     prompt = (
         f"You are an editor curating the top {target} distinct {label} stories.\n"
         "Rules:\n"
         "- Pick the biggest, freshest, most interesting stories.\n"
-        "- NEVER pick two stories about the same event or announcement.\n"
+        "- NEVER pick two stories about the same event or announcement; if multiple sources cover the same story, pick the single version with the MOST information (higher char count).\n"
         f"- Spread your picks across DIFFERENT sources (at most {max_per_source} per source).\n"
-        f"Return ONLY valid JSON: {{\"indices\": [list of up to {target} integer indices in priority order]}}.\n\n"
+        + (f"{extra_rules}\n" if extra_rules else "")
+        + f"Return ONLY valid JSON: {{\"indices\": [list of up to {target} integer indices in priority order]}}.\n\n"
         f"CANDIDATES:\n{numbered}"
     )
 
@@ -562,7 +575,6 @@ def select_distinct_stories(
             if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in seen_idx:
                 seen_idx.add(idx)
                 ordered.append(candidates[idx])
-        # Append remaining candidates so diversity cap can still fill all target slots.
         for idx, item in enumerate(candidates):
             if idx not in seen_idx:
                 ordered.append(item)
@@ -572,6 +584,71 @@ def select_distinct_stories(
         print(f"  Dedup selection failed for {label} ({exc}); falling back to diverse slice.")
 
     return enforce_source_diversity(candidates, target, max_per_source=max_per_source), model
+
+
+def curate_world_and_sweden(
+    client,
+    model: str,
+    candidates: list[dict],
+    world_target: int,
+    sweden_target: int,
+    ai_titles: list[str],
+) -> tuple[list[dict], list[dict], str]:
+    """Split combined World + Swedish candidates into distinct World & US vs Sweden lists, filtering out local noise."""
+    if not candidates:
+        return [], [], model
+
+    numbered = "\n".join(
+        f"{idx}. [{c['source']} | {len(c.get('body', ''))} chars] ({c['date'] or 'recent'}) {c['title']}"
+        for idx, c in enumerate(candidates)
+    )
+    ai_block = "; ".join(ai_titles[:8]) if ai_titles else "none"
+
+    prompt = (
+        "You are a sharp news editor curating TWO separate sections from the candidate articles below:\n"
+        f"1. \"world\" (up to {world_target} articles): Major international relations & geopolitics (Middle East, Ukraine, Europe, China, prime ministers/world leaders), major US politics & situations, and big global macro-economy news.\n"
+        f"2. \"sweden\" (up to {sweden_target} articles): Significant Swedish national news — Swedish politics, government/policy, major Swedish business/tech/society stories and investigations.\n\n"
+        "STRICT RULES:\n"
+        "- NEVER pick two articles about the same event across EITHER section (e.g. if BBC, SVT, SvD, and Omni all report on the same story, pick ONLY the single article with the MOST information / highest char count).\n"
+        f"- Avoid repeating topics already covered in today's AI section: {ai_block}\n"
+        "- For \"sweden\": STRICTLY EXCLUDE minor local traffic accidents, road closures (e.g. E4 shut down), isolated local deaths/fires/police blotter, celebrity gossip, and routine sports match recaps.\n"
+        "- Spread picks across different sources (prefer at most 2 per source in each section).\n"
+        '- Return ONLY valid JSON: {"world": [indices...], "sweden": [indices...]}.\n\n'
+        f"CANDIDATES:\n{numbered}"
+    )
+
+    try:
+        data, used_model = call_gemini_json(client, model, prompt)
+        used_idx: set[int] = set()
+        world_ordered: list[dict] = []
+        sweden_ordered: list[dict] = []
+
+        for idx in data.get("world", []):
+            if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
+                used_idx.add(idx)
+                world_ordered.append({**candidates[idx], "category": "world"})
+
+        for idx in data.get("sweden", []):
+            if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
+                used_idx.add(idx)
+                sweden_ordered.append({**candidates[idx], "category": "sweden"})
+
+        if world_ordered or sweden_ordered:
+            return (
+                enforce_source_diversity(world_ordered, world_target, max_per_source=2),
+                enforce_source_diversity(sweden_ordered, sweden_target, max_per_source=2),
+                used_model,
+            )
+    except Exception as exc:
+        print(f"  World/Sweden curation failed ({exc}); falling back to category split.")
+
+    world_fallback = [c for c in candidates if c.get("category") == "world"]
+    sweden_fallback = [c for c in candidates if c.get("category") != "world"]
+    return (
+        enforce_source_diversity(world_fallback, world_target, max_per_source=2),
+        enforce_source_diversity(sweden_fallback, sweden_target, max_per_source=2),
+        model,
+    )
 
 
 def build_category_briefing(
@@ -639,7 +716,7 @@ def translate_and_summarize(
         "You are a Russian news editor. Translate the following article into natural, "
         "journalistic Russian.\n"
         "Rules:\n"
-        "- BOTH the title and every paragraph MUST be in Russian (never leave Swedish or English headlines untranslated; keep proper brand/model names like OpenAI, Anthropic, Mistral, Gemini, SVT as usual).\n"
+        "- BOTH the title and every paragraph MUST be in Russian (never leave Swedish or English headlines untranslated; keep proper brand/model names like OpenAI, Anthropic, Nvidia, Mistral, Gemini, SVT, SvD as usual).\n"
         "- Focus on the biggest, most important points. Write 2 to 5 crisp, well-structured paragraphs (summarize long articles rather than dumping walls of text).\n"
         "- Completely omit any website boilerplate, JavaScript/cookie warnings, photo credits, or video-player notices.\n"
         '- Return ONLY valid JSON with keys "title" (string) and "paragraphs" (list of non-empty strings).\n\n'
@@ -673,14 +750,22 @@ def translate_and_summarize(
 
 
 def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
-    """Collect, deduplicate, translate, and summarize diverse AI and Swedish news articles."""
+    """Collect, deduplicate, translate, and summarize AI & Tech, World & US, and Swedish news."""
     print("Fetching AI publisher RSS stories...")
-    ai_rss_items = fetch_ai_rss_candidates(per_feed=3)
+    ai_rss_items = fetch_multi_rss_candidates(AI_RSS_FEEDS, "ai", per_feed=2)
     print(f"Found {len(ai_rss_items)} AI RSS stories across publishers.")
 
     print("Fetching TLDR AI newsletter stories...")
-    tldr_items = fetch_tldr_ai_candidates(limit=5)
+    tldr_items = fetch_tldr_ai_candidates(limit=4)
     print(f"Found {len(tldr_items)} TLDR AI stories.")
+
+    print("Fetching World & US RSS stories...")
+    world_rss_items = fetch_multi_rss_candidates(WORLD_RSS_FEEDS, "world", per_feed=2)
+    print(f"Found {len(world_rss_items)} World & US RSS stories.")
+
+    print("Fetching SvD RSS stories...")
+    svd_items = fetch_swedish_rss_candidates("SvD", SVD_RSS_URL, limit=5)
+    print(f"Found {len(svd_items)} SvD stories.")
 
     print("Fetching Omni RSS stories...")
     omni_items = fetch_swedish_rss_candidates("Omni", OMNI_RSS_URL, limit=5)
@@ -691,19 +776,18 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
     print(f"Found {len(svt_items)} SVT stories.")
 
     print("Fetching Aftonbladet RSS stories...")
-    aftonbladet_items = fetch_swedish_rss_candidates("Aftonbladet", AFTONBLADET_RSS_URL, limit=5)
+    aftonbladet_items = fetch_swedish_rss_candidates("Aftonbladet", AFTONBLADET_RSS_URL, limit=4)
     print(f"Found {len(aftonbladet_items)} Aftonbladet stories.")
 
-    # Interleave fresh AI publisher RSS ahead of TLDR AI so weekend runs stay fresh & diverse.
     ai_pool = ai_rss_items + tldr_items
-    sweden_pool = omni_items + svt_items + aftonbladet_items
+    world_and_sweden_pool = world_rss_items + svd_items + omni_items + svt_items + aftonbladet_items
 
     if dry_run:
         for i, item in enumerate(ai_pool, start=1):
             print(f"  [AI {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
-        for i, item in enumerate(sweden_pool, start=1):
-            print(f"  [SE {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
-        return [], {"ai": [], "sweden": []}
+        for i, item in enumerate(world_and_sweden_pool, start=1):
+            print(f"  [W/SE {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
+        return [], {"ai": [], "world": [], "sweden": []}
 
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
@@ -722,82 +806,69 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict], dict]:
     print(f"Using Gemini model: {model}")
     today = datetime.now(timezone.utc).date().isoformat()
 
-    # Deduplicate and enforce max 2 articles per source for real diversity.
     selected_ai, model = select_distinct_stories(
-        client, model, ai_pool, AI_TARGET, "AI news", max_per_source=2
-    )
-    selected_sweden, model = select_distinct_stories(
         client,
         model,
-        sweden_pool,
-        SWEDEN_INDIVIDUAL_TARGET + 1,
-        "Swedish and world news",
+        ai_pool,
+        AI_TARGET,
+        "AI development and AI economy (models, research, chips/Nvidia, AI investments)",
         max_per_source=2,
+        extra_rules="- Focus strictly on AI development, AI research, and major AI economy/chip news (e.g. Nvidia, OpenAI, Anthropic, Google, AI infrastructure).",
+    )
+    selected_world, selected_sweden, model = curate_world_and_sweden(
+        client,
+        model,
+        world_and_sweden_pool,
+        WORLD_TARGET,
+        SWEDEN_TARGET,
+        [i["title"] for i in selected_ai],
     )
     print(
-        f"Selected {len(selected_ai)} AI ({len({i['source'] for i in selected_ai})} sources) + "
-        f"{len(selected_sweden)} Sweden ({len({i['source'] for i in selected_sweden})} sources)."
+        f"Selected {len(selected_ai)} AI + {len(selected_world)} World & US + {len(selected_sweden)} Sweden."
     )
 
-    ai_articles: list[dict] = []
-    for item in selected_ai:
-        try:
-            ru_title, ru_paragraphs, used_model = translate_and_summarize(
-                client, model, item["title"], item["body"], item["source"]
-            )
-            if used_model != model:
-                print(f"  Switched active Gemini model to: {used_model}")
-                model = used_model
-            ai_articles.append(
-                {
-                    "title": ru_title,
-                    "source": item["source"],
-                    "category": "ai",
-                    "url": item["url"],
-                    "date": item["date"] or today,
-                    "image": item.get("image", ""),
-                    "paragraphs": ru_paragraphs,
-                }
-            )
-            print(f"  Translated [{item['source']}]: {ru_title}")
-        except Exception as exc:
-            print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
+    def translate_batch(items: list[dict], category: str) -> list[dict]:
+        nonlocal model
+        out: list[dict] = []
+        for item in items:
+            try:
+                ru_title, ru_paragraphs, used_model = translate_and_summarize(
+                    client, model, item["title"], item["body"], item["source"]
+                )
+                if used_model != model:
+                    print(f"  Switched active Gemini model to: {used_model}")
+                    model = used_model
+                out.append(
+                    {
+                        "title": ru_title,
+                        "source": item["source"],
+                        "category": category,
+                        "url": item["url"],
+                        "date": item["date"] or today,
+                        "image": item.get("image", ""),
+                        "paragraphs": ru_paragraphs,
+                    }
+                )
+                print(f"  Translated [{category} | {item['source']}]: {ru_title}")
+            except Exception as exc:
+                print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
+        return out
 
-    sweden_articles: list[dict] = []
-    for item in selected_sweden:
-        if len(ai_articles) + len(sweden_articles) >= MAX_TOTAL_ARTICLES:
-            break
-        try:
-            ru_title, ru_paragraphs, used_model = translate_and_summarize(
-                client, model, item["title"], item["body"], item["source"]
-            )
-            if used_model != model:
-                print(f"  Switched active Gemini model to: {used_model}")
-                model = used_model
-            sweden_articles.append(
-                {
-                    "title": ru_title,
-                    "source": item["source"],
-                    "category": "sweden",
-                    "url": item["url"],
-                    "date": item["date"] or today,
-                    "image": item.get("image", ""),
-                    "paragraphs": ru_paragraphs,
-                }
-            )
-            print(f"  Translated [{item['source']}]: {ru_title}")
-        except Exception as exc:
-            print(f"  Error translating [{item['source']}] {item['url']}: {exc}")
+    ai_articles = translate_batch(selected_ai, "ai")
+    world_articles = translate_batch(selected_world, "world")
+    sweden_articles = translate_batch(selected_sweden, "sweden")
 
     print("Generating top-of-page Russian bullet briefings...")
-    ai_briefing, model = build_category_briefing(client, model, ai_articles, "AI news")
-    sweden_briefing, model = build_category_briefing(
-        client, model, sweden_articles, "Swedish and world news"
+    ai_briefing, model = build_category_briefing(client, model, ai_articles, "AI & Tech news")
+    world_briefing, model = build_category_briefing(client, model, world_articles, "World & US news")
+    sweden_briefing, model = build_category_briefing(client, model, sweden_articles, "Swedish news")
+    print(
+        f"Generated {len(ai_briefing)} AI, {len(world_briefing)} World & US, "
+        f"and {len(sweden_briefing)} Sweden briefing bullets."
     )
-    print(f"Generated {len(ai_briefing)} AI bullets and {len(sweden_briefing)} Sweden bullets.")
 
-    articles = ai_articles + sweden_articles
-    briefings = {"ai": ai_briefing, "sweden": sweden_briefing}
+    articles = ai_articles + world_articles + sweden_articles
+    briefings = {"ai": ai_briefing, "world": world_briefing, "sweden": sweden_briefing}
     return articles, briefings
 
 
