@@ -4,6 +4,7 @@
   const BOOKMARKS_KEY = "russian-reader-bookmarks-v1";
   const CARDS_KEY = "russian-reader-cards-v1";
   const DAILY_STATS_KEY = "russian-reader-daily-v1";
+  const TUTOR_KEY = "russian-reader-tutor-v1";
   const SYNC_KEY = "russian-reader-sync-key";
   const DAILY_CARD_GOAL = 15;
   const DAY_MS = 24 * 60 * 60 * 1000;
@@ -50,16 +51,22 @@
     bookmarks: loadJsonStorage(BOOKMARKS_KEY, {}),
     cards: loadJsonStorage(CARDS_KEY, {}),
     dailyStats: loadJsonStorage(DAILY_STATS_KEY, {}),
+    tutor: loadJsonStorage(TUTOR_KEY, null),
     syncKey: localStorage.getItem(SYNC_KEY) || "",
     briefingCollapsed: false,
     cardMode: "vocab",
     practiceAll: false,
     reviewCardId: null,
     cardRevealed: false,
+    activeExam: null,
+    activeDrill: null,
+    activeDrillTaskId: null,
+    reportCollapsed: false,
   };
 
   const els = {
     brandHome: document.getElementById("brand-home"),
+    tutorBtn: document.getElementById("tutor-btn"),
     cardsBtn: document.getElementById("cards-btn"),
     cardsDueBadge: document.getElementById("cards-due-badge"),
     syncBtn: document.getElementById("sync-btn"),
@@ -113,6 +120,49 @@
     practiceAllBtn: document.getElementById("practice-all-btn"),
     savedDeckTitle: document.getElementById("saved-deck-title"),
     savedDeckList: document.getElementById("saved-deck-list"),
+    tutorView: document.getElementById("tutor-view"),
+    tutorBackBtn: document.getElementById("tutor-back-btn"),
+    tutorPaceBtn: document.getElementById("tutor-pace-btn"),
+    tutorNextWeekBtn: document.getElementById("tutor-next-week-btn"),
+    tutorLevelHeading: document.getElementById("tutor-level-heading"),
+    tutorCountdown: document.getElementById("tutor-countdown"),
+    startExamBtn: document.getElementById("start-exam-btn"),
+    tutorWeakAreas: document.getElementById("tutor-weak-areas"),
+    tutorStatus: document.getElementById("tutor-status"),
+    tutorStatusText: document.getElementById("tutor-status-text"),
+    tutorError: document.getElementById("tutor-error"),
+    examPanel: document.getElementById("exam-panel"),
+    examTitle: document.getElementById("exam-title"),
+    examInstructions: document.getElementById("exam-instructions"),
+    cancelExamBtn: document.getElementById("cancel-exam-btn"),
+    examForm: document.getElementById("exam-form"),
+    examQuestions: document.getElementById("exam-questions"),
+    submitExamBtn: document.getElementById("submit-exam-btn"),
+    examReportPanel: document.getElementById("exam-report-panel"),
+    reportDateKicker: document.getElementById("report-date-kicker"),
+    reportHeadline: document.getElementById("report-headline"),
+    toggleReportBtn: document.getElementById("toggle-report-btn"),
+    examReportBody: document.getElementById("exam-report-body"),
+    reportSummary: document.getElementById("report-summary"),
+    reportImprovedWrap: document.getElementById("report-improved-wrap"),
+    reportImprovedList: document.getElementById("report-improved-list"),
+    reportWeakWrap: document.getElementById("report-weak-wrap"),
+    reportWeakList: document.getElementById("report-weak-list"),
+    reportFeedbackDetails: document.getElementById("report-feedback-details"),
+    reportFeedbackList: document.getElementById("report-feedback-list"),
+    drillPanel: document.getElementById("drill-panel"),
+    drillTitle: document.getElementById("drill-title"),
+    drillTip: document.getElementById("drill-tip"),
+    closeDrillBtn: document.getElementById("close-drill-btn"),
+    drillForm: document.getElementById("drill-form"),
+    drillQuestions: document.getElementById("drill-questions"),
+    checkDrillBtn: document.getElementById("check-drill-btn"),
+    drillScore: document.getElementById("drill-score"),
+    planPanel: document.getElementById("plan-panel"),
+    planTitle: document.getElementById("plan-title"),
+    planProgressLabel: document.getElementById("plan-progress-label"),
+    planNote: document.getElementById("plan-note"),
+    planDays: document.getElementById("plan-days"),
     popover: document.getElementById("word-popover"),
     popoverWord: document.getElementById("popover-word"),
     popoverClose: document.getElementById("popover-close"),
@@ -175,6 +225,7 @@
           bookmarks: state.bookmarks,
           cards: state.cards,
           dailyStats: state.dailyStats,
+          tutor: state.tutor,
         }),
       });
     } catch {
@@ -216,10 +267,14 @@
     state.bookmarks = { ...(data.bookmarks || {}), ...state.bookmarks };
     state.cards = mergeCards(data.cards, state.cards);
     state.dailyStats = mergeDailyStats(data.dailyStats, state.dailyStats);
+    if (data.tutor && (!state.tutor || (data.tutor.updatedAt || 0) > (state.tutor.updatedAt || 0))) {
+      state.tutor = data.tutor;
+    }
     saveJsonStorage(READ_KEY, state.readMap);
     saveJsonStorage(BOOKMARKS_KEY, state.bookmarks);
     saveJsonStorage(CARDS_KEY, state.cards);
     saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
+    if (state.tutor) saveJsonStorage(TUTOR_KEY, state.tutor);
 
     if (pushAfter) {
       await pushStateToCloud();
@@ -228,6 +283,8 @@
     updateDueBadge();
     if (state.activeView === "cards") {
       renderCardsView();
+    } else if (state.activeView === "tutor") {
+      renderTutorView();
     } else if (state.edition) {
       renderList();
       if (state.activeIndex !== null) {
@@ -841,6 +898,7 @@
     state.activeView = "reader";
     els.listView.hidden = true;
     els.cardsView.hidden = true;
+    els.tutorView.hidden = true;
     els.readerView.hidden = false;
 
     if (savedBookmark !== null) {
@@ -867,6 +925,7 @@
     clearSelectedWord();
     els.readerView.hidden = true;
     els.cardsView.hidden = true;
+    els.tutorView.hidden = true;
     els.listView.hidden = false;
     renderList();
     if (clearHash && window.location.hash) {
@@ -1083,11 +1142,540 @@
     clearSelectedWord();
     els.listView.hidden = true;
     els.readerView.hidden = true;
+    els.tutorView.hidden = true;
     els.cardsView.hidden = false;
     renderCardsView();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (pushHash) {
       window.location.hash = "cards";
+    }
+  }
+
+  // --- Personal Russian Tutor (CEFR Exams, Weekly Plan, Grammar Drills) ---
+
+  function saveTutorState() {
+    if (!state.tutor) return;
+    state.tutor.updatedAt = Date.now();
+    saveJsonStorage(TUTOR_KEY, state.tutor);
+    pushStateToCloud();
+  }
+
+  function setTutorLoading(message) {
+    els.tutorError.hidden = true;
+    els.tutorStatusText.textContent = message || "Working…";
+    els.tutorStatus.hidden = !message;
+  }
+
+  function showTutorError(message) {
+    els.tutorStatus.hidden = true;
+    els.tutorError.textContent = message;
+    els.tutorError.hidden = !message;
+  }
+
+  async function callTutorApi(payload) {
+    const response = await fetch("/api/tutor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || `Tutor request failed (HTTP ${response.status}).`);
+    }
+    return data;
+  }
+
+  function renderTutorView() {
+    const t = state.tutor;
+    const pace = t?.pace || "normal";
+    els.tutorPaceBtn.textContent = pace === "lighter" ? "Pace: Lighter" : "Pace: Normal";
+
+    if (!t || !t.cefrLevel) {
+      els.tutorLevelHeading.textContent = "Take your CEFR placement exam";
+      els.tutorCountdown.textContent = "10 short questions (A1–C1) to find your level and generate a custom 7-day study plan.";
+      els.startExamBtn.textContent = "Take Placement Exam";
+      els.tutorWeakAreas.hidden = true;
+      els.tutorNextWeekBtn.hidden = true;
+      els.examReportPanel.hidden = true;
+      els.planPanel.hidden = true;
+      return;
+    }
+
+    els.tutorLevelHeading.textContent = `${t.cefrLevel} → Target: ${t.targetLevel || "Next level"}`;
+    const daysLeft = t.nextExamDueAt
+      ? Math.ceil((t.nextExamDueAt - Date.now()) / DAY_MS)
+      : 30;
+    if (daysLeft <= 0) {
+      els.tutorCountdown.textContent = "Monthly milestone exam is due! Take it to measure your progress.";
+      els.startExamBtn.textContent = "Take Monthly Exam";
+    } else {
+      els.tutorCountdown.textContent = `Next milestone exam in ${daysLeft} ${daysLeft === 1 ? "day" : "days"} (or take one early anytime).`;
+      els.startExamBtn.textContent = "Take Re-Exam";
+    }
+
+    els.tutorNextWeekBtn.hidden = false;
+
+    if (Array.isArray(t.weakAreas) && t.weakAreas.length) {
+      els.tutorWeakAreas.innerHTML = "";
+      for (const area of t.weakAreas) {
+        const chip = document.createElement("span");
+        chip.className = "tutor-chip";
+        chip.textContent = area;
+        els.tutorWeakAreas.appendChild(chip);
+      }
+      els.tutorWeakAreas.hidden = false;
+    } else {
+      els.tutorWeakAreas.hidden = true;
+    }
+
+    // Latest exam report
+    const latest = Array.isArray(t.examHistory) && t.examHistory.length
+      ? t.examHistory[t.examHistory.length - 1]
+      : null;
+    if (latest && !state.activeExam) {
+      els.examReportPanel.hidden = false;
+      els.reportDateKicker.textContent = `Exam Report · ${formatDate(latest.date)}`;
+      els.reportHeadline.textContent = `Estimated Level: ${latest.cefr_level} (${latest.score}/${latest.max_score})`;
+      els.reportSummary.textContent = latest.summary || "";
+      els.examReportBody.hidden = state.reportCollapsed;
+      els.toggleReportBtn.textContent = state.reportCollapsed ? "Show" : "Hide";
+
+      els.reportImprovedList.innerHTML = "";
+      if (Array.isArray(latest.improved) && latest.improved.length) {
+        for (const item of latest.improved) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          els.reportImprovedList.appendChild(li);
+        }
+        els.reportImprovedWrap.hidden = false;
+      } else {
+        els.reportImprovedWrap.hidden = true;
+      }
+
+      els.reportWeakList.innerHTML = "";
+      if (Array.isArray(latest.weak_areas) && latest.weak_areas.length) {
+        for (const item of latest.weak_areas) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          els.reportWeakList.appendChild(li);
+        }
+        els.reportWeakWrap.hidden = false;
+      } else {
+        els.reportWeakWrap.hidden = true;
+      }
+
+      els.reportFeedbackList.innerHTML = "";
+      if (Array.isArray(latest.feedback) && latest.feedback.length) {
+        for (const fb of latest.feedback) {
+          const row = document.createElement("div");
+          row.className = `feedback-row ${fb.correct ? "is-correct" : "is-wrong"}`;
+          row.textContent = `${fb.correct ? "✓" : "✕"} ${fb.id.toUpperCase()}: ${fb.explanation}`;
+          els.reportFeedbackList.appendChild(row);
+        }
+        els.reportFeedbackDetails.hidden = false;
+      } else {
+        els.reportFeedbackDetails.hidden = true;
+      }
+    } else {
+      els.examReportPanel.hidden = true;
+    }
+
+    // Weekly study plan
+    const plan = t.weeklyPlan;
+    if (plan && Array.isArray(plan.days) && plan.days.length && !state.activeExam) {
+      els.planPanel.hidden = false;
+      els.planTitle.textContent = `Week ${plan.weekNumber || 1} Study Plan`;
+      if (plan.note) {
+        els.planNote.textContent = plan.note;
+        els.planNote.hidden = false;
+      } else {
+        els.planNote.hidden = true;
+      }
+
+      const completedMap = t.completedTasks || {};
+      let totalTasks = 0;
+      let doneTasks = 0;
+      els.planDays.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+
+      for (const day of plan.days) {
+        const card = document.createElement("div");
+        card.className = "plan-day-card";
+
+        const head = document.createElement("div");
+        head.className = "plan-day-head";
+        const dayTitle = document.createElement("h4");
+        dayTitle.className = "plan-day-title";
+        dayTitle.textContent = day.title || `Day ${day.day}`;
+        const dayFocus = document.createElement("span");
+        dayFocus.className = "plan-day-focus";
+        dayFocus.textContent = day.focus || "";
+        head.appendChild(dayTitle);
+        head.appendChild(dayFocus);
+        card.appendChild(head);
+
+        const taskList = document.createElement("div");
+        taskList.className = "plan-task-list";
+
+        for (const task of day.tasks || []) {
+          totalTasks += 1;
+          const isDone = Boolean(completedMap[task.id]);
+          if (isDone) doneTasks += 1;
+
+          const row = document.createElement("div");
+          row.className = `plan-task${isDone ? " is-done" : ""}`;
+
+          const label = document.createElement("label");
+          label.className = "plan-task-label";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = isDone;
+          checkbox.addEventListener("change", () => {
+            if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
+            if (checkbox.checked) {
+              state.tutor.completedTasks[task.id] = true;
+            } else {
+              delete state.tutor.completedTasks[task.id];
+            }
+            saveTutorState();
+            renderTutorView();
+          });
+
+          const text = document.createElement("span");
+          text.textContent = task.label || "";
+          label.appendChild(checkbox);
+          label.appendChild(text);
+          row.appendChild(label);
+
+          const actionBtn = document.createElement("button");
+          actionBtn.type = "button";
+          actionBtn.className = "briefing-jump";
+          if (task.type === "drill") {
+            actionBtn.textContent = "Start drill";
+            actionBtn.addEventListener("click", () => startGrammarDrill(task.topic || task.label, task.id));
+          } else if (task.type === "cards") {
+            actionBtn.textContent = "Cards →";
+            actionBtn.addEventListener("click", () => openCardsView(true));
+          } else {
+            actionBtn.textContent = "Read →";
+            actionBtn.addEventListener("click", () => closeArticle(true));
+          }
+          row.appendChild(actionBtn);
+          taskList.appendChild(row);
+        }
+
+        card.appendChild(taskList);
+        fragment.appendChild(card);
+      }
+
+      els.planDays.appendChild(fragment);
+      els.planProgressLabel.textContent = `${doneTasks} / ${totalTasks} done`;
+    } else {
+      els.planPanel.hidden = true;
+    }
+  }
+
+  function renderExamForm(exam) {
+    els.examTitle.textContent = exam.title || "Russian CEFR Exam";
+    els.examInstructions.textContent = exam.instructions || "Answer what you can so your level estimate is accurate.";
+    els.examQuestions.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+    (exam.questions || []).forEach((q, idx) => {
+      const box = document.createElement("div");
+      box.className = "exam-q";
+
+      const meta = document.createElement("div");
+      meta.className = "exam-q-meta";
+      meta.textContent = `Q${idx + 1} · ${q.level || ""} · ${q.skill || q.type}`.replace(/\s·\s·\s/g, " · ");
+      box.appendChild(meta);
+
+      const prompt = document.createElement("p");
+      prompt.className = "exam-q-prompt";
+      prompt.textContent = q.prompt || "";
+      box.appendChild(prompt);
+
+      if (q.type === "mcq" && Array.isArray(q.options) && q.options.length) {
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "exam-options";
+        for (const opt of q.options) {
+          const label = document.createElement("label");
+          label.className = "exam-option";
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = q.id;
+          radio.value = opt;
+          const span = document.createElement("span");
+          span.textContent = opt;
+          label.appendChild(radio);
+          label.appendChild(span);
+          optsWrap.appendChild(label);
+        }
+        box.appendChild(optsWrap);
+      } else if (q.type === "write") {
+        const area = document.createElement("textarea");
+        area.name = q.id;
+        area.className = "exam-textarea";
+        area.placeholder = "Write your Russian answer here…";
+        box.appendChild(area);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = q.id;
+        input.className = "sync-input";
+        input.placeholder = "Type the Russian word…";
+        box.appendChild(input);
+      }
+
+      fragment.appendChild(box);
+    });
+
+    els.examQuestions.appendChild(fragment);
+    els.examPanel.hidden = false;
+    els.examReportPanel.hidden = true;
+    els.planPanel.hidden = true;
+    els.drillPanel.hidden = true;
+  }
+
+  async function startExam() {
+    els.startExamBtn.disabled = true;
+    setTutorLoading("Generating your 10-question CEFR Russian exam…");
+    try {
+      const savedWords = getAllCards().slice(0, 12).map((c) => c.base_form || c.word);
+      const exam = await callTutorApi({
+        action: "generate_exam",
+        currentLevel: state.tutor?.cefrLevel || "",
+        weakAreas: state.tutor?.weakAreas || [],
+        savedWords,
+        isReexam: Boolean(state.tutor?.cefrLevel),
+      });
+      state.activeExam = exam;
+      setTutorLoading("");
+      renderExamForm(exam);
+    } catch (err) {
+      showTutorError(err.message || "Could not generate exam.");
+    } finally {
+      els.startExamBtn.disabled = false;
+    }
+  }
+
+  async function submitExam(event) {
+    event.preventDefault();
+    if (!state.activeExam) return;
+
+    const formData = new FormData(els.examForm);
+    const answers = {};
+    for (const q of state.activeExam.questions || []) {
+      answers[q.id] = String(formData.get(q.id) || "").trim();
+    }
+
+    const prevHistory = state.tutor?.examHistory || [];
+    const previousExam = prevHistory.length ? prevHistory[prevHistory.length - 1] : null;
+    const pace = state.tutor?.pace || "normal";
+
+    els.submitExamBtn.disabled = true;
+    setTutorLoading("Grading your exam and building your personalized 7-day study plan…");
+    try {
+      const graded = await callTutorApi({
+        action: "grade_exam",
+        questions: state.activeExam.questions,
+        answers,
+        previousExam,
+        pace,
+      });
+
+      const report = {
+        date: todayIso(),
+        score: graded.score ?? 0,
+        max_score: graded.max_score ?? (state.activeExam.questions?.length || 10),
+        cefr_level: graded.cefr_level || "B1.1",
+        target_level: graded.target_level || "B1.2",
+        summary: graded.summary || "",
+        improved: Array.isArray(graded.improved) ? graded.improved : [],
+        weak_areas: Array.isArray(graded.weak_areas) ? graded.weak_areas : [],
+        feedback: Array.isArray(graded.feedback) ? graded.feedback : [],
+      };
+
+      const nextWeekNum = (state.tutor?.weeklyPlan?.weekNumber || 0) + 1;
+      state.tutor = {
+        cefrLevel: report.cefr_level,
+        targetLevel: report.target_level,
+        weakAreas: report.weak_areas,
+        pace,
+        nextExamDueAt: Date.now() + 30 * DAY_MS,
+        examHistory: [...prevHistory, report],
+        weeklyPlan: {
+          weekNumber: nextWeekNum,
+          startedAt: todayIso(),
+          note: "",
+          days: Array.isArray(graded.weekly_plan) ? graded.weekly_plan : [],
+        },
+        completedTasks: {},
+        updatedAt: Date.now(),
+      };
+      state.activeExam = null;
+      state.reportCollapsed = false;
+      els.examPanel.hidden = true;
+      saveTutorState();
+      setTutorLoading("");
+      renderTutorView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      showTutorError(err.message || "Could not grade exam.");
+    } finally {
+      els.submitExamBtn.disabled = false;
+    }
+  }
+
+  async function regeneratePlan(isNextWeek, newPace = null) {
+    if (!state.tutor) return;
+    const pace = newPace || state.tutor.pace || "normal";
+    setTutorLoading(
+      isNextWeek
+        ? "Creating next week's adaptive study plan…"
+        : `Adjusting study plan to ${pace} pace…`
+    );
+    try {
+      const plan = await callTutorApi({
+        action: "generate_plan",
+        tutorState: state.tutor,
+        pace,
+        isNextWeek,
+      });
+      state.tutor.pace = pace;
+      state.tutor.weeklyPlan = {
+        weekNumber: plan.weekNumber || ((state.tutor.weeklyPlan?.weekNumber || 1) + (isNextWeek ? 1 : 0)),
+        startedAt: todayIso(),
+        note: plan.note || "",
+        days: Array.isArray(plan.days) ? plan.days : [],
+      };
+      state.tutor.completedTasks = {};
+      saveTutorState();
+      setTutorLoading("");
+      renderTutorView();
+    } catch (err) {
+      showTutorError(err.message || "Could not update weekly plan.");
+    }
+  }
+
+  async function startGrammarDrill(topic, taskId) {
+    setTutorLoading(`Preparing a 5-question drill on "${topic}"…`);
+    try {
+      const drill = await callTutorApi({
+        action: "generate_drill",
+        topic,
+        level: state.tutor?.cefrLevel || "B1",
+      });
+      state.activeDrill = drill;
+      state.activeDrillTaskId = taskId;
+      setTutorLoading("");
+
+      els.drillTitle.textContent = drill.topic || topic;
+      els.drillTip.textContent = drill.tip || "";
+      els.drillScore.hidden = true;
+      els.drillQuestions.innerHTML = "";
+
+      const fragment = document.createDocumentFragment();
+      (drill.questions || []).forEach((q, idx) => {
+        const box = document.createElement("div");
+        box.className = "exam-q";
+        box.dataset.drillId = q.id;
+
+        const prompt = document.createElement("p");
+        prompt.className = "exam-q-prompt";
+        prompt.textContent = `${idx + 1}. ${q.prompt || ""}`;
+        box.appendChild(prompt);
+
+        if (q.type === "mcq" && Array.isArray(q.options) && q.options.length) {
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "exam-options";
+          for (const opt of q.options) {
+            const label = document.createElement("label");
+            label.className = "exam-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `drill-${q.id}`;
+            radio.value = opt;
+            const span = document.createElement("span");
+            span.textContent = opt;
+            label.appendChild(radio);
+            label.appendChild(span);
+            optsWrap.appendChild(label);
+          }
+          box.appendChild(optsWrap);
+        } else {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.name = `drill-${q.id}`;
+          input.className = "sync-input";
+          input.placeholder = "Type the Russian word…";
+          box.appendChild(input);
+        }
+
+        const fb = document.createElement("p");
+        fb.className = "drill-feedback";
+        fb.hidden = true;
+        box.appendChild(fb);
+
+        fragment.appendChild(box);
+      });
+
+      els.drillQuestions.appendChild(fragment);
+      els.drillPanel.hidden = false;
+      els.drillPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      showTutorError(err.message || "Could not generate grammar drill.");
+    }
+  }
+
+  function checkGrammarDrill(event) {
+    event.preventDefault();
+    if (!state.activeDrill) return;
+
+    const formData = new FormData(els.drillForm);
+    const normalize = (s) => String(s || "").trim().toLowerCase().replace(/ё/g, "е");
+    let correctCount = 0;
+    const questions = state.activeDrill.questions || [];
+
+    for (const q of questions) {
+      const userAns = String(formData.get(`drill-${q.id}`) || "").trim();
+      const isCorrect = normalize(userAns) === normalize(q.answer);
+      if (isCorrect) correctCount += 1;
+
+      const box = els.drillQuestions.querySelector(`.exam-q[data-drill-id="${q.id}"]`);
+      const fb = box?.querySelector(".drill-feedback");
+      if (fb) {
+        fb.className = `drill-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
+        fb.textContent = isCorrect
+          ? `✓ Correct! ${q.explanation || ""}`
+          : `✕ Answer: ${q.answer}. ${q.explanation || ""}`;
+        fb.hidden = false;
+      }
+    }
+
+    els.drillScore.textContent = `Score: ${correctCount} / ${questions.length}`;
+    els.drillScore.hidden = false;
+
+    if (state.activeDrillTaskId && state.tutor) {
+      if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
+      state.tutor.completedTasks[state.activeDrillTaskId] = true;
+      saveTutorState();
+      renderTutorView();
+    }
+  }
+
+  function openTutorView(pushHash = false) {
+    state.activeIndex = null;
+    state.activeView = "tutor";
+    clearSelectedWord();
+    els.listView.hidden = true;
+    els.readerView.hidden = true;
+    els.cardsView.hidden = true;
+    els.tutorView.hidden = false;
+    renderTutorView();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (pushHash) {
+      window.location.hash = "tutor";
     }
   }
 
@@ -1161,6 +1749,10 @@
       openCardsView(false);
       return;
     }
+    if (window.location.hash === "#tutor") {
+      openTutorView(false);
+      return;
+    }
     const match = window.location.hash.match(/^#article-(\d+)$/);
     if (!match) {
       if (state.activeView !== "list") closeArticle(false);
@@ -1185,6 +1777,35 @@
       const current = document.documentElement.getAttribute("data-theme") || "light";
       applyTheme(current === "dark" ? "light" : "dark");
     });
+
+    els.tutorBtn.addEventListener("click", () => openTutorView(true));
+    els.tutorBackBtn.addEventListener("click", () => closeArticle(true));
+    els.startExamBtn.addEventListener("click", startExam);
+    els.cancelExamBtn.addEventListener("click", () => {
+      state.activeExam = null;
+      els.examPanel.hidden = true;
+      renderTutorView();
+    });
+    els.examForm.addEventListener("submit", submitExam);
+    els.toggleReportBtn.addEventListener("click", () => {
+      state.reportCollapsed = !state.reportCollapsed;
+      renderTutorView();
+    });
+    els.tutorNextWeekBtn.addEventListener("click", () => regeneratePlan(true));
+    els.tutorPaceBtn.addEventListener("click", () => {
+      const nextPace = (state.tutor?.pace || "normal") === "normal" ? "lighter" : "normal";
+      if (state.tutor?.weeklyPlan) {
+        regeneratePlan(false, nextPace);
+      } else {
+        els.tutorPaceBtn.textContent = nextPace === "lighter" ? "Pace: Lighter" : "Pace: Normal";
+      }
+    });
+    els.closeDrillBtn.addEventListener("click", () => {
+      state.activeDrill = null;
+      state.activeDrillTaskId = null;
+      els.drillPanel.hidden = true;
+    });
+    els.drillForm.addEventListener("submit", checkGrammarDrill);
 
     els.cardsBtn.addEventListener("click", () => openCardsView(true));
     els.cardsBackBtn.addEventListener("click", () => closeArticle(true));
