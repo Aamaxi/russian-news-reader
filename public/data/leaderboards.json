@@ -1,32 +1,5 @@
 {
-  "updated_at": "2026-12-20T22:18:00+00:00",
-  "recent_releases": [
-    {
-      "name": "Gemini Helium",
-      "org": "Google",
-      "date": "Dec 18"
-    },
-    {
-      "name": "Muse Glimmer 1.5 30B",
-      "org": "Meta",
-      "date": "Dec 18"
-    },
-    {
-      "name": "GPT-Live-1.2",
-      "org": "OpenAI",
-      "date": "Dec 18"
-    },
-    {
-      "name": "DeepSeek V4.1 Flash 1214",
-      "org": "DeepSeek",
-      "date": "Dec 14"
-    },
-    {
-      "name": "GPT-6.3 Astra",
-      "org": "OpenAI",
-      "date": "Dec 11"
-    }
-  ],
+  "updated_at": "2026-12-20T23:01:00+00:00",
   "scales": {
     "ai_agi": {
       "title": "METR Time Horizon 2.0",
@@ -96,6 +69,38 @@
           "text": "Подтверждённая постоянная продуктивная работа у независимых коммерческих клиентов — в конце 2026 года это всё ещё «клуб единиц»."
         }
       ]
+    },
+    "robots_gdpval": {
+      "title": "GDPval-Real · Реальная физ. работа",
+      "current": 2.4,
+      "max": 100,
+      "display_val": "2.4% от работы в США",
+      "source_name": "Playground GDPval-Real (Dec 16, 2026)",
+      "source_url": "https://www.withplayground.ai/",
+      "badge_ru": "531 тест на реальных роботах · лучшая модель — 1.1%",
+      "summary_ru": "Исследование Playground (16 декабря 2026): связали 531 тест на реальных роботах-манипуляторах с реальными профессиями. Сегодня роботы любых форм (руки, колёсные, гуманоиды) способны выполнять 2.4% физического труда, а для 79% задач даже нет тестов.",
+      "tiers_ru": [
+        {
+          "range": "1.1%",
+          "label": "Лучшая одиночная модель (GPT-6.3 Astra)",
+          "text": "Управляет роботом-манипулятором в простых задачах, но на точных контактах и бытовых делах всё ещё часто ошибается."
+        },
+        {
+          "range": "2.4%",
+          "label": "Все роботы вместе (МЫ ЗДЕСЬ)",
+          "text": "Эквивалентно ~$63 млрд/год физического труда в США — в основном перекладывание, простая сборка и сортировка."
+        },
+        {
+          "range": "10–25%",
+          "label": "Массовые склады и кухни",
+          "text": "Надёжная готовка, уборка и логистика на специализированных руках-манипуляторах без помощи человека."
+        },
+        {
+          "range": "75%+",
+          "label": "Универсальный физический ИИ",
+          "text": "Роботы уверенно справляются с большинством человеческих физических профессий."
+        }
+      ]
     }
   },
   "boards": [
@@ -107,7 +112,7 @@
       "unit": "Score",
       "source_name": "BenchLM",
       "source_url": "https://benchlm.ai/",
-      "description_ru": "Относительный рейтинг лучших ИИ-моделей мира (0–100), объединяющий 885 тестов. Внимание: 95.2 не означает «95% сверхинтеллекта» — это лидерство среди современных моделей.",
+      "description_ru": "Относительный рейтинг лучших ИИ-моделей мира (0–100), объединяющий 885 тестов по рассуждению, коду, математике и агентам.",
       "levels_ru": [
         {
           "range": "90–100",
@@ -336,120 +341,14 @@
       ]
     },
     {
-      "id": "ai_coding",
-      "tab": "Coding",
-      "scale_id": "ai_agi",
-      "title": "BenchLM Coding (SWE-bench + LiveCode)",
-      "unit": "%",
-      "source_name": "BenchLM Coding",
-      "source_url": "https://benchlm.ai/coding",
-      "description_ru": "Сводный рейтинг программирования (35 тестов: SWE-bench Pro, CursorBench 4.1, LiveCodeBench). Проверяет, как ИИ чинит реальные баги и пишет рабочий код.",
-      "levels_ru": [
-        {
-          "range": "92%+",
-          "text": "Абсолютный фронтир: автономно решает почти все типовые инженерные задачи и обходит большинство людей на спортивном программировании."
-        },
-        {
-          "range": "85–92%",
-          "text": "Уровень уверенного senior-разработчика в типовых задачах на больших репозиториях."
-        },
-        {
-          "range": "75–85%",
-          "text": "Уровень сильного middle-разработчика: сам находит и чинит большинство багов."
-        }
-      ],
-      "items": [
-        {
-          "rank": 1,
-          "name": "GPT-6.3 Astra",
-          "org": "OpenAI",
-          "score": "96.3%",
-          "badge": "Closed",
-          "date": "2026-12-11",
-          "url": "https://benchlm.ai/models/gpt-6-3-astra",
-          "note_ru": "Абсолютный #1 по коду (67.7% на сложном CursorBench 4.1 и 64.7 исправлений на Bug Hunt)."
-        },
-        {
-          "rank": 2,
-          "name": "Gemini 4 Neon",
-          "org": "Google",
-          "score": "92.7%",
-          "badge": "Closed",
-          "date": "2026-11-18",
-          "url": "https://benchlm.ai/models/gemini-4-neon",
-          "note_ru": "Второе место по коду при более низкой цене и скорости 126 токенов/сек."
-        },
-        {
-          "rank": 3,
-          "name": "Claude Fable 5.2",
-          "org": "Anthropic",
-          "score": "92.2%",
-          "badge": "Closed",
-          "date": "2026-11-09",
-          "url": "https://benchlm.ai/models/claude-fable-5-2",
-          "note_ru": "93% на SWE-bench Pro и 96.6% на SWE Multilingual."
-        },
-        {
-          "rank": 4,
-          "name": "Gemini 4 Carbon",
-          "org": "Google",
-          "score": "92.2%",
-          "badge": "Closed",
-          "date": "2026-11-10",
-          "url": "https://benchlm.ai/models/gemini-4-carbon",
-          "note_ru": "Отлично держит длинный контекст и чинит ошибки сразу в нескольких файлах."
-        },
-        {
-          "rank": 5,
-          "name": "GPT-6.2 Astra",
-          "org": "OpenAI",
-          "score": "89.2%",
-          "badge": "Closed",
-          "date": "2026-11-17",
-          "url": "https://benchlm.ai/models/gpt-6-2-astra",
-          "note_ru": "Предыдущий лидер OpenAI по программированию."
-        },
-        {
-          "rank": 6,
-          "name": "Claude Opus 5.5",
-          "org": "Anthropic",
-          "score": "87.7%",
-          "badge": "Closed",
-          "date": "2026-09-22",
-          "url": "https://benchlm.ai/models/claude-opus-5-5",
-          "note_ru": "89.9% на SWE-bench Pro; популярная модель для автономных ИИ-агентов."
-        },
-        {
-          "rank": 7,
-          "name": "Claude Sonnet 5.5",
-          "org": "Anthropic",
-          "score": "86.1%",
-          "badge": "Closed",
-          "date": "2026-09-28",
-          "url": "https://benchlm.ai/models/claude-sonnet-5-5",
-          "note_ru": "Быстрая и недорогая модель Anthropic для ежедневного кодинга ($2/$10)."
-        },
-        {
-          "rank": 8,
-          "name": "DeepSeek V4.1 Flash 1214",
-          "org": "DeepSeek",
-          "score": "86.0%",
-          "badge": "Open",
-          "date": "2026-12-14",
-          "url": "https://benchlm.ai/models/deepseek-v4-1-flash-1214",
-          "note_ru": "Лучшая открытая модель для кода — почти на уровне Claude Sonnet 5.5, но полностью open weights."
-        }
-      ]
-    },
-    {
       "id": "ai_open",
-      "tab": "Open AI",
+      "tab": "Open",
       "scale_id": "ai_agi",
-      "title": "Top Open-Weight Models",
+      "title": "Open-Weight Models (Скачиваемые)",
       "unit": "Score",
       "source_name": "BenchLM",
       "source_url": "https://benchlm.ai/",
-      "description_ru": "Лучшие модели с открытыми весами (open weights). Их можно бесплатно скачать и запускать на собственных серверах без зависимости от закрытых API.",
+      "description_ru": "Лучшие модели с открытыми весами (open-source / open weights). Их можно бесплатно скачать и запускать на собственных серверах без зависимости от закрытых API.",
       "levels_ru": [
         {
           "range": "75–85",
@@ -526,20 +425,22 @@
     {
       "id": "robots",
       "tab": "Robots",
+      "subtab_group": "robots",
+      "subtab_label": "Humanoids",
       "scale_id": "robots_human",
       "title": "Humanoid Robots (HPS Global)",
       "unit": "HPS",
       "source_name": "Humanoid Press",
       "source_url": "https://humanoid.press/hps-global-leaderboard/",
-      "description_ru": "Относительный рейтинг гуманоидов 2026 года (HPS 0–100). Важно: 94.2 у Figure 03 означает «лучший среди роботов сегодня», а НЕ «94% от человека» — по мелкой моторике пальцев и быту роботы пока на уровне ~20–25% от человека.",
+      "description_ru": "Относительный рейтинг двуногих человекоподобных роботов 2026 года (HPS 0–100). Оценивает «железо», грузоподъёмность, автономность и стадию производства.",
       "levels_ru": [
         {
           "range": "90–100",
-          "text": "Лучшие роботы 2026 года (Figure 03, Atlas): уже работают на простых участках заводов, но не заменяют человеческую ловкость рук."
+          "text": "Лучшие гуманоиды 2026 года (Figure 03, Atlas): уже работают на простых участках заводов."
         },
         {
           "range": "80–90",
-          "text": "Сильные промышленные прототипы и первые продажи (20+ кг, автономная работа часами)."
+          "text": "Сильные промышленные прототипы и первые продажи (20+ кг, работа часами)."
         },
         {
           "range": "< 80",
@@ -646,6 +547,134 @@
           "badge": "Live",
           "url": "https://www.fftai.com/",
           "note_ru": "Реальная компетентность: специализированный робот для клиник и реабилитации (53 степени свободы)."
+        }
+      ]
+    },
+    {
+      "id": "robots_brains",
+      "tab": "Robots",
+      "subtab_group": "robots",
+      "subtab_label": "Robot Brains",
+      "scale_id": "robots_gdpval",
+      "title": "Robot Intelligence Index (Arms & Brains)",
+      "unit": "Elo",
+      "source_name": "Playground",
+      "source_url": "https://www.withplayground.ai/leaderboard",
+      "description_ru": "Рейтинг ИИ-«мозгов», управляющих любыми роботами — от кухонных и настольных манипуляторов до двуруких роботов на колёсах и гуманоидов. Объединяет 29 реальных и симуляционных тестов (RoboArena, RoboDojo, RoboLab-120) по шкале Elo (база = 1500).",
+      "levels_ru": [
+        {
+          "range": "1900+",
+          "text": "Абсолютный фронтир планирования (GPT-6.3 Astra, Claude Fable 5.2): лучше всех понимают сложные команды, но работают медленнее (4–6 мин на задачу)."
+        },
+        {
+          "range": "1700–1900",
+          "text": "Специализированные «мозги» для роботов (FLUX-mimic-x, SLA-Preview, Dream-1): быстрые (30–60 сек) и дешёвые ($0.03–$0.10 за задачу)."
+        },
+        {
+          "range": "1400–1700",
+          "text": "Открытые модели для манипуляторов (NVIDIA DreamZero, Physical Intelligence π0.5): базовый стандарт для лабораторий и кухонных роботов."
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra",
+          "org": "OpenAI · LLM",
+          "score": "2075",
+          "badge": "Closed",
+          "date": "2026-12-11",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Лидер по общему управлению роботами-манипуляторами (~6 мин и $6 за задачу; сильное планирование, но медленнее спецмоделей)."
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6.2 Astra",
+          "org": "OpenAI · LLM",
+          "score": "2047",
+          "badge": "Closed",
+          "date": "2026-11-17",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Второе место по 11 тестам на реальных и симулированных манипуляторах."
+        },
+        {
+          "rank": 3,
+          "name": "Claude Fable 5.2",
+          "org": "Anthropic · LLM",
+          "score": "1923",
+          "badge": "Closed",
+          "date": "2026-11-09",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Топ-3 среди универсальных ИИ, управляющих физическими роботами через код и зрение."
+        },
+        {
+          "rank": 4,
+          "name": "FLUX-mimic-x",
+          "org": "mimic robotics · WAM",
+          "score": "1847",
+          "badge": "Closed",
+          "date": "2026-11-16",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Лучший специализированный робо-мозг (World-Action Model): в 60 раз дешевле LLM ($0.10 за задачу) и заметно быстрее."
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon",
+          "org": "Google · LLM",
+          "score": "1830",
+          "badge": "Closed",
+          "date": "2026-11-18",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Модель Google для визуального планирования и управления руками-манипуляторами."
+        },
+        {
+          "rank": 6,
+          "name": "SLA-Preview",
+          "org": "HKUST & OLA · VLA",
+          "score": "1791",
+          "badge": "Open",
+          "date": "2026-11-05",
+          "url": "https://www.withplayground.ai/leaderboard/models/sla-preview",
+          "note_ru": "Лучший открытый робо-мозг (VLA на базе π0.5): #1 на реальном тесте RoboDojo Real, всего $0.04 и 45 сек на задачу."
+        },
+        {
+          "rank": 7,
+          "name": "Dream-1",
+          "org": "Dream Labs · WAM",
+          "score": "1790",
+          "badge": "Closed",
+          "date": "2026-10-19",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Сверхбыстрая модель прогнозирования видео-действий (37 сек, $0.03 за задачу)."
+        },
+        {
+          "rank": 8,
+          "name": "MWA-Phoenix",
+          "org": "Anyverse · WAM",
+          "score": "1775",
+          "badge": "Open",
+          "date": "2026-10-21",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Открытая модель для точной манипуляции предметами ($0.04 за задачу)."
+        },
+        {
+          "rank": 9,
+          "name": "FLUX 3 Action",
+          "org": "Black Forest Labs · WAM",
+          "score": "1714",
+          "badge": "Open",
+          "date": "2026-09-23",
+          "url": "https://www.withplayground.ai/leaderboard",
+          "note_ru": "Открытая модель действий от создателей FLUX для управления робо-руками."
+        },
+        {
+          "rank": 10,
+          "name": "π0.5",
+          "org": "Physical Intelligence · VLA",
+          "score": "1441",
+          "badge": "Open",
+          "date": "2025-04-22",
+          "url": "https://www.pi.website/blog/pi0",
+          "note_ru": "Знаменитая модель для кухонных и домашних роботов (складывание белья, уборка стола); проверена на 19 тестах."
         }
       ]
     }
