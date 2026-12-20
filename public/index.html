@@ -28,10 +28,13 @@
     <section id="list-view" aria-label="Current edition articles">
       <div class="edition-bar">
         <p class="edition-meta" id="edition-meta">Loading edition…</p>
-        <div class="filters" role="tablist" aria-label="Filter articles by source">
-          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all" id="filter-all">All</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai" id="filter-ai">AI News</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sweden" id="filter-sweden">Sweden</button>
+        <div class="edition-controls">
+          <div class="filters" role="tablist" aria-label="Filter articles by source">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all" id="filter-all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai" id="filter-ai">AI News</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sweden" id="filter-sweden">Sweden</button>
+          </div>
+          <button type="button" class="sort-btn" id="sort-toggle" aria-label="Toggle date sort order">Newest ↓</button>
         </div>
       </div>
 
@@ -42,7 +45,10 @@
     <article id="reader-view" class="reader-view" hidden aria-label="Article reader">
       <div class="reader-nav">
         <button type="button" class="back-btn" id="back-to-list">← Back to edition</button>
-        <a id="original-link" class="original-link" href="#" target="_blank" rel="noopener noreferrer">Original article ↗</a>
+        <div class="reader-nav-actions">
+          <button type="button" class="read-toggle-btn" id="mark-read-btn" aria-pressed="false">Mark as read</button>
+          <a id="original-link" class="original-link" href="#" target="_blank" rel="noopener noreferrer">Original ↗</a>
+        </div>
       </div>
 
       <header class="reader-header">
@@ -50,7 +56,7 @@
         <h1 class="reader-title" id="reader-title"></h1>
       </header>
 
-      <p class="reader-hint">Tap any Russian word to select it.</p>
+      <p class="reader-hint">Tap any Russian word to translate · Click the bookmark next to a paragraph to save your spot.</p>
 
       <div class="reader-body" id="reader-body"></div>
     </article>
