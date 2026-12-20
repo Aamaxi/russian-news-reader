@@ -2388,11 +2388,11 @@ button,
   transform: scale(0.985);
 }
 
-/* Smooth view entrance transitions */
+/* Smooth view & sub-tab entrance transitions */
 @keyframes ios-view-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -2400,12 +2400,70 @@ button,
   }
 }
 
-#list-view:not([hidden]),
-#reader-view:not([hidden]),
-#cards-view:not([hidden]),
-#tutor-view:not([hidden]),
-#study-view:not([hidden]) {
-  animation: ios-view-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes ios-reader-push {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ios-subtab-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#list-view.is-entering,
+#cards-view.is-entering,
+#tutor-view.is-entering,
+#study-view.is-entering {
+  animation: ios-view-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#reader-view.is-entering {
+  animation: ios-reader-push 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#study-tab-timer.is-entering,
+#study-tab-stats.is-entering,
+#study-tab-log.is-entering,
+#stats-month-wrap.is-entering,
+#stats-week-wrap.is-entering,
+#stats-period-controls.is-entering {
+  animation: ios-subtab-in 0.18s ease-out both;
+}
+
+@media (max-width: 640px) {
+  #study-back-btn,
+  #tutor-back-btn,
+  #cards-back-btn {
+    display: none;
+  }
+
+  #study-view .reader-nav {
+    justify-content: center;
+  }
+
+  #study-view .reader-nav .filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #study-view .reader-nav .filter-btn {
+    text-align: center;
+  }
 }
 
 /* Desktop active state highlight for top nav */
