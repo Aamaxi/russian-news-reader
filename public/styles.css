@@ -2792,12 +2792,41 @@ html {
 
 .lb-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
   padding: 0.22rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
   border-radius: 10px;
   background: var(--surface-subtle);
+}
+
+.lb-subtabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.lb-subtab-btn {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.32rem 0.6rem;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+.lb-subtab-btn.active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.lb-subtab-btn:active {
+  transform: scale(0.96);
 }
 
 .lb-tab-btn {

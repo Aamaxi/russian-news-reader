@@ -129,6 +129,7 @@
     leaderboardPanel: document.getElementById("leaderboard-panel"),
     lbInfoBtn: document.getElementById("lb-info-btn"),
     lbTabs: document.getElementById("lb-tabs"),
+    lbSubtabs: document.getElementById("lb-subtabs"),
     lbMeter: document.getElementById("lb-meter"),
     lbBoardTitle: document.getElementById("lb-board-title"),
     lbBoardUnit: document.getElementById("lb-board-unit"),
@@ -817,24 +818,67 @@
     const activeBoard = boards.find((b) => b.id === state.activeBoardId) || boards[0];
     state.activeBoardId = activeBoard.id;
 
-    // Board selector tabs
-    els.lbTabs.innerHTML = "";
+    // Top-level board selector tabs (deduplicated by subtab_group so Robots has 1 tab + sub-toggle)
+    const topTabs = [];
+    const seenGroups = new Set();
     for (const board of boards) {
+      const group = board.subtab_group;
+      if (group) {
+        if (seenGroups.has(group)) continue;
+        seenGroups.add(group);
+      }
+      topTabs.push(board);
+    }
+
+    els.lbTabs.innerHTML = "";
+    for (const tabBoard of topTabs) {
       const btn = document.createElement("button");
       btn.type = "button";
-      const isActive = board.id === activeBoard.id;
+      const isActive = tabBoard.subtab_group
+        ? activeBoard.subtab_group === tabBoard.subtab_group
+        : tabBoard.id === activeBoard.id;
       btn.className = `lb-tab-btn${isActive ? " active" : ""}`;
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(isActive));
-      btn.textContent = board.tab || board.title;
+      btn.textContent = tabBoard.tab || tabBoard.title;
       btn.addEventListener("click", () => {
-        if (state.activeBoardId === board.id) return;
-        state.activeBoardId = board.id;
+        if (isActive) return;
+        state.activeBoardId = tabBoard.id;
         state.lbExpandedKey = null;
         renderLeaderboards();
         triggerEnterAnimation(els.lbList);
       });
       els.lbTabs.appendChild(btn);
+    }
+
+    // Sub-tabs (e.g. Humanoids | Robot Brains under Robots)
+    if (els.lbSubtabs) {
+      const subGroup = activeBoard.subtab_group
+        ? boards.filter((b) => b.subtab_group === activeBoard.subtab_group)
+        : [];
+      if (subGroup.length > 1) {
+        els.lbSubtabs.hidden = false;
+        els.lbSubtabs.innerHTML = "";
+        for (const sub of subGroup) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSubActive = sub.id === activeBoard.id;
+          btn.className = `lb-subtab-btn${isSubActive ? " active" : ""}`;
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(isSubActive));
+          btn.textContent = sub.subtab_label || sub.title;
+          btn.addEventListener("click", () => {
+            if (state.activeBoardId === sub.id) return;
+            state.activeBoardId = sub.id;
+            state.lbExpandedKey = null;
+            renderLeaderboards();
+            triggerEnterAnimation(els.lbList);
+          });
+          els.lbSubtabs.appendChild(btn);
+        }
+      } else {
+        els.lbSubtabs.hidden = true;
+      }
     }
 
     // Visual Reality Meter (0-300 AGI -> Superintelligence OR 0-100% Human Physical Capability)
@@ -869,7 +913,7 @@
         const track = document.createElement("div");
         track.className = "lb-meter-track";
         const fill = document.createElement("div");
-        fill.className = `lb-meter-fill${activeBoard.scale_id === "robots_human" ? " is-robots" : ""}`;
+        fill.className = `lb-meter-fill${String(activeBoard.scale_id || "").startsWith("robots_") ? " is-robots" : ""}`;
         fill.style.width = `${pct}%`;
         track.appendChild(fill);
         toggleBtn.appendChild(track);
