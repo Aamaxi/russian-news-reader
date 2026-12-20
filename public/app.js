@@ -362,17 +362,23 @@
     els.themeLabel.textContent = isDark ? "Light" : "Dark";
   }
 
-  function isSwedenArticle(article) {
-    if (article.category === "sweden") return true;
-    if (article.category === "ai") return false;
+  function getArticleCategory(article) {
+    if (article.category === "world") return "world";
+    if (article.category === "sweden") return "sweden";
+    if (article.category === "ai") return "ai";
     const src = (article.source || "").toLowerCase();
-    return src.includes("svt") || src.includes("omni");
+    if (src.includes("bbc") || src.includes("npr") || src.includes("guardian world") || src.includes("guardian us")) {
+      return "world";
+    }
+    if (src.includes("svt") || src.includes("omni") || src.includes("svd") || src.includes("aftonbladet")) {
+      return "sweden";
+    }
+    return "ai";
   }
 
   function matchesFilter(article, filter) {
-    if (filter === "sweden") return isSwedenArticle(article);
-    if (filter === "ai") return !isSwedenArticle(article);
-    return true;
+    if (filter === "all") return true;
+    return getArticleCategory(article) === filter;
   }
 
   function parseDateValue(dateStr) {
@@ -700,8 +706,11 @@
     if ((state.filter === "all" || state.filter === "ai") && Array.isArray(briefings.ai) && briefings.ai.length) {
       groups.push({ title: "ИИ и технологии", items: briefings.ai });
     }
+    if ((state.filter === "all" || state.filter === "world") && Array.isArray(briefings.world) && briefings.world.length) {
+      groups.push({ title: "Мир и США", items: briefings.world });
+    }
     if ((state.filter === "all" || state.filter === "sweden") && Array.isArray(briefings.sweden) && briefings.sweden.length) {
-      groups.push({ title: "Швеция и мир", items: briefings.sweden });
+      groups.push({ title: "Швеция", items: briefings.sweden });
     }
 
     if (groups.length === 0) {
@@ -1341,7 +1350,7 @@
     const articles = state.edition?.articles || [];
     return articles.slice(0, 12).map((a) => ({
       title: a.title || "",
-      category: isSwedenArticle(a) ? "sweden" : "ai",
+      category: getArticleCategory(a),
       url: a.url || "",
       paragraphs: Array.isArray(a.paragraphs) ? a.paragraphs.length : 3,
     }));
@@ -1376,7 +1385,7 @@
     const candidates = articles.map((article, index) => ({
       index,
       article,
-      isSweden: isSwedenArticle(article),
+      category: getArticleCategory(article),
       unread: !isRead(article),
       paraCount: Array.isArray(article.paragraphs) ? article.paragraphs.length : 3,
     }));
@@ -1398,8 +1407,9 @@
         const labelLower = String(task.label || "").toLowerCase();
         let pref = task.sourcePref || "any";
         if (pref === "any") {
-          if (/swed|svt|omni|aftonbladet/.test(labelLower)) pref = "sweden";
-          else if (/\bai\b|tech|artificial/.test(labelLower)) pref = "ai";
+          if (/world|international|\bus\b|geopolit|economy|global/.test(labelLower)) pref = "world";
+          else if (/swed|svt|svd|omni|aftonbladet/.test(labelLower)) pref = "sweden";
+          else if (/\bai\b|tech|artificial|nvidia/.test(labelLower)) pref = "ai";
         }
         const wantsShort = /\bshort\b|\bbrief\b|\bquick\b/.test(labelLower);
 
@@ -1411,8 +1421,8 @@
           if (a.unread !== b.unread) return a.unread ? -1 : 1;
 
           if (pref !== "any") {
-            const aMatch = pref === "sweden" ? a.isSweden : !a.isSweden;
-            const bMatch = pref === "sweden" ? b.isSweden : !b.isSweden;
+            const aMatch = a.category === pref;
+            const bMatch = b.category === pref;
             if (aMatch !== bMatch) return aMatch ? -1 : 1;
           }
 
@@ -1475,7 +1485,7 @@
         const recBtn = document.createElement("button");
         recBtn.type = "button";
         recBtn.className = "plan-article-link";
-        const catLabel = rec.isSweden ? "Sweden" : "AI News";
+        const catLabel = rec.category === "world" ? "World & US" : rec.category === "sweden" ? "Sweden" : "AI & Tech";
         const readTag = isRead(rec.article) ? " · Read ✓" : "";
         const titleSpan = document.createElement("span");
         titleSpan.className = "plan-article-title";
