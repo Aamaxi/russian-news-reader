@@ -28,7 +28,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
   <header class="site-header">
@@ -89,8 +89,13 @@
               <p class="lb-kicker">LIVE RADAR</p>
               <h2 class="lb-heading">AI &amp; Robots</h2>
             </div>
-            <button type="button" class="lb-info-btn" id="lb-info-btn" aria-expanded="false" title="What do these scores mean?">? Шкала</button>
+            <div class="lb-header-actions">
+              <button type="button" class="lb-info-btn lb-changes-btn" id="lb-changes-btn" aria-expanded="false" hidden title="Recent leaderboard and milestone changes"></button>
+              <button type="button" class="lb-info-btn" id="lb-info-btn" aria-expanded="false" title="What do these scores mean?">? Шкала</button>
+            </div>
           </div>
+
+          <div class="lb-changes-panel" id="lb-changes-panel" hidden></div>
 
           <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Leaderboard category"></div>
 
@@ -555,6 +560,6 @@
     </button>
   </nav>
 
-  <script src="app.js?v=58" defer></script>
+  <script src="app.js?v=59" defer></script>
 </body>
 </html>
