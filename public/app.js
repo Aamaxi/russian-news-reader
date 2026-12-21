@@ -150,6 +150,7 @@
     originalLink: document.getElementById("original-link"),
     readerMeta: document.getElementById("reader-meta"),
     readerTitle: document.getElementById("reader-title"),
+    readerSummary: document.getElementById("reader-summary"),
     readerHeroWrap: document.getElementById("reader-hero-wrap"),
     readerHero: document.getElementById("reader-hero"),
     readerBody: document.getElementById("reader-body"),
@@ -1323,7 +1324,8 @@
       title.textContent = article.title || "Untitled article";
       body.appendChild(title);
 
-      const standfirst = (article.url && summaryMap.get(article.url))
+      const standfirst = (article.summary || "").trim()
+        || (article.url && summaryMap.get(article.url))
         || (article.paragraphs || []).find(Boolean);
       if (standfirst) {
         const excerpt = document.createElement("p");
@@ -1411,6 +1413,19 @@
     els.readerMeta.replaceChildren(...createMetaRow(article, false).childNodes);
     els.readerTitle.innerHTML = "";
     renderClickableWords(els.readerTitle, article.title || "Untitled article");
+
+    if (els.readerSummary) {
+      const summaryText = (article.summary || "").trim()
+        || (article.url && getBriefingSummaryMap().get(article.url))
+        || "";
+      els.readerSummary.innerHTML = "";
+      if (summaryText) {
+        renderClickableWords(els.readerSummary, summaryText);
+        els.readerSummary.hidden = false;
+      } else {
+        els.readerSummary.hidden = true;
+      }
+    }
 
     if (article.image) {
       els.readerHero.src = article.image;

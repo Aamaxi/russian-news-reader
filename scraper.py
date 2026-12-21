@@ -743,16 +743,17 @@ def build_category_briefing(
 
 def translate_and_summarize(
     client, model: str, title: str, body: str, source: str
-) -> tuple[str, list[str], str]:
-    """Translate (and cleanly summarize long articles) into natural journalistic Russian."""
+) -> tuple[str, str, list[str], str]:
+    """Translate (and cleanly summarize long articles) into natural journalistic Russian with a lead overview."""
     prompt = (
         "You are a Russian news editor. Translate the following article into natural, "
         "journalistic Russian.\n"
         "Rules:\n"
-        "- BOTH the title and every paragraph MUST be in Russian (never leave Swedish or English headlines untranslated; keep proper brand/model names like OpenAI, Anthropic, Nvidia, Mistral, Gemini, SVT, SvD as usual).\n"
-        "- Focus on the biggest, most important points. Write 2 to 5 crisp, well-structured paragraphs (summarize long articles rather than dumping walls of text).\n"
+        "- The title, summary, and every paragraph MUST be in Russian (never leave Swedish or English untranslated; keep proper brand/model names like OpenAI, Anthropic, Nvidia, Mistral, Gemini, SVT, SvD as usual).\n"
+        "- Write a crisp 1–2 sentence lead \"summary\" (20–40 words) giving the reader a clear general overview of the whole article BEFORE they read the full text. Do NOT just repeat the headline verbatim.\n"
+        "- For \"paragraphs\", focus on the biggest, most important points in 2 to 5 crisp, well-structured paragraphs (summarize long articles rather than dumping walls of text).\n"
         "- Completely omit any website boilerplate, JavaScript/cookie warnings, photo credits, or video-player notices.\n"
-        '- Return ONLY valid JSON with keys "title" (string) and "paragraphs" (list of non-empty strings).\n\n'
+        '- Return ONLY valid JSON with keys "title" (string), "summary" (string), and "paragraphs" (list of non-empty strings).\n\n'
         f"SOURCE: {source}\n"
         f"TITLE:\n{title}\n\n"
         f"BODY:\n{body}"
@@ -760,6 +761,7 @@ def translate_and_summarize(
 
     data, used_model = call_gemini_json(client, model, prompt)
     ru_title = str(data.get("title", "")).strip()
+    ru_summary = str(data.get("summary", "")).strip()
     ru_paragraphs = [str(p).strip() for p in data.get("paragraphs", []) if str(p).strip()]
 
     # Retry once if the model forgot to translate the headline into Cyrillic.
@@ -779,7 +781,9 @@ def translate_and_summarize(
 
     if not ru_title or not ru_paragraphs:
         raise ValueError("Translation response missing title or paragraphs")
-    return ru_title, ru_paragraphs, used_model
+    if ru_summary and not re.search(r"[А-Яа-яЁё]", ru_summary):
+        ru_summary = ""
+    return ru_title, ru_summary, ru_paragraphs, used_model
 
 
 def load_existing_edition(
@@ -923,6 +927,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
                 out.append(
                     {
                         "title": cached["title"],
+                        "summary": str(cached.get("summary") or cached_briefings.get(item["url"]) or "").strip(),
                         "source": cached.get("source") or item["source"],
                         "category": category,
                         "url": item["url"],
@@ -935,7 +940,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
                 continue
 
             try:
-                ru_title, ru_paragraphs, used_model = translate_and_summarize(
+                ru_title, ru_summary, ru_paragraphs, used_model = translate_and_summarize(
                     client, model, item["title"], item["body"], item["source"]
                 )
                 if used_model != model:
@@ -945,6 +950,7 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
                 out.append(
                     {
                         "title": ru_title,
+                        "summary": ru_summary,
                         "source": item["source"],
                         "category": category,
                         "url": item["url"],
@@ -985,7 +991,12 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
             if art_date and art_date < retention_cutoff:
                 continue
             seen.add(url)
-            merged.append(art)
+            merged.append(
+                {
+                    **art,
+                    "summary": str(art.get("summary") or cached_briefings.get(url) or "").strip(),
+                }
+            )
         return merged
 
     ai_articles = merge_recent_cached(ai_articles, {"ai"}, MAX_AI_ARTICLES)
@@ -995,14 +1006,25 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
 
     articles = ai_articles + news_articles
     current_urls = [a["url"] for a in articles]
+    had_missing_summary_in_cache = any(
+        not (cached_articles.get(u) or {}).get("summary") for u in current_urls
+    )
 
-    if new_translations == 0 and previous_urls and set(current_urls) == set(previous_urls):
+    if (
+        new_translations == 0
+        and not had_missing_summary_in_cache
+        and previous_urls
+        and set(current_urls) == set(previous_urls)
+    ):
         print("No new articles found since last run; keeping existing edition.json unchanged.")
         return None, None
 
     def get_or_build_briefing(cat_articles: list[dict], label: str) -> list[dict]:
         nonlocal model
-        missing = [a for a in cat_articles if a["url"] not in cached_briefings]
+        missing = [
+            a for a in cat_articles
+            if not (a.get("summary") or "").strip() and a["url"] not in cached_briefings
+        ]
         new_map: dict[str, str] = {}
         if missing:
             bullets, used_model = build_category_briefing(client, model, missing, label)
@@ -1012,12 +1034,18 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
                     new_map[b["article_url"]] = b["text"]
         out: list[dict] = []
         for a in cat_articles:
-            txt = cached_briefings.get(a["url"]) or new_map.get(a["url"])
+            txt = (
+                (a.get("summary") or "").strip()
+                or cached_briefings.get(a["url"])
+                or new_map.get(a["url"])
+                or ""
+            )
             if txt:
+                a["summary"] = txt
                 out.append({"text": txt, "article_url": a["url"]})
         return out
 
-    print(f"Updating standfirst summaries ({new_translations} new articles translated)...")
+    print(f"Updating article overview summaries ({new_translations} new articles translated)...")
     ai_briefing = get_or_build_briefing(ai_articles, "AI & Tech news")
     news_briefing = get_or_build_briefing(news_articles, "Swedish, World & Culture news")
     print(
