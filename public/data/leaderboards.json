@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T10:54:54+00:00",
+  "updated_at": "2026-12-21T16:55:58+00:00",
   "changelog": [
     {
       "key": "seed-gdpval-2026-12-16",
@@ -667,18 +667,18 @@
   ],
   "recent_releases": [
     {
-      "name": "21 Gemini Helium",
+      "name": "21 GPT-Ada",
+      "org": "OpenAI",
+      "date": "Dec 21"
+    },
+    {
+      "name": "Gemini Helium",
       "org": "Google",
       "date": "Dec 18"
     },
     {
       "name": "Muse Glimmer 1.5 30B",
       "org": "Meta",
-      "date": "Dec 18"
-    },
-    {
-      "name": "GPT-Live-1.2",
-      "org": "OpenAI",
       "date": "Dec 18"
     }
   ]
