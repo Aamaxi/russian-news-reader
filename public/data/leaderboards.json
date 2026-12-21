@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T23:01:00+00:00",
+  "updated_at": "2026-12-21T10:54:54+00:00",
   "scales": {
     "ai_agi": {
       "title": "METR Time Horizon 2.0",
@@ -260,83 +260,75 @@
       "items": [
         {
           "rank": 1,
-          "name": "GPT-6.3 Astra (max)",
+          "name": "GPT-6.3 Astra max",
           "org": "OpenAI",
           "score": "30.9%",
           "badge": "Closed",
-          "date": "2026-12-11",
-          "url": "https://www.benchleader.com/models/gpt-6-3-astra",
-          "note_ru": "Огромный скачок: решил почти треть из 68 открытых проблем Эрдёша — почти в 3 раза больше предыдущего рекорда."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 30.9% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 2,
-          "name": "GPT-6.2 Sol (max)",
+          "name": "GPT-6.2 Sol max",
           "org": "OpenAI",
           "score": "11.8%",
           "badge": "Closed",
-          "date": "2026-11-17",
-          "url": "https://benchlm.ai/models/gpt-6-2-sol",
-          "note_ru": "Второй результат: решает около 8 из 68 открытых математических задач."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 11.8% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 3,
-          "name": "GPT-6.2 Astra (max)",
+          "name": "GPT-6.2 Astra max",
           "org": "OpenAI",
           "score": "10.3%",
           "badge": "Closed",
-          "date": "2026-11-17",
-          "url": "https://benchlm.ai/models/gpt-6-2-astra",
-          "note_ru": "Предыдущий флагман OpenAI; уступает новой версии 6.3 втрое на открытых доказательствах."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 10.3% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 4,
-          "name": "Gemini 4 Neon (xhigh)",
+          "name": "Gemini 4 Neon xhigh",
           "org": "Google",
           "score": "7.3%",
           "badge": "Closed",
-          "date": "2026-11-18",
-          "url": "https://benchlm.ai/models/gemini-4-neon",
-          "note_ru": "Лучший результат Google DeepMind на открытых задачах Эрдёша."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 7.3% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 5,
-          "name": "GPT-6.1 Sol (max)",
+          "name": "GPT-6.1 Sol max",
           "org": "OpenAI",
           "score": "4.4%",
           "badge": "Closed",
-          "date": "2026-09-29",
-          "url": "https://benchlm.ai/models/gpt-6-1-sol",
-          "note_ru": "Модель сентября 2026 года; показывает, насколько быстро выросли результаты за 3 месяца."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 4.4% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 6,
-          "name": "Claude Fable 5.2 (max)",
+          "name": "Claude Opus 5.5 max",
           "org": "Anthropic",
           "score": "2.9%",
           "badge": "Closed",
-          "date": "2026-11-09",
-          "url": "https://benchlm.ai/models/claude-fable-5-2",
-          "note_ru": "Набирает 95% на обычном FrontierMath v2, но на полностью открытых задачах Эрдёша — пока 2.9%."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 2.9% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 7,
-          "name": "Gemini 4 Carbon (high)",
+          "name": "Gemini 4 Carbon high",
           "org": "Google",
           "score": "2.9%",
           "badge": "Closed",
-          "date": "2026-11-10",
-          "url": "https://benchlm.ai/models/gemini-4-carbon",
-          "note_ru": "Решает 2 из 68 открытых задач Эрдёша."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 2.9% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 8,
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Fable 5.2 max",
           "org": "Anthropic",
           "score": "2.9%",
           "badge": "Closed",
-          "date": "2026-09-22",
-          "url": "https://benchlm.ai/models/claude-opus-5-5",
-          "note_ru": "Решает 2 из 68 открытых задач; модели весны 2026 года набирали 0.0%."
+          "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
+          "note_ru": "Решает 2.9% из 68 открытых математических проблем Эрдёша."
         }
       ]
     },
@@ -657,6 +649,23 @@
           "note_ru": "Открытая модель действий от создателей FLUX для управления робо-руками."
         }
       ]
+    }
+  ],
+  "recent_releases": [
+    {
+      "name": "21 Gemini Helium",
+      "org": "Google",
+      "date": "Dec 18"
+    },
+    {
+      "name": "Muse Glimmer 1.5 30B",
+      "org": "Meta",
+      "date": "Dec 18"
+    },
+    {
+      "name": "GPT-Live-1.2",
+      "org": "OpenAI",
+      "date": "Dec 18"
     }
   ]
 }
