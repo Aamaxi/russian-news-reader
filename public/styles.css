@@ -515,6 +515,16 @@ body {
   color: #0369a1;
 }
 
+.category-kicker.is-culture {
+  background: rgba(236, 72, 153, 0.16);
+  color: #f472b6;
+}
+
+[data-theme="light"] .category-kicker.is-culture {
+  background: rgba(219, 39, 119, 0.11);
+  color: #be185d;
+}
+
 .status-pill {
   font-size: 0.68rem;
   font-weight: 600;
