@@ -439,6 +439,57 @@
       background: #e2e8f0;
       color: #0f172a;
     }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .topbar,
+      .cat-bar,
+      .focus-overlay {
+        display: none !important;
+      }
+
+      .main {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8mm !important;
+      }
+
+      .cards-grid.is-large {
+        grid-template-columns: 1fr !important;
+        gap: 10mm !important;
+      }
+
+      .pic-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border-width: 5px;
+        outline: 1.5px dashed #cbd5e1;
+        outline-offset: 3mm;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .pic-label {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 <body>
@@ -458,6 +509,7 @@
 
         <button type="button" class="pill-toggle is-on" id="sound-toggle" aria-pressed="true">🔊 Ljud</button>
         <button type="button" class="pill-toggle" id="size-toggle" aria-pressed="false">🔍 Stora kort</button>
+        <button type="button" class="pill-toggle" id="print-btn" title="Skriv ut valda kort på papper">🖨️ Skriv ut</button>
       </div>
     </div>
   </header>
@@ -819,6 +871,14 @@
         sizeBtn.setAttribute("aria-pressed", String(state.large));
         render();
       });
+
+      const printBtn = document.getElementById("print-btn");
+      if (printBtn) {
+        printBtn.addEventListener("click", () => {
+          closeFocusCard();
+          window.print();
+        });
+      }
 
       focusSpeakBtn.addEventListener("click", () => {
         if (state.activeCard) speakSwedish(state.activeCard.speech || state.activeCard.label);
