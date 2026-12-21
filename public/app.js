@@ -1387,6 +1387,10 @@
     const article = state.edition?.articles?.[index];
     if (!article) return;
 
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     state.activeIndex = index;
     if (markSeen(article)) {
       updateArticleCardStatusInPlace(article);
