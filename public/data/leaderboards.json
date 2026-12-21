@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T20:53:35+00:00",
+  "updated_at": "2026-12-21T22:54:01+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-GPT-Ada max-2026-12-21",
@@ -684,14 +684,14 @@
       "date": "Dec 21"
     },
     {
-      "name": "GPT-Ada",
+      "name": "GPT-6.2 Cyber",
       "org": "OpenAI",
       "date": "Dec 21"
     },
     {
-      "name": "Gemini Helium",
-      "org": "Google",
-      "date": "Dec 18"
+      "name": "GPT-Ada",
+      "org": "OpenAI",
+      "date": "Dec 21"
     }
   ]
 }
