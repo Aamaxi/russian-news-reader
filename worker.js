@@ -56,4 +56,43 @@ export default {
 
     return new Response("Not Found", { status: 404 });
   },
+
+  async scheduled(controller, env, ctx) {
+    const token = env.GITHUB_DISPATCH_TOKEN;
+    if (!token) {
+      console.error("Cron skipped: GITHUB_DISPATCH_TOKEN secret is not configured in Cloudflare.");
+      return;
+    }
+
+    const repo = env.GITHUB_REPO || "Aamaxi/russian-news-reader";
+    const workflow = env.GITHUB_WORKFLOW || "scrape.yml";
+    const endpoint = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`;
+
+    const dispatchPromise = fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "User-Agent": "russian-news-reader-worker",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    }).then(async (res) => {
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        console.error(`GitHub workflow_dispatch failed (${res.status}): ${text}`);
+      } else {
+        console.log(`Dispatched ${workflow} via Cloudflare Cron (${controller.cron})`);
+      }
+    }).catch((err) => {
+      console.error("GitHub workflow_dispatch error:", err);
+    });
+
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(dispatchPromise);
+    } else {
+      await dispatchPromise;
+    }
+  },
 };
