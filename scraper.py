@@ -8,7 +8,7 @@ import io
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
@@ -36,6 +36,8 @@ AI_RSS_FEEDS = [
     ("Ars Technica AI", "https://arstechnica.com/ai/feed/"),
     ("The Guardian AI", "https://www.theguardian.com/technology/artificialintelligenceai/rss"),
     ("VentureBeat AI", "https://venturebeat.com/category/ai/feed/"),
+    ("Wired AI", "https://www.wired.com/feed/tag/ai/latest/rss"),
+    ("MIT Tech Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed"),
 ]
 WORLD_RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -45,9 +47,11 @@ WORLD_RSS_FEEDS = [
     ("NPR World", "https://feeds.npr.org/1004/rss.xml"),
 ]
 
-AI_TARGET = 6
-WORLD_TARGET = 5
-SWEDEN_TARGET = 5
+AI_TARGET = 10
+WORLD_TARGET = 8
+SWEDEN_TARGET = 8
+MAX_ARTICLES_PER_CATEGORY = 14
+RETENTION_DAYS = 2
 MAX_TOTAL_ARTICLES = AI_TARGET + WORLD_TARGET + SWEDEN_TARGET
 
 MIN_ARTICLE_CHARS = 180
@@ -613,13 +617,14 @@ def curate_world_and_sweden(
 
     prompt = (
         "You are a sharp news editor curating TWO separate sections from the candidate articles below:\n"
-        f"1. \"world\" (up to {world_target} articles): Major international relations & geopolitics (Middle East, Ukraine, Europe, China, prime ministers/world leaders), major US politics & situations, and big global macro-economy news.\n"
-        f"2. \"sweden\" (up to {sweden_target} articles): Significant Swedish national news — Swedish politics, government/policy, major Swedish business/tech/society stories and investigations.\n\n"
+        f"1. \"world\" (aim to fill ALL {world_target} slots): Major international relations & geopolitics (Middle East, Israel/protests, Ukraine, Europe, China, prime ministers/world leaders), major US politics & situations, big global economy/cybersecurity news, and notable international culture/obituaries (e.g. major famous figures).\n"
+        f"2. \"sweden\" (aim to fill ALL {sweden_target} slots): Broad, engaging Swedish news (like SVT Nyheter's front page) — Swedish politics, government/policy, business/tech/cybersecurity, Swedish society, culture, and notable Swedish public-figure or human-interest stories.\n\n"
         "STRICT RULES:\n"
-        "- NEVER pick two articles about the same event across EITHER section (e.g. if BBC, SVT, SvD, and Omni all report on the same story, pick ONLY the single article with the MOST information / highest char count).\n"
+        f"- Try hard to return close to {world_target} \"world\" articles and {sweden_target} \"sweden\" articles whenever enough non-duplicate candidates exist (do NOT leave Sweden with only 2-3 articles).\n"
+        "- NEVER pick two articles about the same event across EITHER section (if BBC, SVT, SvD, and Omni cover the same story, pick ONLY the single version with the MOST information / highest char count).\n"
         f"- Avoid repeating topics already covered in today's AI section: {ai_block}\n"
-        "- For \"sweden\": STRICTLY EXCLUDE minor local traffic accidents, road closures (e.g. E4 shut down), isolated local deaths/fires/police blotter, celebrity gossip, and routine sports match recaps.\n"
-        "- Spread picks across different sources (prefer at most 2 per source in each section).\n"
+        "- STRICTLY EXCLUDE routine sports match recaps/scores, minor local traffic accidents, road closures (e.g. E4 shut down), and isolated minor local police blotter.\n"
+        "- Spread picks across different sources (prefer at most 3 per source for world and 4 per source for sweden).\n"
         '- Return ONLY valid JSON: {"world": [indices...], "sweden": [indices...]}.\n\n'
         f"CANDIDATES:\n{numbered}"
     )
@@ -642,8 +647,8 @@ def curate_world_and_sweden(
 
         if world_ordered or sweden_ordered:
             return (
-                enforce_source_diversity(world_ordered, world_target, max_per_source=2),
-                enforce_source_diversity(sweden_ordered, sweden_target, max_per_source=2),
+                enforce_source_diversity(world_ordered, world_target, max_per_source=3),
+                enforce_source_diversity(sweden_ordered, sweden_target, max_per_source=4),
                 used_model,
             )
     except Exception as exc:
@@ -652,8 +657,8 @@ def curate_world_and_sweden(
     world_fallback = [c for c in candidates if c.get("category") == "world"]
     sweden_fallback = [c for c in candidates if c.get("category") != "world"]
     return (
-        enforce_source_diversity(world_fallback, world_target, max_per_source=2),
-        enforce_source_diversity(sweden_fallback, sweden_target, max_per_source=2),
+        enforce_source_diversity(world_fallback, world_target, max_per_source=3),
+        enforce_source_diversity(sweden_fallback, sweden_target, max_per_source=4),
         model,
     )
 
@@ -671,8 +676,8 @@ def build_category_briefing(
         lines.append(f"{idx}. [{art['source']}] {art['title']} — {lead}")
 
     prompt = (
-        f"You are a Russian news editor writing a crisp bullet-point overview of today's {label}.\n"
-        "For the most important stories below (up to 6 bullets), write ONE punchy, informative "
+        f"You are a Russian news editor writing crisp 1-sentence standfirst summaries for today's {label}.\n"
+        f"For EVERY story below ({len(category_articles)} articles), write ONE punchy, informative "
         "Russian sentence (15-28 words) summarizing the key takeaway.\n"
         "Rules:\n"
         "- Each bullet MUST reference the exact integer index of the matching article so the reader can click through.\n"
@@ -703,14 +708,14 @@ def build_category_briefing(
                     }
                 )
         if bullets:
-            return bullets[:6], used_model
+            return bullets, used_model
     except Exception as exc:
         print(f"  Briefing generation failed for {label}: {exc}")
 
     # Graceful fallback: use article titles as bullets.
     fallback = [
         {"text": art["title"], "article_url": art["url"]}
-        for art in category_articles[:5]
+        for art in category_articles
     ]
     return fallback, model
 
@@ -792,31 +797,31 @@ def load_existing_edition(
 def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | None]:
     """Collect, deduplicate, translate, and summarize AI & Tech, World & US, and Swedish news."""
     print("Fetching AI publisher RSS stories...")
-    ai_rss_items = fetch_multi_rss_candidates(AI_RSS_FEEDS, "ai", per_feed=2)
+    ai_rss_items = fetch_multi_rss_candidates(AI_RSS_FEEDS, "ai", per_feed=3)
     print(f"Found {len(ai_rss_items)} AI RSS stories across publishers.")
 
     print("Fetching TLDR AI newsletter stories...")
-    tldr_items = fetch_tldr_ai_candidates(limit=4)
+    tldr_items = fetch_tldr_ai_candidates(limit=6)
     print(f"Found {len(tldr_items)} TLDR AI stories.")
 
     print("Fetching World & US RSS stories...")
-    world_rss_items = fetch_multi_rss_candidates(WORLD_RSS_FEEDS, "world", per_feed=2)
+    world_rss_items = fetch_multi_rss_candidates(WORLD_RSS_FEEDS, "world", per_feed=3)
     print(f"Found {len(world_rss_items)} World & US RSS stories.")
 
     print("Fetching SvD RSS stories...")
-    svd_items = fetch_swedish_rss_candidates("SvD", SVD_RSS_URL, limit=5)
+    svd_items = fetch_swedish_rss_candidates("SvD", SVD_RSS_URL, limit=8)
     print(f"Found {len(svd_items)} SvD stories.")
 
     print("Fetching Omni RSS stories...")
-    omni_items = fetch_swedish_rss_candidates("Omni", OMNI_RSS_URL, limit=5)
+    omni_items = fetch_swedish_rss_candidates("Omni", OMNI_RSS_URL, limit=10)
     print(f"Found {len(omni_items)} Omni stories.")
 
     print("Scraping SVT Nyheter homepage...")
-    svt_items = fetch_svt_candidates(limit=5)
+    svt_items = fetch_svt_candidates(limit=12)
     print(f"Found {len(svt_items)} SVT stories.")
 
     print("Fetching Aftonbladet RSS stories...")
-    aftonbladet_items = fetch_swedish_rss_candidates("Aftonbladet", AFTONBLADET_RSS_URL, limit=4)
+    aftonbladet_items = fetch_swedish_rss_candidates("Aftonbladet", AFTONBLADET_RSS_URL, limit=8)
     print(f"Found {len(aftonbladet_items)} Aftonbladet stories.")
 
     ai_pool = ai_rss_items + tldr_items
@@ -844,7 +849,9 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
     )
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     print(f"Using Gemini model: {model}")
-    today = datetime.now(timezone.utc).date().isoformat()
+    today_date = datetime.now(timezone.utc).date()
+    today = today_date.isoformat()
+    retention_cutoff = (today_date - timedelta(days=RETENTION_DAYS - 1)).isoformat()
     cached_articles, cached_briefings, previous_urls = load_existing_edition()
     if cached_articles:
         print(f"Loaded {len(cached_articles)} cached translated articles from {OUTPUT_PATH}.")
@@ -854,9 +861,9 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
         model,
         ai_pool,
         AI_TARGET,
-        "AI development and AI economy (models, research, chips/Nvidia, AI investments)",
-        max_per_source=2,
-        extra_rules="- Focus strictly on AI development, AI research, and major AI economy/chip news (e.g. Nvidia, OpenAI, Anthropic, Google, AI infrastructure).",
+        "AI development, AI cybersecurity, and AI economy (models, research, chips/Nvidia, AI investments)",
+        max_per_source=3,
+        extra_rules="- Focus on AI development, AI research, AI cybersecurity/defense, and major AI economy/chip news (e.g. Nvidia, OpenAI, Anthropic, Google, AI infrastructure).",
     )
     selected_world, selected_sweden, model = curate_world_and_sweden(
         client,
@@ -920,6 +927,32 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
     world_articles = translate_batch(selected_world, "world")
     sweden_articles = translate_batch(selected_sweden, "sweden")
 
+    # Carry over already-translated articles from today & yesterday (rolling 2-day window)
+    # so recent stories stay readable without extra Gemini translation calls.
+    all_fresh_urls = {a["url"] for a in (ai_articles + world_articles + sweden_articles)}
+
+    def merge_recent_cached(fresh: list[dict], category: str) -> list[dict]:
+        merged = list(fresh)
+        seen = set(all_fresh_urls)
+        for url in previous_urls:
+            if len(merged) >= MAX_ARTICLES_PER_CATEGORY:
+                break
+            if url in seen:
+                continue
+            art = cached_articles.get(url)
+            if not art or art.get("category") != category:
+                continue
+            art_date = str(art.get("date") or "")[:10]
+            if art_date and art_date < retention_cutoff:
+                continue
+            seen.add(url)
+            merged.append(art)
+        return merged
+
+    ai_articles = merge_recent_cached(ai_articles, "ai")
+    world_articles = merge_recent_cached(world_articles, "world")
+    sweden_articles = merge_recent_cached(sweden_articles, "sweden")
+
     articles = ai_articles + world_articles + sweden_articles
     current_urls = [a["url"] for a in articles]
 
@@ -929,14 +962,20 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
 
     def get_or_build_briefing(cat_articles: list[dict], label: str) -> list[dict]:
         nonlocal model
-        if cat_articles and all(a["url"] in cached_briefings for a in cat_articles):
-            return [
-                {"text": cached_briefings[a["url"]], "article_url": a["url"]}
-                for a in cat_articles
-            ]
-        bullets, used_model = build_category_briefing(client, model, cat_articles, label)
-        model = used_model
-        return bullets
+        missing = [a for a in cat_articles if a["url"] not in cached_briefings]
+        new_map: dict[str, str] = {}
+        if missing:
+            bullets, used_model = build_category_briefing(client, model, missing, label)
+            model = used_model
+            for b in bullets:
+                if b.get("article_url") and b.get("text"):
+                    new_map[b["article_url"]] = b["text"]
+        out: list[dict] = []
+        for a in cat_articles:
+            txt = cached_briefings.get(a["url"]) or new_map.get(a["url"])
+            if txt:
+                out.append({"text": txt, "article_url": a["url"]})
+        return out
 
     print(f"Updating standfirst summaries ({new_translations} new articles translated)...")
     ai_briefing = get_or_build_briefing(ai_articles, "AI & Tech news")
