@@ -101,6 +101,7 @@
     leaderboards: null,
     activeBoardId: "ai_overall",
     lbShowInfo: false,
+    lbShowChanges: false,
     lbShowMeter: false,
     lbExpandedKey: null,
     animateNextClose: false,
@@ -129,6 +130,8 @@
     feedLayout: document.getElementById("feed-layout"),
     feedMain: document.getElementById("feed-main"),
     leaderboardPanel: document.getElementById("leaderboard-panel"),
+    lbChangesBtn: document.getElementById("lb-changes-btn"),
+    lbChangesPanel: document.getElementById("lb-changes-panel"),
     lbInfoBtn: document.getElementById("lb-info-btn"),
     lbTabs: document.getElementById("lb-tabs"),
     lbSubtabs: document.getElementById("lb-subtabs"),
@@ -834,6 +837,74 @@
     const activeBoard = boards.find((b) => b.id === state.activeBoardId) || boards[0];
     state.activeBoardId = activeBoard.id;
 
+    // Recent Changes ("Что изменилось") button & collapsible drawer
+    const changelog = Array.isArray(state.leaderboards?.changelog) ? state.leaderboards.changelog : [];
+    const recentCutoffMs = Date.now() - 14 * 86400000;
+    const hasRecentChanges = changelog.some((c) => {
+      const ts = parseDateValue(c?.date);
+      return ts > 0 && ts >= recentCutoffMs;
+    });
+    if (els.lbChangesBtn) {
+      if (changelog.length > 0) {
+        els.lbChangesBtn.hidden = false;
+        els.lbChangesBtn.classList.toggle("is-open", state.lbShowChanges);
+        els.lbChangesBtn.setAttribute("aria-expanded", String(state.lbShowChanges));
+        els.lbChangesBtn.innerHTML = "";
+        if (hasRecentChanges) {
+          const dot = document.createElement("span");
+          dot.className = "lb-changes-dot";
+          dot.setAttribute("aria-hidden", "true");
+          els.lbChangesBtn.appendChild(dot);
+        }
+        const label = document.createElement("span");
+        label.textContent = `Новое (${changelog.length})`;
+        els.lbChangesBtn.appendChild(label);
+      } else {
+        els.lbChangesBtn.hidden = true;
+        state.lbShowChanges = false;
+      }
+    }
+    if (els.lbChangesPanel) {
+      els.lbChangesPanel.hidden = !state.lbShowChanges || changelog.length === 0;
+      if (!els.lbChangesPanel.hidden) {
+        els.lbChangesPanel.innerHTML = "";
+        const heading = document.createElement("p");
+        heading.className = "lb-changes-title";
+        heading.textContent = "Последние сдвиги на радаре";
+        els.lbChangesPanel.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "lb-changes-list";
+        for (const entry of changelog.slice(0, 8)) {
+          const row = document.createElement("div");
+          row.className = "lb-change-row";
+          const dot = document.createElement("span");
+          const kind = String(entry.kind || "score");
+          dot.className = `lb-change-dot is-${kind}`;
+          dot.setAttribute("aria-hidden", "true");
+
+          const body = document.createElement("div");
+          body.className = "lb-change-body";
+          if (entry.date) {
+            const dt = document.createElement("span");
+            dt.className = "lb-change-date";
+            const parsed = new Date(entry.date);
+            dt.textContent = Number.isNaN(parsed.getTime())
+              ? entry.date
+              : parsed.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+            body.appendChild(dt);
+          }
+          const txtSpan = document.createElement("span");
+          renderClickableWords(txtSpan, entry.text_ru || entry.text || "");
+          body.appendChild(txtSpan);
+
+          row.append(dot, body);
+          list.appendChild(row);
+        }
+        els.lbChangesPanel.appendChild(list);
+      }
+    }
+
     // Top-level board selector tabs (deduplicated by subtab_group so Robots has 1 tab + sub-toggle)
     const topTabs = [];
     const seenGroups = new Set();
@@ -923,6 +994,12 @@
         valEl.className = "lb-meter-val";
         valEl.textContent = scale.display_val
           || (scale.max === 100 ? `${scale.current}% / 100%` : `${scale.current} / ${scale.max}`);
+        if (scale.previous_val) {
+          const prevEl = document.createElement("span");
+          prevEl.className = "lb-meter-prev";
+          prevEl.textContent = `↑ было ${scale.previous_val}`;
+          valEl.appendChild(prevEl);
+        }
         topRow.append(titleEl, valEl);
         toggleBtn.appendChild(topRow);
 
@@ -3103,6 +3180,12 @@
       }
     }, { passive: true });
 
+    if (els.lbChangesBtn) {
+      els.lbChangesBtn.addEventListener("click", () => {
+        state.lbShowChanges = !state.lbShowChanges;
+        renderLeaderboards();
+      });
+    }
     if (els.lbInfoBtn) {
       els.lbInfoBtn.addEventListener("click", () => {
         state.lbShowInfo = !state.lbShowInfo;

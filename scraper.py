@@ -1279,6 +1279,175 @@ def _fetch_hps_robots_board(existing_items: list[dict]) -> list[dict]:
     return updated
 
 
+def _parse_float_score(val) -> float | None:
+    """Parse numeric score strings like '95.2', '30.9%', or '1.1%' into a float."""
+    if val is None:
+        return None
+    m = re.search(r"-?\d+(?:\.\d+)?", str(val))
+    return float(m.group(0)) if m else None
+
+
+def _check_metr_horizon(scale: dict) -> None:
+    """Conservatively check METR's time-horizons page for a newer verified 50%-horizon hour figure."""
+    current_val = float(scale.get("current") or 0)
+    resp = requests.get("https://metr.org/time-horizons/", headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+    # Only accept an explicit new 50% time-horizon reading higher than current_val (avoid false positives).
+    matches = re.findall(
+        r"(?:50%\s+time\s+horizon|time\s+horizon[^.\n]{0,60}?50%)[^.\n]{0,80}?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b",
+        text,
+        re.IGNORECASE,
+    )
+    candidates = [float(x) for x in matches if current_val < float(x) <= 500.0]
+    if not candidates:
+        return
+    best = max(candidates)
+    if best - current_val >= 1.0:
+        scale["previous_val"] = f"{current_val:g} ч"
+        scale["current"] = round(best, 1)
+        max_v = scale.get("max") or 200
+        scale["display_val"] = f"{scale['current']:g} ч / {max_v:g} ч"
+        print(f"Updated METR Time Horizon 2.0: {scale['previous_val']} -> {scale['display_val']}")
+
+
+def _check_hri_index(scale: dict) -> None:
+    """Check Humanoid Reality Index for updated stage or verified deployment counts."""
+    resp = requests.get(
+        "https://theresarobotforthat.com/humanoid-reality-index/",
+        headers=HEADERS,
+        timeout=REQUEST_TIMEOUT,
+    )
+    resp.raise_for_status()
+    text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+    m = re.search(r"(\d{2,3})\s+humanoids?[^.\n]{0,40}?(\d{3,4})\s+(?:verified\s+)?events?", text, re.IGNORECASE)
+    if m and scale.get("summary_ru"):
+        new_h, new_e = m.group(1), m.group(2)
+        scale["summary_ru"] = re.sub(
+            r"\(\d+\s+гуманоидов,\s+\d+\s+подтверждённых\s+событий\)",
+            f"({new_h} гуманоидов, {new_e} подтверждённых событий)",
+            scale["summary_ru"],
+        )
+
+
+def _check_gdpval_real(scale: dict) -> None:
+    """Conservatively check Playground GDPval-Real for an updated headline % of U.S. physical work."""
+    current_val = float(scale.get("current") or 0)
+    resp = requests.get("https://www.withplayground.ai/", headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+    matches = re.findall(
+        r"GDPval(?:-Real)?[^.\n]{0,120}?(\d+(?:\.\d+)?)%",
+        text,
+        re.IGNORECASE,
+    )
+    candidates = [float(x) for x in matches if current_val < float(x) <= 100.0]
+    if not candidates:
+        return
+    best = max(candidates)
+    if best - current_val >= 0.3:
+        scale["previous_val"] = f"{current_val:g}%"
+        scale["current"] = round(best, 1)
+        scale["display_val"] = f"{scale['current']:g}% от работы в США"
+        print(f"Updated GDPval-Real meter: {scale['previous_val']} -> {scale['display_val']}")
+
+
+def _detect_leaderboard_changes(
+    before_boards: dict[str, dict],
+    after_boards: dict[str, dict],
+    before_scales: dict[str, dict],
+    after_scales: dict[str, dict],
+    today_iso: str,
+) -> list[dict]:
+    """Compare before/after radar snapshots and return concise Russian changelog entries."""
+    changes: list[dict] = []
+    board_labels = {
+        "ai_overall": "Overall",
+        "ai_math": "Math",
+        "ai_open": "Open",
+        "robots": "Humanoids",
+        "robots_gdpval": "Physical Work",
+    }
+
+    # 1. Reality Meter milestones
+    for scale_id, after_s in after_scales.items():
+        before_s = before_scales.get(scale_id)
+        if not before_s:
+            continue
+        b_cur = before_s.get("current")
+        a_cur = after_s.get("current")
+        if b_cur != a_cur and a_cur is not None:
+            title = after_s.get("title") or scale_id
+            b_disp = before_s.get("display_val") or str(b_cur)
+            a_disp = after_s.get("display_val") or str(a_cur)
+            changes.append(
+                {
+                    "key": f"meter-{scale_id}-{a_cur}",
+                    "date": today_iso,
+                    "kind": "meter",
+                    "text_ru": f"Прорыв на шкале {title}: {b_disp} → {a_disp}.",
+                }
+            )
+
+    # 2. Board #1 leaders, newly entered models, and meaningful score jumps
+    for bid, after_b in after_boards.items():
+        if bid not in board_labels:
+            continue
+        before_b = before_boards.get(bid)
+        if not before_b:
+            continue
+        b_items = before_b.get("items") or []
+        a_items = after_b.get("items") or []
+        if not b_items or not a_items:
+            continue
+        label = board_labels[bid]
+
+        b_top = b_items[0].get("name")
+        a_top = a_items[0].get("name")
+        a_top_score = a_items[0].get("score", "")
+        if b_top and a_top and b_top != a_top:
+            changes.append(
+                {
+                    "key": f"leader-{bid}-{a_top}-{today_iso}",
+                    "date": today_iso,
+                    "kind": "leader",
+                    "text_ru": f"Новый лидер в {label}: {a_top} ({a_top_score}) обошёл {b_top}.",
+                }
+            )
+
+        before_by_name = {it.get("name"): it for it in b_items if it.get("name")}
+        min_jump = 1.0 if bid == "robots" else 0.5
+        for item in a_items[:5]:
+            name = item.get("name")
+            if not name:
+                continue
+            prev = before_by_name.get(name)
+            if not prev:
+                if name != a_top:
+                    changes.append(
+                        {
+                            "key": f"new-{bid}-{name}",
+                            "date": today_iso,
+                            "kind": "new",
+                            "text_ru": f"В топ {label} вошла модель {name} ({item.get('score', '')}).",
+                        }
+                    )
+                continue
+            old_num = _parse_float_score(prev.get("score"))
+            new_num = _parse_float_score(item.get("score"))
+            if old_num is not None and new_num is not None and (new_num - old_num) >= min_jump:
+                changes.append(
+                    {
+                        "key": f"score-{bid}-{name}-{new_num}",
+                        "date": today_iso,
+                        "kind": "score",
+                        "text_ru": f"Рост в {label}: {name} {prev.get('score')} → {item.get('score')}.",
+                    }
+                )
+
+    return changes
+
+
 def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     """Refresh real-time AI model and humanoid robotics leaderboards in public/data/leaderboards.json."""
     if not output_path.exists():
@@ -1289,6 +1458,11 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     except Exception as exc:
         print(f"Could not read {output_path}: {exc}")
         return
+
+    before_boards_copy = json.loads(
+        json.dumps({b["id"]: b for b in current.get("boards", []) if "id" in b})
+    )
+    before_scales_copy = json.loads(json.dumps(current.get("scales") or {}))
 
     boards_by_id = {b["id"]: b for b in current.get("boards", []) if "id" in b}
     existing_notes: dict[str, str] = {}
@@ -1309,7 +1483,12 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
         return items
 
     before_snapshot = json.dumps(
-        {"boards": current.get("boards", []), "recent_releases": current.get("recent_releases", [])},
+        {
+            "boards": current.get("boards", []),
+            "scales": current.get("scales", {}),
+            "recent_releases": current.get("recent_releases", []),
+            "changelog": current.get("changelog", []),
+        },
         ensure_ascii=False,
         sort_keys=True,
     )
@@ -1354,8 +1533,54 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     except Exception as exc:
         print(f"HPS robots leaderboard fetch failed (keeping cached): {exc}")
 
+    scales = current.get("scales") or {}
+    if "ai_agi" in scales:
+        try:
+            _check_metr_horizon(scales["ai_agi"])
+        except Exception as exc:
+            print(f"METR Time Horizon check skipped ({exc}).")
+    if "robots_human" in scales:
+        try:
+            _check_hri_index(scales["robots_human"])
+        except Exception as exc:
+            print(f"Humanoid Reality Index check skipped ({exc}).")
+    if "robots_gdpval" in scales:
+        try:
+            _check_gdpval_real(scales["robots_gdpval"])
+        except Exception as exc:
+            print(f"GDPval-Real check skipped ({exc}).")
+
+    today_date = datetime.now(timezone.utc).date()
+    today_iso = today_date.isoformat()
+    cutoff_30d = (today_date - timedelta(days=30)).isoformat()
+    new_changes = _detect_leaderboard_changes(
+        before_boards_copy, boards_by_id, before_scales_copy, scales, today_iso
+    )
+    existing_log = current.get("changelog") if isinstance(current.get("changelog"), list) else []
+    merged_log: list[dict] = []
+    seen_keys: set[str] = set()
+    for entry in new_changes + existing_log:
+        key = entry.get("key") or f"{entry.get('date')}:{entry.get('text_ru')}"
+        if key in seen_keys:
+            continue
+        entry_date = str(entry.get("date") or "")[:10]
+        if entry_date and entry_date < cutoff_30d:
+            continue
+        seen_keys.add(key)
+        merged_log.append(entry)
+        if len(merged_log) >= 12:
+            break
+    current["changelog"] = merged_log
+    if new_changes:
+        print(f"Recorded {len(new_changes)} new radar changelog event(s).")
+
     after_snapshot = json.dumps(
-        {"boards": current.get("boards", []), "recent_releases": current.get("recent_releases", [])},
+        {
+            "boards": current.get("boards", []),
+            "scales": current.get("scales", {}),
+            "recent_releases": current.get("recent_releases", []),
+            "changelog": current.get("changelog", []),
+        },
         ensure_ascii=False,
         sort_keys=True,
     )
