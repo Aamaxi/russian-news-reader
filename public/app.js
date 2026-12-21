@@ -103,6 +103,8 @@
     lbShowInfo: false,
     lbShowMeter: false,
     lbExpandedKey: null,
+    animateNextClose: false,
+    windowScrollBound: false,
   };
 
   const els = {
@@ -602,7 +604,17 @@
     els.popoverFooter.hidden = false;
   }
 
+  function handleWindowPopoverScroll() {
+    if (state.selectedWordEl && !els.popover.hidden) {
+      positionPopover(state.selectedWordEl);
+    }
+  }
+
   function clearSelectedWord() {
+    if (state.windowScrollBound) {
+      window.removeEventListener("scroll", handleWindowPopoverScroll);
+      state.windowScrollBound = false;
+    }
     if (state.abortController) {
       state.abortController.abort();
       state.abortController = null;
@@ -679,6 +691,11 @@
     els.popoverLoading.hidden = false;
     els.popover.hidden = false;
     positionPopover(wordEl);
+
+    if (!els.readerView.contains(wordEl) && !state.windowScrollBound) {
+      window.addEventListener("scroll", handleWindowPopoverScroll, { passive: true });
+      state.windowScrollBound = true;
+    }
 
     if (state.cache.has(cacheKey)) {
       showPopoverResult(wordEl, state.cache.get(cacheKey), word, sentence);
@@ -1275,6 +1292,16 @@
     }
   }
 
+  function hideReaderImmediately() {
+    if (state.readerCloseTimer) {
+      clearTimeout(state.readerCloseTimer);
+      state.readerCloseTimer = null;
+    }
+    els.readerView.hidden = true;
+    els.readerView.classList.remove("is-slide-out");
+    els.readerView.style.overflowY = "";
+  }
+
   function openArticle(index, pushHash = false) {
     const article = state.edition?.articles?.[index];
     if (!article) return;
@@ -1283,6 +1310,14 @@
     if (markSeen(article)) {
       updateArticleCardStatusInPlace(article);
     }
+
+    if (pushHash) {
+      const targetHash = `#article-${index}`;
+      if (window.location.hash !== targetHash) {
+        history.pushState({ view: "reader", article: index, from: state.activeView }, "", targetHash);
+      }
+    }
+
     clearSelectedWord();
     updateReadButton(article);
 
@@ -1336,49 +1371,49 @@
     els.listView.hidden = false;
 
     els.readerView.style.overflowY = "";
-    els.readerView.classList.add("is-slide-out");
-    els.readerView.hidden = false;
-    els.readerView.scrollTop = 0;
-    void els.readerView.offsetWidth;
-    els.readerView.classList.remove("is-slide-out");
-    updateActiveNavUI("reader");
-
     if (pushHash) {
-      window.location.hash = `article-${index}`;
+      els.readerView.classList.add("is-slide-out");
+      els.readerView.hidden = false;
+      els.readerView.scrollTop = 0;
+      void els.readerView.offsetWidth;
+      els.readerView.classList.remove("is-slide-out");
+    } else {
+      els.readerView.classList.remove("is-slide-out");
+      els.readerView.hidden = false;
+      els.readerView.scrollTop = 0;
     }
+    updateActiveNavUI("reader");
   }
 
   function closeArticle(clearHash = false) {
     const returningFromReader = state.activeView === "reader";
+    const shouldAnimate = state.animateNextClose;
+    state.animateNextClose = false;
     state.activeIndex = null;
     state.activeView = "list";
     clearSelectedWord();
 
-    // Immediately release iOS Safari's fixed-container scroll lock so the feed never freezes on back.
-    els.readerView.style.overflowY = "hidden";
-
     if (returningFromReader && !els.readerView.hidden) {
-      els.readerView.classList.add("is-slide-out");
-      if (state.readerCloseTimer) clearTimeout(state.readerCloseTimer);
-      state.readerCloseTimer = setTimeout(() => {
-        els.readerView.hidden = true;
-        els.readerView.classList.remove("is-slide-out");
-        els.readerView.style.overflowY = "";
-        state.readerCloseTimer = null;
-      }, 240);
+      if (shouldAnimate) {
+        els.readerView.style.overflowY = "hidden";
+        els.readerView.classList.add("is-slide-out");
+        if (state.readerCloseTimer) clearTimeout(state.readerCloseTimer);
+        state.readerCloseTimer = setTimeout(() => {
+          els.readerView.hidden = true;
+          els.readerView.classList.remove("is-slide-out");
+          els.readerView.style.overflowY = "";
+          state.readerCloseTimer = null;
+        }, 240);
+      } else {
+        hideReaderImmediately();
+      }
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = true;
       els.listView.hidden = false;
       updateActiveNavUI("list");
     } else {
-      if (state.readerCloseTimer) {
-        clearTimeout(state.readerCloseTimer);
-        state.readerCloseTimer = null;
-      }
-      els.readerView.hidden = true;
-      els.readerView.classList.remove("is-slide-out");
-      els.readerView.style.overflowY = "";
+      hideReaderImmediately();
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = true;
@@ -1731,12 +1766,15 @@
   }
 
   function openCardsView(pushHash = false) {
+    if (pushHash && window.location.hash !== "#cards") {
+      history.pushState({ view: "cards" }, "", "#cards");
+    }
     state.activeIndex = null;
     state.activeView = "cards";
     state.practiceAll = false;
     clearSelectedWord();
+    hideReaderImmediately();
     els.listView.hidden = true;
-    els.readerView.hidden = true;
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
     els.cardsView.hidden = false;
@@ -1744,9 +1782,6 @@
     triggerEnterAnimation(els.cardsView);
     renderCardsView();
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (pushHash) {
-      window.location.hash = "cards";
-    }
   }
 
   // --- Personal Russian Tutor (CEFR Exams, Weekly Plan, Grammar Drills) ---
@@ -2759,12 +2794,15 @@
   }
 
   function openTutorView(pushHash = false) {
+    if (pushHash && window.location.hash !== "#tutor") {
+      history.pushState({ view: "tutor" }, "", "#tutor");
+    }
     state.activeIndex = null;
     state.activeView = "tutor";
     state.tutorShowHistory = false;
     clearSelectedWord();
+    hideReaderImmediately();
     els.listView.hidden = true;
-    els.readerView.hidden = true;
     els.cardsView.hidden = true;
     els.studyView.hidden = true;
     els.tutorView.hidden = false;
@@ -2773,9 +2811,6 @@
     renderTutorView();
     ensureRollingSchedule();
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (pushHash) {
-      window.location.hash = "tutor";
-    }
   }
 
   function revealCurrentCard() {
@@ -2855,15 +2890,17 @@
 
   function syncFromHash() {
     if (window.location.hash === "#study") {
-      if (typeof window.__openStudyView === "function") window.__openStudyView(false);
+      if (state.activeView !== "study" && typeof window.__openStudyView === "function") {
+        window.__openStudyView(false);
+      }
       return;
     }
     if (window.location.hash === "#cards") {
-      openCardsView(false);
+      if (state.activeView !== "cards") openCardsView(false);
       return;
     }
     if (window.location.hash === "#tutor") {
-      openTutorView(false);
+      if (state.activeView !== "tutor") openTutorView(false);
       return;
     }
     const match = window.location.hash.match(/^#article-(\d+)$/);
@@ -3035,7 +3072,8 @@
     });
 
     els.backBtn.addEventListener("click", () => {
-      if (window.location.hash.startsWith("#article-") && window.history.length > 1) {
+      state.animateNextClose = true;
+      if (history.state?.view === "reader") {
         window.history.back();
       } else {
         closeArticle(true);
@@ -3043,6 +3081,13 @@
     });
     els.brandHome.addEventListener("click", (event) => {
       event.preventDefault();
+      if (state.activeView === "reader") {
+        state.animateNextClose = true;
+        if (history.state?.view === "reader" && history.state?.from === "list") {
+          window.history.back();
+          return;
+        }
+      }
       closeArticle(true);
     });
 
@@ -3147,12 +3192,7 @@
       }
     });
 
-    window.addEventListener("scroll", () => {
-      if (state.selectedWordEl && !els.popover.hidden) {
-        positionPopover(state.selectedWordEl);
-      }
-    }, { passive: true });
-
+    window.addEventListener("popstate", syncFromHash);
     window.addEventListener("hashchange", syncFromHash);
   }
 
@@ -3981,11 +4021,14 @@
     }
 
     function openStudyView(pushHash = false) {
+      if (pushHash && window.location.hash !== "#study") {
+        history.pushState({ view: "study" }, "", "#study");
+      }
       state.activeIndex = null;
       state.activeView = "study";
       clearSelectedWord();
+      hideReaderImmediately();
       els.listView.hidden = true;
-      els.readerView.hidden = true;
       els.cardsView.hidden = true;
       els.tutorView.hidden = true;
       els.studyView.hidden = false;
@@ -3993,9 +4036,6 @@
       triggerEnterAnimation(els.studyView);
       renderStudyView();
       window.scrollTo({ top: 0, behavior: "instant" });
-      if (pushHash) {
-        window.location.hash = "study";
-      }
     }
 
     window.__openStudyView = openStudyView;
@@ -4007,7 +4047,16 @@
         if (target === "study") openStudyView(true);
         else if (target === "tutor") openTutorView(true);
         else if (target === "cards") openCardsView(true);
-        else closeArticle(true);
+        else {
+          if (state.activeView === "reader") {
+            state.animateNextClose = true;
+            if (history.state?.view === "reader" && history.state?.from === "list") {
+              window.history.back();
+              return;
+            }
+          }
+          closeArticle(true);
+        }
       });
     });
 
@@ -4172,9 +4221,6 @@
   }
 
   async function init() {
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
     applyTheme(getInitialTheme());
     updateSyncUI();
     updateDueBadge();
