@@ -2504,8 +2504,7 @@ button,
   z-index: 50;
   background: var(--bg);
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
   padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(0);
   opacity: 1;
