@@ -645,7 +645,9 @@
     els.popoverWord.textContent = data.stressed || word;
     els.popoverTranslation.textContent = data.translation || "—";
     els.popoverBaseForm.textContent = data.base_form || "—";
-    els.popoverGrammar.textContent = data.grammar || "—";
+    els.popoverGrammar.textContent = data.grammar
+      ? String(data.grammar).replace(/\s*\/\s*/g, " / ")
+      : "—";
     if (data.aspect_pair) {
       els.popoverAspect.textContent = data.aspect_pair;
       els.popoverAspectRow.hidden = false;

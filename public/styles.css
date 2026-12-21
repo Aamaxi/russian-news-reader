@@ -852,7 +852,7 @@ body {
 
 .popover-row {
   display: grid;
-  grid-template-columns: 98px 1fr;
+  grid-template-columns: 98px minmax(0, 1fr);
   gap: 0.75rem;
   align-items: baseline;
   font-size: 0.9rem;
@@ -870,7 +870,10 @@ body {
 
 .popover-row dd {
   margin: 0;
+  min-width: 0;
   color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .popover-ru {
