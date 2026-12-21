@@ -48,11 +48,21 @@ WORLD_RSS_FEEDS = [
 ]
 
 AI_TARGET = 10
-WORLD_TARGET = 8
-SWEDEN_TARGET = 8
-MAX_ARTICLES_PER_CATEGORY = 14
+WORLD_TARGET = 7
+SWEDEN_TARGET = 7
+CULTURE_TARGET = 3
+MAX_AI_ARTICLES = 14
+MAX_NEWS_ARTICLES = 20
 RETENTION_DAYS = 2
-MAX_TOTAL_ARTICLES = AI_TARGET + WORLD_TARGET + SWEDEN_TARGET
+MAX_TOTAL_ARTICLES = AI_TARGET + WORLD_TARGET + SWEDEN_TARGET + CULTURE_TARGET
+
+AI_TECH_ROUTING_RE = re.compile(
+    r"\b(ai|a\.i\.|artificial intelligence|artificiell intelligens|openai|anthropic|"
+    r"claude|chatgpt|gemini|deepseek|nvidia|semiconductor|microchip|chips?|gpu|"
+    r"cyberattack|cybersecurity|cyber|hacker|ransomware|robot|robotics|humanoid|"
+    r"big tech|apple|google|microsoft|meta|tesla|spacex|tiktok|data center|datacenter)\b",
+    re.IGNORECASE,
+)
 
 MIN_ARTICLE_CHARS = 180
 MAX_INPUT_CHARS = 8000
@@ -603,62 +613,73 @@ def curate_world_and_sweden(
     candidates: list[dict],
     world_target: int,
     sweden_target: int,
+    culture_target: int,
     ai_titles: list[str],
-) -> tuple[list[dict], list[dict], str]:
-    """Split combined World + Swedish candidates into distinct World & US vs Sweden lists, filtering out local noise."""
+) -> tuple[list[dict], list[dict], list[dict], str]:
+    """Curate unified News articles tagged strictly by topic: sweden, world, or culture."""
     if not candidates:
-        return [], [], model
+        return [], [], [], model
 
     numbered = "\n".join(
         f"{idx}. [{c['source']} | {len(c.get('body', ''))} chars] ({c['date'] or 'recent'}) {c['title']}"
         for idx, c in enumerate(candidates)
     )
-    ai_block = "; ".join(ai_titles[:8]) if ai_titles else "none"
+    ai_block = "; ".join(ai_titles[:12]) if ai_titles else "none"
 
     prompt = (
-        "You are a sharp news editor curating TWO separate sections from the candidate articles below:\n"
-        f"1. \"world\" (aim to fill ALL {world_target} slots): Major international relations & geopolitics (Middle East, Israel/protests, Ukraine, Europe, China, prime ministers/world leaders), major US politics & situations, big global economy/cybersecurity news, and notable international culture/obituaries (e.g. major famous figures).\n"
-        f"2. \"sweden\" (aim to fill ALL {sweden_target} slots): Broad, engaging Swedish news (like SVT Nyheter's front page) — Swedish politics, government/policy, business/tech/cybersecurity, Swedish society, culture, and notable Swedish public-figure or human-interest stories.\n\n"
+        "You are a sharp news editor curating a unified SVT-style front-page News feed, tagging every selected article into ONE of three topic buckets:\n"
+        f"1. \"sweden\" (aim for up to {sweden_target} articles): Stories happening IN Sweden or directly about Sweden (Swedish politics, Riksdag/government, Swedish courts, Swedish society, Swedish defense/economy).\n"
+        f"2. \"world\" (aim for up to {world_target} articles): International & US news — geopolitics, wars, protests (e.g. Middle East, Ukraine, US politics, Europe, China), and global macro-economy.\n"
+        f"3. \"culture\" (aim for up to {culture_target} articles): Notable culture, film, music, books, obituaries of major artists/public figures, and interesting Swedish or international human-interest stories.\n\n"
         "STRICT RULES:\n"
-        f"- Try hard to return close to {world_target} \"world\" articles and {sweden_target} \"sweden\" articles whenever enough non-duplicate candidates exist (do NOT leave Sweden with only 2-3 articles).\n"
-        "- NEVER pick two articles about the same event across EITHER section (if BBC, SVT, SvD, and Omni cover the same story, pick ONLY the single version with the MOST information / highest char count).\n"
-        f"- Avoid repeating topics already covered in today's AI section: {ai_block}\n"
+        "- Classify strictly by ACTUAL TOPIC, NOT by publisher! If a Swedish paper (SVT, Omni, SvD, Aftonbladet) writes about Trump, Cuba, Ukraine, or Israel, tag it \"world\" (NOT \"sweden\").\n"
+        "- NEVER include AI, tech, chips, robotics, or cybersecurity stories here — those belong in the separate AI & Tech tab.\n"
+        f"- Avoid repeating topics already covered in today's AI & Tech section: {ai_block}\n"
+        "- NEVER pick two articles about the same event across ANY bucket (pick ONLY the single version with the MOST information / highest char count).\n"
         "- STRICTLY EXCLUDE routine sports match recaps/scores, minor local traffic accidents, road closures (e.g. E4 shut down), and isolated minor local police blotter.\n"
-        "- Spread picks across different sources (prefer at most 3 per source for world and 4 per source for sweden).\n"
-        '- Return ONLY valid JSON: {"world": [indices...], "sweden": [indices...]}.\n\n'
+        "- Spread picks across different sources (prefer at most 3 per source per bucket).\n"
+        '- Return ONLY valid JSON: {"sweden": [indices...], "world": [indices...], "culture": [indices...]}.\n\n'
         f"CANDIDATES:\n{numbered}"
     )
 
     try:
         data, used_model = call_gemini_json(client, model, prompt)
         used_idx: set[int] = set()
-        world_ordered: list[dict] = []
         sweden_ordered: list[dict] = []
-
-        for idx in data.get("world", []):
-            if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
-                used_idx.add(idx)
-                world_ordered.append({**candidates[idx], "category": "world"})
+        world_ordered: list[dict] = []
+        culture_ordered: list[dict] = []
 
         for idx in data.get("sweden", []):
             if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
                 used_idx.add(idx)
                 sweden_ordered.append({**candidates[idx], "category": "sweden"})
 
-        if world_ordered or sweden_ordered:
+        for idx in data.get("world", []):
+            if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
+                used_idx.add(idx)
+                world_ordered.append({**candidates[idx], "category": "world"})
+
+        for idx in data.get("culture", []):
+            if isinstance(idx, int) and 0 <= idx < len(candidates) and idx not in used_idx:
+                used_idx.add(idx)
+                culture_ordered.append({**candidates[idx], "category": "culture"})
+
+        if world_ordered or sweden_ordered or culture_ordered:
             return (
                 enforce_source_diversity(world_ordered, world_target, max_per_source=3),
                 enforce_source_diversity(sweden_ordered, sweden_target, max_per_source=4),
+                enforce_source_diversity(culture_ordered, culture_target, max_per_source=2),
                 used_model,
             )
     except Exception as exc:
-        print(f"  World/Sweden curation failed ({exc}); falling back to category split.")
+        print(f"  News curation failed ({exc}); falling back to category split.")
 
     world_fallback = [c for c in candidates if c.get("category") == "world"]
     sweden_fallback = [c for c in candidates if c.get("category") != "world"]
     return (
         enforce_source_diversity(world_fallback, world_target, max_per_source=3),
         enforce_source_diversity(sweden_fallback, sweden_target, max_per_source=4),
+        [],
         model,
     )
 
@@ -827,12 +848,21 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
     ai_pool = ai_rss_items + tldr_items
     world_and_sweden_pool = world_rss_items + svd_items + omni_items + svt_items + aftonbladet_items
 
+    # Route mainstream AI / tech / cybersecurity stories from general news into AI & Tech pool.
+    ai_seen_urls = {item["url"] for item in ai_pool}
+    for item in world_and_sweden_pool:
+        if item["url"] in ai_seen_urls:
+            continue
+        if AI_TECH_ROUTING_RE.search(item.get("title", "")):
+            ai_pool.append({**item, "category": "ai"})
+            ai_seen_urls.add(item["url"])
+
     if dry_run:
         for i, item in enumerate(ai_pool, start=1):
             print(f"  [AI {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
         for i, item in enumerate(world_and_sweden_pool, start=1):
-            print(f"  [W/SE {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
-        return [], {"ai": [], "world": [], "sweden": []}
+            print(f"  [NEWS {i}] ({item['source']}, {item['date']}) {item['title']} -> {item['url']}")
+        return [], {"ai": [], "world": [], "sweden": [], "culture": []}
 
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
@@ -861,20 +891,25 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
         model,
         ai_pool,
         AI_TARGET,
-        "AI development, AI cybersecurity, and AI economy (models, research, chips/Nvidia, AI investments)",
+        "AI, tech, cybersecurity, and AI economy (models, research, chips/Nvidia, big tech, robotics)",
         max_per_source=3,
-        extra_rules="- Focus on AI development, AI research, AI cybersecurity/defense, and major AI economy/chip news (e.g. Nvidia, OpenAI, Anthropic, Google, AI infrastructure).",
+        extra_rules="- Focus on AI development, mainstream AI & tech news, AI cybersecurity/defense, robotics, and major AI economy/chip news (e.g. Nvidia, OpenAI, Anthropic, Google, Apple, Microsoft).",
     )
-    selected_world, selected_sweden, model = curate_world_and_sweden(
+    selected_ai_urls = {i["url"] for i in selected_ai}
+    news_candidates = [i for i in world_and_sweden_pool if i["url"] not in selected_ai_urls]
+
+    selected_world, selected_sweden, selected_culture, model = curate_world_and_sweden(
         client,
         model,
-        world_and_sweden_pool,
+        news_candidates,
         WORLD_TARGET,
         SWEDEN_TARGET,
+        CULTURE_TARGET,
         [i["title"] for i in selected_ai],
     )
     print(
-        f"Selected {len(selected_ai)} AI + {len(selected_world)} World & US + {len(selected_sweden)} Sweden."
+        f"Selected {len(selected_ai)} AI & Tech + "
+        f"{len(selected_sweden)} Sweden + {len(selected_world)} World & US + {len(selected_culture)} Culture."
     )
 
     new_translations = 0
@@ -924,23 +959,27 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
         return out
 
     ai_articles = translate_batch(selected_ai, "ai")
-    world_articles = translate_batch(selected_world, "world")
     sweden_articles = translate_batch(selected_sweden, "sweden")
+    world_articles = translate_batch(selected_world, "world")
+    culture_articles = translate_batch(selected_culture, "culture")
+    fresh_news_articles = sweden_articles + world_articles + culture_articles
 
     # Carry over already-translated articles from today & yesterday (rolling 2-day window)
     # so recent stories stay readable without extra Gemini translation calls.
-    all_fresh_urls = {a["url"] for a in (ai_articles + world_articles + sweden_articles)}
+    all_fresh_urls = {a["url"] for a in (ai_articles + fresh_news_articles)}
 
-    def merge_recent_cached(fresh: list[dict], category: str) -> list[dict]:
+    def merge_recent_cached(
+        fresh: list[dict], allowed_categories: set[str], max_total: int
+    ) -> list[dict]:
         merged = list(fresh)
         seen = set(all_fresh_urls)
         for url in previous_urls:
-            if len(merged) >= MAX_ARTICLES_PER_CATEGORY:
+            if len(merged) >= max_total:
                 break
             if url in seen:
                 continue
             art = cached_articles.get(url)
-            if not art or art.get("category") != category:
+            if not art or art.get("category") not in allowed_categories:
                 continue
             art_date = str(art.get("date") or "")[:10]
             if art_date and art_date < retention_cutoff:
@@ -949,11 +988,12 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
             merged.append(art)
         return merged
 
-    ai_articles = merge_recent_cached(ai_articles, "ai")
-    world_articles = merge_recent_cached(world_articles, "world")
-    sweden_articles = merge_recent_cached(sweden_articles, "sweden")
+    ai_articles = merge_recent_cached(ai_articles, {"ai"}, MAX_AI_ARTICLES)
+    news_articles = merge_recent_cached(
+        fresh_news_articles, {"sweden", "world", "culture"}, MAX_NEWS_ARTICLES
+    )
 
-    articles = ai_articles + world_articles + sweden_articles
+    articles = ai_articles + news_articles
     current_urls = [a["url"] for a in articles]
 
     if new_translations == 0 and previous_urls and set(current_urls) == set(previous_urls):
@@ -979,14 +1019,12 @@ def collect_articles(dry_run: bool = False) -> tuple[list[dict] | None, dict | N
 
     print(f"Updating standfirst summaries ({new_translations} new articles translated)...")
     ai_briefing = get_or_build_briefing(ai_articles, "AI & Tech news")
-    world_briefing = get_or_build_briefing(world_articles, "World & US news")
-    sweden_briefing = get_or_build_briefing(sweden_articles, "Swedish news")
+    news_briefing = get_or_build_briefing(news_articles, "Swedish, World & Culture news")
     print(
-        f"Prepared {len(ai_briefing)} AI, {len(world_briefing)} World & US, "
-        f"and {len(sweden_briefing)} Sweden summaries."
+        f"Prepared {len(ai_briefing)} AI & Tech and {len(news_briefing)} News summaries."
     )
 
-    briefings = {"ai": ai_briefing, "world": world_briefing, "sweden": sweden_briefing}
+    briefings = {"ai": ai_briefing, "news": news_briefing}
     return articles, briefings
 
 

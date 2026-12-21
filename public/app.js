@@ -430,6 +430,7 @@
   function getArticleCategory(article) {
     if (article.category === "world") return "world";
     if (article.category === "sweden") return "sweden";
+    if (article.category === "culture") return "culture";
     if (article.category === "ai") return "ai";
     const src = (article.source || "").toLowerCase();
     if (src.includes("bbc") || src.includes("npr") || src.includes("guardian world") || src.includes("guardian us")) {
@@ -442,8 +443,10 @@
   }
 
   function matchesFilter(article, filter) {
+    const cat = getArticleCategory(article);
     if (filter === "all") return true;
-    return getArticleCategory(article) === filter;
+    if (filter === "news") return cat !== "ai";
+    return cat === filter;
   }
 
   function parseDateValue(dateStr) {
@@ -476,10 +479,11 @@
   }
 
   function getCategoryInfo(article) {
-    const cat = (article?.category || "").toLowerCase();
+    const cat = getArticleCategory(article);
     if (cat === "ai") return { label: "AI & Tech", cls: "is-ai" };
     if (cat === "world") return { label: "World & US", cls: "is-world" };
     if (cat === "sweden") return { label: "Sweden", cls: "is-sweden" };
+    if (cat === "culture") return { label: "Culture", cls: "is-culture" };
     return null;
   }
 
@@ -1195,7 +1199,7 @@
       return;
     }
 
-    const showCategory = false;
+    const showCategory = state.filter === "news";
     const fragment = document.createDocumentFragment();
     for (const { article, index } of visible) {
       const card = document.createElement("button");
