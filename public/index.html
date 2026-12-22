@@ -28,7 +28,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=62">
+  <link rel="stylesheet" href="styles.css?v=66">
 </head>
 <body>
   <header class="site-header">
@@ -222,7 +222,7 @@
         <div class="reader-nav-actions">
           <button type="button" class="read-toggle-btn" id="tutor-exams-btn" hidden>Past exams (0)</button>
           <button type="button" class="read-toggle-btn" id="tutor-pace-btn">Pace: Normal</button>
-          <button type="button" class="read-toggle-btn" id="tutor-next-week-btn" hidden>Refresh plan</button>
+          <button type="button" class="read-toggle-btn" id="tutor-next-week-btn" hidden>New session</button>
         </div>
       </div>
 
@@ -230,10 +230,10 @@
         <div class="tutor-hero-top">
           <div>
             <p class="briefing-kicker">Personal Russian Tutor</p>
-            <h2 class="tutor-level-heading" id="tutor-level-heading">Take your CEFR placement exam</h2>
-            <p class="tutor-countdown" id="tutor-countdown">Find your current level (A1–C1) and get a custom 7-day study plan.</p>
+            <h2 class="tutor-level-heading" id="tutor-level-heading">Take your CEFR diagnostic exam</h2>
+            <p class="tutor-countdown" id="tutor-countdown">14 grammar-focused questions (A1–C1) to map what you know vs. what to study next, one subject at a time.</p>
           </div>
-          <button type="button" class="primary-btn" id="start-exam-btn">Take Placement Exam</button>
+          <button type="button" class="primary-btn" id="start-exam-btn">Take Diagnostic Exam</button>
         </div>
         <div id="tutor-weak-areas" class="tutor-chips" hidden></div>
       </div>
@@ -247,7 +247,7 @@
       <div id="exam-panel" class="tutor-panel" hidden>
         <div class="tutor-panel-header">
           <div>
-            <h3 class="tutor-panel-title" id="exam-title">CEFR Placement Exam</h3>
+            <h3 class="tutor-panel-title" id="exam-title">Russian Grammar &amp; CEFR Diagnostic Exam</h3>
             <p class="tutor-panel-sub" id="exam-instructions"></p>
           </div>
           <button type="button" class="secondary-btn" id="cancel-exam-btn">Cancel</button>
@@ -271,9 +271,10 @@
       <div id="drill-panel" class="tutor-panel" hidden>
         <div class="tutor-panel-header">
           <div>
-            <p class="briefing-kicker">5-Minute Grammar Drill</p>
+            <p class="briefing-kicker">Focused Grammar Lesson &amp; Drill</p>
             <h3 class="tutor-panel-title" id="drill-title"></h3>
             <p class="tutor-panel-sub" id="drill-tip"></p>
+            <div id="drill-study-links" class="drill-study-links" hidden></div>
           </div>
           <button type="button" class="secondary-btn" id="close-drill-btn">Close</button>
         </div>
@@ -288,13 +289,12 @@
 
       <div id="today-panel" class="tutor-panel today-panel" hidden></div>
 
-      <div id="plan-panel" class="plan-panel" hidden>
+      <div id="mastery-panel" class="tutor-panel mastery-panel" hidden>
         <div class="saved-deck-header">
-          <h2 class="saved-deck-title" id="plan-title">Week 1 Study Plan</h2>
-          <span class="plan-progress-label" id="plan-progress-label">0 / 0 done</span>
+          <h2 class="saved-deck-title" id="mastery-title">Grammar &amp; Vocab Mastery</h2>
+          <span class="plan-progress-label" id="mastery-vocab-label">0 words known</span>
         </div>
-        <p class="plan-note" id="plan-note" hidden></p>
-        <div id="plan-days" class="plan-days"></div>
+        <div id="mastery-grid" class="mastery-grid"></div>
       </div>
     </section>
 
@@ -564,6 +564,6 @@
     </button>
   </nav>
 
-  <script src="app.js?v=62" defer></script>
+  <script src="app.js?v=66" defer></script>
 </body>
 </html>

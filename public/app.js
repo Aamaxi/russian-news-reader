@@ -7,9 +7,115 @@
   const TUTOR_KEY = "russian-reader-tutor-v1";
   const STUDY_KEY = "russian-reader-study-v1";
   const SYNC_KEY = "russian-reader-sync-key";
-  const DAILY_CARD_GOAL = 15;
+  const DAILY_CARD_GOAL = 20;
+  const ANKI_STEPS_MIN = [1, 10];
   const DAY_MS = 24 * 60 * 60 * 1000;
   const WORD_PATTERN = /[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*/gu;
+
+  const GRAMMAR_CURRICULUM = [
+    {
+      id: "nominative_gender",
+      title: "Gender, Plurals & Adjectives",
+      level: "A1",
+      guide: "Identify masculine (consonant/-й), feminine (-а/-я), and neuter (-о/-е) nouns, plus 7-letter spelling rule plurals and adjective agreement (-ый/-ая/-ое/-ые).",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+noun+gender+plurals+adjectives+lesson",
+    },
+    {
+      id: "prepositional",
+      title: "Prepositional Case (в / на / о)",
+      level: "A1",
+      guide: "Used for static location (в/на) and topics (о/об). Most singular nouns take -е (or -и after -ия/-ие/-ий and feminine -ь); plural takes -ах/-ях.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+prepositional+case+explained+lesson",
+    },
+    {
+      id: "accusative",
+      title: "Accusative Case (Animate & Inanimate)",
+      level: "A1",
+      guide: "Direct objects and motion toward (в/на). Feminine -а/-я changes to -у/-ю; masculine animate nouns and animate plurals take Genitive endings.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+accusative+case+animate+inanimate+lesson",
+    },
+    {
+      id: "genitive",
+      title: "Genitive Case (Possession, Negation & Numbers)",
+      level: "A2",
+      guide: "Used after нет, у меня, из/от/до/без, and numbers (2–4 Gen. sg., 5+ Gen. pl.). Watch for zero-ending feminine/neuter plurals and -ов/-ев/-ей.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+genitive+case+singular+plural+lesson",
+    },
+    {
+      id: "dative",
+      title: "Dative Case (Indirect Objects & Impersonal Phrases)",
+      level: "A2",
+      guide: "Indirect recipients (дать кому?), age (мне 20 лет), feelings (мне нужно/холодно), and prepositions к and по. Endings: -у/-ю, -е/-и, plural -ам/-ям.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+dative+case+explained+lesson",
+    },
+    {
+      id: "instrumental",
+      title: "Instrumental Case (With, Professions & Tools)",
+      level: "A2",
+      guide: "Used with с ('with'), professions after быть/стать/работать, and instruments. Endings: -ом/-ем, -ой/-ей, feminine -ью, plural -ами/-ями.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+instrumental+case+explained+lesson",
+    },
+    {
+      id: "verb_tenses",
+      title: "Present, Past & Future Tense Conjugation",
+      level: "A2",
+      guide: "1st (-е-/-ю-) vs 2nd (-и-/-а-) conjugation in present/simple future, past tense gender agreement (-л/-ла/-ло/-ли), and compound future (быть + impf. infinitive).",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+verb+conjugation+present+past+future+lesson",
+    },
+    {
+      id: "verb_aspect",
+      title: "Verbal Aspect (Imperfective vs. Perfective)",
+      level: "B1",
+      guide: "Imperfective = process, repeated habits, duration, or simple fact. Perfective = completed single result, sequence of finished actions, or one-time future goal.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+verbal+aspect+imperfective+perfective+explained",
+    },
+    {
+      id: "verbs_of_motion",
+      title: "Unprefixed Verbs of Motion (идти/ходить, ехать/ездить)",
+      level: "B1",
+      guide: "Unidirectional (идти/ехать) = one trip in one direction right now. Multidirectional (ходить/ездить) = round trips, habits, or aimless movement.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+verbs+of+motion+idti+hodit+ehat+ezdit",
+    },
+    {
+      id: "prefixed_motion",
+      title: "Prefixed Verbs of Motion (при-, у-, вы-, пере-, за-)",
+      level: "B1+",
+      guide: "Adding prefixes turns unidirectional into Perfective (прийти = arrive once) and multidirectional into Imperfective (приходить = arriving / arrive regularly).",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+prefixed+verbs+of+motion+pri+u+vy+pere",
+    },
+    {
+      id: "reflexive_verbs",
+      title: "Reflexive Verbs (-ся / -сь) & Passive Voice",
+      level: "B2",
+      guide: "Use -ся after consonants and -сь after vowels. Expresses true reflexive (мыться), reciprocal (встречаться), intransitive change (начинаться), and imperfective passive (строится).",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+reflexive+verbs+sya+passive+voice+lesson",
+    },
+    {
+      id: "participles",
+      title: "Participles (Причастия — Active & Passive)",
+      level: "B2",
+      guide: "Verbal adjectives essential for news Russian: active present (-ущ-/-ящ-), active past (-вш-/-ш-), passive present (-ем-/-им-), and passive past (-нн-/-т-).",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+participles+prichastiya+active+passive+explained",
+    },
+    {
+      id: "verbal_adverbs",
+      title: "Verbal Adverbs (Деепричастия)",
+      level: "B2+",
+      guide: "Invariable 'while doing' (-я/-а from imperfective) and 'having done' (-в/-вши from perfective) forms that share the same subject as the main verb.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+verbal+adverbs+deeprichastiya+explained",
+    },
+    {
+      id: "subjunctive_clauses",
+      title: "Subjunctive (бы / чтобы) & Complex News Clauses",
+      level: "C1",
+      guide: "Hypothetical conditions (если бы + past), purpose/wishes with different subjects (чтобы + past), and relative clauses with который declined for its role inside its own clause.",
+      videoUrl: "https://www.youtube.com/results?search_query=Russian+subjunctive+chtoby+by+kotoryi+lesson",
+    },
+  ];
+
+  function getCurriculumConcept(conceptId) {
+    return GRAMMAR_CURRICULUM.find((c) => c.id === conceptId) || null;
+  }
 
   const BOOKMARK_SVG =
     '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
@@ -39,6 +145,12 @@
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
+  }
+
+  function endOfTodayMs() {
+    const d = new Date();
+    d.setHours(23, 59, 59, 999);
+    return d.getTime();
   }
 
   function addDaysIso(isoDate, offsetDays) {
@@ -92,10 +204,12 @@
     cardMode: "vocab",
     practiceAll: false,
     reviewCardId: null,
+    lastRatedCardId: null,
     cardRevealed: false,
     activeExam: null,
     activeDrill: null,
     activeDrillTaskId: null,
+    activeDrillConceptId: null,
     tutorShowHistory: false,
     preferredPace: "normal",
     leaderboards: null,
@@ -211,17 +325,17 @@
     drillPanel: document.getElementById("drill-panel"),
     drillTitle: document.getElementById("drill-title"),
     drillTip: document.getElementById("drill-tip"),
+    drillStudyLinks: document.getElementById("drill-study-links"),
     closeDrillBtn: document.getElementById("close-drill-btn"),
     drillForm: document.getElementById("drill-form"),
     drillQuestions: document.getElementById("drill-questions"),
     checkDrillBtn: document.getElementById("check-drill-btn"),
     drillScore: document.getElementById("drill-score"),
     todayPanel: document.getElementById("today-panel"),
-    planPanel: document.getElementById("plan-panel"),
-    planTitle: document.getElementById("plan-title"),
-    planProgressLabel: document.getElementById("plan-progress-label"),
-    planNote: document.getElementById("plan-note"),
-    planDays: document.getElementById("plan-days"),
+    masteryPanel: document.getElementById("mastery-panel"),
+    masteryTitle: document.getElementById("mastery-title"),
+    masteryVocabLabel: document.getElementById("mastery-vocab-label"),
+    masteryGrid: document.getElementById("mastery-grid"),
     popover: document.getElementById("word-popover"),
     popoverWord: document.getElementById("popover-word"),
     popoverClose: document.getElementById("popover-close"),
@@ -1531,7 +1645,35 @@
     }
   }
 
-  // --- Flashcards & SM-2 Spaced Repetition ---
+  // --- Flashcards & Exact Anki SM-2 Spaced Repetition ---
+
+  function normalizeAnkiCard(card) {
+    if (!card) return card;
+    const reps = Number.isFinite(card.reps) ? card.reps : 0;
+    const interval = Number.isFinite(card.interval) ? card.interval : 0;
+    const ease = Number.isFinite(card.ease) && card.ease >= 1.3 ? card.ease : 2.5;
+    const cardState = card.cardState || (reps > 0 && interval >= 1 ? "review" : "new");
+    const stepIndex = Number.isFinite(card.stepIndex) ? card.stepIndex : 0;
+    const lapses = Number.isFinite(card.lapses) ? card.lapses : 0;
+    const relearnInterval = Number.isFinite(card.relearnInterval)
+      ? card.relearnInterval
+      : Math.max(1, Math.round(interval * 0.2));
+    return {
+      ...card,
+      cardState,
+      stepIndex,
+      ease,
+      interval,
+      reps,
+      lapses,
+      relearnInterval,
+    };
+  }
+
+  function isCardFinishedForToday(card, dayEnd = endOfTodayMs()) {
+    const c = normalizeAnkiCard(card);
+    return c.cardState === "review" && (c.dueAt || 0) > dayEnd;
+  }
 
   function getAllCards() {
     return Object.values(state.cards).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1539,19 +1681,28 @@
 
   function getDueCards() {
     const now = Date.now();
+    const dayEnd = endOfTodayMs();
     return Object.values(state.cards)
-      .filter((c) => (c.dueAt || 0) <= now)
-      .sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+      .map(normalizeAnkiCard)
+      .filter((c) => c.cardState !== "review" || (c.dueAt || 0) <= Math.max(now, dayEnd))
+      .sort((a, b) => {
+        const rank = (x) => (x.cardState === "relearning" || x.cardState === "learning" ? 0 : x.cardState === "review" ? 1 : 2);
+        const rDiff = rank(a) - rank(b);
+        if (rDiff !== 0) return rDiff;
+        return (a.dueAt || 0) - (b.dueAt || 0);
+      });
   }
 
-  function getTargetCardCount(task) {
-    if (!task) return 0;
-    const explicit = Number(task.targetCards);
-    if (Number.isFinite(explicit) && explicit > 0) return Math.min(DAILY_CARD_GOAL, Math.max(3, explicit));
-    const match = String(task.label || "").match(/\b(\d+)\b/);
-    if (match) return Math.min(DAILY_CARD_GOAL, Math.max(3, Number(match[1])));
-    const pace = state.tutor?.pace || state.preferredPace || "normal";
-    return pace === "lighter" ? 6 : 10;
+  function getVocabStats() {
+    const all = Object.values(state.cards || {}).map(normalizeAnkiCard);
+    const known = all.filter((c) => c.cardState === "review" && (c.interval >= 4 || c.reps >= 2)).length;
+    const dueToday = getDueCards().length;
+    return {
+      total: all.length,
+      known,
+      learning: Math.max(0, all.length - known),
+      dueToday,
+    };
   }
 
   function getTodayTutorCardPlan() {
@@ -1560,36 +1711,127 @@
       return { controlledByTutor: false, target: DAILY_CARD_GOAL, taskId: null, isExamDay: false };
     }
     const today = todayIso();
-    const datedDays = getDatedPlanDays(t);
-    const todayPlanDay = datedDays.find((d) => d.date === today);
+    const session = t.activeSession;
     const examToday = (t.examHistory || []).some((e) => e.date === today);
 
-    if (!todayPlanDay && examToday) {
+    if (!session && examToday) {
       return { controlledByTutor: true, target: 0, taskId: null, isExamDay: true };
     }
-    if (!todayPlanDay) {
-      return { controlledByTutor: true, target: 0, taskId: null, isExamDay: false };
+    if (!session) {
+      return { controlledByTutor: false, target: DAILY_CARD_GOAL, taskId: null, isExamDay: false };
     }
 
-    const cardsTask = (todayPlanDay.tasks || []).find((tk) => tk.type === "cards");
+    const cardsTask = (session.tasks || []).find((tk) => tk.type === "cards");
     if (!cardsTask) {
       return { controlledByTutor: true, target: 0, taskId: null, isExamDay: false };
     }
 
     return {
       controlledByTutor: true,
-      target: getTargetCardCount(cardsTask),
+      target: DAILY_CARD_GOAL,
       taskId: cardsTask.id,
       isExamDay: false,
     };
   }
 
+  function getTodayCardSession(persist = false) {
+    const today = todayIso();
+    const dayEnd = endOfTodayMs();
+    const plan = getTodayTutorCardPlan();
+    const cap = plan.controlledByTutor && plan.target === 0 ? 0 : DAILY_CARD_GOAL;
+
+    let session = state.dailyStats?.ankiSession;
+    let changed = false;
+
+    if (!session || session.date !== today || !Array.isArray(session.cardIds)) {
+      session = {
+        date: today,
+        cardIds: [],
+        totalReps: Number(state.dailyStats?.[today] || 0) || 0,
+      };
+      changed = true;
+    }
+
+    // Remove deleted cards
+    const existingIds = session.cardIds.filter((id) => Boolean(state.cards[id]));
+    if (existingIds.length !== session.cardIds.length) {
+      session.cardIds = existingIds;
+      changed = true;
+    }
+
+    // Top up session up to cap (20 unique words) with due / learning / new cards
+    if (cap > 0 && session.cardIds.length < cap) {
+      const inSession = new Set(session.cardIds);
+      const dueCandidates = getDueCards();
+      for (const c of dueCandidates) {
+        if (session.cardIds.length >= cap) break;
+        if (!inSession.has(c.id)) {
+          session.cardIds.push(c.id);
+          inSession.add(c.id);
+          changed = true;
+        }
+      }
+    }
+
+    if (changed && persist) {
+      state.dailyStats.ankiSession = session;
+      saveJsonStorage(DAILY_STATS_KEY, state.dailyStats);
+    }
+
+    const sessionCards = session.cardIds
+      .map((id) => state.cards[id])
+      .filter(Boolean)
+      .map(normalizeAnkiCard);
+    const finishedCards = sessionCards.filter((c) => isCardFinishedForToday(c, dayEnd));
+    const activeCards = sessionCards.filter((c) => !isCardFinishedForToday(c, dayEnd));
+
+    return {
+      cap,
+      session,
+      sessionCards,
+      finishedCards,
+      activeCards,
+      totalWords: sessionCards.length,
+      finishedCount: finishedCards.length,
+      remainingCount: activeCards.length,
+      totalReps: session.totalReps || 0,
+    };
+  }
+
+  function pickNextSessionCard(activeCards) {
+    if (!activeCards.length) return null;
+    const now = Date.now();
+
+    // 1. Cards due right now (learning/relearning due first, then review/new)
+    const dueNow = activeCards
+      .filter((c) => (c.dueAt || 0) <= now)
+      .sort((a, b) => {
+        const aLearn = a.cardState === "learning" || a.cardState === "relearning" ? 0 : 1;
+        const bLearn = b.cardState === "learning" || b.cardState === "relearning" ? 0 : 1;
+        if (aLearn !== bLearn) return aLearn - bLearn;
+        return (a.dueAt || 0) - (b.dueAt || 0);
+      });
+    if (dueNow.length) {
+      if (dueNow.length > 1 && state.lastRatedCardId && dueNow[0].id === state.lastRatedCardId) {
+        return dueNow[1];
+      }
+      return dueNow[0];
+    }
+
+    // 2. Anki learn-ahead: repeat cards currently in learning / relearning steps until mastered
+    const learningAhead = activeCards
+      .slice()
+      .sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+    if (learningAhead.length > 1 && state.lastRatedCardId && learningAhead[0].id === state.lastRatedCardId) {
+      return learningAhead[1];
+    }
+    return learningAhead[0];
+  }
+
   function updateDueBadge() {
     const plan = getTodayTutorCardPlan();
-    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
-    const remaining = plan.controlledByTutor
-      ? Math.max(0, plan.target - reviewedToday)
-      : Math.min(getDueCards().length, DAILY_CARD_GOAL);
+    const sess = getTodayCardSession(false);
+    const remaining = plan.controlledByTutor && plan.target === 0 ? 0 : sess.remainingCount;
 
     els.cardsDueBadge.textContent = String(remaining);
     els.cardsDueBadge.hidden = remaining === 0;
@@ -1605,10 +1847,8 @@
   }
 
   async function fillTutorVocabCards() {
-    const plan = getTodayTutorCardPlan();
-    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
-    const dueCount = getDueCards().length;
-    const needed = Math.max(1, Math.min(10, (plan.target || 10) - reviewedToday - dueCount));
+    const sess = getTodayCardSession(true);
+    const needed = Math.max(1, Math.min(10, DAILY_CARD_GOAL - sess.totalWords));
 
     els.fillTutorCardsBtn.disabled = true;
     els.cardsTutorStatusText.textContent = `Asking your Tutor for ${needed} level-matched Russian ${needed === 1 ? "word" : "words"}…`;
@@ -1639,15 +1879,20 @@
           aspect_pair: item.aspect_pair || "",
           sentence: item.sentence || "",
           source: "tutor",
+          cardState: "new",
+          stepIndex: 0,
           interval: 0,
           ease: 2.5,
           reps: 0,
+          lapses: 0,
+          relearnInterval: 1,
           dueAt: now,
           createdAt: now,
           updatedAt: now,
         };
       }
       saveJsonStorage(CARDS_KEY, state.cards);
+      getTodayCardSession(true);
       pushStateToCloud();
       updateDueBadge();
       renderCardsView();
@@ -1659,32 +1904,103 @@
     }
   }
 
-  function computeNextSchedule(card, quality) {
-    let reps = card.reps || 0;
-    let interval = card.interval || 0;
-    let ease = card.ease || 2.5;
+  // Exact Anki SM-2 scheduling (steps: 1m, 10m; graduating: 1d; easy: 4d; lapse: -0.20 ease + 10m relearn)
+  function computeNextSchedule(rawCard, quality) {
+    const card = normalizeAnkiCard(rawCard);
+    const now = Date.now();
+    let { cardState, stepIndex, ease, interval, reps, lapses, relearnInterval } = card;
 
-    if (quality < 3) {
-      return { reps: 0, interval: 0, ease: Math.max(1.3, ease - 0.2), dueAt: Date.now() + 60 * 1000 };
+    if (cardState === "new" || cardState === "learning") {
+      if (quality <= 1) {
+        // Again: reset to first learning step (1m), ease unchanged
+        const delayMs = ANKI_STEPS_MIN[0] * 60 * 1000;
+        return { cardState: "learning", stepIndex: 0, ease, interval: 0, reps, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+      }
+      if (quality === 3) {
+        // Hard: average of current and next step (~6m on step 0, 10m on step 1)
+        const mins = stepIndex === 0 ? 6 : ANKI_STEPS_MIN[ANKI_STEPS_MIN.length - 1];
+        const delayMs = mins * 60 * 1000;
+        return { cardState: "learning", stepIndex, ease, interval: 0, reps, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+      }
+      if (quality === 4) {
+        // Good: advance learning step, or graduate to 1d review
+        if (stepIndex + 1 < ANKI_STEPS_MIN.length) {
+          const nextStep = stepIndex + 1;
+          const delayMs = ANKI_STEPS_MIN[nextStep] * 60 * 1000;
+          return { cardState: "learning", stepIndex: nextStep, ease, interval: 0, reps, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+        }
+        const delayMs = 1 * DAY_MS;
+        return { cardState: "review", stepIndex: 0, ease, interval: 1, reps: reps + 1, lapses, relearnInterval: 1, delayMs, dueAt: now + delayMs };
+      }
+      // Easy (5): graduate immediately to 4d review
+      const delayMs = 4 * DAY_MS;
+      return { cardState: "review", stepIndex: 0, ease, interval: 4, reps: reps + 1, lapses, relearnInterval: 1, delayMs, dueAt: now + delayMs };
     }
 
-    if (reps === 0) {
-      interval = quality === 5 ? 4 : 1;
-    } else if (reps === 1) {
-      interval = quality === 3 ? 2 : quality === 5 ? 6 : 3;
-    } else {
-      const mult = quality === 3 ? 1.2 : quality === 5 ? ease * 1.3 : ease;
-      interval = Math.max(1, Math.round(interval * mult));
+    if (cardState === "relearning") {
+      const gradInt = Math.max(1, relearnInterval || 1);
+      if (quality <= 1) {
+        const delayMs = 1 * 60 * 1000;
+        return { cardState: "relearning", stepIndex: 0, ease, interval: 0, reps, lapses, relearnInterval: gradInt, delayMs, dueAt: now + delayMs };
+      }
+      if (quality === 3) {
+        const delayMs = 6 * 60 * 1000;
+        return { cardState: "relearning", stepIndex: 0, ease, interval: 0, reps, lapses, relearnInterval: gradInt, delayMs, dueAt: now + delayMs };
+      }
+      if (quality === 4) {
+        const delayMs = gradInt * DAY_MS;
+        return { cardState: "review", stepIndex: 0, ease, interval: gradInt, reps: reps + 1, lapses, relearnInterval: gradInt, delayMs, dueAt: now + delayMs };
+      }
+      const easyInt = Math.max(gradInt + 1, 2);
+      const delayMs = easyInt * DAY_MS;
+      return { cardState: "review", stepIndex: 0, ease, interval: easyInt, reps: reps + 1, lapses, relearnInterval: gradInt, delayMs, dueAt: now + delayMs };
     }
 
-    reps += 1;
-    ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
-    return {
-      reps,
-      interval,
-      ease: Number(ease.toFixed(2)),
-      dueAt: Date.now() + interval * DAY_MS,
-    };
+    // cardState === "review"
+    const curInt = Math.max(1, interval || 1);
+    if (quality <= 1) {
+      // Lapse: ease - 0.20 (min 1.3), relearning step 10m, new interval = 20% of old (min 1d)
+      const nextEase = Number(Math.max(1.3, ease - 0.2).toFixed(2));
+      const nextRelearn = Math.max(1, Math.round(curInt * 0.2));
+      const delayMs = 10 * 60 * 1000;
+      return {
+        cardState: "relearning",
+        stepIndex: 0,
+        ease: nextEase,
+        interval: 0,
+        reps,
+        lapses: lapses + 1,
+        relearnInterval: nextRelearn,
+        delayMs,
+        dueAt: now + delayMs,
+      };
+    }
+    if (quality === 3) {
+      // Hard: ease - 0.15, interval * 1.2
+      const nextEase = Number(Math.max(1.3, ease - 0.15).toFixed(2));
+      const nextInt = Math.max(curInt + 1, Math.round(curInt * 1.2));
+      const delayMs = nextInt * DAY_MS;
+      return { cardState: "review", stepIndex: 0, ease: nextEase, interval: nextInt, reps: reps + 1, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+    }
+    if (quality === 4) {
+      // Good: ease unchanged, interval * ease
+      const nextInt = Math.max(curInt + 1, Math.round(curInt * ease));
+      const delayMs = nextInt * DAY_MS;
+      return { cardState: "review", stepIndex: 0, ease, interval: nextInt, reps: reps + 1, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+    }
+    // Easy (5): ease + 0.15, interval * ease * 1.3
+    const nextEase = Number((ease + 0.15).toFixed(2));
+    const nextInt = Math.max(curInt + 1, Math.round(curInt * ease * 1.3));
+    const delayMs = nextInt * DAY_MS;
+    return { cardState: "review", stepIndex: 0, ease: nextEase, interval: nextInt, reps: reps + 1, lapses, relearnInterval, delayMs, dueAt: now + delayMs };
+  }
+
+  function formatAnkiDelay(next) {
+    if (!next) return "1m";
+    if (next.delayMs < 60 * 60 * 1000) {
+      return `${Math.max(1, Math.round(next.delayMs / (60 * 1000)))}m`;
+    }
+    return formatInterval(next.interval || 1);
   }
 
   function formatInterval(days) {
@@ -1717,7 +2033,8 @@
     const fragment = document.createDocumentFragment();
     const now = Date.now();
 
-    for (const card of all) {
+    for (const rawCard of all) {
+      const card = normalizeAnkiCard(rawCard);
       const row = document.createElement("div");
       row.className = "deck-item";
 
@@ -1734,11 +2051,18 @@
 
       const sub = document.createElement("p");
       sub.className = "deck-item-sub";
-      const dueLabel = (card.dueAt || 0) <= now
+      const stateTag = card.cardState === "learning"
+        ? "Learning"
+        : card.cardState === "relearning"
+          ? "Relearning"
+          : card.cardState === "new"
+            ? "New"
+            : `Review (${formatInterval(card.interval)})`;
+      const dueLabel = card.cardState !== "review" || (card.dueAt || 0) <= now
         ? "Due now"
         : `Due in ${formatInterval(Math.max(1, Math.ceil((card.dueAt - now) / DAY_MS)))}`;
       const originLabel = card.source === "tutor" ? "Tutor pick" : "";
-      sub.textContent = [originLabel, card.grammar, card.aspect_pair, dueLabel].filter(Boolean).join(" · ");
+      sub.textContent = [stateTag, originLabel, card.grammar, dueLabel].filter(Boolean).join(" · ");
 
       main.appendChild(wordSpan);
       main.appendChild(transSpan);
@@ -1766,28 +2090,35 @@
   }
 
   function renderCardsView() {
-    const all = getAllCards();
-    const due = getDueCards();
+    const all = getAllCards().map(normalizeAnkiCard);
     const plan = getTodayTutorCardPlan();
-    const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
-    const goal = plan.target;
-    const remainingToday = Math.max(0, goal - reviewedToday);
-    const pct = goal === 0 ? 100 : Math.min(100, Math.round((reviewedToday / goal) * 100));
+    const sess = getTodayCardSession(true);
 
-    if (plan.controlledByTutor && goal === 0) {
+    const totalWords = sess.totalWords;
+    const finishedCount = sess.finishedCount;
+    const remainingCount = sess.remainingCount;
+    const pct = totalWords === 0
+      ? (plan.controlledByTutor && plan.target === 0 ? 100 : 0)
+      : Math.min(100, Math.round((finishedCount / totalWords) * 100));
+
+    if (plan.controlledByTutor && plan.target === 0) {
       els.cardsGoalText.textContent = plan.isExamDay
-        ? "Today: Exam Day — no flashcards assigned"
+        ? "Today: Exam Day — no flashcards required"
         : "Today: Rest day for flashcards";
-      els.cardsDueText.textContent = "0 left today";
+      els.cardsDueText.textContent = "0 left";
     } else {
-      els.cardsGoalText.textContent = `Today: ${reviewedToday} / ${goal} cards reviewed`;
-      els.cardsDueText.textContent = `${remainingToday} left today`;
+      const repsSuffix = sess.totalReps ? ` · ${sess.totalReps} reps` : "";
+      els.cardsGoalText.textContent = `Today: ${finishedCount} / ${totalWords} words finished (max ${DAILY_CARD_GOAL})${repsSuffix}`;
+      els.cardsDueText.textContent = `${remainingCount} left in queue`;
     }
     els.cardsProgressFill.style.width = `${pct}%`;
 
-    const capReached = !state.practiceAll && remainingToday === 0;
-    const pool = state.practiceAll ? all : (capReached ? [] : due);
-    const current = pool.find((c) => c.id === state.reviewCardId) || pool[0] || null;
+    let current = null;
+    if (state.practiceAll) {
+      current = all.find((c) => c.id === state.reviewCardId) || all[0] || null;
+    } else if (!(plan.controlledByTutor && plan.target === 0)) {
+      current = sess.activeCards.find((c) => c.id === state.reviewCardId) || pickNextSessionCard(sess.activeCards);
+    }
     state.reviewCardId = current ? current.id : null;
     state.cardRevealed = false;
 
@@ -1796,26 +2127,29 @@
       els.reviewEmpty.hidden = false;
       els.fillTutorCardsBtn.hidden = true;
 
-      if (plan.controlledByTutor && goal === 0) {
+      if (plan.controlledByTutor && plan.target === 0) {
         els.reviewEmptyText.textContent = plan.isExamDay
-          ? "You completed your exam today — no flashcards required! Your Tutor will schedule your next card session tomorrow."
-          : "No flashcards assigned by your Tutor today. Enjoy the break, or tap Extra practice below anytime.";
+          ? "You completed your exam today! Tap Extra practice below if you want to review anyway."
+          : "No flashcards assigned today. Tap Extra practice below anytime.";
         els.practiceAllBtn.hidden = all.length === 0;
-      } else if (remainingToday === 0) {
+      } else if (totalWords > 0 && remainingCount === 0) {
+        const canAddMore = totalWords < DAILY_CARD_GOAL;
         els.reviewEmptyText.textContent =
-          `All done for today! You finished your ${goal}-card Tutor goal (remaining due cards wait until tomorrow so they never pile up).`;
-        els.practiceAllBtn.hidden = all.length === 0;
-      } else if (due.length === 0) {
-        const needed = remainingToday;
-        const levelLabel = state.tutor?.cefrLevel ? ` (${state.tutor.cefrLevel})` : "";
-        els.reviewEmptyText.textContent =
-          `You have ${needed} ${needed === 1 ? "card" : "cards"} left in today's Tutor goal, but no saved cards are due right now. Let your Tutor pick ${needed} level-matched words, or save words while reading!`;
-        els.fillTutorCardsBtn.textContent = `+ Add ${needed} Tutor ${needed === 1 ? "word" : "words"}${levelLabel}`;
-        els.fillTutorCardsBtn.hidden = false;
+          `All ${totalWords} ${totalWords === 1 ? "word" : "words"} in today's Anki queue graduated! (${sess.totalReps} total reps today.)`;
+        if (canAddMore) {
+          const addCount = Math.min(10, DAILY_CARD_GOAL - totalWords);
+          const levelLabel = state.tutor?.cefrLevel ? ` (${state.tutor.cefrLevel})` : "";
+          els.fillTutorCardsBtn.textContent = `+ Add ${addCount} more Tutor words${levelLabel}`;
+          els.fillTutorCardsBtn.hidden = false;
+        }
         els.practiceAllBtn.hidden = all.length === 0;
       } else {
+        const addCount = Math.min(10, DAILY_CARD_GOAL - totalWords);
+        const levelLabel = state.tutor?.cefrLevel ? ` (${state.tutor.cefrLevel})` : "";
         els.reviewEmptyText.textContent =
-          `All caught up! You've reviewed ${reviewedToday} ${reviewedToday === 1 ? "card" : "cards"} today.`;
+          "No saved words are due right now. Tap unfamiliar words while reading to save them, or let your Tutor add level-matched words to your Anki queue!";
+        els.fillTutorCardsBtn.textContent = `+ Add ${addCount} Tutor words${levelLabel}`;
+        els.fillTutorCardsBtn.hidden = false;
         els.practiceAllBtn.hidden = all.length === 0;
       }
     } else {
@@ -1825,8 +2159,16 @@
       els.revealCardBtn.hidden = false;
       els.rateButtons.hidden = true;
 
+      const ankiStateTag = current.cardState === "new"
+        ? "New"
+        : current.cardState === "learning"
+          ? `Learning · Step ${current.stepIndex + 1}/${ANKI_STEPS_MIN.length}`
+          : current.cardState === "relearning"
+            ? "Relearning"
+            : `Review · ${formatInterval(current.interval)}`;
+
       if (state.cardMode === "cloze" && current.sentence) {
-        els.flashcardKicker.textContent = "Cloze · Fill in the right form";
+        els.flashcardKicker.textContent = `Cloze · ${ankiStateTag}`;
         els.flashcardFront.textContent = "";
         els.flashcardContext.innerHTML = buildClozeSentenceHtml(
           current.sentence,
@@ -1838,7 +2180,8 @@
         els.flashcardFullSentence.textContent = current.sentence;
         els.flashcardFullSentence.hidden = false;
       } else {
-        els.flashcardKicker.textContent = current.source === "tutor" ? "Vocab · Tutor pick" : "Vocab";
+        const sourceTag = current.source === "tutor" ? " · Tutor pick" : "";
+        els.flashcardKicker.textContent = `Anki · ${ankiStateTag}${sourceTag}`;
         els.flashcardFront.textContent = current.word;
         els.flashcardContext.textContent = current.sentence || "";
         els.flashcardAnswer.textContent = current.translation || "—";
@@ -1858,10 +2201,10 @@
         els.flashcardAspect.hidden = true;
       }
 
-      els.intAgain.textContent = "1m";
-      els.intHard.textContent = formatInterval(computeNextSchedule(current, 3).interval);
-      els.intGood.textContent = formatInterval(computeNextSchedule(current, 4).interval);
-      els.intEasy.textContent = formatInterval(computeNextSchedule(current, 5).interval);
+      els.intAgain.textContent = formatAnkiDelay(computeNextSchedule(current, 1));
+      els.intHard.textContent = formatAnkiDelay(computeNextSchedule(current, 3));
+      els.intGood.textContent = formatAnkiDelay(computeNextSchedule(current, 4));
+      els.intEasy.textContent = formatAnkiDelay(computeNextSchedule(current, 5));
     }
 
     renderSavedDeckList();
@@ -1886,7 +2229,7 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  // --- Personal Russian Tutor (CEFR Exams, Weekly Plan, Grammar Drills) ---
+  // --- Personal Russian Tutor (Diagnostic Exam, One-Subject Curriculum, Carry-Over Daily Session) ---
 
   function saveTutorState() {
     if (!state.tutor) return;
@@ -1921,6 +2264,60 @@
     return data;
   }
 
+  function ensureGrammarMastery(tutor) {
+    if (!tutor) return {};
+    if (!tutor.grammarMastery || typeof tutor.grammarMastery !== "object") {
+      tutor.grammarMastery = {};
+      const weakText = (tutor.weakAreas || []).join(" ").toLowerCase();
+      if (weakText) {
+        for (const c of GRAMMAR_CURRICULUM) {
+          const tokens = c.title.toLowerCase().split(/[^a-zа-яё]+/).filter((w) => w.length >= 4);
+          if (tokens.some((tok) => weakText.includes(tok))) {
+            tutor.grammarMastery[c.id] = {
+              score: 35,
+              attempts: 0,
+              lastScore: 35,
+              status: "needs_work",
+              updatedAt: Date.now(),
+            };
+          }
+        }
+      }
+    }
+    if (!Array.isArray(tutor.drillHistory)) tutor.drillHistory = [];
+    return tutor.grammarMastery;
+  }
+
+  function pickNextGrammarConcept(tutor) {
+    const mastery = ensureGrammarMastery(tutor);
+
+    // 1. Stay on the first concept marked needs_work or learning until mastered (>= 80%)
+    for (const c of GRAMMAR_CURRICULUM) {
+      const m = mastery[c.id];
+      if (m && (m.status === "needs_work" || m.status === "learning")) {
+        return c;
+      }
+    }
+
+    // 2. Otherwise pick the first untested concept at or above the student's approximate band
+    const lvl = String(tutor?.cefrLevel || "A2").toUpperCase();
+    const minIdx = lvl.startsWith("C") ? 10 : lvl.startsWith("B2") ? 8 : lvl.startsWith("B1") ? 5 : lvl.startsWith("A2") ? 2 : 0;
+    for (let i = minIdx; i < GRAMMAR_CURRICULUM.length; i += 1) {
+      if (!mastery[GRAMMAR_CURRICULUM[i].id]) return GRAMMAR_CURRICULUM[i];
+    }
+    for (const c of GRAMMAR_CURRICULUM) {
+      if (!mastery[c.id]) return c;
+    }
+
+    // 3. All mastered: review lowest-score concept
+    return GRAMMAR_CURRICULUM.slice().sort((a, b) => (mastery[a.id]?.score ?? 0) - (mastery[b.id]?.score ?? 0))[0];
+  }
+
+  function isSessionFinished(session, completedMap) {
+    if (!session || !Array.isArray(session.tasks) || !session.tasks.length) return false;
+    return session.tasks.every((tk) => Boolean(completedMap?.[tk.id]));
+  }
+
   function getAvailableArticlesSummary() {
     const articles = state.edition?.articles || [];
     return articles.slice(0, 12).map((a) => ({
@@ -1937,14 +2334,14 @@
     if (Number.isFinite(explicit) && explicit > 0) return explicit;
     const match = String(task.label || "").match(/\b(\d+)\s+(?:new\s+|unfamiliar\s+|unknown\s+)?words?\b/i);
     if (match) return Number(match[1]);
-    return task.type === "read" ? 3 : 0;
+    return task.type === "read" ? 4 : 0;
   }
 
   function countWordsSavedToday() {
     const today = todayIso();
     let count = 0;
     for (const card of Object.values(state.cards || {})) {
-      if (!card?.createdAt) continue;
+      if (!card?.createdAt || card.source === "tutor") continue;
       const d = new Date(card.createdAt);
       const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       if (iso === today) count += 1;
@@ -1952,7 +2349,7 @@
     return count;
   }
 
-  function resolveRecommendedArticles(datedDays) {
+  function resolveRecommendedArticles(sessions) {
     const articles = state.edition?.articles || [];
     const recMap = new Map();
     if (!articles.length) return recMap;
@@ -1966,8 +2363,8 @@
     }));
     const usedIndices = new Set();
 
-    for (const day of datedDays || []) {
-      for (const task of day.tasks || []) {
+    for (const session of sessions || []) {
+      for (const task of session?.tasks || []) {
         if (task.type !== "read") continue;
 
         if (task.articleUrl) {
@@ -1979,30 +2376,16 @@
           }
         }
 
-        const labelLower = String(task.label || "").toLowerCase();
-        let pref = task.sourcePref || "any";
-        if (pref === "any") {
-          if (/world|international|\bus\b|geopolit|economy|global/.test(labelLower)) pref = "world";
-          else if (/swed|svt|svd|omni|aftonbladet/.test(labelLower)) pref = "sweden";
-          else if (/\bai\b|tech|artificial|nvidia/.test(labelLower)) pref = "ai";
-        }
-        const wantsShort = /\bshort\b|\bbrief\b|\bquick\b/.test(labelLower);
-
+        const pref = task.sourcePref || "any";
         const ranked = candidates.slice().sort((a, b) => {
           const aUsed = usedIndices.has(a.index) ? 1 : 0;
           const bUsed = usedIndices.has(b.index) ? 1 : 0;
           if (aUsed !== bUsed) return aUsed - bUsed;
-
           if (a.unread !== b.unread) return a.unread ? -1 : 1;
-
           if (pref !== "any") {
             const aMatch = a.category === pref;
             const bMatch = b.category === pref;
             if (aMatch !== bMatch) return aMatch ? -1 : 1;
-          }
-
-          if (wantsShort && a.paraCount !== b.paraCount) {
-            return a.paraCount - b.paraCount;
           }
           return a.index - b.index;
         });
@@ -2018,8 +2401,9 @@
   }
 
   function buildTaskListElement(tasks, completedMap, options = {}) {
-    const { articleRecs = new Map(), isToday = false } = options;
+    const { articleRecs = new Map(), isToday = true } = options;
     const savedToday = isToday ? countWordsSavedToday() : 0;
+    const cardSess = isToday ? getTodayCardSession(false) : null;
     const taskList = document.createElement("div");
     taskList.className = "plan-task-list";
 
@@ -2027,6 +2411,7 @@
       const isDone = Boolean(completedMap[task.id]);
       const rec = task.type === "read" ? articleRecs.get(task.id) : null;
       const targetWords = task.type === "read" ? getTargetWordCount(task) : 0;
+      const concept = task.type === "drill" ? getCurriculumConcept(task.conceptId) : null;
 
       const row = document.createElement("div");
       row.className = `plan-task${isDone ? " is-done" : ""}`;
@@ -2060,7 +2445,7 @@
         const recBtn = document.createElement("button");
         recBtn.type = "button";
         recBtn.className = "plan-article-link";
-        const catLabel = rec.category === "world" ? "World & US" : rec.category === "sweden" ? "Sweden" : "AI & Tech";
+        const catLabel = rec.category === "ai" ? "AI & Tech" : "News";
         const readTag = isRead(rec.article) ? " · Read ✓" : "";
         const titleSpan = document.createElement("span");
         titleSpan.className = "plan-article-title";
@@ -2078,23 +2463,38 @@
         const goalNote = document.createElement("span");
         const met = isToday && savedToday >= targetWords;
         goalNote.className = `plan-word-goal${met ? " is-met" : ""}`;
-        goalNote.textContent = isToday
-          ? (met
-            ? `✓ ${savedToday} / ${targetWords} new words saved today`
-            : `Words saved today: ${savedToday} / ${targetWords} — tap unfamiliar words & click + Save card`)
-          : `Goal: tap & save ${targetWords} unfamiliar words`;
+        goalNote.textContent = met
+          ? `✓ ${savedToday} / ${targetWords} words saved today`
+          : `Words saved today: ${savedToday} / ${targetWords} — tap words you don't know & click + Save card`;
         content.appendChild(goalNote);
       }
 
-      if (task.type === "cards" && isToday) {
-        const cardTarget = getTargetCardCount(task);
-        const reviewedToday = Number(state.dailyStats[todayIso()] || 0);
-        const met = reviewedToday >= cardTarget;
+      if (concept) {
+        const guideNote = document.createElement("span");
+        guideNote.className = "plan-word-goal";
+        guideNote.textContent = `Study guide (${concept.level}): ${concept.guide}`;
+        content.appendChild(guideNote);
+
+        if (concept.videoUrl) {
+          const videoLink = document.createElement("a");
+          videoLink.className = "study-link-pill";
+          videoLink.href = concept.videoUrl;
+          videoLink.target = "_blank";
+          videoLink.rel = "noopener noreferrer";
+          videoLink.textContent = "▶ Watch video lesson ↗";
+          content.appendChild(videoLink);
+        }
+      }
+
+      if (task.type === "cards" && cardSess) {
+        const met = cardSess.totalWords > 0 && cardSess.remainingCount === 0;
         const cardNote = document.createElement("span");
         cardNote.className = `plan-word-goal${met ? " is-met" : ""}`;
         cardNote.textContent = met
-          ? `✓ ${reviewedToday} / ${cardTarget} cards reviewed today`
-          : `Reviewed today: ${reviewedToday} / ${cardTarget} (auto-checks when done)`;
+          ? `✓ All ${cardSess.totalWords} Anki words finished today (${cardSess.totalReps} reps)`
+          : cardSess.totalWords > 0
+            ? `Anki queue: ${cardSess.finishedCount} / ${cardSess.totalWords} words finished · repeat until mastered (auto-checks when done)`
+            : "Anki queue: open Cards to review or add Tutor words (up to 20 words/day)";
         content.appendChild(cardNote);
       }
 
@@ -2105,7 +2505,7 @@
       actionBtn.className = "briefing-jump";
       if (task.type === "drill") {
         actionBtn.textContent = "Start drill";
-        actionBtn.addEventListener("click", () => startGrammarDrill(task.topic || task.label, task.id));
+        actionBtn.addEventListener("click", () => startGrammarDrill(task.topic || concept?.title || task.label, task.id, task.conceptId || concept?.id || null));
       } else if (task.type === "cards") {
         actionBtn.textContent = "Cards →";
         actionBtn.addEventListener("click", () => openCardsView(true));
@@ -2123,25 +2523,11 @@
     return taskList;
   }
 
-  function getDatedPlanDays(tutor) {
-    const plan = tutor?.weeklyPlan;
-    if (!plan || !Array.isArray(plan.days) || !plan.days.length) return [];
-    const startDate = plan.startedAt || todayIso();
-    const examOnStartDate = (tutor.examHistory || []).some((e) => e.date === startDate);
-    const startOffset = examOnStartDate ? 1 : 0;
-    return plan.days.map((day, idx) => ({
-      ...day,
-      dayNumber: day.day || idx + 1,
-      date: day.date || addDaysIso(startDate, startOffset + idx),
-    }));
-  }
-
   function renderExamHistory(examHistory) {
     els.examHistoryTitle.textContent = `Past Exams (${examHistory.length})`;
     els.examHistoryList.innerHTML = "";
     const fragment = document.createDocumentFragment();
 
-    // Show newest exam first
     const ordered = examHistory.map((exam, idx) => ({ exam, number: idx + 1 })).reverse();
     for (const { exam, number } of ordered) {
       const card = document.createElement("div");
@@ -2153,7 +2539,7 @@
 
       const kicker = document.createElement("p");
       kicker.className = "briefing-kicker";
-      const label = number === 1 ? "Placement Exam" : `Milestone Exam #${number}`;
+      const label = number === 1 ? "Diagnostic Placement Exam" : `Diagnostic Exam #${number}`;
       kicker.textContent = `${label} · ${formatDate(exam.date)}`;
 
       const headline = document.createElement("h3");
@@ -2172,20 +2558,25 @@
         card.appendChild(summary);
       }
 
-      const hasImproved = Array.isArray(exam.improved) && exam.improved.length;
-      const hasWeak = Array.isArray(exam.weak_areas) && exam.weak_areas.length;
-      if (hasImproved || hasWeak) {
+      const knownList = Array.isArray(exam.known_concepts) && exam.known_concepts.length
+        ? exam.known_concepts
+        : (Array.isArray(exam.improved) ? exam.improved : []);
+      const weakList = Array.isArray(exam.weak_concepts) && exam.weak_concepts.length
+        ? exam.weak_concepts
+        : (Array.isArray(exam.weak_areas) ? exam.weak_areas : []);
+
+      if (knownList.length || weakList.length) {
         const lists = document.createElement("div");
         lists.className = "report-lists";
 
-        if (hasImproved) {
+        if (knownList.length) {
           const wrap = document.createElement("div");
           const h4 = document.createElement("h4");
           h4.className = "report-subhead";
-          h4.textContent = "Strengths & Improvements";
+          h4.textContent = "What You Know ✓";
           const ul = document.createElement("ul");
           ul.className = "report-bullets";
-          for (const item of exam.improved) {
+          for (const item of knownList) {
             const li = document.createElement("li");
             li.textContent = item;
             ul.appendChild(li);
@@ -2195,14 +2586,14 @@
           lists.appendChild(wrap);
         }
 
-        if (hasWeak) {
+        if (weakList.length) {
           const wrap = document.createElement("div");
           const h4 = document.createElement("h4");
           h4.className = "report-subhead";
-          h4.textContent = "Focus Next";
+          h4.textContent = "Needs Work ✗";
           const ul = document.createElement("ul");
           ul.className = "report-bullets";
-          for (const item of exam.weak_areas) {
+          for (const item of weakList) {
             const li = document.createElement("li");
             li.textContent = item;
             ul.appendChild(li);
@@ -2240,45 +2631,127 @@
     els.examHistoryList.appendChild(fragment);
   }
 
-  function renderTodaySpotlight(tutor, datedDays, today, completedMap, articleRecs) {
-    els.todayPanel.innerHTML = "";
-    const examToday = (tutor.examHistory || []).slice().reverse().find((e) => e.date === today);
-    const todayPlanDay = datedDays.find((d) => d.date === today);
-    const firstPlanDay = datedDays[0] || null;
-    const lastPlanDay = datedDays[datedDays.length - 1] || null;
+  function renderMasteryPanel(tutor) {
+    if (!els.masteryPanel || !els.masteryGrid) return;
+    const mastery = ensureGrammarMastery(tutor);
+    const vocab = getVocabStats();
+    const activeConceptId = tutor.activeSession?.conceptId || pickNextGrammarConcept(tutor)?.id;
 
-    if (todayPlanDay) {
+    els.masteryVocabLabel.textContent = `${vocab.known} known · ${vocab.learning} learning · ${vocab.total} saved`;
+    els.masteryGrid.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+    for (const c of GRAMMAR_CURRICULUM) {
+      const m = mastery[c.id];
+      const isActive = c.id === activeConceptId;
+      const status = m?.status || "untested";
+
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = `mastery-item is-${status.replace("_", "-")}${isActive ? " is-active" : ""}`;
+      item.addEventListener("click", () => startGrammarDrill(c.title, null, c.id));
+
+      const top = document.createElement("div");
+      top.className = "mastery-item-top";
+
+      const lvl = document.createElement("span");
+      lvl.className = "mastery-level";
+      lvl.textContent = c.level;
+
+      const statusBadge = document.createElement("span");
+      statusBadge.className = "mastery-status";
+      if (status === "mastered") {
+        statusBadge.textContent = `✓ ${m.score ?? 100}%`;
+      } else if (isActive) {
+        statusBadge.textContent = m?.score != null ? `Focus · ${m.score}%` : "Focus now";
+      } else if (status === "learning") {
+        statusBadge.textContent = `${m.score ?? 60}%`;
+      } else if (status === "needs_work") {
+        statusBadge.textContent = `Needs work (${m.score ?? 0}%)`;
+      } else {
+        statusBadge.textContent = "Untested";
+      }
+
+      top.appendChild(lvl);
+      top.appendChild(statusBadge);
+
+      const title = document.createElement("span");
+      title.className = "mastery-item-title";
+      title.textContent = c.title;
+
+      item.appendChild(top);
+      item.appendChild(title);
+      fragment.appendChild(item);
+    }
+
+    els.masteryGrid.appendChild(fragment);
+    els.masteryPanel.hidden = false;
+  }
+
+  function renderTodaySpotlight(tutor, today, completedMap) {
+    els.todayPanel.innerHTML = "";
+    const session = tutor.activeSession || null;
+    const examToday = (tutor.examHistory || []).slice().reverse().find((e) => e.date === today);
+
+    if (session && Array.isArray(session.tasks) && session.tasks.length) {
+      const tasks = session.tasks;
+      const doneCount = tasks.filter((tk) => completedMap[tk.id]).length;
+      const allDone = doneCount === tasks.length;
+      const isCarryOver = Boolean(session.assignedDate && session.assignedDate < today && !allDone);
+      const articleRecs = resolveRecommendedArticles([session]);
+
       const head = document.createElement("div");
       head.className = "tutor-panel-header";
       const left = document.createElement("div");
 
       const kicker = document.createElement("p");
       kicker.className = "briefing-kicker";
-      kicker.textContent = `Today · ${formatCalendarDate(today)}`;
+      kicker.textContent = isCarryOver
+        ? `Carried over from ${formatCalendarDate(session.assignedDate)} · Finish before moving on`
+        : `Active Session · ${formatCalendarDate(session.assignedDate || today)}`;
 
       const title = document.createElement("h3");
       title.className = "tutor-panel-title";
-      title.textContent = todayPlanDay.focus
-        ? `Today's Focus: ${todayPlanDay.focus}`
-        : `Today's Study Tasks (Day ${todayPlanDay.dayNumber})`;
+      title.textContent = session.focus ? `Focus: ${session.focus}` : "Today's Study Session";
 
       left.appendChild(kicker);
       left.appendChild(title);
 
-      const tasks = todayPlanDay.tasks || [];
-      const doneCount = tasks.filter((tk) => completedMap[tk.id]).length;
       const badge = document.createElement("span");
-      badge.className = `day-badge ${tasks.length && doneCount === tasks.length ? "is-done" : "is-today"}`;
-      badge.textContent = tasks.length && doneCount === tasks.length
+      badge.className = `day-badge ${allDone ? "is-done" : isCarryOver ? "is-carryover" : "is-today"}`;
+      badge.textContent = allDone
         ? "All done ✓"
-        : `${doneCount} / ${tasks.length} done`;
+        : isCarryOver
+          ? `Carried over · ${doneCount}/${tasks.length}`
+          : `${doneCount} / ${tasks.length} done`;
 
       head.appendChild(left);
       head.appendChild(badge);
       els.todayPanel.appendChild(head);
+
+      if (session.reason) {
+        const reasonEl = document.createElement("p");
+        reasonEl.className = "tutor-panel-sub";
+        reasonEl.textContent = session.reason;
+        els.todayPanel.appendChild(reasonEl);
+      }
+
       els.todayPanel.appendChild(buildTaskListElement(tasks, completedMap, { articleRecs, isToday: true }));
+
+      if (allDone) {
+        const actions = document.createElement("div");
+        actions.className = "today-actions";
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "primary-btn";
+        nextBtn.textContent = "Generate Next Session →";
+        nextBtn.addEventListener("click", () => ensureActiveSession(true));
+        actions.appendChild(nextBtn);
+        els.todayPanel.appendChild(actions);
+      }
+
       els.todayPanel.hidden = false;
-      return todayPlanDay.date;
+      return;
     }
 
     if (examToday) {
@@ -2292,7 +2765,7 @@
 
       const title = document.createElement("h3");
       title.className = "tutor-panel-title";
-      title.textContent = `Exam Completed — ${examToday.cefr_level} (${examToday.score}/${examToday.max_score})`;
+      title.textContent = `Diagnostic Exam Completed — ${examToday.cefr_level} (${examToday.score}/${examToday.max_score})`;
 
       left.appendChild(kicker);
       left.appendChild(title);
@@ -2312,15 +2785,16 @@
         els.todayPanel.appendChild(summary);
       }
 
-      if (firstPlanDay) {
-        const nextNote = document.createElement("p");
-        nextNote.className = "tutor-panel-sub";
-        nextNote.textContent = `Your 7-day study plan starts ${formatCalendarDate(firstPlanDay.date)} — preview the schedule below.`;
-        els.todayPanel.appendChild(nextNote);
-      }
-
       const actions = document.createElement("div");
       actions.className = "today-actions";
+
+      const startBtn = document.createElement("button");
+      startBtn.type = "button";
+      startBtn.className = "primary-btn";
+      startBtn.textContent = "Start First Study Session →";
+      startBtn.addEventListener("click", () => ensureActiveSession(true));
+      actions.appendChild(startBtn);
+
       const reportBtn = document.createElement("button");
       reportBtn.type = "button";
       reportBtn.className = "secondary-btn";
@@ -2330,47 +2804,13 @@
         renderTutorView();
       });
       actions.appendChild(reportBtn);
+
       els.todayPanel.appendChild(actions);
       els.todayPanel.hidden = false;
-      return null;
-    }
-
-    if (lastPlanDay && today > lastPlanDay.date) {
-      const head = document.createElement("div");
-      head.className = "tutor-panel-header";
-      const left = document.createElement("div");
-
-      const kicker = document.createElement("p");
-      kicker.className = "briefing-kicker";
-      kicker.textContent = `Today · ${formatCalendarDate(today)}`;
-
-      const title = document.createElement("h3");
-      title.className = "tutor-panel-title";
-      title.textContent = `Week ${tutor.weeklyPlan?.weekNumber || 1} finished!`;
-
-      const sub = document.createElement("p");
-      sub.className = "tutor-panel-sub";
-      sub.textContent = "Ready for a fresh set of 7 daily assignments tailored to your progress?";
-
-      left.appendChild(kicker);
-      left.appendChild(title);
-      left.appendChild(sub);
-
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = "primary-btn";
-      nextBtn.textContent = "Start Next Week's Plan";
-      nextBtn.addEventListener("click", () => regeneratePlan(true));
-
-      head.appendChild(left);
-      head.appendChild(nextBtn);
-      els.todayPanel.appendChild(head);
-      els.todayPanel.hidden = false;
-      return null;
+      return;
     }
 
     els.todayPanel.hidden = true;
-    return null;
   }
 
   function renderTutorView() {
@@ -2379,24 +2819,26 @@
     els.tutorPaceBtn.textContent = pace === "lighter" ? "Pace: Lighter" : "Pace: Normal";
 
     if (!t || !t.cefrLevel) {
-      els.tutorLevelHeading.textContent = "Take your CEFR placement exam";
-      els.tutorCountdown.textContent = "10 short questions (A1–C1) to find your level and generate a custom 7-day study plan.";
-      els.startExamBtn.textContent = "Take Placement Exam";
+      els.tutorLevelHeading.textContent = "Take your CEFR diagnostic exam";
+      els.tutorCountdown.textContent = "14 grammar-focused questions (A1–C1) to map what you know vs. what to study next, one subject at a time.";
+      els.startExamBtn.textContent = "Take Diagnostic Exam";
       els.tutorWeakAreas.hidden = true;
       els.tutorExamsBtn.hidden = true;
       els.tutorNextWeekBtn.hidden = true;
       els.examHistoryPanel.hidden = true;
       els.todayPanel.hidden = true;
-      els.planPanel.hidden = true;
+      if (els.masteryPanel) els.masteryPanel.hidden = true;
       return;
     }
+
+    ensureGrammarMastery(t);
 
     els.tutorLevelHeading.textContent = `${t.cefrLevel} → Target: ${t.targetLevel || "Next level"}`;
     const daysLeft = t.nextExamDueAt
       ? Math.ceil((t.nextExamDueAt - Date.now()) / DAY_MS)
       : 30;
     if (daysLeft <= 0) {
-      els.tutorCountdown.textContent = "Monthly milestone exam is due! Take it to measure your progress.";
+      els.tutorCountdown.textContent = "Monthly milestone exam is due! Take it to update your grammar mastery map.";
       els.startExamBtn.textContent = "Take Monthly Exam";
     } else {
       els.tutorCountdown.textContent = `Next milestone exam in ${daysLeft} ${daysLeft === 1 ? "day" : "days"} (or take one early anytime).`;
@@ -2406,27 +2848,27 @@
     const examHistory = Array.isArray(t.examHistory) ? t.examHistory : [];
     els.tutorExamsBtn.hidden = examHistory.length === 0;
     els.tutorExamsBtn.textContent = state.tutorShowHistory
-      ? "← Today's plan"
+      ? "← Active session"
       : `Past exams (${examHistory.length})`;
     els.tutorNextWeekBtn.hidden = false;
 
-    if (Array.isArray(t.weakAreas) && t.weakAreas.length) {
-      els.tutorWeakAreas.innerHTML = "";
-      for (const area of t.weakAreas) {
-        const chip = document.createElement("span");
-        chip.className = "tutor-chip";
-        chip.textContent = area;
-        els.tutorWeakAreas.appendChild(chip);
-      }
-      els.tutorWeakAreas.hidden = false;
-    } else {
-      els.tutorWeakAreas.hidden = true;
-    }
+    const focusConcept = getCurriculumConcept(t.activeSession?.conceptId) || pickNextGrammarConcept(t);
+    const masteredCount = GRAMMAR_CURRICULUM.filter((c) => t.grammarMastery[c.id]?.status === "mastered").length;
+    els.tutorWeakAreas.innerHTML = "";
+    const focusChip = document.createElement("span");
+    focusChip.className = "tutor-chip";
+    focusChip.textContent = `Current subject: ${focusConcept.title} (${focusConcept.level})`;
+    const progChip = document.createElement("span");
+    progChip.className = "tutor-chip";
+    progChip.textContent = `Grammar mastered: ${masteredCount} / ${GRAMMAR_CURRICULUM.length}`;
+    els.tutorWeakAreas.appendChild(focusChip);
+    els.tutorWeakAreas.appendChild(progChip);
+    els.tutorWeakAreas.hidden = false;
 
     if (state.activeExam) {
       els.examHistoryPanel.hidden = true;
       els.todayPanel.hidden = true;
-      els.planPanel.hidden = true;
+      if (els.masteryPanel) els.masteryPanel.hidden = true;
       return;
     }
 
@@ -2434,111 +2876,21 @@
       renderExamHistory(examHistory);
       els.examHistoryPanel.hidden = false;
       els.todayPanel.hidden = true;
-      els.planPanel.hidden = true;
+      if (els.masteryPanel) els.masteryPanel.hidden = true;
       return;
     }
 
     els.examHistoryPanel.hidden = true;
 
-    const plan = t.weeklyPlan;
-    const allDatedDays = getDatedPlanDays(t);
     const completedMap = t.completedTasks || {};
     const today = todayIso();
-    const tomorrow = addDaysIso(today, 1);
-    const upcomingDays = allDatedDays.filter((d) => d.date >= today).slice(0, 7);
-    const activeDays = upcomingDays.length ? upcomingDays : allDatedDays;
-    const articleRecs = resolveRecommendedArticles(activeDays);
-
-    const spotlightDate = renderTodaySpotlight(t, allDatedDays, today, completedMap, articleRecs);
-
-    if (activeDays.length) {
-      els.planPanel.hidden = false;
-      const rangeLabel = `${formatCalendarDate(activeDays[0].date, false)} – ${formatCalendarDate(activeDays[activeDays.length - 1].date, false)}`;
-      els.planTitle.textContent = `Upcoming 7-Day Schedule · ${rangeLabel}`;
-      if (plan.note) {
-        els.planNote.textContent = plan.note;
-        els.planNote.hidden = false;
-      } else {
-        els.planNote.hidden = true;
-      }
-
-      let totalTasks = 0;
-      let doneTasks = 0;
-      for (const day of activeDays) {
-        for (const task of day.tasks || []) {
-          totalTasks += 1;
-          if (completedMap[task.id]) doneTasks += 1;
-        }
-      }
-
-      els.planDays.innerHTML = "";
-      const fragment = document.createDocumentFragment();
-
-      for (const day of activeDays) {
-        // Avoid duplicating today's tasks when already featured in the Today spotlight
-        if (spotlightDate && day.date === spotlightDate) continue;
-
-        const tasks = day.tasks || [];
-        const dayDoneCount = tasks.filter((tk) => completedMap[tk.id]).length;
-        const isAllDone = tasks.length > 0 && dayDoneCount === tasks.length;
-        const isTomorrow = day.date === tomorrow;
-        const isPast = day.date < today;
-
-        const card = document.createElement("div");
-        card.className = "plan-day-card"
-          + (isTomorrow ? " is-tomorrow" : "")
-          + (isPast ? " is-past" : "");
-
-        const head = document.createElement("div");
-        head.className = "plan-day-head";
-
-        const titleWrap = document.createElement("div");
-        titleWrap.className = "plan-day-title-wrap";
-
-        const dayTitle = document.createElement("h4");
-        dayTitle.className = "plan-day-title";
-        dayTitle.textContent = formatCalendarDate(day.date);
-
-        titleWrap.appendChild(dayTitle);
-
-        if (isTomorrow) {
-          const badge = document.createElement("span");
-          badge.className = "day-badge is-tomorrow";
-          badge.textContent = "Tomorrow";
-          titleWrap.appendChild(badge);
-        } else if (isAllDone) {
-          const badge = document.createElement("span");
-          badge.className = "day-badge is-done";
-          badge.textContent = "Done ✓";
-          titleWrap.appendChild(badge);
-        } else if (isPast) {
-          const badge = document.createElement("span");
-          badge.className = "day-badge";
-          badge.textContent = "Past";
-          titleWrap.appendChild(badge);
-        }
-
-        const dayFocus = document.createElement("span");
-        dayFocus.className = "plan-day-focus";
-        dayFocus.textContent = day.focus || "";
-
-        head.appendChild(titleWrap);
-        head.appendChild(dayFocus);
-        card.appendChild(head);
-        card.appendChild(buildTaskListElement(tasks, completedMap, { articleRecs, isToday: false }));
-        fragment.appendChild(card);
-      }
-
-      els.planDays.appendChild(fragment);
-      els.planProgressLabel.textContent = `${doneTasks} / ${totalTasks} done`;
-    } else {
-      els.planPanel.hidden = true;
-    }
+    renderTodaySpotlight(t, today, completedMap);
+    renderMasteryPanel(t);
   }
 
   function renderExamForm(exam) {
-    els.examTitle.textContent = exam.title || "Russian CEFR Exam";
-    els.examInstructions.textContent = exam.instructions || "Answer what you can so your level estimate is accurate.";
+    els.examTitle.textContent = exam.title || "Russian Grammar & CEFR Diagnostic Exam";
+    els.examInstructions.textContent = exam.instructions || "14 targeted questions across Russian grammar concepts (A1–C1). Leave blank anything you don't know so your mastery map is accurate.";
     els.examQuestions.innerHTML = "";
 
     const fragment = document.createDocumentFragment();
@@ -2595,19 +2947,19 @@
     els.examPanel.hidden = false;
     els.examHistoryPanel.hidden = true;
     els.todayPanel.hidden = true;
-    els.planPanel.hidden = true;
+    if (els.masteryPanel) els.masteryPanel.hidden = true;
     els.drillPanel.hidden = true;
   }
 
   async function startExam() {
     els.startExamBtn.disabled = true;
-    setTutorLoading("Generating your 10-question CEFR Russian exam…");
+    setTutorLoading("Generating your 14-question Russian grammar diagnostic exam…");
     try {
       const savedWords = getAllCards().slice(0, 12).map((c) => c.base_form || c.word);
       const exam = await callTutorApi({
         action: "generate_exam",
         currentLevel: state.tutor?.cefrLevel || "",
-        weakAreas: state.tutor?.weakAreas || [],
+        grammarMastery: state.tutor?.grammarMastery || {},
         savedWords,
         isReexam: Boolean(state.tutor?.cefrLevel),
       });
@@ -2637,45 +2989,62 @@
     const pace = state.tutor?.pace || state.preferredPace || "normal";
 
     els.submitExamBtn.disabled = true;
-    setTutorLoading("Grading your exam and building your personalized 7-day study plan…");
+    setTutorLoading("Grading your diagnostic exam and mapping what you know vs. what to study…");
     try {
       const graded = await callTutorApi({
         action: "grade_exam",
         questions: state.activeExam.questions,
         answers,
         previousExam,
-        pace,
-        availableArticles: getAvailableArticlesSummary(),
       });
+
+      const knownConcepts = Array.isArray(graded.known_concepts) ? graded.known_concepts : [];
+      const weakConcepts = Array.isArray(graded.weak_concepts) ? graded.weak_concepts : [];
+      const conceptScores = Array.isArray(graded.concept_scores) ? graded.concept_scores : [];
 
       const report = {
         date: todayIso(),
         score: graded.score ?? 0,
-        max_score: graded.max_score ?? (state.activeExam.questions?.length || 10),
+        max_score: graded.max_score ?? (state.activeExam.questions?.length || 14),
         cefr_level: graded.cefr_level || "B1.1",
         target_level: graded.target_level || "B1.2",
         summary: graded.summary || "",
-        improved: Array.isArray(graded.improved) ? graded.improved : [],
-        weak_areas: Array.isArray(graded.weak_areas) ? graded.weak_areas : [],
+        known_concepts: knownConcepts,
+        weak_concepts: weakConcepts,
+        improved: knownConcepts,
+        weak_areas: weakConcepts,
+        concept_scores: conceptScores,
         feedback: Array.isArray(graded.feedback) ? graded.feedback : [],
       };
 
-      const nextWeekNum = (state.tutor?.weeklyPlan?.weekNumber || 0) + 1;
+      const prevMastery = state.tutor?.grammarMastery ? { ...state.tutor.grammarMastery } : {};
+      const now = Date.now();
+      for (const cs of conceptScores) {
+        if (!cs?.conceptId || !getCurriculumConcept(cs.conceptId)) continue;
+        const score = Math.max(0, Math.min(100, Number(cs.score) || 0));
+        const status = score >= 80 ? "mastered" : score >= 50 ? "learning" : "needs_work";
+        prevMastery[cs.conceptId] = {
+          score,
+          attempts: (prevMastery[cs.conceptId]?.attempts || 0) + 1,
+          lastScore: score,
+          status,
+          note: cs.note || "",
+          updatedAt: now,
+        };
+      }
+
       state.tutor = {
         cefrLevel: report.cefr_level,
         targetLevel: report.target_level,
-        weakAreas: report.weak_areas,
+        weakAreas: weakConcepts,
         pace,
-        nextExamDueAt: Date.now() + 30 * DAY_MS,
+        nextExamDueAt: now + 30 * DAY_MS,
         examHistory: [...prevHistory, report],
-        weeklyPlan: {
-          weekNumber: nextWeekNum,
-          startedAt: todayIso(),
-          note: "",
-          days: Array.isArray(graded.weekly_plan) ? graded.weekly_plan : [],
-        },
+        grammarMastery: prevMastery,
+        drillHistory: Array.isArray(state.tutor?.drillHistory) ? state.tutor.drillHistory : [],
+        activeSession: null,
         completedTasks: {},
-        updatedAt: Date.now(),
+        updatedAt: now,
       };
       state.activeExam = null;
       state.tutorShowHistory = false;
@@ -2691,118 +3060,145 @@
     }
   }
 
-  async function regeneratePlan(isNextWeek, newPace = null) {
-    if (!state.tutor) return;
-    const pace = newPace || state.tutor.pace || "normal";
-    setTutorLoading(
-      isNextWeek
-        ? "Refreshing your 7-day rolling study plan…"
-        : `Adjusting study plan to ${pace} pace…`
-    );
-    try {
-      const plan = await callTutorApi({
-        action: "generate_plan",
-        tutorState: state.tutor,
-        pace,
-        isNextWeek,
-        availableArticles: getAvailableArticlesSummary(),
-      });
-      const today = todayIso();
-      const examToday = (state.tutor.examHistory || []).some((e) => e.date === today);
-      const startOffset = examToday ? 1 : 0;
-      const stampedDays = (Array.isArray(plan.days) ? plan.days : []).map((d, idx) => ({
-        ...d,
-        date: addDaysIso(today, startOffset + idx),
-      }));
-      state.tutor.pace = pace;
-      state.tutor.weeklyPlan = {
-        weekNumber: plan.weekNumber || ((state.tutor.weeklyPlan?.weekNumber || 1) + (isNextWeek ? 1 : 0)),
-        startedAt: today,
-        note: plan.note || "",
-        days: stampedDays,
-      };
-      state.tutor.completedTasks = {};
-      saveTutorState();
-      setTutorLoading("");
-      renderTutorView();
-    } catch (err) {
-      showTutorError(err.message || "Could not update study plan.");
-    }
+  function buildSessionObject(focusConcept, apiRes, pace) {
+    const sid = `sess-${Date.now()}`;
+    const defaultWords = pace === "lighter" ? 3 : 4;
+    const targetWords = Math.max(3, Math.min(5, Number(apiRes?.targetWords) || defaultWords));
+    const readLabel = `Read this article and save ${targetWords} words you don't know`;
+    const drillLabel = apiRes?.drillLabel || `Study ${focusConcept.title} & complete the 6-question drill`;
+
+    return {
+      id: sid,
+      assignedDate: todayIso(),
+      conceptId: focusConcept.id,
+      focus: focusConcept.title,
+      reason: apiRes?.reason || `Focusing on ${focusConcept.title} (${focusConcept.level}) until you score 80%+ on the drill.`,
+      tasks: [
+        {
+          id: `${sid}-read`,
+          type: "read",
+          label: readLabel,
+          articleUrl: apiRes?.articleUrl || "",
+          sourcePref: apiRes?.sourcePref || "any",
+          targetWords,
+        },
+        {
+          id: `${sid}-drill`,
+          type: "drill",
+          conceptId: focusConcept.id,
+          topic: focusConcept.title,
+          label: drillLabel,
+        },
+        {
+          id: `${sid}-cards`,
+          type: "cards",
+          label: `Review today's Anki queue (up to ${DAILY_CARD_GOAL} words, repeat until mastered)`,
+        },
+      ],
+    };
   }
 
-  async function ensureRollingSchedule() {
+  async function ensureActiveSession(forceNew = false, newPace = null) {
     const t = state.tutor;
-    if (!t || !t.cefrLevel || state.activeExam || state.extendingPlan) return;
+    if (!t || !t.cefrLevel || state.activeExam || state.generatingSession) return;
 
+    ensureGrammarMastery(t);
     const today = todayIso();
-    const examToday = (t.examHistory || []).some((e) => e.date === today);
-    const windowStart = examToday ? addDaysIso(today, 1) : today;
-    const targetDates = Array.from({ length: 7 }, (_, i) => addDaysIso(windowStart, i));
+    const completedMap = t.completedTasks || {};
+    const current = t.activeSession;
 
-    const existingDays = getDatedPlanDays(t);
-    const existingByDate = new Map(existingDays.map((d) => [d.date, d]));
-    const missingDates = targetDates.filter((d) => !existingByDate.has(d));
+    if (newPace) {
+      t.pace = newPace;
+      saveTutorState();
+    }
 
-    if (!missingDates.length) return;
+    if (!forceNew && current && Array.isArray(current.tasks) && current.tasks.length) {
+      const done = isSessionFinished(current, completedMap);
+      // Carry over unfinished sessions from past days — never drop them!
+      if (!done) return;
+      // Already finished today's session — wait until tomorrow unless user clicks Generate Next Session
+      if (current.assignedDate >= today) return;
+    }
 
-    state.extendingPlan = true;
-    setTutorLoading(`Adding ${missingDates.length} new ${missingDates.length === 1 ? "day" : "days"} to keep your 7-day schedule ahead…`);
+    if (!forceNew && !current) {
+      const examToday = (t.examHistory || []).some((e) => e.date === today);
+      if (examToday) return;
+    }
+
+    const pace = t.pace || state.preferredPace || "normal";
+    const focusConcept = pickNextGrammarConcept(t);
+    const vocabStats = getVocabStats();
+
+    state.generatingSession = true;
+    setTutorLoading(`Building your next study session on "${focusConcept.title}"…`);
     try {
-      const res = await callTutorApi({
-        action: "extend_plan",
-        tutorState: t,
-        pace: t.pace || state.preferredPace || "normal",
-        missingDates,
-        recentFocuses: existingDays.slice(-5).map((d) => d.focus).filter(Boolean),
-        availableArticles: getAvailableArticlesSummary(),
-      });
-
-      const newDays = Array.isArray(res.days) ? res.days : [];
-      newDays.forEach((day, idx) => {
-        const assignedDate = (day.date && missingDates.includes(day.date))
-          ? day.date
-          : missingDates[idx];
-        if (!assignedDate) return;
-        existingByDate.set(assignedDate, {
-          ...day,
-          date: assignedDate,
+      let apiRes = null;
+      try {
+        apiRes = await callTutorApi({
+          action: "generate_daily_session",
+          cefrLevel: t.cefrLevel,
+          targetLevel: t.targetLevel,
+          pace,
+          focusConcept,
+          grammarMastery: t.grammarMastery,
+          vocabStats,
+          recentDrills: (t.drillHistory || []).slice(-5),
+          availableArticles: getAvailableArticlesSummary(),
         });
-      });
-
-      const cutoffDate = addDaysIso(today, -7);
-      const mergedDays = Array.from(existingByDate.values())
-        .filter((d) => d.date >= cutoffDate)
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      if (!t.weeklyPlan) {
-        t.weeklyPlan = { weekNumber: 1, startedAt: windowStart, note: "", days: [] };
+      } catch {
+        apiRes = null;
       }
-      t.weeklyPlan.days = mergedDays;
+
+      t.activeSession = buildSessionObject(focusConcept, apiRes, pace);
+      t.completedTasks = {};
       saveTutorState();
       setTutorLoading("");
       renderTutorView();
-    } catch {
-      // Non-fatal: keep showing existing days if offline or rate-limited
-      setTutorLoading("");
     } finally {
-      state.extendingPlan = false;
+      state.generatingSession = false;
     }
   }
 
-  async function startGrammarDrill(topic, taskId) {
-    setTutorLoading(`Preparing a 5-question drill on "${topic}"…`);
+  async function startGrammarDrill(topic, taskId, conceptId = null) {
+    const concept = getCurriculumConcept(conceptId)
+      || GRAMMAR_CURRICULUM.find((c) => c.title.toLowerCase() === String(topic || "").toLowerCase())
+      || null;
+    const prevScore = concept && state.tutor?.grammarMastery?.[concept.id]?.score != null
+      ? state.tutor.grammarMastery[concept.id].score
+      : null;
+
+    setTutorLoading(`Preparing a 6-question lesson & drill on "${topic}"…`);
     try {
       const drill = await callTutorApi({
         action: "generate_drill",
-        topic,
+        topic: concept ? `${concept.title} (${concept.level})` : topic,
         level: state.tutor?.cefrLevel || "B1",
+        previousScore: prevScore,
       });
       state.activeDrill = drill;
       state.activeDrillTaskId = taskId;
+      state.activeDrillConceptId = concept?.id || conceptId || null;
       setTutorLoading("");
 
       els.drillTitle.textContent = drill.topic || topic;
-      els.drillTip.textContent = drill.tip || "";
+      els.drillTip.textContent = drill.tip || concept?.guide || "";
+
+      if (els.drillStudyLinks) {
+        els.drillStudyLinks.innerHTML = "";
+        if (concept?.videoUrl) {
+          const link = document.createElement("a");
+          link.className = "study-link-pill";
+          link.href = concept.videoUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "▶ Watch video lesson on YouTube ↗";
+          els.drillStudyLinks.appendChild(link);
+          els.drillStudyLinks.hidden = false;
+        } else {
+          els.drillStudyLinks.hidden = true;
+        }
+      }
+
       els.drillScore.hidden = true;
       els.drillQuestions.innerHTML = "";
 
@@ -2884,12 +3280,43 @@
       }
     }
 
-    els.drillScore.textContent = `Score: ${correctCount} / ${questions.length}`;
+    const total = Math.max(1, questions.length);
+    const pct = Math.round((correctCount / total) * 100);
+    const statusMsg = pct >= 80
+      ? "Mastered! Next session will advance to the next grammar subject."
+      : "Good practice — we'll stay on this subject in your next session until you hit 80%+.";
+    els.drillScore.textContent = `Score: ${correctCount} / ${questions.length} (${pct}%) — ${statusMsg}`;
     els.drillScore.hidden = false;
 
-    if (state.activeDrillTaskId && state.tutor) {
-      if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
-      state.tutor.completedTasks[state.activeDrillTaskId] = true;
+    if (state.tutor) {
+      ensureGrammarMastery(state.tutor);
+      const conceptId = state.activeDrillConceptId || state.tutor.activeSession?.conceptId;
+      if (conceptId && getCurriculumConcept(conceptId)) {
+        const prev = state.tutor.grammarMastery[conceptId] || { attempts: 0 };
+        state.tutor.grammarMastery[conceptId] = {
+          score: pct,
+          attempts: (prev.attempts || 0) + 1,
+          lastScore: pct,
+          status: pct >= 80 ? "mastered" : pct >= 50 ? "learning" : "needs_work",
+          updatedAt: Date.now(),
+        };
+        state.tutor.drillHistory.push({
+          date: todayIso(),
+          conceptId,
+          topic: state.activeDrill.topic || conceptId,
+          score: correctCount,
+          total: questions.length,
+          pct,
+        });
+        if (state.tutor.drillHistory.length > 30) {
+          state.tutor.drillHistory = state.tutor.drillHistory.slice(-30);
+        }
+      }
+
+      if (state.activeDrillTaskId) {
+        if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
+        state.tutor.completedTasks[state.activeDrillTaskId] = true;
+      }
       saveTutorState();
       renderTutorView();
     }
@@ -2911,7 +3338,7 @@
     updateActiveNavUI("tutor");
     triggerEnterAnimation(els.tutorView);
     renderTutorView();
-    ensureRollingSchedule();
+    ensureActiveSession(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -2929,16 +3356,22 @@
     if (!card) return;
 
     const next = computeNextSchedule(card, quality);
+    const { delayMs, ...scheduleFields } = next;
     state.cards[card.id] = {
       ...card,
-      ...next,
+      ...scheduleFields,
       updatedAt: Date.now(),
     };
+    state.lastRatedCardId = card.id;
+
     const today = todayIso();
     state.dailyStats[today] = Number(state.dailyStats[today] || 0) + 1;
+    const sess = getTodayCardSession(true);
+    sess.session.totalReps = (sess.session.totalReps || 0) + 1;
+    state.dailyStats.ankiSession = sess.session;
 
     const cardPlan = getTodayTutorCardPlan();
-    if (cardPlan.taskId && state.dailyStats[today] >= cardPlan.target && state.tutor) {
+    if (cardPlan.taskId && sess.totalWords > 0 && sess.remainingCount === 0 && state.tutor) {
       if (!state.tutor.completedTasks) state.tutor.completedTasks = {};
       if (!state.tutor.completedTasks[cardPlan.taskId]) {
         state.tutor.completedTasks[cardPlan.taskId] = true;
@@ -3071,13 +3504,15 @@
       state.tutorShowHistory = false;
       renderTutorView();
     });
-    els.tutorNextWeekBtn.addEventListener("click", () => regeneratePlan(true));
+    els.tutorNextWeekBtn.addEventListener("click", () => ensureActiveSession(true));
     els.tutorPaceBtn.addEventListener("click", () => {
       const currentPace = state.tutor?.pace || state.preferredPace || "normal";
       const nextPace = currentPace === "normal" ? "lighter" : "normal";
       state.preferredPace = nextPace;
-      if (state.tutor?.weeklyPlan) {
-        regeneratePlan(false, nextPace);
+      if (state.tutor?.cefrLevel) {
+        state.tutor.pace = nextPace;
+        saveTutorState();
+        renderTutorView();
       } else {
         els.tutorPaceBtn.textContent = nextPace === "lighter" ? "Pace: Lighter" : "Pace: Normal";
       }
@@ -3085,6 +3520,7 @@
     els.closeDrillBtn.addEventListener("click", () => {
       state.activeDrill = null;
       state.activeDrillTaskId = null;
+      state.activeDrillConceptId = null;
       els.drillPanel.hidden = true;
     });
     els.drillForm.addEventListener("submit", checkGrammarDrill);
@@ -3134,15 +3570,20 @@
           grammar: ctx.grammar,
           aspect_pair: ctx.aspect_pair,
           sentence: ctx.sentence,
+          cardState: "new",
+          stepIndex: 0,
           interval: 0,
           ease: 2.5,
           reps: 0,
+          lapses: 0,
+          relearnInterval: 1,
           dueAt: now,
           createdAt: now,
           updatedAt: now,
         };
       }
       saveJsonStorage(CARDS_KEY, state.cards);
+      getTodayCardSession(true);
       pushStateToCloud();
       updateSaveCardButton();
       updateDueBadge();
