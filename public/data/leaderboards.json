@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T06:53:09+00:00",
+  "updated_at": "2026-12-22T08:54:11+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-GPT-Ada max-2026-12-21",
@@ -679,7 +679,7 @@
   ],
   "recent_releases": [
     {
-      "name": "21 Claude Opus 5.6 and Sonnet 5.6",
+      "name": "22 Claude Opus 5.6 and Sonnet 5.6",
       "org": "Anthropic",
       "date": "Dec 21"
     },
