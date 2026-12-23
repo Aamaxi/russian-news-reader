@@ -1380,6 +1380,25 @@ def _check_gdpval_real(scale: dict) -> None:
         print(f"Updated GDPval-Real meter: {scale['previous_val']} -> {scale['display_val']}")
 
 
+def _norm_model_name(name: str | None) -> str:
+    """Normalize a model name by stripping punctuation/spacing so renames like 'GPT Ada' -> 'GPT-Ada' match."""
+    return re.sub(r"[^a-z0-9а-яё]+", "", str(name or "").lower())
+
+
+def _dedupe_board_items(items: list[dict]) -> list[dict]:
+    """Remove duplicate model rows (e.g. punctuation variants) while preserving rank order."""
+    deduped: list[dict] = []
+    seen: set[str] = set()
+    for it in items:
+        key = _norm_model_name(it.get("name"))
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        deduped.append(it)
+    return deduped
+
+
 def _detect_leaderboard_changes(
     before_boards: dict[str, dict],
     after_boards: dict[str, dict],
@@ -1432,29 +1451,36 @@ def _detect_leaderboard_changes(
 
         b_top = b_items[0].get("name")
         a_top = a_items[0].get("name")
+        b_top_norm = _norm_model_name(b_top)
+        a_top_norm = _norm_model_name(a_top)
         a_top_score = a_items[0].get("score", "")
-        if b_top and a_top and b_top != a_top:
+        if b_top_norm and a_top_norm and b_top_norm != a_top_norm:
             changes.append(
                 {
-                    "key": f"leader-{bid}-{a_top}-{today_iso}",
+                    "key": f"leader-{bid}-{a_top_norm}-{today_iso}",
                     "date": today_iso,
                     "kind": "leader",
                     "text_ru": f"Новый лидер в {label}: {a_top} ({a_top_score}) обошёл {b_top}.",
                 }
             )
 
-        before_by_name = {it.get("name"): it for it in b_items if it.get("name")}
+        before_by_norm = {
+            _norm_model_name(it.get("name")): it
+            for it in b_items
+            if _norm_model_name(it.get("name"))
+        }
         min_jump = 1.0 if bid == "robots" else 0.5
         for item in a_items[:5]:
             name = item.get("name")
-            if not name:
+            norm_name = _norm_model_name(name)
+            if not norm_name:
                 continue
-            prev = before_by_name.get(name)
+            prev = before_by_norm.get(norm_name)
             if not prev:
-                if name != a_top:
+                if norm_name != a_top_norm:
                     changes.append(
                         {
-                            "key": f"new-{bid}-{name}",
+                            "key": f"new-{bid}-{norm_name}",
                             "date": today_iso,
                             "kind": "new",
                             "text_ru": f"В топ {label} вошла модель {name} ({item.get('score', '')}).",
@@ -1466,7 +1492,7 @@ def _detect_leaderboard_changes(
             if old_num is not None and new_num is not None and (new_num - old_num) >= min_jump:
                 changes.append(
                     {
-                        "key": f"score-{bid}-{name}-{new_num}",
+                        "key": f"score-{bid}-{norm_name}-{new_num}",
                         "date": today_iso,
                         "kind": "score",
                         "text_ru": f"Рост в {label}: {name} {prev.get('score')} → {item.get('score')}.",
@@ -1524,9 +1550,9 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     try:
         overall, open_models, recent_releases = _fetch_benchlm_overall(existing_notes)
         if overall and "ai_overall" in boards_by_id:
-            boards_by_id["ai_overall"]["items"] = _attach_urls(overall, BENCHLM_OVERALL_URL)
+            boards_by_id["ai_overall"]["items"] = _dedupe_board_items(_attach_urls(overall, BENCHLM_OVERALL_URL))
         if len(open_models) >= 3 and "ai_open" in boards_by_id:
-            boards_by_id["ai_open"]["items"] = _attach_urls(open_models, BENCHLM_OVERALL_URL)
+            boards_by_id["ai_open"]["items"] = _dedupe_board_items(_attach_urls(open_models, BENCHLM_OVERALL_URL))
         if recent_releases:
             current["recent_releases"] = recent_releases
         print(
@@ -1539,7 +1565,7 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     try:
         math_items = _fetch_frontiermath_erdos(existing_notes, existing_urls)
         if math_items and "ai_math" in boards_by_id:
-            boards_by_id["ai_math"]["items"] = math_items
+            boards_by_id["ai_math"]["items"] = _dedupe_board_items(math_items)
         print(f"Updated FrontierMath Erdos leaderboard ({len(math_items)} entries).")
     except Exception as exc:
         print(f"FrontierMath Erdos fetch failed (keeping cached): {exc}")
@@ -1547,7 +1573,7 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     try:
         coding_items = _fetch_benchlm_coding(existing_notes)
         if coding_items and "ai_coding" in boards_by_id:
-            boards_by_id["ai_coding"]["items"] = _attach_urls(coding_items, BENCHLM_CODING_URL)
+            boards_by_id["ai_coding"]["items"] = _dedupe_board_items(_attach_urls(coding_items, BENCHLM_CODING_URL))
         print(f"Updated BenchLM Coding leaderboard ({len(coding_items)} entries).")
     except Exception as exc:
         print(f"BenchLM Coding fetch failed (keeping cached): {exc}")
@@ -1556,7 +1582,7 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
         if "robots" in boards_by_id:
             robot_items = _fetch_hps_robots_board(boards_by_id["robots"].get("items", []))
             if robot_items:
-                boards_by_id["robots"]["items"] = robot_items
+                boards_by_id["robots"]["items"] = _dedupe_board_items(robot_items)
                 print(f"Updated HPS humanoid robots leaderboard ({len(robot_items)} entries).")
     except Exception as exc:
         print(f"HPS robots leaderboard fetch failed (keeping cached): {exc}")
@@ -1587,14 +1613,19 @@ def update_leaderboards(output_path: Path = LEADERBOARDS_PATH) -> None:
     existing_log = current.get("changelog") if isinstance(current.get("changelog"), list) else []
     merged_log: list[dict] = []
     seen_keys: set[str] = set()
+    seen_texts: set[str] = set()
     for entry in new_changes + existing_log:
-        key = entry.get("key") or f"{entry.get('date')}:{entry.get('text_ru')}"
-        if key in seen_keys:
+        raw_key = entry.get("key") or f"{entry.get('date')}:{entry.get('text_ru')}"
+        norm_key = _norm_model_name(raw_key)
+        norm_text = _norm_model_name(entry.get("text_ru"))
+        if norm_key in seen_keys or (norm_text and norm_text in seen_texts):
             continue
         entry_date = str(entry.get("date") or "")[:10]
         if entry_date and entry_date < cutoff_30d:
             continue
-        seen_keys.add(key)
+        seen_keys.add(norm_key)
+        if norm_text:
+            seen_texts.add(norm_text)
         merged_log.append(entry)
         if len(merged_log) >= 12:
             break
