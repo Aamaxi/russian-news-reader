@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:53:43+00:00",
+  "updated_at": "2026-12-23T14:54:58+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -334,8 +334,8 @@
         },
         {
           "rank": 7,
-          "name": "Gemini 4 Carbon high",
-          "org": "Google",
+          "name": "Claude Opus 5.5 max",
+          "org": "Anthropic",
           "score": "2.9%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -343,8 +343,8 @@
         },
         {
           "rank": 8,
-          "name": "Claude Opus 5.5 max",
-          "org": "Anthropic",
+          "name": "Gemini 4 Carbon high",
+          "org": "Google",
           "score": "2.9%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
