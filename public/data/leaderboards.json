@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:51:48+00:00",
+  "updated_at": "2026-12-23T08:56:07+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-GPT-Ada max-2026-12-21",
@@ -679,7 +679,7 @@
   ],
   "recent_releases": [
     {
-      "name": "22 Kimi K3.2 Flash",
+      "name": "23 Kimi K3.2 Flash",
       "org": "Moonshot AI",
       "date": "Dec 22"
     },
