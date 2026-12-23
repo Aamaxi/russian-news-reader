@@ -2,16 +2,10 @@
   "updated_at": "2026-12-23T08:56:07+00:00",
   "changelog": [
     {
-      "key": "leader-ai_math-GPT-Ada max-2026-12-21",
+      "key": "leader-ai_math-gptadamax-2026-12-21",
       "date": "2026-12-21",
       "kind": "leader",
-      "text_ru": "Новый лидер в Math: GPT-Ada max (36.8%) обошёл GPT Ada max."
-    },
-    {
-      "key": "leader-ai_math-GPT Ada max-2026-12-21",
-      "date": "2026-12-21",
-      "kind": "leader",
-      "text_ru": "Новый лидер в Math: GPT Ada max (36.8%) обошёл GPT-6.3 Astra max."
+      "text_ru": "Новый лидер в Math: GPT-Ada max (36.8%) обошёл GPT-6.3 Astra max."
     },
     {
       "key": "seed-gdpval-2026-12-16",
