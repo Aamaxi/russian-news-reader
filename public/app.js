@@ -139,6 +139,8 @@
     }
   }
 
+  const TUTOR_DAY_RESET_HOUR = 2;
+
   function todayIso() {
     const d = new Date();
     const y = d.getFullYear();
@@ -147,10 +149,22 @@
     return `${y}-${m}-${day}`;
   }
 
-  function endOfTodayMs() {
-    const d = new Date();
-    d.setHours(23, 59, 59, 999);
-    return d.getTime();
+  // Tutor & Cards study day rolls over at 02:00 local time instead of midnight (00:00)
+  function tutorDayIso(ts = Date.now()) {
+    const shifted = new Date(ts - TUTOR_DAY_RESET_HOUR * 60 * 60 * 1000);
+    const y = shifted.getFullYear();
+    const m = String(shifted.getMonth() + 1).padStart(2, "0");
+    const day = String(shifted.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function endOfTodayMs(ts = Date.now()) {
+    const d = new Date(ts);
+    if (d.getHours() >= TUTOR_DAY_RESET_HOUR) {
+      d.setDate(d.getDate() + 1);
+    }
+    d.setHours(TUTOR_DAY_RESET_HOUR, 0, 0, 0);
+    return d.getTime() - 1;
   }
 
   function addDaysIso(isoDate, offsetDays) {
@@ -1710,7 +1724,7 @@
     if (!t || !t.cefrLevel) {
       return { controlledByTutor: false, target: DAILY_CARD_GOAL, taskId: null, isExamDay: false };
     }
-    const today = todayIso();
+    const today = tutorDayIso();
     const session = t.activeSession;
     const examToday = (t.examHistory || []).some((e) => e.date === today);
 
@@ -1735,7 +1749,7 @@
   }
 
   function getTodayCardSession(persist = false) {
-    const today = todayIso();
+    const today = tutorDayIso();
     const dayEnd = endOfTodayMs();
     const plan = getTodayTutorCardPlan();
     const cap = plan.controlledByTutor && plan.target === 0 ? 0 : DAILY_CARD_GOAL;
@@ -2338,13 +2352,11 @@
   }
 
   function countWordsSavedToday() {
-    const today = todayIso();
+    const today = tutorDayIso();
     let count = 0;
     for (const card of Object.values(state.cards || {})) {
       if (!card?.createdAt || card.source === "tutor") continue;
-      const d = new Date(card.createdAt);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      if (iso === today) count += 1;
+      if (tutorDayIso(card.createdAt) === today) count += 1;
     }
     return count;
   }
@@ -2883,7 +2895,7 @@
     els.examHistoryPanel.hidden = true;
 
     const completedMap = t.completedTasks || {};
-    const today = todayIso();
+    const today = tutorDayIso();
     renderTodaySpotlight(t, today, completedMap);
     renderMasteryPanel(t);
   }
@@ -3003,7 +3015,7 @@
       const conceptScores = Array.isArray(graded.concept_scores) ? graded.concept_scores : [];
 
       const report = {
-        date: todayIso(),
+        date: tutorDayIso(),
         score: graded.score ?? 0,
         max_score: graded.max_score ?? (state.activeExam.questions?.length || 14),
         cefr_level: graded.cefr_level || "B1.1",
@@ -3069,7 +3081,7 @@
 
     return {
       id: sid,
-      assignedDate: todayIso(),
+      assignedDate: tutorDayIso(),
       conceptId: focusConcept.id,
       focus: focusConcept.title,
       reason: apiRes?.reason || `Focusing on ${focusConcept.title} (${focusConcept.level}) until you score 80%+ on the drill.`,
@@ -3103,7 +3115,7 @@
     if (!t || !t.cefrLevel || state.activeExam || state.generatingSession) return;
 
     ensureGrammarMastery(t);
-    const today = todayIso();
+    const today = tutorDayIso();
     const completedMap = t.completedTasks || {};
     const current = t.activeSession;
 
@@ -3301,7 +3313,7 @@
           updatedAt: Date.now(),
         };
         state.tutor.drillHistory.push({
-          date: todayIso(),
+          date: tutorDayIso(),
           conceptId,
           topic: state.activeDrill.topic || conceptId,
           score: correctCount,
@@ -3364,7 +3376,7 @@
     };
     state.lastRatedCardId = card.id;
 
-    const today = todayIso();
+    const today = tutorDayIso();
     state.dailyStats[today] = Number(state.dailyStats[today] || 0) + 1;
     const sess = getTodayCardSession(true);
     sess.session.totalReps = (sess.session.totalReps || 0) + 1;
