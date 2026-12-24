@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T08:57:00+00:00",
+  "updated_at": "2026-12-24T12:54:56+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -673,18 +673,18 @@
   ],
   "recent_releases": [
     {
-      "name": "24 Kimi K3.2 Flash",
+      "name": "24 Hy4.1 flash",
+      "org": "Tencent",
+      "date": "Dec 24"
+    },
+    {
+      "name": "Kimi K3.2 Flash",
       "org": "Moonshot AI",
       "date": "Dec 22"
     },
     {
       "name": "Claude Opus 5.6 and Sonnet 5.6",
       "org": "Anthropic",
-      "date": "Dec 21"
-    },
-    {
-      "name": "GPT-6.2 Cyber",
-      "org": "OpenAI",
       "date": "Dec 21"
     }
   ]
