@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T12:54:56+00:00",
+  "updated_at": "2026-12-25T08:53:22+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -673,7 +673,7 @@
   ],
   "recent_releases": [
     {
-      "name": "24 Hy4.1 flash",
+      "name": "25 Hy4.1 flash",
       "org": "Tencent",
       "date": "Dec 24"
     },
