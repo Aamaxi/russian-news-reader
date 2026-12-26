@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T16:58:01+00:00",
+  "updated_at": "2026-12-26T06:53:13+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -673,7 +673,12 @@
   ],
   "recent_releases": [
     {
-      "name": "25 Drex Max v2.5",
+      "name": "25 Ling 3.3 Flash",
+      "org": "InclusionAI",
+      "date": "Dec 25"
+    },
+    {
+      "name": "Drex Max v2.5",
       "org": "Nace.AI",
       "date": "Dec 24"
     },
@@ -681,11 +686,6 @@
       "name": "Hy4.1 flash",
       "org": "Tencent",
       "date": "Dec 24"
-    },
-    {
-      "name": "Kimi K3.2 Flash",
-      "org": "Moonshot AI",
-      "date": "Dec 22"
     }
   ]
 }
