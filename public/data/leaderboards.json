@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:53:13+00:00",
+  "updated_at": "2026-12-26T08:56:19+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -673,7 +673,7 @@
   ],
   "recent_releases": [
     {
-      "name": "25 Ling 3.3 Flash",
+      "name": "26 Ling 3.3 Flash",
       "org": "InclusionAI",
       "date": "Dec 25"
     },
