@@ -2,6 +2,7 @@ import { onRequestPost as handleTranslate } from "./functions/api/translate.js";
 import { onRequestGet as handleStateGet, onRequestPost as handleStatePost } from "./functions/api/state.js";
 import { onRequestPost as handleTutor } from "./functions/api/tutor.js";
 import { onRequestGet as handlePushGet, onRequestPost as handlePushPost } from "./functions/api/push.js";
+import { onRequestPost as handleJobs } from "./functions/api/jobs.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -25,6 +26,16 @@ export default {
         });
       }
       return handleTutor({ request, env });
+    }
+
+    if (url.pathname === "/api/jobs") {
+      if (request.method !== "POST") {
+        return new Response(JSON.stringify({ error: "Method not allowed" }), {
+          status: 405,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        });
+      }
+      return handleJobs({ request, env });
     }
 
     if (url.pathname === "/api/push") {

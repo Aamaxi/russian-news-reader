@@ -46,6 +46,7 @@ export async function onRequestGet(context) {
     dailyStats: saved?.dailyStats && typeof saved.dailyStats === "object" ? saved.dailyStats : {},
     tutor: saved?.tutor && typeof saved.tutor === "object" ? saved.tutor : null,
     study: saved?.study && typeof saved.study === "object" ? saved.study : null,
+    jobs: saved?.jobs && typeof saved.jobs === "object" ? saved.jobs : null,
     updatedAt: saved?.updatedAt || null,
   });
 }
@@ -71,24 +72,44 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
-  const readMap = body?.readMap && typeof body.readMap === "object" ? body.readMap : {};
-  const seenMap = body?.seenMap && typeof body.seenMap === "object" ? body.seenMap : {};
-  const cards = body?.cards && typeof body.cards === "object" ? body.cards : {};
-  const dailyStats = body?.dailyStats && typeof body.dailyStats === "object" ? body.dailyStats : {};
-  const tutor = body?.tutor && typeof body.tutor === "object" ? body.tutor : null;
-  const study = body?.study && typeof body.study === "object" ? body.study : null;
-
-  const record = {
-    readMap,
-    seenMap,
-    cards,
-    dailyStats,
-    tutor,
-    study,
-    updatedAt: new Date().toISOString(),
-  };
-
   const kvKey = await hashSyncKey(rawKey);
+  const existing = (await kv.get(kvKey, "json")) || {};
+
+  let record;
+  if (body?.jobsOnly) {
+    record = {
+      readMap: existing.readMap && typeof existing.readMap === "object" ? existing.readMap : {},
+      seenMap: existing.seenMap && typeof existing.seenMap === "object" ? existing.seenMap : {},
+      cards: existing.cards && typeof existing.cards === "object" ? existing.cards : {},
+      dailyStats: existing.dailyStats && typeof existing.dailyStats === "object" ? existing.dailyStats : {},
+      tutor: existing.tutor && typeof existing.tutor === "object" ? existing.tutor : null,
+      study: existing.study && typeof existing.study === "object" ? existing.study : null,
+      jobs: body?.jobs && typeof body.jobs === "object" ? body.jobs : null,
+      updatedAt: new Date().toISOString(),
+    };
+  } else {
+    const readMap = body?.readMap && typeof body.readMap === "object" ? body.readMap : {};
+    const seenMap = body?.seenMap && typeof body.seenMap === "object" ? body.seenMap : {};
+    const cards = body?.cards && typeof body.cards === "object" ? body.cards : {};
+    const dailyStats = body?.dailyStats && typeof body.dailyStats === "object" ? body.dailyStats : {};
+    const tutor = body?.tutor && typeof body.tutor === "object" ? body.tutor : null;
+    const study = body?.study && typeof body.study === "object" ? body.study : null;
+    const jobs = body?.jobs !== undefined
+      ? (body.jobs && typeof body.jobs === "object" ? body.jobs : null)
+      : (existing.jobs && typeof existing.jobs === "object" ? existing.jobs : null);
+
+    record = {
+      readMap,
+      seenMap,
+      cards,
+      dailyStats,
+      tutor,
+      study,
+      jobs,
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
   await kv.put(kvKey, JSON.stringify(record), { expirationTtl: TTL_SECONDS });
 
   return jsonResponse({ ok: true, updatedAt: record.updatedAt });
