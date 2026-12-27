@@ -90,9 +90,18 @@ async function sendWebPush(endpoint, vapid) {
   return { ok: resp.ok, status: resp.status, text: await resp.text().catch(() => "") };
 }
 
+const JOBS_SUBS_KEY = "jobs_push_subs_v1";
+const JOBS_LATEST_KEY = "jobs_latest_alert_v1";
+
 export async function onRequestGet(context) {
   try {
-    const vapid = await getOrCreateVapidKeys(context.env?.READER_STATE);
+    const kv = context.env?.READER_STATE;
+    const url = new URL(context.request.url);
+    if (url.searchParams.get("latest") === "1") {
+      const latest = kv ? await kv.get(JOBS_LATEST_KEY, "json") : null;
+      return jsonResponse({ latest: latest || null });
+    }
+    const vapid = await getOrCreateVapidKeys(kv);
     return jsonResponse({ publicKey: vapid.publicKey });
   } catch (err) {
     return jsonResponse({ error: err.message || "Could not initialize Web Push keys." }, 500);
@@ -107,6 +116,60 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
+  const kv = context.env?.READER_STATE;
+  const action = String(payload?.action || "").trim();
+
+  if (action === "subscribe_jobs" || action === "unsubscribe_jobs") {
+    const endpoint = String(payload?.subscription?.endpoint || "").trim();
+    if (!endpoint.startsWith("https://")) {
+      return jsonResponse({ error: "Missing valid push subscription endpoint." }, 400);
+    }
+    if (!kv) {
+      return jsonResponse({ error: "READER_STATE KV binding is not configured." }, 503);
+    }
+    const existing = (await kv.get(JOBS_SUBS_KEY, "json")) || [];
+    const list = Array.isArray(existing) ? existing : [];
+    const next = action === "subscribe_jobs"
+      ? [...new Set([...list, endpoint])].slice(-20)
+      : list.filter((e) => e !== endpoint);
+    await kv.put(JOBS_SUBS_KEY, JSON.stringify(next));
+    return jsonResponse({ ok: true, subscribed: action === "subscribe_jobs", count: next.length });
+  }
+
+  if (action === "notify_job") {
+    const expectedSecret = context.env?.PUSH_NOTIFY_SECRET || "";
+    if (expectedSecret && payload?.secret !== expectedSecret) {
+      return jsonResponse({ error: "Unauthorized" }, 401);
+    }
+    if (!kv) {
+      return jsonResponse({ error: "READER_STATE KV binding is not configured." }, 503);
+    }
+    const alert = {
+      title: String(payload?.title || "New Job Match").slice(0, 120),
+      body: String(payload?.body || "Tap to view matching jobs and tailor your CV.").slice(0, 200),
+      url: String(payload?.url || "/jobs.html"),
+      at: new Date().toISOString(),
+    };
+    await kv.put(JOBS_LATEST_KEY, JSON.stringify(alert));
+    const subs = (await kv.get(JOBS_SUBS_KEY, "json")) || [];
+    const vapid = await getOrCreateVapidKeys(kv);
+    let sent = 0;
+    const alive = [];
+    for (const ep of Array.isArray(subs) ? subs : []) {
+      const res = await sendWebPush(ep, vapid).catch(() => ({ ok: false, status: 500 }));
+      if (res.ok) {
+        sent += 1;
+        alive.push(ep);
+      } else if (res.status !== 404 && res.status !== 410) {
+        alive.push(ep);
+      }
+    }
+    if (alive.length !== subs.length) {
+      await kv.put(JOBS_SUBS_KEY, JSON.stringify(alive));
+    }
+    return jsonResponse({ ok: true, sent });
+  }
+
   const endpoint = String(payload?.subscription?.endpoint || "").trim();
   if (!endpoint.startsWith("https://")) {
     return jsonResponse({ error: "Missing valid push subscription endpoint." }, 400);
@@ -115,7 +178,7 @@ export async function onRequestPost(context) {
   const delaySeconds = Math.max(0, Math.min(25, Number(payload?.delaySeconds ?? 10)));
 
   try {
-    const vapid = await getOrCreateVapidKeys(context.env?.READER_STATE);
+    const vapid = await getOrCreateVapidKeys(kv);
 
     const runPush = async () => {
       if (delaySeconds > 0) {

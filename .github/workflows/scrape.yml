@@ -36,15 +36,21 @@ jobs:
           GEMINI_MODEL: gemini-3.8-flash
         run: python -u scraper.py
 
+      - name: Run jobs scraper
+        env:
+          JOBS_PUSH_NOTIFY_URL: https://russian-news-reader.maximilian-corestav.workers.dev/api/push
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: python -u jobs_scraper.py
+
       - name: Commit updated edition
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/edition.json public/data/leaderboards.json
+          git add public/data/edition.json public/data/leaderboards.json public/data/jobs.json
           if git diff --staged --quiet; then
-            echo "No changes to edition or leaderboards"
+            echo "No changes to edition, leaderboards, or jobs"
           else
-            git commit -m "Update Russian news edition and AI/robotics leaderboards"
+            git commit -m "Update Russian news edition, AI/robotics leaderboards, and jobs"
             git pull --rebase origin main
             git push
           fi
