@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T08:57:52+00:00",
+  "updated_at": "2026-12-27T10:57:45+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -318,7 +318,7 @@
           "rank": 5,
           "name": "Gemini 4 Neon xhigh",
           "org": "Google",
-          "score": "7.3%",
+          "score": "7.4%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
           "note_ru": "Решает 7.3% из 68 открытых математических проблем Эрдёша."
