@@ -174,6 +174,13 @@ EIGHTFOLD_PORTALS = [
     ("jobs.ericsson.com", "ericsson.com", "Ericsson"),
 ]
 
+# Direct SAP SuccessFactors RMK career portals (Scania, Volvo Cars, Volvo Group)
+SUCCESSFACTORS_PORTALS = [
+    ("jobs.scania.com", "Scania"),
+    ("jobs.volvocars.com", "Volvo Cars"),
+    ("jobs.volvogroup.com", "Volvo Group"),
+]
+
 # JobbSafari Sweden aggregator queries (catches Ericsson, Saab, etc.)
 JOBBSAFARI_QUERIES = [
     ("summer internship", "summer_internship"),
@@ -1261,19 +1268,310 @@ def deduplicate_jobs(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(by_key.values())
 
 
+def scrape_spotify() -> list[dict[str, Any]]:
+    """Scrape Spotify's public Life at Spotify JSON API for Sweden/Stockholm roles."""
+    results: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    detail_fetches = 0
+
+    for loc_param in ("stockholm", "sweden"):
+        url = f"https://api-dot-new-spotifyjobs-com.nw.r.appspot.com/wp-json/animal/v1/job/search?l={loc_param}"
+        try:
+            data = fetch_json(url, timeout=16)
+        except Exception as exc:
+            print(f"Spotify API ({loc_param}) error: {exc}")
+            continue
+
+        for item in data.get("result") or []:
+            jid = str(item.get("id") or "")
+            if not jid or jid in seen_ids:
+                continue
+            seen_ids.add(jid)
+
+            title = strip_html(item.get("text"))
+            if not title or is_senior_role(title):
+                continue
+
+            locs = item.get("locations") or []
+            loc_str = ", ".join(
+                strip_html(l.get("location") if isinstance(l, dict) else str(l))
+                for l in locs[:3]
+            ) or "Stockholm, Sweden"
+
+            job_url = f"https://www.lifeatspotify.com/jobs/{jid}"
+            description = ""
+            if detail_fetches < 20:
+                detail_fetches += 1
+                try:
+                    ddata = fetch_json(
+                        f"https://api-dot-new-spotifyjobs-com.nw.r.appspot.com/wp-json/animal/v1/job/{jid}",
+                        timeout=12,
+                    )
+                    res_obj = ddata.get("result") if isinstance(ddata.get("result"), dict) else ddata
+                    parts = [
+                        strip_html(res_obj.get(k))
+                        for k in ("description", "what_youll_do", "who_you_are", "where_youll_be")
+                    ]
+                    description = " ".join([p for p in parts if p])
+                except Exception:
+                    pass
+
+            if is_elderly_care(title, description):
+                continue
+
+            category = classify_job(title, description, "internship_tech")
+            if not category and re.search(r"\b(intern|internship|summer|student|trainee)\b", title, re.IGNORECASE):
+                category = "summer_internship" if SUMMER_ROLE_RE.search(title) else "internship_tech"
+            if not category:
+                continue
+
+            job = {
+                "id": make_job_id("Spotify", title, job_url),
+                "title": title,
+                "company": "Spotify",
+                "location": loc_str,
+                "region": "Stockholm",
+                "category": category,
+                "source": "Spotify Careers",
+                "url": job_url,
+                "published_at": "",
+                "deadline": "",
+                "employment_type": strip_html((item.get("job_type") or {}).get("name") if isinstance(item.get("job_type"), dict) else str(item.get("job_type") or "")),
+                "description": description[:3500],
+            }
+            enrich_job(job)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = min(98, score + 5)
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"Spotify direct portal collected {len(results)} candidate postings.")
+    return results
+
+
+def scrape_successfactors() -> list[dict[str, Any]]:
+    """Scrape SAP SuccessFactors RMK portals (Scania, Volvo Cars, Volvo Group)."""
+    results: list[dict[str, Any]] = []
+    queries = ["summer", "sommarjobb", "internship", "student", "software"]
+    link_re = re.compile(
+        r'<a[^>]+href=["\'](/job/[^"\']+)["\'][^>]*>(.*?)</a>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    ld_re = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
+    desc_re = re.compile(r'class=["\'][^"\']*jobdescription[^"\']*["\'][^>]*>(.*?)</(?:span|div)>', re.IGNORECASE | re.DOTALL)
+    loc_re = re.compile(r'class=["\'][^"\']*jobGeoLocation[^"\']*["\'][^>]*>(.*?)</(?:span|div)>', re.IGNORECASE | re.DOTALL)
+
+    for host, display_name in SUCCESSFACTORS_PORTALS:
+        seen_paths: set[str] = set()
+        detail_fetches = 0
+
+        for q in queries:
+            url = f"https://{host}/search/?q={urllib.parse.quote(q)}&locationsearch=Sweden"
+            try:
+                page = fetch_text(url, timeout=16)
+            except Exception as exc:
+                print(f"SuccessFactors {host} ({q}) error: {exc}")
+                continue
+
+            for path, raw_title in link_re.findall(page):
+                clean_path = path.split("?")[0]
+                if clean_path in seen_paths:
+                    continue
+                title = strip_html(raw_title)
+                if not title or len(title) < 4 or is_senior_role(title):
+                    continue
+                seen_paths.add(clean_path)
+
+                job_url = f"https://{host}{clean_path}"
+                description = ""
+                location = "Sweden"
+                published = ""
+
+                if detail_fetches < 16:
+                    detail_fetches += 1
+                    try:
+                        dpage = fetch_text(job_url, timeout=14)
+                        for raw_ld in ld_re.findall(dpage):
+                            try:
+                                parsed = json.loads(raw_ld.strip())
+                                node = parsed[0] if isinstance(parsed, list) and parsed else parsed
+                                if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                                    description = strip_html(node.get("description"))
+                                    published = str(node.get("datePosted") or "")[:19]
+                                    loc_obj = node.get("jobLocation") or {}
+                                    if isinstance(loc_obj, list):
+                                        loc_obj = loc_obj[0] if loc_obj else {}
+                                    addr = loc_obj.get("address") if isinstance(loc_obj, dict) else {}
+                                    loc_cand = strip_html((addr or {}).get("addressLocality") or (addr or {}).get("addressRegion"))
+                                    if loc_cand:
+                                        location = loc_cand
+                                    break
+                            except Exception:
+                                continue
+                        if not description:
+                            dm = desc_re.search(dpage)
+                            if dm:
+                                description = strip_html(dm.group(1))
+                        if location == "Sweden":
+                            lm = loc_re.search(dpage)
+                            if lm:
+                                location = strip_html(lm.group(1)) or "Sweden"
+                    except Exception:
+                        pass
+
+                if is_elderly_care(title, description):
+                    continue
+                if not SWEDEN_LOC_RE.search(f"{location} {title} {clean_path}"):
+                    continue
+
+                category = classify_job(title, description, "summer_internship" if q in ("summer", "sommarjobb") else "internship_tech")
+                if not category and re.search(r"\b(summer|sommar|intern|internship|student|trainee)\b", title, re.IGNORECASE):
+                    category = "summer_internship" if SUMMER_ROLE_RE.search(title) else "internship_tech"
+                if not category:
+                    continue
+
+                job = {
+                    "id": make_job_id(display_name, title, job_url),
+                    "title": title,
+                    "company": display_name,
+                    "location": location,
+                    "region": "Sweden",
+                    "category": category,
+                    "source": f"{display_name} Careers",
+                    "url": job_url,
+                    "published_at": published,
+                    "deadline": "",
+                    "employment_type": "",
+                    "description": description[:3500],
+                }
+                enrich_job(job)
+                score, reason = compute_baseline_score(job)
+                job["match_score"] = min(98, score + 5)
+                job["match_reason"] = reason
+                results.append(job)
+
+    print(f"SuccessFactors direct portals (Scania/Volvo) collected {len(results)} candidate postings.")
+    return results
+
+
+def scrape_saab() -> list[dict[str, Any]]:
+    """Scrape Saab's career portal (www.saab.com/career/job-opportunities)."""
+    results: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
+    queries = ["summer", "sommarjobb", "internship", "student"]
+    slug_re = re.compile(r'href=["\'](/career/job-opportunities/[a-z0-9][a-z0-9_-]{4,})["\']', re.IGNORECASE)
+    ld_re = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
+    h1_re = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
+    main_re = re.compile(r"<main[^>]*>(.*?)</main>", re.IGNORECASE | re.DOTALL)
+    detail_fetches = 0
+
+    for q in queries:
+        url = f"https://www.saab.com/career/job-opportunities?query={urllib.parse.quote(q)}"
+        try:
+            page = fetch_text(url, timeout=16)
+        except Exception as exc:
+            print(f"Saab career query '{q}' failed: {exc}")
+            continue
+
+        for path in slug_re.findall(page):
+            clean_path = path.split("?")[0].rstrip("/")
+            if clean_path in seen_slugs or detail_fetches >= 18:
+                continue
+            seen_slugs.add(clean_path)
+            detail_fetches += 1
+
+            job_url = f"https://www.saab.com{clean_path}"
+            title = ""
+            description = ""
+            location = "Sweden"
+            published = ""
+
+            try:
+                dpage = fetch_text(job_url, timeout=14)
+                for raw_ld in ld_re.findall(dpage):
+                    try:
+                        parsed = json.loads(raw_ld.strip())
+                        node = parsed[0] if isinstance(parsed, list) and parsed else parsed
+                        if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                            title = strip_html(node.get("title"))
+                            description = strip_html(node.get("description"))
+                            published = str(node.get("datePosted") or "")[:19]
+                            loc_obj = node.get("jobLocation") or {}
+                            if isinstance(loc_obj, list):
+                                loc_obj = loc_obj[0] if loc_obj else {}
+                            addr = loc_obj.get("address") if isinstance(loc_obj, dict) else {}
+                            loc_cand = strip_html((addr or {}).get("addressLocality") or (addr or {}).get("addressRegion"))
+                            if loc_cand:
+                                location = loc_cand
+                            break
+                    except Exception:
+                        continue
+                if not title:
+                    hm = h1_re.search(dpage)
+                    if hm:
+                        title = strip_html(hm.group(1))
+                if not description:
+                    mm = main_re.search(dpage)
+                    if mm:
+                        description = strip_html(mm.group(1))
+            except Exception:
+                continue
+
+            if not title or is_senior_role(title) or is_elderly_care(title, description):
+                continue
+
+            category = classify_job(title, description, "summer_internship" if q in ("summer", "sommarjobb") else "internship_tech")
+            if not category and re.search(r"\b(summer|sommar|intern|internship|student|trainee)\b", title, re.IGNORECASE):
+                category = "summer_internship" if SUMMER_ROLE_RE.search(title) else "internship_tech"
+            if not category:
+                continue
+
+            job = {
+                "id": make_job_id("Saab", title, job_url),
+                "title": title,
+                "company": "Saab",
+                "location": location,
+                "region": "Sweden",
+                "category": category,
+                "source": "Saab Careers",
+                "url": job_url,
+                "published_at": published,
+                "deadline": "",
+                "employment_type": "",
+                "description": description[:3500],
+            }
+            enrich_job(job)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = min(98, score + 5)
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"Saab direct portal collected {len(results)} candidate postings.")
+    return results
+
+
 def notify_high_match_jobs(new_jobs: list[dict[str, Any]]) -> None:
-    """Optionally trigger Cloudflare /api/push broadcast when new high-match internships appear."""
+    """Optionally trigger Cloudflare /api/push broadcast when new eligible internships appear."""
     notify_url = os.environ.get("JOBS_PUSH_NOTIFY_URL", "").strip()
     notify_secret = os.environ.get("PUSH_NOTIFY_SECRET", "").strip()
     if not notify_url or not new_jobs:
         return
 
-    top = sorted(new_jobs, key=lambda j: j.get("match_score", 0), reverse=True)[0]
+    top = sorted(
+        new_jobs,
+        key=lambda j: (
+            1 if j.get("category") == "summer_internship" else 0,
+            j.get("match_score", 0),
+        ),
+        reverse=True,
+    )[0]
+    prefix = "☀️ New Summer Internship" if top.get("category") == "summer_internship" else "🎯 New Job Match"
+    extra = f" (+{len(new_jobs) - 1} more)" if len(new_jobs) > 1 else ""
     payload = json.dumps(
         {
             "action": "notify_job",
             "secret": notify_secret,
-            "title": f"New {top.get('match_score', 80)}% Job Match: {top.get('company')}",
+            "title": f"{prefix}: {top.get('company')}{extra}",
             "body": f"{top.get('title')} ({top.get('location')})",
             "url": "/jobs.html",
             "count": len(new_jobs),
@@ -1313,6 +1611,9 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
     # Collect fresh postings from all open sources
     fresh = (
         scrape_eightfold()
+        + scrape_spotify()
+        + scrape_successfactors()
+        + scrape_saab()
         + scrape_ashby()
         + scrape_smartrecruiters()
         + scrape_lever()
@@ -1357,9 +1658,17 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
     merged.sort(key=sort_key, reverse=True)
     merged = merged[:MAX_JOBS]
 
+    exp_warn_re = re.compile(r"\b([2-9]\d*\+?|\d+\s*[–-]\s*[2-9]|several|multiple)\s*(?:yrs?|years?)", re.IGNORECASE)
     new_high_matches = [
         j for j in merged
-        if j.get("is_new") and j.get("category") in ("summer_internship", "internship_tech", "coding_ai", "it_support") and j.get("match_score", 0) >= 80
+        if j.get("is_new")
+        and not j.get("requires_grad_degree")
+        and not exp_warn_re.search(j.get("experience_req") or "")
+        and (j.get("is_stockholm") or j.get("is_remote") or j.get("offers_housing"))
+        and (
+            j.get("category") in ("summer_internship", "internship_tech")
+            or (j.get("category") in ("coding_ai", "it_support") and j.get("match_score", 0) >= 85)
+        )
     ]
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1368,7 +1677,7 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
         "total": len(merged),
         "new_count": sum(1 for j in merged if j.get("is_new")),
         "sources": [
-            "Direct Company Portals (Ericsson Eightfold, Ashby, SmartRecruiters, Lever, Greenhouse)",
+            "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
             "Platsbanken (Arbetsförmedlingen)",
             "JobbSafari.se",
             "Remotive",
