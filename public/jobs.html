@@ -6,7 +6,63 @@
   <title>Jobs Radar — Swedish Internships, CV Tailor &amp; Cover Letters</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var k = (localStorage.getItem("russian-reader-sync-key") || "").trim();
+        if (k.length < 3) document.documentElement.classList.add("auth-locked");
+      } catch (e) {
+        document.documentElement.classList.add("auth-locked");
+      }
+    })();
+  </script>
   <style>
+    html.auth-locked body { overflow: hidden; }
+    html.auth-locked body > :not(#auth-gate) { display: none !important; }
+    html:not(.auth-locked) #auth-gate { display: none !important; }
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: #141312;
+      color: #f4f2ee;
+    }
+    .auth-gate-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 1.75rem 1.5rem;
+      border-radius: 18px;
+      background: #1d1c1a;
+      border: 1px solid #2e2c28;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .auth-gate-brand {
+      font-family: Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+    .auth-gate-sub {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: #9a948a;
+      line-height: 1.45;
+    }
+    .auth-gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .auth-gate-status {
+      margin: 0.75rem 0 0;
+      font-size: 0.85rem;
+      color: #9a948a;
+    }
+    .auth-gate-status.is-error { color: #f87171; }
     :root {
       --bg: #f6f5f2;
       --surface: #ffffff;
@@ -555,6 +611,26 @@
   </style>
 </head>
 <body>
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
+    <div class="auth-gate-card">
+      <h1 class="auth-gate-brand" id="auth-gate-title">Читалка</h1>
+      <p class="auth-gate-sub">Sign in with your personal sync code to access Jobs Radar and your CV.</p>
+      <form id="auth-gate-form" class="auth-gate-form">
+        <input
+          type="password"
+          id="auth-gate-input"
+          class="input"
+          placeholder="Enter your sync code"
+          autocomplete="current-password"
+          minlength="3"
+          required
+        >
+        <button type="submit" class="btn-primary" id="auth-gate-submit" style="width:100%;justify-content:center;padding:0.72rem 1rem;">Sign in</button>
+      </form>
+      <p id="auth-gate-status" class="auth-gate-status" hidden></p>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -1840,8 +1916,12 @@
       $("bot-status-msg").textContent = `Exported ${items.length} jobs to apply-queue.json ✓`;
     });
 
-    // --- Init ---
-    async function init() {
+    // --- Auth Gate & Init ---
+    let jobsAppLoaded = false;
+
+    async function loadJobsApp() {
+      if (jobsAppLoaded) return;
+      jobsAppLoaded = true;
       hydratePrefsUI();
       loadProfileUI();
       try {
@@ -1859,6 +1939,52 @@
       renderJobs();
       await pullCloudState();
       autoScoreVisibleJobs(false);
+    }
+
+    $("auth-gate-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = $("auth-gate-input").value.trim();
+      const status = $("auth-gate-status");
+      const btn = $("auth-gate-submit");
+      if (key.length < 3) {
+        status.textContent = "Sync code must be at least 3 characters.";
+        status.classList.add("is-error");
+        status.hidden = false;
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = "Signing in…";
+      status.classList.remove("is-error");
+      status.hidden = false;
+      try {
+        const res = await fetch("/api/state", {
+          headers: { "X-Sync-Key": key },
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Could not sign in right now.");
+        app.syncKey = key;
+        localStorage.setItem(SYNC_KEY, key);
+        document.documentElement.classList.remove("auth-locked");
+        status.hidden = true;
+        await loadJobsApp();
+      } catch (err) {
+        status.textContent = err.message || "Could not sign in right now.";
+        status.classList.add("is-error");
+        status.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function init() {
+      if (!app.syncKey || app.syncKey.trim().length < 3) {
+        document.documentElement.classList.add("auth-locked");
+        $("auth-gate-input").focus();
+        return;
+      }
+      document.documentElement.classList.remove("auth-locked");
+      await loadJobsApp();
     }
 
     init();
