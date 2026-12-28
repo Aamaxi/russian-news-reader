@@ -49,15 +49,25 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = event.notification?.data?.url || "/jobs.html";
+  const rawUrl = event.notification?.data?.url || "/jobs.html";
+  const fullUrl = new URL(rawUrl, self.location.origin).href;
   event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (clients) => {
       for (const client of clients) {
-        if (client.url.includes(targetUrl) && "focus" in client) {
-          return client.focus();
+        if (client.url.startsWith(self.location.origin)) {
+          if (client.url !== fullUrl && "navigate" in client) {
+            try {
+              await client.navigate(fullUrl);
+            } catch {
+              // Ignore navigate failure and fall back to focus/openWindow
+            }
+          }
+          if ("focus" in client) {
+            return client.focus();
+          }
         }
       }
-      return self.clients.openWindow(targetUrl);
+      return self.clients.openWindow(fullUrl);
     })
   );
 });
