@@ -150,26 +150,31 @@ function buildScoreBatchPrompt(payload) {
   const jobsBlock = jobs
     .map(
       (j, idx) =>
-        `${idx + 1}. [id=${j.id}] ${j.title} @ ${j.company} (${j.location}) [${j.category}]\n   ${String(j.snippet || "").slice(0, 260)}`
+        `${idx + 1}. [id=${j.id}] ${j.title} @ ${j.company} (${j.location}) [${j.category}]\n   ${String(j.snippet || "").slice(0, 950)}`
     )
     .join("\n");
 
   return [
-    "You are a Swedish career advisor scoring job postings against a candidate's CV and preferences.",
+    "You are a strict, realistic Swedish career advisor scoring job postings against a candidate's CV and hard eligibility requirements.",
     "Candidate CV / skills:",
-    cvText || "Computer science / engineering student looking for coding, AI, software, or IT support internships, or well-paying warehouse/grocery/restaurant fallback jobs.",
+    cvText || "Undergraduate bachelor student in computer science / engineering looking for coding, AI, software, or IT support internships, or well-paying warehouse/grocery/restaurant fallback jobs.",
     prefs.includeKeywords ? `Extra wanted keywords: ${prefs.includeKeywords}` : "",
     prefs.excludeKeywords ? `Excluded keywords (score 0 if matching): ${prefs.excludeKeywords}` : "",
-    "NEVER recommend elderly care, home care, or nursing roles (score 0).",
+    "",
+    "STRICT ELIGIBILITY RULES (DO NOT IGNORE):",
+    "- Check the candidate's ACTUAL degree status and years of experience from their CV.",
+    "- If a job requires a Master's degree (e.g. 'Master's student', 'M.Sc.', 'masterexamen', 'civilingenjörsexamen'), PhD ('doktorand', 'PhD'), or 3+ years of full-time professional experience AND the candidate does NOT meet that requirement, you MUST cap the score at 15-25 and explicitly say why (e.g. 'Requires Master's degree' or 'Requires 3+ yrs experience').",
+    "- NEVER give 70%+ to a job the candidate is not eligible to apply for.",
+    "- NEVER recommend elderly care, home care, or nursing roles (score 0).",
     "",
     "JOBS TO SCORE:",
     jobsBlock,
     "",
-    "For each job id, return an honest 0-100 match score and a crisp 1-sentence reason (max 14 words).",
+    "For each job id, return an honest 0-100 match score and a crisp 1-sentence reason (max 15 words).",
     "Return ONLY valid JSON:",
     "{",
     '  "scores": [',
-    '    {"id": "job_id_here", "score": 88, "reason": "Direct match for Python/AI skills at a Stockholm tech company."}',
+    '    {"id": "job_id_here", "score": 88, "reason": "Direct match for Python/AI bachelor student at a Stockholm tech company."}',
     "  ]",
     "}",
   ]

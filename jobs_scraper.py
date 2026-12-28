@@ -61,12 +61,12 @@ ELDERLY_CARE_RE = re.compile("|".join(ELDERLY_CARE_PATTERNS), re.IGNORECASE)
 
 # Arbetsförmedlingen JobSearch API queries covering all desired tracks
 PLATSBANKEN_QUERIES = [
-    # Priority 0: Summer 2027 Student Internships & Sommarjobb
-    ("summer internship 2027 stockholm", "summer_internship", 45),
-    ("sommarjobb 2027 student stockholm", "summer_internship", 45),
-    ("sommarpraktik IT utvecklare ingenjör", "summer_internship", 45),
-    ("sommarjobb IT programmering AI teknik", "summer_internship", 45),
-    ("sommarjobb lager butik stockholm", "summer_internship", 35),
+    # Priority 0: Summer Student Internships & Sommarjobb
+    ("summer intern", "summer_internship", 45),
+    ("summer internship", "summer_internship", 45),
+    ("sommarjobb stockholm", "summer_internship", 45),
+    ("sommarpraktik", "summer_internship", 45),
+    ("sommarjobb IT teknik lager butik", "summer_internship", 45),
     # Priority 1: Year-round Tech / AI / Coding internships & student roles
     ("internship software developer", "internship_tech", 40),
     ("praktik programmering utvecklare", "internship_tech", 40),
@@ -139,13 +139,31 @@ def is_elderly_care(title: str, description: str, occupation: str = "") -> bool:
 
 
 SENIOR_ROLE_RE = re.compile(
-    r"\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|engineering\s+manager|it[\s-]?chef|utvecklingschef|avdelningschef)\b",
+    r"\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|manager\b|\w*chef\b|projektledare|forskare|doktorand|phd\b|postdoc|expert\b)\b",
     re.IGNORECASE,
 )
 ENTRY_OVERRIDE_RE = re.compile(
     r"\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|junior|student|entry[\s-]?level)\b",
     re.IGNORECASE,
 )
+REQUIRES_GRAD_RE = re.compile(
+    r"\b(master'?s\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required)|civilingenjörsexamen|phd\s+(?:student|degree|candidate|required)|doktorand|doctoral\s+degree|postdoc)\b",
+    re.IGNORECASE,
+)
+ACCEPTS_BACHELOR_RE = re.compile(
+    r"\b(bachelor|kandidat|undergraduate|högskoleingenjör|b\.?sc\.?|first[\s-]?year|second[\s-]?year)\b",
+    re.IGNORECASE,
+)
+
+
+def requires_graduate_degree(title: str, description: str) -> bool:
+    text = f"{title} {(description or '')[:2200]}"
+    if not REQUIRES_GRAD_RE.search(text):
+        return False
+    # If they explicitly say "Bachelor's or Master's", bachelor students ARE eligible!
+    if ACCEPTS_BACHELOR_RE.search(text):
+        return False
+    return True
 
 SKILL_RULES: list[tuple[str, str]] = [
     ("Python", r"\bpython\b"),
@@ -312,6 +330,7 @@ def enrich_job(
     job["is_remote"] = bool(REMOTE_RE.search(loc_text) or REMOTE_RE.search(title))
     job["offers_housing"] = bool(HOUSING_OFFERED_RE.search(f"{title} {desc[:2500]}"))
     job["is_summer"] = bool(SUMMER_ROLE_RE.search(f"{title} {raw_duration} {desc[:1200]}"))
+    job["requires_grad_degree"] = requires_graduate_degree(title, desc)
     if apply_email and not job.get("apply_email"):
         job["apply_email"] = apply_email
     return job
@@ -365,7 +384,7 @@ def classify_job(title: str, description: str, hint: str = "") -> str:
         )
     )
 
-    if is_summer and (is_intern or is_tech or is_support or hint == "summer_internship"):
+    if is_summer:
         return "summer_internship"
     if is_intern and (is_tech or is_support):
         return "internship_tech"
@@ -379,7 +398,7 @@ def classify_job(title: str, description: str, hint: str = "") -> str:
         return "grocery_retail"
     if is_restaurant:
         return "restaurant"
-    return hint or "coding_ai"
+    return ""
 
 
 def compute_baseline_score(job: dict[str, Any]) -> tuple[int, str]:
@@ -498,6 +517,8 @@ def scrape_platsbanken() -> list[dict[str, Any]]:
             raw_duration = strip_html((hit.get("duration") or {}).get("label"))
             emp_type_label = strip_html((hit.get("employment_type") or {}).get("label"))
             category = classify_job(title, description, hint)
+            if not category:
+                continue
 
             job = {
                 "id": make_job_id(company, title, apply_url),
