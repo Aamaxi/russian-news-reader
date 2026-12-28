@@ -540,6 +540,7 @@
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn-ghost" id="alerts-btn">🔔 Job Alerts</button>
+        <button type="button" class="btn-ghost" id="bot-toggle-btn">🤖 Auto-Apply Queue</button>
         <button type="button" class="btn-ghost" id="prefs-toggle-btn">📄 My CV &amp; Filters</button>
         <a href="index.html" class="btn-ghost">← Back</a>
         <button type="button" class="btn-ghost" id="theme-btn" aria-label="Toggle theme">Theme</button>
@@ -549,6 +550,38 @@
 
   <main class="wrap">
     <div id="status-banner" class="status-banner" hidden></div>
+
+    <!-- Local Auto-Apply Bot Queue Panel -->
+    <section id="bot-panel" class="panel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Local Auto-Apply Queue (Semi-Automated)</h2>
+          <p class="muted" style="margin:0.15rem 0 0;">Star jobs with <strong>☆ Want this</strong>, batch-tailor their CVs &amp; cover letters here, then export <code>apply-queue.json</code> for your local PC Playwright script.</p>
+        </div>
+        <button type="button" class="btn-ghost btn-sm" id="close-bot-btn">Close</button>
+      </div>
+
+      <div class="prefs-grid" style="margin-bottom:0.85rem;">
+        <div>
+          <label class="field-label" for="prof-name">Full Name (for form auto-fill)</label>
+          <input type="text" id="prof-name" class="input" placeholder="e.g. Maximilian Corestav">
+          <label class="field-label" for="prof-email" style="margin-top:0.55rem;">Email</label>
+          <input type="email" id="prof-email" class="input" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="field-label" for="prof-phone">Phone</label>
+          <input type="tel" id="prof-phone" class="input" placeholder="+46 70 123 45 67">
+          <label class="field-label" for="prof-github" style="margin-top:0.55rem;">GitHub / LinkedIn URL</label>
+          <input type="url" id="prof-github" class="input" placeholder="https://github.com/Aamaxi">
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <button type="button" class="btn-primary" id="batch-tailor-btn">⚡ Batch Tailor All Wanted</button>
+        <button type="button" class="btn-ghost" id="export-queue-btn">⬇ Export apply-queue.json</button>
+        <span class="muted" id="bot-status-msg"></span>
+      </div>
+    </section>
 
     <!-- Collapsible CV & Preferences Panel -->
     <section id="prefs-panel" class="panel" hidden>
