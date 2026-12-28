@@ -2,14 +2,19 @@
 
 Pulls postings from:
 - Arbetsförmedlingen / Platsbanken official JobSearch API (free, open, no auth)
-- Major Swedish tech/engineering companies' public Greenhouse boards
+- Direct company Eightfold portals (e.g. Ericsson jobs.ericsson.com)
+- Direct company Ashby HQ boards (Lovable, Legora, Sana, Tandem Health, OpenAI, Mistral, etc.)
+- Direct company SmartRecruiters boards (Bosch, IKEA, Sinch, H&M, ABB, Volvo, Saab, SEB, etc.)
+- Direct company Lever boards (Spotify, Klarna, King, Kivra, Mentimeter, Truecaller, etc.)
+- Direct company Greenhouse boards (Spotify, Klarna, Tink, Einride, Stripe, Datadog, etc.)
+- JobbSafari.se aggregator (indexes Ericsson, Saab, and major Swedish company portals)
 - Remotive public remote-tech feed (filtered for Europe/Worldwide)
 
 Features:
 - Cross-platform deduplication by normalized (company, title) and URL
 - Strict blocklist excluding elderly care / caregiving roles
-- Clean category tagging (Tech & AI Internships, Coding & AI, IT Support,
-  Warehouse/Logistics, Grocery/Retail, Restaurant/Café)
+- Clean category tagging (Summer Internships, Tech & AI Internships, Coding & AI,
+  IT Support, Warehouse/Logistics, Grocery/Retail, Restaurant/Café)
 - 14-day rolling retention in public/data/jobs.json
 """
 
@@ -27,9 +32,9 @@ from pathlib import Path
 from typing import Any
 
 JOBS_PATH = Path("public/data/jobs.json")
-USER_AGENT = "ChitalkaJobsBot/1.0 (+https://github.com/Aamaxi/russian-news-reader)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 RETENTION_DAYS = 14
-MAX_JOBS = 200
+MAX_JOBS = 260
 
 # Strictly excluded roles (elderly care, caregiving, nursing)
 ELDERLY_CARE_PATTERNS = [
@@ -94,12 +99,88 @@ GREENHOUSE_COMPANIES = [
     ("kry", "Kry"),
     ("epidemicsound", "Epidemic Sound"),
     ("storytel", "Storytel"),
-    ("lovable", "Lovable"),
-    ("sana", "Sana"),
-    ("legora", "Legora"),
-    ("tandemhealth", "Tandem Health"),
     ("vattenfall", "Vattenfall"),
     ("polestar", "Polestar"),
+    ("stripe", "Stripe"),
+    ("datadog", "Datadog"),
+    ("figma", "Figma"),
+    ("adyen", "Adyen"),
+    ("wise", "Wise"),
+    ("truecaller", "Truecaller"),
+    ("mentimeter", "Mentimeter"),
+    ("kivra", "Kivra"),
+    ("hemnet", "Hemnet"),
+    ("fortnox", "Fortnox"),
+    ("wolt", "Wolt"),
+    ("bolt", "Bolt"),
+    ("king", "King"),
+    ("paradoxinteractive", "Paradox Interactive"),
+]
+
+# Direct Ashby HQ boards (Swedish & global AI startups)
+ASHBY_COMPANIES = [
+    ("lovable", "Lovable"),
+    ("legora", "Legora"),
+    ("sana", "Sana"),
+    ("tandemhealth", "Tandem Health"),
+    ("openai", "OpenAI"),
+    ("mistral", "Mistral AI"),
+    ("cohere", "Cohere"),
+    ("linear", "Linear"),
+    ("cursor", "Cursor"),
+    ("vercel", "Vercel"),
+    ("posthog", "PostHog"),
+    ("resend", "Resend"),
+    ("elevenlabs", "ElevenLabs"),
+    ("n8n", "n8n"),
+]
+
+# Direct SmartRecruiters boards (major Swedish & European employers)
+SMARTRECRUITERS_COMPANIES = [
+    ("BoschGroup", "Bosch"),
+    ("IKEA", "IKEA"),
+    ("Visa", "Visa"),
+    ("Sinch", "Sinch"),
+    ("HMGroup", "H&M Group"),
+    ("ABB", "ABB"),
+    ("VolvoGroup", "Volvo Group"),
+    ("Sandvik", "Sandvik"),
+    ("AtlasCopco", "Atlas Copco"),
+    ("Scania", "Scania"),
+    ("SEB", "SEB"),
+    ("TeliaCompany", "Telia"),
+    ("Saab", "Saab"),
+]
+
+# Direct Lever boards (Swedish & Nordic tech companies)
+LEVER_COMPANIES = [
+    ("spotify", "Spotify"),
+    ("klarna", "Klarna"),
+    ("king", "King"),
+    ("kivra", "Kivra"),
+    ("mentimeter", "Mentimeter"),
+    ("truecaller", "Truecaller"),
+    ("tink", "Tink"),
+    ("einride", "Einride"),
+    ("kry", "Kry"),
+    ("storytel", "Storytel"),
+    ("wolt", "Wolt"),
+    ("vinted", "Vinted"),
+    ("palantir", "Palantir"),
+]
+
+# Direct Eightfold AI career portals (Ericsson, etc.)
+EIGHTFOLD_PORTALS = [
+    ("jobs.ericsson.com", "ericsson.com", "Ericsson"),
+]
+
+# JobbSafari Sweden aggregator queries (catches Ericsson, Saab, etc.)
+JOBBSAFARI_QUERIES = [
+    ("summer internship", "summer_internship"),
+    ("sommarjobb stockholm", "summer_internship"),
+    ("sommarpraktik", "summer_internship"),
+    ("ericsson internship", "summer_internship"),
+    ("internship software stockholm", "internship_tech"),
 ]
 
 TAG_STRIP_RE = re.compile(r"<[^>]+>")
@@ -147,7 +228,7 @@ ENTRY_OVERRIDE_RE = re.compile(
     re.IGNORECASE,
 )
 REQUIRES_GRAD_RE = re.compile(
-    r"\b(master'?s\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required)|civilingenjörsexamen|phd\s+(?:student|degree|candidate|required)|doktorand|doctoral\s+degree|postdoc)\b",
+    r"\b(master'?s\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required|or\s+phd|in\b)|civilingenjörsexamen|phd\s+(?:student|degree|candidate|required)|doktorand|doctoral\s+degree|postdoc)\b",
     re.IGNORECASE,
 )
 ACCEPTS_BACHELOR_RE = re.compile(
@@ -449,16 +530,47 @@ def compute_baseline_score(job: dict[str, Any]) -> tuple[int, str]:
     return score, " · ".join(reasons[:3]) or "Matched search criteria"
 
 
-def fetch_json(url: str, timeout: int = 18) -> Any:
+SWEDEN_LOC_RE = re.compile(
+    r"\b(sweden|sverige|stockholm|solna|kista|sundbyberg|nacka|lidingö|gothenburg|göteborg|malmö|malmo|uppsala|linköping|linkoping|lund|borås|boras|luleå|lulea|kumla|västerås|örebro|nordic|emea|europe|remote|worldwide)\b",
+    re.IGNORECASE,
+)
+
+
+def fetch_json(url: str, timeout: int = 15, extra_headers: dict[str, str] | None = None) -> Any:
+    headers = {
+        "Accept": "application/json",
+        "User-Agent": USER_AGENT,
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def fetch_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "Accept": "application/json",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "sv-SE,sv;q=0.9,en;q=0.8",
             "User-Agent": USER_AGENT,
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="replace"))
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def ts_to_iso(val: Any) -> str:
+    if not val:
+        return ""
+    if isinstance(val, (int, float)):
+        ts = val / 1000.0 if val > 1e12 else float(val)
+        try:
+            return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(timespec="seconds")[:19]
+        except Exception:
+            return ""
+    return str(val)[:19]
 
 
 def scrape_platsbanken() -> list[dict[str, Any]]:
@@ -544,21 +656,328 @@ def scrape_platsbanken() -> list[dict[str, Any]]:
     return results
 
 
+def scrape_eightfold() -> list[dict[str, Any]]:
+    """Scrape Eightfold AI career portals (e.g. Ericsson jobs.ericsson.com)."""
+    results: list[dict[str, Any]] = []
+    queries = ["summer internship", "internship", "student", "AI", "software"]
+
+    for host, domain, display_name in EIGHTFOLD_PORTALS:
+        seen_pos_ids: set[str] = set()
+        detail_fetches = 0
+        referer = f"https://{host}/careers"
+
+        for query in queries:
+            positions: list[dict[str, Any]] = []
+            endpoints = [
+                f"https://{host}/api/apply/v2/jobs?domain={urllib.parse.quote(domain)}&location=Sweden&query={urllib.parse.quote(query)}&start=0&num=30&sort_by=relevance",
+                f"https://{host}/api/pcsx/search?domain={urllib.parse.quote(domain)}&location=Sweden&query={urllib.parse.quote(query)}&start=0&sort_by=relevance",
+            ]
+            for ep in endpoints:
+                try:
+                    data = fetch_json(ep, timeout=18, extra_headers={"Referer": referer})
+                    cand = data.get("positions") or (data.get("data") or {}).get("positions") or []
+                    if cand:
+                        positions = cand
+                        break
+                except Exception as exc:
+                    print(f"Eightfold {host} ({query}) endpoint error: {exc}")
+
+            for pos in positions:
+                pos_id = str(pos.get("id") or pos.get("displayJobId") or "")
+                if pos_id and pos_id in seen_pos_ids:
+                    continue
+                if pos_id:
+                    seen_pos_ids.add(pos_id)
+
+                title = strip_html(pos.get("name") or pos.get("title"))
+                if not title or is_senior_role(title):
+                    continue
+
+                locs = pos.get("locations") or pos.get("standardizedLocations") or []
+                loc_str = strip_html(pos.get("location") or (", ".join(str(x) for x in locs[:3]) if isinstance(locs, list) else "")) or "Sweden"
+                if not SWEDEN_LOC_RE.search(loc_str):
+                    continue
+
+                description = strip_html(pos.get("job_description") or pos.get("description") or "")
+                if not description and pos_id and detail_fetches < 25:
+                    detail_fetches += 1
+                    for detail_ep in (
+                        f"https://{host}/api/apply/v2/jobs/{pos_id}?domain={urllib.parse.quote(domain)}",
+                        f"https://{host}/api/pcsx/position_details?position_id={pos_id}&domain={urllib.parse.quote(domain)}",
+                    ):
+                        try:
+                            ddata = fetch_json(detail_ep, timeout=14, extra_headers={"Referer": referer})
+                            inner = ddata.get("data") if isinstance(ddata.get("data"), dict) else ddata
+                            description = strip_html(inner.get("job_description") or inner.get("description") or "")
+                            if description:
+                                break
+                        except Exception:
+                            pass
+
+                if is_elderly_care(title, description):
+                    continue
+
+                raw_url = pos.get("canonicalPositionUrl") or pos.get("positionUrl") or ""
+                if raw_url.startswith("/"):
+                    job_url = f"https://{host}{raw_url}"
+                elif raw_url:
+                    job_url = raw_url
+                elif pos_id:
+                    job_url = f"https://{host}/careers/job/{pos_id}"
+                else:
+                    continue
+
+                category = classify_job(title, description, "summer_internship" if "summer" in query else "internship_tech")
+                if not category and re.search(r"\b(intern|internship|student|trainee)\b", title, re.IGNORECASE):
+                    category = "summer_internship" if SUMMER_ROLE_RE.search(title) else "internship_tech"
+                if not category:
+                    continue
+
+                job = {
+                    "id": make_job_id(display_name, title, job_url),
+                    "title": title,
+                    "company": display_name,
+                    "location": loc_str,
+                    "region": "Sweden",
+                    "category": category,
+                    "source": f"{display_name} Careers",
+                    "url": job_url,
+                    "published_at": ts_to_iso(pos.get("t_create") or pos.get("postedTs") or pos.get("t_update")),
+                    "deadline": "",
+                    "employment_type": strip_html(pos.get("work_location_option") or ""),
+                    "description": description[:3500],
+                }
+                enrich_job(job)
+                score, reason = compute_baseline_score(job)
+                job["match_score"] = min(98, score + 5)
+                job["match_reason"] = reason
+                results.append(job)
+
+    print(f"Eightfold direct portals collected {len(results)} candidate postings.")
+    return results
+
+
+def scrape_ashby() -> list[dict[str, Any]]:
+    """Scrape public Ashby HQ job boards (Swedish & global AI startups)."""
+    results: list[dict[str, Any]] = []
+
+    for slug, display_name in ASHBY_COMPANIES:
+        url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true"
+        try:
+            data = fetch_json(url, timeout=14)
+        except Exception:
+            continue
+
+        for item in data.get("jobs") or []:
+            title = strip_html(item.get("title"))
+            if not title or is_senior_role(title):
+                continue
+
+            sec_locs = [strip_html((s or {}).get("location")) for s in (item.get("secondaryLocations") or []) if isinstance(s, dict)]
+            primary_loc = strip_html(item.get("location"))
+            workplace = strip_html(item.get("workplaceType"))
+            all_locs = " · ".join([x for x in [primary_loc, *sec_locs, workplace] if x])
+            if not SWEDEN_LOC_RE.search(all_locs):
+                continue
+
+            description = strip_html(item.get("descriptionPlain") or item.get("descriptionHtml") or "")
+            if is_elderly_care(title, description):
+                continue
+
+            job_url = item.get("jobUrl") or item.get("applyUrl") or ""
+            if not job_url:
+                continue
+
+            category = classify_job(title, description, "coding_ai")
+            if category not in ("summer_internship", "internship_tech", "coding_ai", "it_support"):
+                continue
+
+            job = {
+                "id": make_job_id(display_name, title, job_url),
+                "title": title,
+                "company": display_name,
+                "location": primary_loc or ("Remote" if workplace.lower() == "remote" else "Sweden"),
+                "region": "Sweden" if re.search(r"sweden|stockholm|göteborg|gothenburg|malmö", all_locs, re.I) else "Remote",
+                "category": category,
+                "source": f"{display_name} Careers",
+                "url": job_url,
+                "published_at": ts_to_iso(item.get("publishedAt")),
+                "deadline": "",
+                "employment_type": strip_html(item.get("employmentType")),
+                "description": description[:3500],
+            }
+            enrich_job(job)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = min(98, score + 4)
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"Ashby direct boards collected {len(results)} candidate postings.")
+    return results
+
+
+def scrape_smartrecruiters() -> list[dict[str, Any]]:
+    """Scrape public SmartRecruiters boards for major employers in Sweden."""
+    results: list[dict[str, Any]] = []
+    title_interest_re = re.compile(
+        r"\b(summer|sommar|intern|internship|praktik|student|trainee|exjobb|thesis|junior|software|developer|utvecklare|programmer|engineer|data|ai\b|ml\b|it[\s-]?support|servicedesk|helpdesk|lager|warehouse|butik|store)\b",
+        re.IGNORECASE,
+    )
+
+    for slug, display_name in SMARTRECRUITERS_COMPANIES:
+        url = f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100"
+        try:
+            data = fetch_json(url, timeout=14)
+        except Exception:
+            continue
+
+        detail_fetches = 0
+        for item in data.get("content") or []:
+            title = strip_html(item.get("name"))
+            if not title or is_senior_role(title) or not title_interest_re.search(title):
+                continue
+
+            loc_obj = item.get("location") or {}
+            country = str(loc_obj.get("country") or "").lower()
+            city = strip_html(loc_obj.get("city"))
+            region = strip_html(loc_obj.get("region"))
+            is_rem = bool(loc_obj.get("remote"))
+            loc_str = ", ".join([x for x in [city, region, "Sweden" if country == "se" else country.upper()] if x])
+            if is_rem and "remote" not in loc_str.lower():
+                loc_str = f"{loc_str} (Remote)" if loc_str else "Remote"
+
+            if country != "se" and not SWEDEN_LOC_RE.search(loc_str):
+                continue
+
+            post_id = str(item.get("id") or "")
+            job_url = f"https://jobs.smartrecruiters.com/{slug}/{post_id}" if post_id else ""
+            description = ""
+            ref_url = item.get("ref") or ""
+            if ref_url and detail_fetches < 18:
+                detail_fetches += 1
+                try:
+                    ddata = fetch_json(ref_url, timeout=12)
+                    sections = ((ddata.get("jobAd") or {}).get("sections") or {})
+                    parts = [
+                        strip_html((sections.get(k) or {}).get("text"))
+                        for k in ("jobDescription", "qualifications", "additionalInformation")
+                    ]
+                    description = " ".join([p for p in parts if p])
+                    if ddata.get("postingUrl"):
+                        job_url = ddata["postingUrl"]
+                except Exception:
+                    pass
+
+            if not job_url or is_elderly_care(title, description):
+                continue
+
+            category = classify_job(title, description, "coding_ai")
+            if not category:
+                continue
+
+            emp_type = strip_html((item.get("typeOfEmployment") or {}).get("label"))
+            job = {
+                "id": make_job_id(display_name, title, job_url),
+                "title": title,
+                "company": display_name,
+                "location": city or loc_str or "Sweden",
+                "region": region or "Sweden",
+                "category": category,
+                "source": f"{display_name} Careers",
+                "url": job_url,
+                "published_at": ts_to_iso(item.get("releasedDate")),
+                "deadline": "",
+                "employment_type": emp_type,
+                "description": description[:3500],
+            }
+            enrich_job(job, working_hours=emp_type)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = min(98, score + 4)
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"SmartRecruiters direct boards collected {len(results)} candidate postings.")
+    return results
+
+
+def scrape_lever() -> list[dict[str, Any]]:
+    """Scrape public Lever job boards for Swedish/Nordic tech companies."""
+    results: list[dict[str, Any]] = []
+
+    for slug, display_name in LEVER_COMPANIES:
+        url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+        try:
+            data = fetch_json(url, timeout=14)
+        except Exception:
+            continue
+        if not isinstance(data, list):
+            continue
+
+        for item in data:
+            title = strip_html(item.get("text"))
+            cats = item.get("categories") or {}
+            location = strip_html(cats.get("location")) or "Sweden"
+            workplace = strip_html(item.get("workplaceType"))
+            loc_check = f"{location} {workplace}"
+            if not title or not SWEDEN_LOC_RE.search(loc_check) or is_senior_role(title):
+                continue
+
+            list_parts = [
+                f"{strip_html(l.get('text'))}: {strip_html(l.get('content'))}"
+                for l in (item.get("lists") or [])
+                if isinstance(l, dict)
+            ]
+            description = " ".join([strip_html(item.get("descriptionPlain") or item.get("description")), *list_parts]).strip()
+            if is_elderly_care(title, description):
+                continue
+
+            job_url = item.get("hostedUrl") or item.get("applyUrl") or ""
+            if not job_url:
+                continue
+
+            category = classify_job(title, description, "coding_ai")
+            if category not in ("summer_internship", "internship_tech", "coding_ai", "it_support"):
+                continue
+
+            commitment = strip_html(cats.get("commitment"))
+            job = {
+                "id": make_job_id(display_name, title, job_url),
+                "title": title,
+                "company": display_name,
+                "location": location,
+                "region": "Sweden",
+                "category": category,
+                "source": f"{display_name} Careers",
+                "url": job_url,
+                "published_at": ts_to_iso(item.get("createdAt")),
+                "deadline": "",
+                "employment_type": commitment,
+                "description": description[:3500],
+            }
+            enrich_job(job, working_hours=commitment)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = min(98, score + 4)
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"Lever direct boards collected {len(results)} candidate postings.")
+    return results
+
+
 def scrape_greenhouse() -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
-    sweden_re = re.compile(r"\b(sweden|stockholm|gothenburg|göteborg|malmö|malmo|uppsala|nordic|emea|remote)\b", re.IGNORECASE)
 
     for slug, display_name in GREENHOUSE_COMPANIES:
         url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
         try:
-            data = fetch_json(url, timeout=15)
+            data = fetch_json(url, timeout=14)
         except Exception:
             continue
 
         for item in data.get("jobs") or []:
             title = strip_html(item.get("title"))
             location = strip_html((item.get("location") or {}).get("name")) or "Sweden"
-            if not title or not sweden_re.search(location) or is_senior_role(title):
+            if not title or not SWEDEN_LOC_RE.search(location) or is_senior_role(title):
                 continue
 
             description = strip_html(item.get("content"))
@@ -597,6 +1016,87 @@ def scrape_greenhouse() -> list[dict[str, Any]]:
     return results
 
 
+def scrape_jobbsafari() -> list[dict[str, Any]]:
+    """Scrape JobbSafari.se (aggregates Ericsson, Saab, and major Swedish company portals)."""
+    results: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    ld_re = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
+
+    for query, hint in JOBBSAFARI_QUERIES:
+        url = f"https://jobbsafari.se/lediga-jobb?sok={urllib.parse.quote(query)}"
+        try:
+            page = fetch_text(url, timeout=16)
+        except Exception as exc:
+            print(f"JobbSafari query '{query}' failed: {exc}")
+            continue
+
+        postings: list[dict[str, Any]] = []
+        for raw_ld in ld_re.findall(page):
+            try:
+                parsed = json.loads(raw_ld.strip())
+            except Exception:
+                continue
+            nodes = parsed if isinstance(parsed, list) else [parsed]
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                if node.get("@type") == "JobPosting":
+                    postings.append(node)
+                elif isinstance(node.get("itemListElement"), list):
+                    for el in node["itemListElement"]:
+                        item = el.get("item") if isinstance(el, dict) else None
+                        if isinstance(item, dict) and item.get("@type") == "JobPosting":
+                            postings.append(item)
+
+        for p in postings:
+            title = strip_html(p.get("title"))
+            org = p.get("hiringOrganization") or {}
+            company = strip_html(org.get("name") if isinstance(org, dict) else str(org)) or "Employer"
+            description = strip_html(p.get("description"))
+            job_url = str(p.get("url") or "")
+            if job_url.startswith("/"):
+                job_url = f"https://jobbsafari.se{job_url}"
+            if not title or not job_url or job_url in seen_urls:
+                continue
+            seen_urls.add(job_url)
+
+            if is_elderly_care(title, description) or is_senior_role(title):
+                continue
+
+            loc_obj = p.get("jobLocation") or {}
+            if isinstance(loc_obj, list):
+                loc_obj = loc_obj[0] if loc_obj else {}
+            addr = loc_obj.get("address") if isinstance(loc_obj, dict) else {}
+            location = strip_html((addr or {}).get("addressLocality") or (addr or {}).get("addressRegion")) or "Sweden"
+
+            category = classify_job(title, description, hint)
+            if not category:
+                continue
+
+            job = {
+                "id": make_job_id(company, title, job_url),
+                "title": title,
+                "company": company,
+                "location": location,
+                "region": strip_html((addr or {}).get("addressRegion")) or "Sweden",
+                "category": category,
+                "source": "JobbSafari",
+                "url": job_url,
+                "published_at": str(p.get("datePosted") or "")[:19],
+                "deadline": str(p.get("validThrough") or "")[:10],
+                "employment_type": strip_html(str(p.get("employmentType") or "")),
+                "description": description[:3500],
+            }
+            enrich_job(job)
+            score, reason = compute_baseline_score(job)
+            job["match_score"] = score
+            job["match_reason"] = reason
+            results.append(job)
+
+    print(f"JobbSafari collected {len(results)} candidate postings.")
+    return results
+
+
 def scrape_remotive() -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     url = "https://remotive.com/api/remote-jobs?category=software-dev&limit=40"
@@ -625,6 +1125,8 @@ def scrape_remotive() -> list[dict[str, Any]]:
             continue
 
         category = classify_job(title, description, "coding_ai")
+        if not category:
+            continue
         job = {
             "id": make_job_id(company, title, job_url),
             "title": title,
@@ -655,7 +1157,7 @@ def deduplicate_jobs(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
     seen_urls: set[str] = set()
 
     def richness(j: dict[str, Any]) -> tuple[int, int]:
-        is_direct = 1 if j.get("source") not in ("Platsbanken", "Remotive") else 0
+        is_direct = 1 if j.get("source") not in ("Platsbanken", "Remotive", "JobbSafari") else 0
         return (is_direct, len(j.get("description") or ""))
 
     for job in candidates:
@@ -731,7 +1233,16 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
     existing_ids = {j.get("id") for j in existing_jobs if j.get("id")}
 
     # Collect fresh postings from all open sources
-    fresh = scrape_platsbanken() + scrape_greenhouse() + scrape_remotive()
+    fresh = (
+        scrape_eightfold()
+        + scrape_ashby()
+        + scrape_smartrecruiters()
+        + scrape_lever()
+        + scrape_greenhouse()
+        + scrape_jobbsafari()
+        + scrape_platsbanken()
+        + scrape_remotive()
+    )
 
     # Stamp first_seen on fresh jobs
     for j in fresh:
@@ -756,19 +1267,21 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
     # Deduplicate fresh + retained (fresh wins on ties if richer/newer)
     merged = deduplicate_jobs(fresh + retained)
 
-    # Sort: highest match_score first, then newest published_at
-    merged.sort(
-        key=lambda j: (
+    # Sort: prioritize summer & tech internships, then match_score, then newest published_at
+    def sort_key(j: dict[str, Any]) -> tuple[int, int, str]:
+        cat_prio = 2 if j.get("category") == "summer_internship" else (1 if j.get("category") == "internship_tech" else 0)
+        return (
+            cat_prio,
             j.get("match_score", 0),
             str(j.get("published_at") or j.get("first_seen") or ""),
-        ),
-        reverse=True,
-    )
+        )
+
+    merged.sort(key=sort_key, reverse=True)
     merged = merged[:MAX_JOBS]
 
     new_high_matches = [
         j for j in merged
-        if j.get("is_new") and j.get("category") in ("internship_tech", "coding_ai", "it_support") and j.get("match_score", 0) >= 80
+        if j.get("is_new") and j.get("category") in ("summer_internship", "internship_tech", "coding_ai", "it_support") and j.get("match_score", 0) >= 80
     ]
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -776,7 +1289,12 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
         "updated_at": now_iso,
         "total": len(merged),
         "new_count": sum(1 for j in merged if j.get("is_new")),
-        "sources": ["Platsbanken (Arbetsförmedlingen)", "Direct Company Boards (Greenhouse)", "Remotive"],
+        "sources": [
+            "Direct Company Portals (Ericsson Eightfold, Ashby, SmartRecruiters, Lever, Greenhouse)",
+            "Platsbanken (Arbetsförmedlingen)",
+            "JobbSafari.se",
+            "Remotive",
+        ],
         "jobs": merged,
     }
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
