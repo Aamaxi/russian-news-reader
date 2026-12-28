@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T06:52:03+00:00",
-  "total": 157,
-  "new_count": 1,
+  "updated_at": "2026-12-28T08:59:59+00:00",
+  "total": 160,
+  "new_count": 3,
   "sources": [
     "Platsbanken (Arbetsförmedlingen)",
     "Direct Company Boards (Greenhouse)",
@@ -153,6 +153,42 @@
       "is_new": false
     },
     {
+      "id": "c89cdb545231ec",
+      "title": "Applied AI Engineer",
+      "company": "Apotea Sverige AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://karriar.apotea.se/jobs/8946109-applied-ai-engineer/applications/new?promotion=2366486-arbetsformedlingen",
+      "published_at": "2026-12-28T09:48:22",
+      "deadline": "2027-06-26",
+      "employment_type": "Heltid",
+      "description": "Apotea AI Team Apotea is Sweden’s largest online pharmacy, and almost all of our software is built in house. The Apotea AI Team is reimagining how work is done at Apotea. Our goal is an AI-native operation, and we get there with AI-first problem solving: we design the work for AI to do, with people in control, instead of adding AI on top of old workflows. To get there we are building an AI business execution system: one system that connects Apotea’s context, data and operations across all domains. Our aim is that every team at Apotea has agents that do real work, not just answer questions. The Role As an Applied AI Engineer, you build this system and the agents and AI-first applications that run on it, for customers on apotea.se and for colleagues in customer service, purchasing, pricing and logistics. You own it end to end: you frame the problem with the business, then build, evaluate, ship and improve. This is a very high-impact role for the business: it defines how work is done at Apotea. Your performance is measured by your business impact. Execution matters most. A roadmap or a plan is worth nothing until it is running in real life, so we judge ideas by what reaches production and changes how people work. What You Will Do Spend a lot of time with people across the company to understand their goals, intents and workflows. Rethink a workflow together with the people who do it today, then rebuild it AI first. Build the shared foundations all our agents run on: context, data access, permissions and orchestration. Build AI agents that act on our in-house systems through tools and APIs, with clear limits and a person in control where it matters. Evaluate and trace what agents do, so results can be measured and trusted. Run a small number of projects at a time and take each one to a measurable business result. We are looking for someone who: Has strong software engineering skills. This is a must have: you own what you build in production. Has shipped an AI agent or LLM feature to real users, and can tell us what broke and what you changed. Has automated real business operations together with the teams who run them, on data where permissions and audit trails matter. Has a security mindset: you build security in from the start, not as an afterthought. Has experience building evals, and measures before claiming that something works. Has systems thinking skills: you think in systems, not small pieces. Has high agency: you move things forward without waiting to be told. Starts from the problem and the people doing the work, not from the model. Inspires others to use AI and new ways of working, and does not just hand out recipes. Nice to Have Experience with post-training of models, cost optimization and benchmarking. Don't tick every box? We still encourage you to apply. Why Join Apotea? Apotea is a stable, future-focused company with a meaningful mission: to make healthcare more accessible. We are a flat organization with minimal bureaucracy, where you own projects from concept to deployment and your work reaches millions of customers. You grow through training, mentorship and industry conferences. About Apotea Apotea.se is Sweden’s largest online pharmacy, with about 1,000 colleagues across Stockholm, Lidingö and Morgongåva. We are an inclusive employer that values diversity and welcome all applicants. LinkedIn Instagram Recruitment Process Screening interview, a technical interview where you build a small agent together with us, a culture f",
+      "match_score": 87,
+      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "4a6c32c693d7fe",
+      "title": "Test Automation Developer – AI-Driven Testing, Playwright & TypeScript",
+      "company": "Veritaz AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://veritaz.se/jobs/test-automation-developer-ai-driven-testing-playwright-typescript-2026?utm_source=arbetsformedlingen",
+      "published_at": "2026-12-28T08:03:29",
+      "deadline": "2027-02-12",
+      "employment_type": "Heltid",
+      "description": "Job Description We are looking for an experienced Test Developer to drive the shift from manual testing to AI-driven test automation. The role is based in Stockholm; the work arrangement is hybrid. You will implement and run the team's existing test strategy, improve test automation and test coverage, and introduce AI-supported ways of working for test design and quality assurance. You will also coach the team's manual testers so they can work independently with automation. The environment includes React, Next.js and TypeScript web applications, CI/CD pipelines and AI agents used in professional software development. What You Will Work On Implement and drive the team's existing test strategy with a focus on test automation and coverage. Develop unit, component, integration and end-to-end tests. Automate manual test cases and regression tests. Introduce automated quality checks in CI/CD pipelines. Build reusable solutions for test data and test preconditions. Improve the stability, efficiency and maintainability of automated tests. Create, configure and further develop AI agents and AI skills for testing. Use AI to turn requirements, acceptance criteria and manual test cases into automated tests. Develop AI-supported analysis of test results and troubleshooting. Ensure independent verification of AI-generated functionality and tests. Coach and train manual testers and establish Shift Left ways of working. Follow up test coverage, lead times, test stability and the remaining need for manual testing. Contribute to porting and modernising existing products and to technical decisions focused on quality and testability. What You Bring Fluent Swedish required. At least 3 years of experience in software development with JavaScript or TypeScript. At least 2 years of experience with TypeScript. At least 2 years of experience in test automation for web applications. Hands-on experience developing and maintaining end-to-end tests with Playwright, Cypress or similar frameworks. Practical experience with modern AI technology, including AI agents in professional software development. Experience developing or testing web applications built with React or similar component-based frontend frameworks. Meritorious More than 3 years of experience in test automation for web applications. Experience driving a test strategy based on Shift Left principles in a development team. Experience establishing end-to-end test frameworks and unit and integration tests with Jest or Vitest. Experience creating AI agents and AI skills, and guiding and verifying agent-based development delivered to production. Experience developing manual testers' automation skills through coaching. Experience integrating automated tests into CI/CD with GitHub Actions or similar tools. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
+      "match_score": 87,
+      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
       "id": "a25c81f5f14d8d",
       "title": "Fullstackutvecklare med fokus på frontend till Digitaliseringsmyndigheten",
       "company": "Post- och Telestyrelsen",
@@ -168,7 +204,7 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "cdbcd7a96053a4",
@@ -979,6 +1015,24 @@
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
       "is_new": false
+    },
+    {
+      "id": "11e94fad135c7b",
+      "title": "SAP SuccessFactors Specialist – Employee Central Configuration & Support",
+      "company": "Veritaz AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://veritaz.se/jobs/sap-successfactors-specialist-employee-central-configuration-support-2035?utm_source=arbetsformedlingen",
+      "published_at": "2026-12-28T08:03:31",
+      "deadline": "2027-02-06",
+      "employment_type": "Heltid",
+      "description": "Job Description We are looking for an experienced SAP SuccessFactors Employee Central specialist to strengthen a company's HR systems team with deep technical and functional expertise. The role is hands-on and operational, and the work is based preferably in southern Sweden, with Stockholm possible by exception. You will work independently on advanced configuration, troubleshooting and further development of the company's existing Employee Central environment. The focus is ongoing management, qualified problem solving and continuous improvement rather than a defined implementation project. The company prefers a flexible and long-term setup with a named specialist. The role is full-time and expected to run for 12-18 months from a start in mid to late January. The environment is SAP SuccessFactors Employee Central, including position management, role-based permissions, business rules and workflows. What You Will Work On Work hands-on with advanced configuration and further development of SAP SuccessFactors Employee Central. Manage and develop existing position and permission structures. Configure, optimise and troubleshoot business rules and approval flows. Analyse complex problems independently and identify root causes. Implement sustainable solutions that reduce recurring issues. Handle questions related to data models, integrations and data quality. Act as a qualified technical sounding board for the company's internal HR systems team. Support the operation of the platform on a day-to-day basis. Document configuration changes and solutions for the team. What You Bring Fluent Swedish required. Solid experience of operational work in complex SAP SuccessFactors Employee Central environments. Deep experience of Position Management, including position structures, hierarchies, synchronisation with Job Information and related business rules. Experience of Role-Based Permissions, including Permission Groups, Target Populations and troubleshooting complex permission structures. Experience of developing, configuring and troubleshooting business rules, validations and automations. Experience of configuring and optimising workflows, dynamic approvers and notifications. Deep understanding of Foundation Objects, MDF objects, associations, effective dating and data modelling in Employee Central. Good understanding of how Employee Central interacts with other systems, including integrations and data mapping. Independent, responsible and analytical, with a clear hands-on focus. Good collaboration skills and the ability to act as a technical sounding board. Meritorious Experience of long-term management and support projects. Experience of working in an HR systems team in a large organisation. Experience of data quality improvement initiatives. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
+      "match_score": 80,
+      "match_reason": "Coding/AI role · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "65fd3a2ed13105",
