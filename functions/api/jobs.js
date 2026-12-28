@@ -143,38 +143,39 @@ function buildTailorPrompt(payload) {
 }
 
 function buildScoreBatchPrompt(payload) {
-  const cvText = String(payload.cvText || "").trim().slice(0, 6000);
+  const cvText = String(payload.cvText || "").trim().slice(0, 7000);
   const prefs = payload.preferences || {};
   const jobs = Array.isArray(payload.jobs) ? payload.jobs.slice(0, 25) : [];
 
   const jobsBlock = jobs
     .map(
       (j, idx) =>
-        `${idx + 1}. [id=${j.id}] ${j.title} @ ${j.company} (${j.location}) [${j.category}]\n   ${String(j.snippet || "").slice(0, 950)}`
+        `${idx + 1}. [id=${j.id}] ${j.title} @ ${j.company} (${j.location}) [${j.category}]\n   Detected reqs: ${j.education_req || "Unknown"} | ${j.experience_req || "Unknown"}\n   ${String(j.snippet || "").slice(0, 1500)}`
     )
     .join("\n");
 
   return [
-    "You are a strict, realistic Swedish career advisor scoring job postings against a candidate's CV and hard eligibility requirements.",
-    "Candidate CV / skills:",
+    "You are a strict, realistic Swedish career advisor comparing EVERY job posting directly against the candidate's ACTUAL CV.",
+    "CANDIDATE CV:",
     cvText || "Undergraduate bachelor student in computer science / engineering looking for coding, AI, software, or IT support internships, or well-paying warehouse/grocery/restaurant fallback jobs.",
     prefs.includeKeywords ? `Extra wanted keywords: ${prefs.includeKeywords}` : "",
     prefs.excludeKeywords ? `Excluded keywords (score 0 if matching): ${prefs.excludeKeywords}` : "",
     "",
-    "STRICT ELIGIBILITY RULES (DO NOT IGNORE):",
-    "- Check the candidate's ACTUAL degree status and years of experience from their CV.",
-    "- If a job requires a Master's degree (e.g. 'Master's student', 'M.Sc.', 'masterexamen', 'civilingenjörsexamen'), PhD ('doktorand', 'PhD'), or 3+ years of full-time professional experience AND the candidate does NOT meet that requirement, you MUST cap the score at 15-25 and explicitly say why (e.g. 'Requires Master's degree' or 'Requires 3+ yrs experience').",
-    "- NEVER give 70%+ to a job the candidate is not eligible to apply for.",
+    "STRICT CV COMPARISON & ELIGIBILITY RULES (DO NOT IGNORE):",
+    "- Base the 0-100 score strictly on comparing the job against the candidate's ACTUAL CV (their current degree level, coursework, skills, projects, and real work experience).",
+    "- For EVERY job, explicitly state `education_req` (e.g. 'Expects Master\\'s student', 'Expects PhD', 'Bachelor\\'s or Master\\'s student', 'University student', or 'No degree required') and `experience_req` (e.g. 'Expects 3+ yrs experience', 'Expects 1–2 yrs experience', or 'No prior experience required'). Never leave either blank.",
+    "- If a job requires a Master's degree/student ('Master's student', 'M.Sc.', 'MSc or PhD', 'masterexamen', 'civilingenjörsexamen'), PhD ('doktorand', 'PhD'), or 2+ years of full-time professional experience AND the candidate's CV does NOT meet that requirement, you MUST cap `score` at 10-25 and state why in `reason`.",
+    "- NEVER give 70%+ to a job the candidate's CV does not qualify for.",
     "- NEVER recommend elderly care, home care, or nursing roles (score 0).",
     "",
-    "JOBS TO SCORE:",
+    "JOBS TO COMPARE AGAINST CV:",
     jobsBlock,
     "",
-    "For each job id, return an honest 0-100 match score and a crisp 1-sentence reason (max 15 words).",
+    "For each job id, return an honest 0-100 CV match score, a crisp 1-sentence CV comparison reason (max 18 words), plus `education_req` and `experience_req`.",
     "Return ONLY valid JSON:",
     "{",
     '  "scores": [',
-    '    {"id": "job_id_here", "score": 88, "reason": "Direct match for Python/AI bachelor student at a Stockholm tech company."}',
+    '    {"id": "job_id_here", "score": 88, "reason": "Matches your Python/AI projects and open to Bachelor students.", "education_req": "Bachelor\'s or Master\'s student", "experience_req": "No prior experience required"}',
     "  ]",
     "}",
   ]

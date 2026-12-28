@@ -356,6 +356,8 @@
 
     .badge.is-high { background: var(--ok-soft); color: var(--ok); }
     .badge.is-med { background: var(--accent-soft); color: var(--accent); }
+    .badge.is-low { background: var(--danger-soft); color: var(--danger); }
+    .badge.is-pending { background: var(--surface-subtle); color: var(--ink-muted); border: 1px dashed var(--border); }
     .badge.is-new { background: var(--warn-soft); color: var(--warn); }
 
     .job-title {
@@ -369,6 +371,38 @@
       margin: 0;
       font-size: 0.84rem;
       color: var(--ink-secondary);
+    }
+
+    .job-reqs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .req-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .req-pill.is-warn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+    }
+
+    .req-pill.is-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 30%, transparent);
     }
 
     .job-reason {
@@ -943,25 +977,85 @@
       return { isStockholm, isRemote, offersHousing, isNearHome };
     }
 
+    function computeCvHash(text) {
+      const s = String(text || "").trim();
+      if (!s) return "";
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36) + "_" + s.length;
+    }
+
+    const PHD_RE = /\b(phd\s+(?:student|degree|candidate|required|in\b)|doktorand|doctoral\s+degree|postdoc|ph\.?d\.?)\b/i;
+    const MASTER_RE = /\b(master'?s?\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required|or\s+phd|in\b)|civilingenjörsexamen)\b/i;
+    const UNI_STUDENT_RE = /\b(university\s+student|högskolestudent|universitetsstudent|currently\s+enrolled|studerande|student\s+in|pursuing\s+a\s+degree|exjobb|thesis)\b/i;
+    const HIGH_SCHOOL_RE = /\b(gymnasieutbildning|gymnasium|high\s+school)\b/i;
+    const EXP_YEARS_RE = /(?:\b(?:at\s+least|minimum(?:\s+of)?|min\.?|minst)\s+)?(\d{1,2}\s*(?:\+|–|-|to|till)\s*\d{0,2}\s*(?:years?|yrs?|år|års)(?:\s+of)?\s+(?:relevant\s+|professional\s+|industry\s+|work\s+|arbetslivs)?(?:experience|erfarenhet)|(?:\b(?:at\s+least|minimum(?:\s+of)?|minst)\s+)(\d{1,2})\s*(?:years?|yrs?|år|års)(?:\s+of)?\s+(?:relevant\s+|professional\s+|industry\s+|work\s+|arbetslivs)?(?:experience|erfarenhet))/i;
+    const EXP_FEW_RE = /\b(flera\s+års\s+erfarenhet|några\s+års\s+erfarenhet|ett\s+par\s+års\s+erfarenhet|several\s+years\s+of\s+(?:relevant\s+)?experience|multiple\s+years\s+of\s+experience)\b/i;
+    const NO_EXP_RE = /\b(no\s+(?:prior\s+)?experience\s+(?:required|needed)|ingen\s+(?:tidigare\s+)?erfarenhet\s+krävs|nyexaminerad|recent\s+graduate|entry[\s-]?level|summer\s+intern|sommarjobb|praktik)\b/i;
+
+    function extractJobRequirements(job, ai) {
+      let edu = (ai && ai.education_req) || job.education_req || "";
+      let exp = (ai && ai.experience_req) || job.experience_req || "";
+      const txt = `${job.title || ""} ${(job.description || "").slice(0, 3500)}`;
+
+      if (!edu) {
+        const hasPhd = PHD_RE.test(txt);
+        const hasMaster = MASTER_RE.test(txt);
+        const hasBachelor = ACCEPTS_BACHELOR_RE.test(txt);
+        if (hasPhd && !hasBachelor && !hasMaster) edu = "Expects PhD student / PhD";
+        else if ((hasMaster || hasPhd) && !hasBachelor) edu = hasPhd ? "Expects Master's / PhD" : "Expects Master's student / degree";
+        else if (hasBachelor && (hasMaster || hasPhd)) edu = "Bachelor's or Master's student";
+        else if (hasBachelor) edu = "Bachelor's / Undergraduate";
+        else if (UNI_STUDENT_RE.test(txt)) edu = "University student";
+        else if (HIGH_SCHOOL_RE.test(txt)) edu = "High school (Gymnasium)";
+        else edu = "No specific degree required";
+      }
+
+      if (!exp) {
+        const m = txt.match(EXP_YEARS_RE);
+        if (m) {
+          const raw = m[0].replace(/\s+/g, " ").trim();
+          const numM = raw.match(/(\d{1,2}\s*(?:\+|–|-|to|till)\s*\d{0,2}|\d{1,2})/i);
+          if (numM) {
+            let yrs = numM[1].replace(/\s+/g, "").replace(/to|till|-/gi, "–");
+            if (!yrs.includes("+") && !yrs.includes("–") && /least|min/i.test(raw)) yrs += "+";
+            exp = `Expects ${yrs} yrs experience`;
+          } else {
+            exp = `Expects ${raw.slice(0, 36)}`;
+          }
+        } else if (EXP_FEW_RE.test(txt)) {
+          exp = "Expects several yrs experience";
+        } else if (NO_EXP_RE.test(txt)) {
+          exp = "No prior experience required";
+        } else {
+          exp = "No experience requirement stated";
+        }
+      }
+
+      const eduWarn = /\b(master'?s|m\.?sc|phd|doktorand|doctoral)\b/i.test(edu) && !/\b(bachelor|undergraduate|kandidat)\b/i.test(edu);
+      const eduOk = /\b(bachelor|undergraduate|university\s+student|high\s+school|no\s+specific\s+degree|no\s+degree|none)\b/i.test(edu) && !eduWarn;
+      const expWarn = /\b([2-9]\d*\+?|\d+\s*[–-]\s*[2-9]|several|multiple)\s*(?:yrs?|years?|år)/i.test(exp);
+      const expOk = /\b(no\s+prior|no\s+experience|none|0\s*yrs?|entry)/i.test(exp) && !expWarn;
+
+      return { edu, exp, eduWarn, eduOk, expWarn, expOk };
+    }
+
     function getEffectiveScore(job) {
-      const ai = app.user.aiScores?.[job.id];
+      const cvHash = computeCvHash(app.user.cvText);
+      const hasCv = Boolean(cvHash);
+      const rawAi = app.user.aiScores?.[job.id];
+      const ai = (hasCv && rawAi && Number.isFinite(rawAi.score) && (!rawAi.cvHash || rawAi.cvHash === cvHash))
+        ? rawAi
+        : null;
       const place = getJobPlaceFlags(job);
-      if (ai && Number.isFinite(ai.score)) {
-        return { score: ai.score, reason: ai.reason || job.match_reason || "", isAi: true, place };
+      const reqs = extractJobRequirements(job, ai);
+      if (ai) {
+        return { score: ai.score, reason: ai.reason || "", isAi: true, hasCv, place, reqs };
       }
-      let score = Number(job.match_score) || 55;
-      const inc = String(app.user.includeKeywords || "")
-        .split(",")
-        .map((s) => s.trim().toLowerCase())
-        .filter(Boolean);
-      const hay = `${job.title} ${job.company} ${job.location} ${(job.description || "").slice(0, 600)}`.toLowerCase();
-      let bonus = 0;
-      for (const kw of inc) {
-        if (hay.includes(kw)) bonus += 3;
-      }
-      if (place.isNearHome) bonus += 4;
-      if (place.offersHousing) bonus += 3;
-      return { score: Math.min(99, score + Math.min(14, bonus)), reason: job.match_reason || "", isAi: false, place };
+      return { score: null, reason: "", isAi: false, hasCv, place, reqs };
     }
 
     function passesBaseFilters(job) {
@@ -1050,7 +1144,9 @@
           const aS = isSummerJob(a.job) ? 1 : 0;
           const bS = isSummerJob(b.job) ? 1 : 0;
           if (aS !== bS) return bS - aS;
-          if (b.eff.score !== a.eff.score) return b.eff.score - a.eff.score;
+          const aScore = a.eff.score !== null ? a.eff.score : -1;
+          const bScore = b.eff.score !== null ? b.eff.score : -1;
+          if (bScore !== aScore) return bScore - aScore;
           return String(b.job.published_at || "").localeCompare(String(a.job.published_at || ""));
         });
 
@@ -1072,7 +1168,15 @@
         const isWanted = Boolean(app.user.wanted?.[job.id]);
         const isApplied = Boolean(app.user.applied?.[job.id]);
         const isExpanded = app.expandedIds.has(job.id);
-        const scoreCls = eff.score >= 82 ? "is-high" : eff.score >= 68 ? "is-med" : "";
+        let scoreBadgeHtml = "";
+        if (eff.isAi && eff.score !== null) {
+          const scoreCls = eff.score >= 75 ? "is-high" : eff.score >= 50 ? "is-med" : "is-low";
+          scoreBadgeHtml = `<span class="badge ${scoreCls}">${eff.score}% CV match</span>`;
+        } else if (eff.hasCv) {
+          scoreBadgeHtml = `<span class="badge is-pending">⏳ Comparing to CV…</span>`;
+        } else {
+          scoreBadgeHtml = `<span class="badge is-pending">📄 Upload CV to score</span>`;
+        }
 
         const card = document.createElement("article");
         card.className = `job-card${isWanted ? " is-wanted" : ""}${isApplied ? " is-applied" : ""}`;
@@ -1087,12 +1191,14 @@
         const summerBadge = isSummerJob(job) && job.category !== "summer_internship"
           ? '<span class="badge is-new">☀️ Summer</span>'
           : "";
+        const eduCls = eff.reqs.eduWarn ? "is-warn" : (eff.reqs.eduOk ? "is-ok" : "");
+        const expCls = eff.reqs.expWarn ? "is-warn" : (eff.reqs.expOk ? "is-ok" : "");
 
         card.innerHTML = `
           <div class="job-top">
             <div style="min-width:0;flex:1;">
               <div class="job-badges">
-                <span class="badge ${scoreCls}">${eff.score}% ${eff.isAi ? "CV match" : "match"}</span>
+                ${scoreBadgeHtml}
                 ${job.is_new ? '<span class="badge is-new">NEW</span>' : ""}
                 ${summerBadge}
                 ${eff.place.offersHousing ? '<span class="badge is-high">🏠 Housing offered</span>' : ""}
@@ -1103,7 +1209,11 @@
               </div>
               <h3 class="job-title">${esc(job.title)}</h3>
               <p class="job-meta"><strong>${esc(job.company)}</strong> · ${esc(job.location)}${esc(deadlineStr)}</p>
-              ${eff.reason ? `<p class="job-reason">${esc(eff.reason)}</p>` : ""}
+              <div class="job-reqs">
+                <span class="req-pill ${eduCls}">🎓 ${esc(eff.reqs.edu)}</span>
+                <span class="req-pill ${expCls}">💼 ${esc(eff.reqs.exp)}</span>
+              </div>
+              ${eff.reason ? `<p class="job-reason">🤖 ${esc(eff.reason)}</p>` : ""}
               ${summaryText && !isExpanded ? `<p class="job-summary">${esc(summaryText)}</p>` : ""}
               ${skillsHtml}
             </div>
@@ -1195,7 +1305,8 @@
         }
         saveUserState(true);
         renderJobs();
-        status.textContent = `Loaded ${file.name} (${extracted.length} chars${detectedArea ? ` · Area: ${detectedArea}` : ""}) ✓`;
+        status.textContent = `Loaded ${file.name} (${extracted.length} chars${detectedArea ? ` · Area: ${detectedArea}` : ""}) ✓ Comparing jobs to your CV…`;
+        autoScoreVisibleJobs(false);
       } catch (err) {
         status.textContent = err.message || "Could not read file.";
       } finally {
@@ -1224,64 +1335,129 @@
       $("cv-textarea").value = tmpl;
       app.user.cvText = tmpl;
       saveUserState(true);
-      $("prefs-save-msg").textContent = "Starter CV template inserted & saved.";
+      renderJobs();
+      $("prefs-save-msg").textContent = "Starter CV template inserted & saved. Comparing jobs to your CV…";
+      autoScoreVisibleJobs(false);
     });
 
-    // --- AI Batch Scoring against CV ---
-    $("ai-score-btn").addEventListener("click", async () => {
+    // --- Automatic Full-List CV Comparison Engine ---
+    let cvScoreRunning = false;
+    let cvScoreQueued = false;
+
+    async function autoScoreVisibleJobs(forceAll = false) {
+      const cvText = String(app.user.cvText || "").trim();
+      if (cvText.length < 20) return;
+      if (cvScoreRunning) {
+        cvScoreQueued = true;
+        return;
+      }
+
+      const cvHash = computeCvHash(cvText);
+      const visibleJobs = (app.feed.jobs || []).filter(passesUserFilters);
+      const pending = visibleJobs.filter((j) => {
+        if (forceAll) return true;
+        const cur = app.user.aiScores?.[j.id];
+        return !(cur && Number.isFinite(cur.score) && cur.cvHash === cvHash);
+      });
+
+      if (!pending.length) {
+        showBanner("", false);
+        return;
+      }
+
+      cvScoreRunning = true;
+      const btn = $("ai-score-btn");
+      if (btn) btn.disabled = true;
+      let done = 0;
+      const total = pending.length;
+      const CHUNK = 20;
+
+      try {
+        for (let i = 0; i < pending.length; i += CHUNK) {
+          const chunk = pending.slice(i, i + CHUNK);
+          showBanner(`🤖 Comparing jobs to your CV: ${done} / ${total}…`, false);
+          const res = await fetch("/api/jobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "score_batch",
+              cvText,
+              preferences: {
+                includeKeywords: app.user.includeKeywords,
+                excludeKeywords: app.user.excludeKeywords,
+              },
+              jobs: chunk.map((j) => ({
+                id: j.id,
+                title: j.title,
+                company: j.company,
+                location: j.location,
+                category: j.category,
+                education_req: j.education_req || "",
+                experience_req: j.experience_req || "",
+                snippet: (j.description || "").slice(0, 1500),
+              })),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "CV scoring failed.");
+
+          const returnedIds = new Set();
+          for (const item of data.scores || []) {
+            if (item?.id) {
+              returnedIds.add(item.id);
+              app.user.aiScores[item.id] = {
+                score: Math.max(0, Math.min(100, Number(item.score) || 0)),
+                reason: item.reason || "",
+                education_req: item.education_req || "",
+                experience_req: item.experience_req || "",
+                cvHash,
+              };
+            }
+          }
+          // Avoid infinite retry loops if Gemini skipped an id in this batch
+          for (const j of chunk) {
+            if (!returnedIds.has(j.id) && !(app.user.aiScores?.[j.id]?.cvHash === cvHash)) {
+              app.user.aiScores[j.id] = {
+                score: 40,
+                reason: "Compared against CV — open Full ad for details.",
+                education_req: j.education_req || "",
+                experience_req: j.experience_req || "",
+                cvHash,
+              };
+            }
+          }
+          done += chunk.length;
+          saveUserState(true);
+          renderJobs();
+        }
+        showBanner(`✓ Compared all ${total} visible jobs against your CV.`, true);
+        if ($("prefs-save-msg")) {
+          $("prefs-save-msg").textContent = `Compared ${total} jobs against your CV ✓`;
+        }
+      } catch (err) {
+        showBanner(`CV comparison paused: ${err.message || "API error"}`, true);
+        if ($("prefs-save-msg")) {
+          $("prefs-save-msg").textContent = err.message || "Could not score jobs.";
+        }
+      } finally {
+        cvScoreRunning = false;
+        if (btn) btn.disabled = false;
+        if (cvScoreQueued) {
+          cvScoreQueued = false;
+          autoScoreVisibleJobs(false);
+        }
+      }
+    }
+
+    $("ai-score-btn").addEventListener("click", () => {
       syncPrefsFromInputs();
       const cvText = app.user.cvText.trim();
       if (!cvText) {
         $("prefs-save-msg").textContent = "Upload or paste your CV first so the AI knows your skills.";
         return;
       }
-      const candidates = (app.feed.jobs || []).filter(passesUserFilters).slice(0, 25);
-      if (!candidates.length) {
-        $("prefs-save-msg").textContent = "No jobs loaded to score yet.";
-        return;
-      }
-      const btn = $("ai-score-btn");
-      btn.disabled = true;
-      $("prefs-save-msg").textContent = `Scoring ${candidates.length} jobs against your CV with Gemini…`;
-      try {
-        const res = await fetch("/api/jobs", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "score_batch",
-            cvText,
-            preferences: {
-              includeKeywords: app.user.includeKeywords,
-              excludeKeywords: app.user.excludeKeywords,
-            },
-            jobs: candidates.map((j) => ({
-              id: j.id,
-              title: j.title,
-              company: j.company,
-              location: j.location,
-              category: j.category,
-              snippet: (j.description || "").slice(0, 950),
-            })),
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Scoring failed.");
-        for (const item of data.scores || []) {
-          if (item?.id) {
-            app.user.aiScores[item.id] = {
-              score: Math.max(0, Math.min(100, Number(item.score) || 50)),
-              reason: item.reason || "",
-            };
-          }
-        }
-        saveUserState(true);
-        renderJobs();
-        $("prefs-save-msg").textContent = `Scored ${(data.scores || []).length} jobs against your CV ✓`;
-      } catch (err) {
-        $("prefs-save-msg").textContent = err.message || "Could not score jobs.";
-      } finally {
-        btn.disabled = false;
-      }
+      saveUserState(true);
+      autoScoreVisibleJobs(true);
     });
 
     // --- Tailor CV & Cover Letter Modal ---
@@ -1505,12 +1681,14 @@
       saveUserState(true);
       $("prefs-panel").hidden = true;
       renderJobs();
+      autoScoreVisibleJobs(false);
     });
     $("save-prefs-btn").addEventListener("click", () => {
       syncPrefsFromInputs();
       saveUserState(true);
       renderJobs();
       $("prefs-save-msg").textContent = "Saved & synced ✓";
+      autoScoreVisibleJobs(false);
     });
 
     document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
@@ -1518,6 +1696,7 @@
         syncPrefsFromInputs();
         saveUserState(true);
         renderJobs();
+        autoScoreVisibleJobs(false);
       });
     });
 
@@ -1526,6 +1705,7 @@
         app.activeTab = btn.dataset.tab || "all";
         document.querySelectorAll("#feed-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
         renderJobs();
+        autoScoreVisibleJobs(false);
       });
     });
 
@@ -1538,6 +1718,7 @@
       app.user.locationFilter = e.target.value;
       saveUserState(true);
       renderJobs();
+      autoScoreVisibleJobs(false);
     });
 
     document.querySelectorAll("[data-doc-tab]").forEach((btn) => {
@@ -1695,7 +1876,8 @@
         }
       } catch {}
       renderJobs();
-      pullCloudState();
+      await pullCloudState();
+      autoScoreVisibleJobs(false);
     }
 
     init();
