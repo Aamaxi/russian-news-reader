@@ -613,6 +613,7 @@
         <div>
           <span class="field-label">2. Job Types I Want to See</span>
           <div class="cat-checks" id="cat-checks">
+            <label class="cat-check"><input type="checkbox" data-cat="summer_internship" checked> ☀️ Summer Internships (Students)</label>
             <label class="cat-check"><input type="checkbox" data-cat="internship_tech" checked> Tech &amp; AI Internships</label>
             <label class="cat-check"><input type="checkbox" data-cat="coding_ai" checked> Coding &amp; AI Roles</label>
             <label class="cat-check"><input type="checkbox" data-cat="it_support" checked> IT &amp; Tech Support</label>
@@ -647,7 +648,8 @@
     <!-- Feed Header & Filters -->
     <div class="toolbar">
       <div class="tabs" id="feed-tabs">
-        <button type="button" class="tab-btn active" data-tab="all">All Matching</button>
+        <button type="button" class="tab-btn active" data-tab="summer" id="tab-summer">☀️ Summer Internships (0)</button>
+        <button type="button" class="tab-btn" data-tab="all">All Matching</button>
         <button type="button" class="tab-btn" data-tab="tech">Tech &amp; AI</button>
         <button type="button" class="tab-btn" data-tab="support">IT Support</button>
         <button type="button" class="tab-btn" data-tab="fallback">Fallback</button>
@@ -721,6 +723,7 @@
     const STOCKHOLM_AREA_RE = /\b(stockholm\w*|solna|sundbyberg|kista|nacka|täby|danderyd|lidingö|huddinge|botkyrka|haninge|tyresö|järfälla|sollentuna|upplands[\s-]?väsby|upplands[\s-]?bro|vallentuna|sigtuna|märsta|arlanda|södertälje|värmdö|österåker|nynäshamn|ekerö|salem|norrtälje|bromma|kungsholmen|södermalm|östermalm|vasastan|barkarby|farsta|skärholmen|älvsjö|liljeholmen|hammarby|sickla|arenastaden|flemingsberg|tumba)\b/i;
     const REMOTE_RE = /\b(remote|distans|hemarbete|work\s+from\s+home|worldwide|europe|anywhere)\b/i;
     const HOUSING_RE = /\b(boende\s+ingår|fri\s+bostad|fritt\s+boende|gratis\s+boende|personalboende|personalbostad|vi\s+ordnar\s+boende|hjälper\s+(?:dig\s+)?med\s+boende|bostad\s+erbjuds|boende\s+erbjuds|free\s+housing|housing\s+(?:provided|included|offered)|accommodation\s+(?:provided|included|offered)|relocation\s+package|relocation\s+support)\b/i;
+    const SUMMER_RE = /\b(sommarjobb\w*|sommarpraktik\w*|sommarvikariat\w*|sommarstudent\w*|sommaranställning\w*|feriearbete\w*|sommar\s*202\d|summer\s+intern\w*|summer\s+job\w*|summer\s+student\w*|summer\s+202\d|juni\s*[-–]\s*augusti|june\s*[-–]\s*august)\b/i;
     const CV_PLACES = [
       "Täby", "Solna", "Sundbyberg", "Kista", "Nacka", "Danderyd", "Lidingö",
       "Huddinge", "Botkyrka", "Haninge", "Tyresö", "Järfälla", "Sollentuna",
@@ -745,6 +748,7 @@
     }
 
     const CAT_LABELS = {
+      summer_internship: "☀️ Summer Internship",
       internship_tech: "Tech & AI Internship",
       coding_ai: "Coding & AI",
       it_support: "IT Support",
@@ -752,6 +756,14 @@
       grocery_retail: "Grocery / Retail",
       restaurant: "Restaurant / Café",
     };
+
+    function isSummerJob(job) {
+      return Boolean(
+        job.is_summer
+        || job.category === "summer_internship"
+        || SUMMER_RE.test(`${job.title || ""} ${job.duration || ""} ${(job.description || "").slice(0, 1000)}`)
+      );
+    }
 
     function createDefaultUserState() {
       return {
@@ -761,6 +773,7 @@
         locationFilter: "stockholm_housing",
         homeArea: "Stockholm",
         enabledCategories: {
+          summer_internship: true,
           internship_tech: true,
           coding_ai: true,
           it_support: true,
@@ -802,7 +815,7 @@
       feed: { updated_at: "", jobs: [], sources: [] },
       user: loadLocalState(),
       syncKey: localStorage.getItem(SYNC_KEY) || "",
-      activeTab: "all",
+      activeTab: "summer",
       search: "",
       expandedIds: new Set(),
       activeJob: null,
@@ -937,7 +950,7 @@
       return { score: Math.min(99, score + Math.min(14, bonus)), reason: job.match_reason || "", isAi: false, place };
     }
 
-    function passesUserFilters(job) {
+    function passesBaseFilters(job) {
       if (app.user.hidden?.[job.id]) return false;
 
       const text = `${job.title || ""} ${job.company || ""} ${(job.description || "").slice(0, 800)}`;
@@ -955,12 +968,18 @@
       for (const ex of excludes) {
         if (ex && lower.includes(ex)) return false;
       }
+      return true;
+    }
+
+    function passesUserFilters(job) {
+      if (!passesBaseFilters(job)) return false;
 
       if (app.activeTab === "wanted") return Boolean(app.user.wanted?.[job.id]);
       if (app.activeTab === "applied") return Boolean(app.user.applied?.[job.id]);
 
       if (app.user.enabledCategories[job.category] === false) return false;
 
+      if (app.activeTab === "summer" && !isSummerJob(job)) return false;
       if (app.activeTab === "tech" && !["internship_tech", "coding_ai"].includes(job.category)) return false;
       if (app.activeTab === "support" && job.category !== "it_support") return false;
       if (app.activeTab === "fallback" && !["warehouse", "grocery_retail", "restaurant"].includes(job.category)) return false;
@@ -986,8 +1005,20 @@
 
     function renderJobs() {
       const allJobs = Array.isArray(app.feed.jobs) ? app.feed.jobs : [];
+      const locMode = app.user.locationFilter || "stockholm_housing";
+      const summerCount = allJobs.filter((j) => {
+        if (!passesBaseFilters(j) || !isSummerJob(j)) return false;
+        const p = getJobPlaceFlags(j);
+        if (locMode === "stockholm_housing" && !(p.isStockholm || p.isRemote || p.offersHousing)) return false;
+        if (locMode === "stockholm_only" && !p.isStockholm) return false;
+        if (locMode === "near_cv" && !(p.isNearHome || p.isStockholm)) return false;
+        if (locMode === "housing_only" && !p.offersHousing) return false;
+        if (locMode === "remote_only" && !p.isRemote) return false;
+        return true;
+      }).length;
       const wantedCount = allJobs.filter((j) => app.user.wanted?.[j.id] && !app.user.hidden?.[j.id]).length;
       const appliedCount = allJobs.filter((j) => app.user.applied?.[j.id]).length;
+      $("tab-summer").textContent = `☀️ Summer Internships (${summerCount})`;
       $("tab-wanted").textContent = `★ Wanted (${wantedCount})`;
       $("tab-applied").textContent = `✓ Applied (${appliedCount})`;
 
@@ -998,6 +1029,9 @@
           const aW = app.user.wanted?.[a.job.id] ? 1 : 0;
           const bW = app.user.wanted?.[b.job.id] ? 1 : 0;
           if (aW !== bW) return bW - aW;
+          const aS = isSummerJob(a.job) ? 1 : 0;
+          const bS = isSummerJob(b.job) ? 1 : 0;
+          if (aS !== bS) return bS - aS;
           if (b.eff.score !== a.eff.score) return b.eff.score - a.eff.score;
           return String(b.job.published_at || "").localeCompare(String(a.job.published_at || ""));
         });
@@ -1009,8 +1043,8 @@
 
       if (!visible.length) {
         container.innerHTML = `<div class="panel empty-state">
-          <p style="margin:0 0 0.4rem;font-weight:600;color:var(--ink);">No matching jobs for this place/filter.</p>
-          <p style="margin:0;">Try switching the place dropdown (e.g. <strong>All Sweden</strong>) or adjusting your filters in <strong>My CV &amp; Filters</strong>.</p>
+          <p style="margin:0 0 0.4rem;font-weight:600;color:var(--ink);">No matching jobs for this tab &amp; place filter.</p>
+          <p style="margin:0;">Try switching to <strong>All Matching</strong> or changing the place dropdown to <strong>All Sweden</strong>.</p>
         </div>`;
         return;
       }
@@ -1032,6 +1066,9 @@
           ? `<div class="job-skills">${job.skills.map((s) => `<span class="skill-chip">${esc(s)}</span>`).join("")}</div>`
           : "";
         const summaryText = job.summary || (job.description ? job.description.slice(0, 210) + (job.description.length > 210 ? "…" : "") : "");
+        const summerBadge = isSummerJob(job) && job.category !== "summer_internship"
+          ? '<span class="badge is-new">☀️ Summer</span>'
+          : "";
 
         card.innerHTML = `
           <div class="job-top">
@@ -1039,6 +1076,7 @@
               <div class="job-badges">
                 <span class="badge ${scoreCls}">${eff.score}% ${eff.isAi ? "CV match" : "match"}</span>
                 ${job.is_new ? '<span class="badge is-new">NEW</span>' : ""}
+                ${summerBadge}
                 ${eff.place.offersHousing ? '<span class="badge is-high">🏠 Housing offered</span>' : ""}
                 ${eff.place.isNearHome ? '<span class="badge is-med">📍 Near you</span>' : ""}
                 <span class="badge is-duration">📅 ${esc(durationLabel)}</span>
