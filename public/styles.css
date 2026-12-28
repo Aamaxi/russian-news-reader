@@ -3580,3 +3580,74 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* Full-screen login gate */
+html.auth-locked body {
+  overflow: hidden;
+  padding-bottom: 0 !important;
+}
+
+html.auth-locked body > :not(#auth-gate) {
+  display: none !important;
+}
+
+html:not(.auth-locked) #auth-gate {
+  display: none !important;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--bg, #141312);
+  color: var(--ink, #f4f2ee);
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 1.75rem 1.5rem;
+  border-radius: 18px;
+  background: var(--surface, #1d1c1a);
+  border: 1px solid var(--border, #2e2c28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.auth-gate-brand {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem;
+  color: var(--ink, #f4f2ee);
+}
+
+.auth-gate-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted, #9a948a);
+  line-height: 1.45;
+}
+
+.auth-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-gate-form .sync-input {
+  width: 100%;
+  font-size: 16px;
+}
+
+.auth-gate-form .primary-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.72rem 1rem;
+  font-size: 0.95rem;
+}
+

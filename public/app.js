@@ -3708,9 +3708,64 @@
       state.syncKey = "";
       localStorage.removeItem(SYNC_KEY);
       els.syncKeyInput.value = "";
+      els.syncModal.hidden = true;
       updateSyncUI();
-      showSyncStatus("Signed out. Progress stays saved locally on this device.");
+      document.documentElement.classList.add("auth-locked");
+      const gateInput = document.getElementById("auth-gate-input");
+      const gateStatus = document.getElementById("auth-gate-status");
+      if (gateStatus) {
+        gateStatus.textContent = "Signed out. Enter your sync code to sign back in.";
+        gateStatus.classList.remove("is-error");
+        gateStatus.hidden = false;
+      }
+      if (gateInput) {
+        gateInput.value = "";
+        gateInput.focus();
+      }
     });
+
+    const authGateForm = document.getElementById("auth-gate-form");
+    const authGateInput = document.getElementById("auth-gate-input");
+    const authGateSubmit = document.getElementById("auth-gate-submit");
+    const authGateStatus = document.getElementById("auth-gate-status");
+
+    if (authGateForm && authGateInput && authGateSubmit) {
+      authGateForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const key = authGateInput.value.trim();
+        if (key.length < 3) {
+          if (authGateStatus) {
+            authGateStatus.textContent = "Sync code must be at least 3 characters.";
+            authGateStatus.classList.add("is-error");
+            authGateStatus.hidden = false;
+          }
+          return;
+        }
+        authGateSubmit.disabled = true;
+        if (authGateStatus) {
+          authGateStatus.textContent = "Signing in…";
+          authGateStatus.classList.remove("is-error");
+          authGateStatus.hidden = false;
+        }
+        try {
+          await pullAndMergeState(key, true);
+          state.syncKey = key;
+          localStorage.setItem(SYNC_KEY, key);
+          updateSyncUI();
+          document.documentElement.classList.remove("auth-locked");
+          if (authGateStatus) authGateStatus.hidden = true;
+          await loadAppContent();
+        } catch (err) {
+          if (authGateStatus) {
+            authGateStatus.textContent = err.message || "Could not sign in right now.";
+            authGateStatus.classList.add("is-error");
+            authGateStatus.hidden = false;
+          }
+        } finally {
+          authGateSubmit.disabled = false;
+        }
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
@@ -4766,12 +4821,14 @@
     updateLiveDot();
   }
 
-  async function init() {
-    applyTheme();
-    updateSyncUI();
-    updateDueBadge();
-    bindEvents();
-    initStudyModule();
+  let appContentLoaded = false;
+
+  async function loadAppContent() {
+    if (appContentLoaded) {
+      renderList();
+      return;
+    }
+    appContentLoaded = true;
     loadLeaderboards();
 
     try {
@@ -4787,12 +4844,31 @@
         pullAndMergeState(state.syncKey, false).catch(() => {});
       }
     } catch (error) {
+      appContentLoaded = false;
       els.editionMeta.textContent = "Unable to load edition";
       els.statusMessage.textContent =
         "Could not load public/data/edition.json. Serve public/ over HTTP (e.g. python3 -m http.server -d public).";
       els.statusMessage.hidden = false;
       console.error("Failed to load edition.json:", error);
     }
+  }
+
+  async function init() {
+    applyTheme();
+    updateSyncUI();
+    updateDueBadge();
+    bindEvents();
+    initStudyModule();
+
+    if (!state.syncKey || state.syncKey.trim().length < 3) {
+      document.documentElement.classList.add("auth-locked");
+      const gateInput = document.getElementById("auth-gate-input");
+      if (gateInput) gateInput.focus();
+      return;
+    }
+
+    document.documentElement.classList.remove("auth-locked");
+    await loadAppContent();
   }
 
   init();
