@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-28T08:59:59+00:00",
-  "total": 160,
+  "total": 142,
   "new_count": 3,
   "sources": [
     "Platsbanken (Arbetsförmedlingen)",
@@ -24,7 +24,13 @@
       "match_score": 98,
       "match_reason": "Tech/AI internship · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents"
+      ],
+      "summary": "Company Description Welcome to a world, where your ideas lead to something big. Welcome to Bosch! Bosch Thermoteknik AB in Tranås develops, manufactures, and sells heat pumps for the European market."
     },
     {
       "id": "132197f90b550e",
@@ -42,7 +48,17 @@
       "match_score": 93,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "SQL",
+        "AI / ML"
+      ],
+      "summary": "Vill du utvecklas som utvecklare, ta stort eget ansvar och vara med och bygga tekniska lösningar som gör verklig skillnad?"
     },
     {
       "id": "710ffd31114c29",
@@ -60,7 +76,16 @@
       "match_score": 93,
       "match_reason": "Tech/AI internship · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "TypeScript",
+        "React",
+        "C# / .NET",
+        "AI / ML",
+        "Git"
+      ],
+      "summary": "Välkommen till kommunledningskontoret. Här jobbar du tillsammans med medarbetare på avdelningar för kommunikation, hr, it, ekonomi, upphandling och fastighet samt avdelningarna kvalitet och planering, trygghet och…"
     },
     {
       "id": "e76926225535d5",
@@ -78,7 +103,17 @@
       "match_score": 93,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "C / C++",
+        "AI / ML",
+        "Linux",
+        "Git",
+        "Embedded"
+      ],
+      "summary": "ManoMotion is a Swedish deep-tech company developing cutting-edge AI and computer vision technologies that enable machines to understand human movements and intentions."
     },
     {
       "id": "3adcaa22e23bcc",
@@ -96,7 +131,12 @@
       "match_score": 93,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Do you want to join the technological revolution? Tendium is looking for an ambitious individual in a customer-facing role, ready for the next step in their career!"
     },
     {
       "id": "59fc008feed3f8",
@@ -114,7 +154,13 @@
       "match_score": 90,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Linux"
+      ],
+      "summary": "Om kunden Vår kund är verksam inom försvarsindustrin och utvecklar avancerade tekniska system där driftsäkerhet och tillförlitlighet är centrala delar."
     },
     {
       "id": "9490ce5462f24c",
@@ -132,7 +178,14 @@
       "match_score": 90,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "C# / .NET",
+        "SQL",
+        "Swedish"
+      ],
+      "summary": "Vill du ha ett meningsfullt arbete och bidra till ett säkrare Sverige i en osäker värld? Militära underrättelse- och säkerhetstjänsten (Must) söker nu Systemutvecklare för applikationssektionen vid kontoret för…"
     },
     {
       "id": "ccf888c8e2894a",
@@ -150,7 +203,17 @@
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "AI / ML",
+        "LLM / Agents",
+        "Git"
+      ],
+      "summary": "Om tjänsten Vi söker en junior AI-utvecklare som vill bygga AI-funktioner i en produkt som används av riktiga användare varje dag – från språkmodeller och promptdesign till AI-agenter, API-integrationer och…"
     },
     {
       "id": "c89cdb545231ec",
@@ -168,7 +231,13 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": true,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents"
+      ],
+      "summary": "Apotea AI Team Apotea is Sweden’s largest online pharmacy, and almost all of our software is built in house. The Apotea AI Team is reimagining how work is done at Apotea."
     },
     {
       "id": "4a6c32c693d7fe",
@@ -186,7 +255,16 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": true,
+      "duration": "Full-time",
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "AI / ML",
+        "Swedish"
+      ],
+      "summary": "Job Description We are looking for an experienced Test Developer to drive the shift from manual testing to AI-driven test automation. The role is based in Stockholm; the work arrangement is hybrid."
     },
     {
       "id": "a25c81f5f14d8d",
@@ -204,7 +282,15 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "React",
+        "C# / .NET",
+        "AI / ML",
+        "Git"
+      ],
+      "summary": "Vill du vara med och utveckla digitala lösningar som bidrar till ett säkert och hållbart digitalt samhälle?"
     },
     {
       "id": "cdbcd7a96053a4",
@@ -222,7 +308,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Company description: Ericsson AB Job description: About this opportunity Ericsson’s Early Career Program is an 18-month journey for you who are recently graduated or have up to five years of relevant experience."
     },
     {
       "id": "ced0ff37422fa0",
@@ -240,7 +331,16 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "JavaScript",
+        "Java",
+        "SQL",
+        "Linux",
+        "Swedish"
+      ],
+      "summary": "Plats: Stockholm. Vår avdelning levererar ledningssystem både till det svenska flygvapnet och till kunder utomlands."
     },
     {
       "id": "9691cc05dfa335",
@@ -258,7 +358,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents",
+        "Kubernetes",
+        "Azure",
+        "Linux",
+        "Networking"
+      ],
+      "summary": "🚀 We're Hiring: Senior API Integration Specialist – API Management, Azure & GenAI/LLM Integration Company: Hykmann Global Business Solutions AB Role: Senior Integration Specialist / API Manager Administrator…"
     },
     {
       "id": "0242dab9462f6f",
@@ -276,7 +386,15 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Java",
+        "AI / ML",
+        "Git"
+      ],
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Are you passionate about technology, product development, and exploring how automation and AI can improve ways of working?"
     },
     {
       "id": "b2afdb87fdf581",
@@ -294,7 +412,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Vill du vara med och bygga framtidens hållbara mjukvarusystem? Utvecklingslandskapet förändras snabbt i takt med att AI omformar hur mjukvara byggs."
     },
     {
       "id": "75cf70d75223db",
@@ -312,7 +435,15 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "Git",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Driv utvecklingen av säkra och skalbara utvecklarplattformar som gör det enklare för organisationen att leverera mjukvara och AI-lösningar i stor skala."
     },
     {
       "id": "7a50e2eac5c0e1",
@@ -330,7 +461,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "SQL",
+        "AI / ML",
+        "Docker",
+        "Kubernetes",
+        "GCP"
+      ],
+      "summary": "Bygg skalbara och tillförlitliga datalösningar som stärker sortimentsbeslut hos en internationell aktör inom retail. Vi söker en senior Data Engineer till ett etablerat datateam hos en internationell aktör inom retail."
     },
     {
       "id": "68c900676c3871",
@@ -348,7 +489,16 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "React",
+        "Node.js",
+        "SQL",
+        "AI / ML",
+        "English"
+      ],
+      "summary": "At Hemnet, we build one of Sweden’s most widely used digital services. Every day, we help people navigate some of life’s biggest decisions, and that brings high expectations for quality, reliability, and long-term…"
     },
     {
       "id": "e006a80d074427",
@@ -366,7 +516,13 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "English"
+      ],
+      "summary": "We are a small team teaching machines to run compliance work end-to-end. Brayns reads how operators actually work: documents, case history, the judgement of senior people, and turns that structure into agents that…"
     },
     {
       "id": "89e47c56bedb91",
@@ -384,7 +540,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "⚡️ What We Do Flower is Flexible Power. We are a next-gen energy company leveraging AI and machine learning to make renewable energy stable and always available – even when the sun isn’t shining and the wind isn’t…"
     },
     {
       "id": "47c466c4448b70",
@@ -402,25 +563,15 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "300db55bffbcc3",
-      "title": "Senior Full-Stack Engineer, AI & Data Platform",
-      "company": "Klimato AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "career.klimato.com",
-      "published_at": "2026-12-22T13:17:10",
-      "deadline": "2027-01-03",
-      "employment_type": "Heltid",
-      "description": "About Klimato Klimato delivers world-leading food climate data, powered by industry expertise. Our goal is to become the trusted data foundation for climate decisions across the global food system. We work with brands such as Accor, Hilton, Radisson, Compass Group and Quorn. We're a small, fast-moving team building on AWS in a TypeScript monorepo. We're AI-first, but not naive about it. We use Claude and Cursor daily, and we know where AI fails. What You'll Do Build our data platform end to end: customer portal, API extensions and a partner integration platform. Make automatic mapping really good: LLMs and ML where data is ambiguous, deterministic rules where correctness matters, plus evals and human review. Lay the groundwork for AI-assisted analysis customers can trust and trace. Make CI/CD fast and safe so we can ship several times a day. Keep things current: upgrades and infrastructure-as-code in sync with reality. Push for valuable refactoring, with evidence, in incremental steps. Hard Requirements High level english Ability to explain complex things in a simple way Experience with DevOps, AI and Startup Product Development Seniority in Product Development On prem in Stockholm What We'd Love to See Senior TypeScript: React/Vue and Node.js (NestJS/Express), plus Python for data and AI REST APIs with OpenAPI, auth (sessions, API keys, OAuth), Redis and queues Data pipelines with PostgreSQL and MongoDB, focused on quality and auditability AWS: ECS Fargate, Lambda, S3, CloudFormation, CloudWatch, IAM GitHub Actions optimisation and hands-on security practice Production LLM features and a solid grasp of traditional ML Candidate Bonus Interest in sustainability and regulations (CSRD/ESRS, GHG Protocol, EU Green Claims, LCA), food or ingredient data, or enterprise/procurement integrations.",
-      "match_score": 87,
-      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents",
+        "Azure",
+        "Networking"
+      ],
+      "summary": "Om tjänsten Maxitech söker två erfarna API Management-specialister till en större verksamhet i Solna."
     },
     {
       "id": "3e1c6f8196ad83",
@@ -438,25 +589,16 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "76ad12f525e5fb",
-      "title": "Data Engineer - Senior",
-      "company": "Bumbli Group AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "http://www.houseofrecruitment.se",
-      "published_at": "2026-12-20T22:40:20",
-      "deadline": "2027-01-19",
-      "employment_type": "Heltid",
-      "description": "Vi läser alla ansökningar, AI filtrerar inte din ansökan. Data Engineer – Hybrid, Stockholm Tjänsten är en tillsvidareanställning hos vår kund. När AI-agenter snabbt kan skriva kod och sätta upp pipelines, blir det mänskliga hantverket med djup förståelse för datamodellering, kvalitet och säkerhet viktigare än någonsin – allt det som krävs för att data ska kunna omvandlas till affärsnytta. Vem är du? Vi söker dig som har minst fem års erfarenhet som data engineer eller backendutvecklare efter avslutad examen och som vill fortsätta utvecklas inom dataområdet. Vi tror att du har en ingenjörsutbildning eller en examen inom data- eller systemvetenskap. Kanske har du glömt en del av kurserna, men du minns tydligt att programmering och att utforska data var det roligaste under studietiden. För att trivas hos oss tror vi att du: Är kvalitetsmedveten: Du vet att analys och AI-modeller aldrig blir bättre än kvaliteten på den data de bygger på. Du förstår att AI kan producera kod snabbt, men att det krävs kunskap för att avgöra om koden är säker, skalbar och förvaltningsbar. Du är filtret mot ‘slop’. Har teknisk bredd: Du känner dig trygg i språk som Python och SQL. Du har byggt data pipelines, kanske har du redan arbetat med plattformar som Microsoft Fabric, Databricks eller open source-verktyg som Apache Spark och dbt, eller är nyfiken på att fördjupa dina kunskaper inom dessa. Är nyfiken på AI: Du ser moderna “coding agents” som verktyg för att jobba smartare, inte som en ersättning för ditt eget tänkande. Om du dessutom har implementerat MCP-servrar eller RAG-lösningar är det en bonus. Värdesätter lärande: Du delar kunskap lika självklart som man delar en kaffe. Uppdraget? Vi bygger stabilt och långsiktigt. Vi jagar inte kortsiktigt sälj, utan arbetar utifrån kundens faktiska behov. Som konsult får du ansvar och frihet. Du kommer att arbeta i uppdrag där vi ligger i framkant, men där din uppgift är att säkerställa verklig nytta och teknisk höjd. Du blir bryggan mellan teknik och hållbara system. Vad vi erbjuder Detta är en chans att vara med och påverka kulturen i ett tidigt skede, utan osäkerheten som ofta finns i startups. Trygghet i ryggen: Grundarna är erfarna bolagsbyggare, tekniska ledare och säljare. Vi vet hur man säkrar rätt uppdrag och bygger stabila team. Marknadsmässiga villkor: Vi erbjuder en trygg anställning med konkurrenskraftig lön, pension och förmåner. Mänskligt fokus: En miljö fri från onödiga armbågar, där vi bevisar att framtidens techbolag kan vara både smarta och mänskliga. Utveckling: Möjligheten att definiera vad rollen som konsult innebär när AI skriver grovskissen, men du står för finliret. Intervjuer sker löpande — skicka gärna din ansökan så snart som möjligt. Du blir anställd direkt av företaget. Du får veta vilket företag det gäller när du är i kontakt med rekryteraren. Bumbli Group är inte arbetsgivaren utan rekryteringspartner. Välkommen med din ansökan! Bumbli Group är en del av House of Recruitment — en personlig, traditionell och kvalitetsdriven rekryteringsbyrå i Göteborg.",
-      "match_score": 87,
-      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "SQL",
+        "AI / ML",
+        "LLM / Agents",
+        "English"
+      ],
+      "summary": "Sellpy's vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens."
     },
     {
       "id": "5ba85809c9b867",
@@ -474,7 +616,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "SQL",
+        "AI / ML",
+        "LLM / Agents",
+        "GCP",
+        "English"
+      ],
+      "summary": "Plats: Stockholm. About the role We're looking for a Data Engineer consultant to join an established data team at Retail Tech. You'll build and maintain the data foundation behind assortment decisions."
     },
     {
       "id": "d49b8662d86256",
@@ -492,7 +644,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Energy is getting more complicated. We make it simple. That's our mission – and soon it can be yours too. To make things simple for our customers, we offer one of the widest product ranges in the energy market."
     },
     {
       "id": "a02e141bea7a8e",
@@ -510,7 +667,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "AI Product Engineer på plats i Stockholm Stockholm | Heltid Vill du bygga framtidens digitala produkter tillsammans med entreprenörer som tänker stort?"
     },
     {
       "id": "0a9bb25c667aab",
@@ -528,7 +690,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "React",
+        "C# / .NET",
+        "SQL",
+        "AI / ML",
+        "Kubernetes",
+        "Azure"
+      ],
+      "summary": "Job Description We are looking for an experienced Platform Engineer with a main focus on Databricks and Power BI to operate and further develop a data platform in Azure. The role is based in Stockholm."
     },
     {
       "id": "1b68d3f85be94c",
@@ -546,7 +718,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "React",
+        "C# / .NET",
+        "SQL",
+        "AI / ML",
+        "AWS",
+        "Git"
+      ],
+      "summary": "What we do at Qliro At Qliro we deliver safe and simple payments. We are a dedicated partner to our merchants who serve their customers every day. We believe that if our merchants grow, we grow."
     },
     {
       "id": "d6beed4551c758",
@@ -564,7 +746,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "What we do at Blykalla Blykalla is a global leader in advanced nuclear technology, commercialising the next generation of clean, reliable energy through its lead-cooled reactor, the SEALER."
     },
     {
       "id": "a1107339f35d2e",
@@ -582,7 +769,16 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "AI / ML",
+        "LLM / Agents",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Bygg nästa generations AI-stödda kreativa produktion genom att omvandla idéer och nya modeller till skalbara arbetsflöden för bild och video. Vill du omsätta generativ AI i praktiska kreativa lösningar?"
     },
     {
       "id": "24aa372b1171c4",
@@ -600,7 +796,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "React",
+        "C# / .NET",
+        "SQL",
+        "AI / ML",
+        "Kubernetes"
+      ],
+      "summary": "Bygg och vidareutveckla en säker, skalbar dataplattform i Azure med Databricks, Power BI och AI som centrala byggstenar."
     },
     {
       "id": "ca6fbae59829a5",
@@ -618,7 +824,13 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "Azure"
+      ],
+      "summary": "Are you the kind of Data Engineer who can turn complex data challenges into seamless, scalable solutions?"
     },
     {
       "id": "55af28c5cde493",
@@ -636,43 +848,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "917fac0edeb5b2",
-      "title": "Senior CFD Engineer",
-      "company": "Celsus Engineering AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "http://celsusengineering.se",
-      "published_at": "2026-12-10T16:54:55",
-      "deadline": "2027-05-31",
-      "employment_type": "Heltid",
-      "description": "About the Role We are looking for a Senior CFD Engineer to join a battery thermal team working on pack and module development. The role is mainly about technical depth. You will run thermal and flow simulations that feed directly into design and test decisions, and you will work largely on your own within a well-structured planning cycle. Essential Requirements • Battery knowledge at pack, module or cell level. This can be theoretical, for example through simulations, calculations or technical studies • Strong background in CFD and thermal simulation • Hands-on experience with STAR-CCM+ • Experience working with Jira Desirable Skills • Automotive industry experience, ideally with previous work at customer location • Practical experience handling batteries • Understanding of battery chemistry • Scripting, programming, automation or AI skills • Familiarity with Lean and Agile ways of working, including PI planning, increments and sprint planning • Swedish language skills (fluent English is fully sufficient) Key Responsibilities • Join either the pack thermal or module team (8 to 10 engineers), where simulation tasks are allocated • Take part in PI planning every 10 weeks to get a full view of upcoming projects • Deliver two to three simulation assignments per 10 week increment, each defined in a Technical Assignment (TA) document • Collect CAD and geometry data, then run a kickoff meeting with the internal customer (usually a test engineer or designer) • Carry out simulation iterations and present the results to the internal customer • Refine and rerun simulations, typically over one to three rounds, until the results are approved • Work mostly on your own, with collaboration focused on planning sessions and contact with internal customers Personal Attributes • Structured approach to work, with strong problem solving skills • Works well in a team with engineers at all levels of experience • Communicative and approachable • Contributes to teamwork and internal coordination",
-      "match_score": 87,
-      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "fb814947b74c55",
-      "title": "Senior Security Engineer",
-      "company": "Gelato Sweden AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://www.gelato.com/careers/jobs?utm_source=Arbetsformedlingen&ashby_jid=b0227f02-4ace-4221-b017-5dc5055a852a",
-      "published_at": "2026-12-10T14:19:15",
-      "deadline": "2027-02-19",
-      "employment_type": "Heltid",
-      "description": "About Gelato Gelato runs the world’s largest network for on-demand production of customized products, from t-shirts and wall art to mugs, books and cards. We’re an AI-first, cloud-native platform with zero physical assets: GelatoCreate connects e-commerce businesses to 250+ partners across 32 countries, reaching over 5 billion people in under 72 hours. GelatoConnect, our AI-driven print production OS, runs producers’ operations end to end, covering procurement, workflow and logistics. Optimalprint, where Gelato began, is our consumer brand in 20+ markets, helping millions of customers create personalised cards, wall art and gifts, online and through its app. Together they sit between thousands of merchants, our production partners and millions of customers. Every order carries someone’s data, designs and brand. AI at the Core We are not just early adopters of AI — we’re AI-native builders, and security is no exception. AI is how we work. Engineers use LLMs for code generation, testing and documentation, and autonomous agents drive platform resilience, observability, cost control and internal workflow automation. Our security team works the same way, with LLMs and agents handling alert triage, threat summaries, runbooks and response orchestration. AI is also what we protect. AI agents already run inside GelatoConnect and our core platform. They map product catalogues, validate file uploads, and even write and deploy integration code. Agents with that kind of reach raise new questions about tool permissions, prompt injection and data flows, and you’ll make sure what they build is secure without slowing our teams down. The Role This isn’t an analyst role where you watch dashboards and send findings back. Our engineers now ship many times more than they used to with AI, so reviewing their work by hand doesn’t scale. You’ll build the agents and automation that review alongside them, make sure the agents engineering builds are secure too, and act as the bridge between information security and engineering. You’ll join a small information security team and work across application security, cloud and identity, and detection and response. You don’t need to be an expert in all of it. If you’re strong in a few of these areas and keen to grow into the rest, we’ll help you get there. What You’ll Do Automate with AI: build and operate agents for code and change review, alert triage, finding validation, investigation summaries and routing to owners. You’ll connect them safely to internal systems with least privilege, audit logs and human approval for risky actions. You’ll measure them honestly (accuracy, false-positive rate, time saved, what a human had to correct) and retire the ones that don’t earn their keep. Secure the SDLC: own SAST, SCA, secret, container and IaC scanning, tuned so engineers trust the signal. Threat-model new services and AI features early, including the agents engineering builds, and build paved-road defaults (libraries, templates, CI checks) so common vulnerability classes become hard to introduce. Secure Cloud and Identity: assess and audit cloud and container platform security, including least-privilege IAM, preventative guardrails, cluster hardening, runtime detection and the infrastructure as code behind it. Our Platform team owns implementation. You’ll also manage identity provider roles, clients and access reviews, and keep authentication and authorisation consistent across services. Detect and Respond: monitor through ou",
-      "match_score": 87,
-      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "SQL",
+        "AI / ML",
+        "Azure",
+        "GCP",
+        "Swedish"
+      ],
+      "summary": "Vill du göra data användbar för analys, beslut och AI? To Be Done söker en data engineer eller BI-utvecklare för långsiktiga konsultuppdrag hos myndigheter och företag."
     },
     {
       "id": "d3e5ff0f5a8731",
@@ -690,7 +876,15 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "Azure",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om tjänsten Det här är ett konsultuppdrag med mycket goda möjligheter till överrekrytering. I den här rollen får du initialt en anställning hos Bravura, och det är uttalat att vår kund har för avsikt och mål att erbjuda…"
     },
     {
       "id": "812b9c0f78c23d",
@@ -708,7 +902,17 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "C# / .NET",
+        "C / C++"
+      ],
+      "summary": "SENNA is hiring Junior and Senior Software Engineers SENNA is an Engineering & IT firm operating in Sweden. We are looking for junior and senior Software Engineers in Stockholm, Gothenburg and Mälardalen."
     },
     {
       "id": "ac5ea700bedd80",
@@ -726,43 +930,12 @@
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "7ec6a78b323e56",
-      "title": "Senior Fullstack-utvecklare till Filed",
-      "company": "Filed AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://careers.filed.com/jobs/8225314-fullstack-developer-python-react",
-      "published_at": "2026-11-11T12:59:20",
-      "deadline": "2027-04-30",
-      "employment_type": "Heltid",
-      "description": "Senior Fullstack-utvecklare till Filed Filed är AI-skatteberedaren som USA:s redovisningsbyråer litar på. Skatt är ryggraden i den amerikanska ekonomin, värd 5 biljoner dollar per år, och branschen brottas med en talangbrist ingen har lyckats lösa. Det är det vi fixar. På under två år har vi blivit marknadsledare. Vi växer med miljontals dollar i intäkter varje kvartal, hundratals byråer använder Filed i systemen de redan arbetar i, och vi har rest 17,2 miljoner dollar med Northzone i spetsen. Våra kunder är mid-market och enterprise, inklusive några av världens största byråer. Vad du bygger och driver Arkitekturen bakom arbetsflödena skatteproffs lever i varje dag, från dokumentintag via granskning till leverans Djupa integrationer med skattemjukvaran byråerna redan använder, med de tekniska vägval det kräver Pipelines som flyttar dokument, data och deklarationer pålitligt i stor skala, genom skattesäsongens mest intensiva veckor Du äger hela funktionsområden, från arkitekturbeslut till leverans, och sätter den tekniska riktningen tillsammans med produkt och skatteexperter. Du höjer ribban för kodkvalitet, delar med dig av ditt kunnande till mer juniora kollegor och får LLM:er att leverera högre precision och transparens i produktion. Din profil Djup erfarenhet av TypeScript, React och Python, du har byggt och skalat komplexa, datatunga system i produktion Stark inom systemdesign: du fattar arkitekturbeslut som håller när trafik, data och team växer Van vid Google Cloud och/eller Azure Meriterande: reglerade branscher, LLM-baserade system i produktion, eller att ha tagit en produkt från 0 till 1 och skalat den Trygg i att fatta beslut på ofullständig information, van att leda tekniskt utan att vänta på mandat, och du äger ditt arbete fullt ut Laget Vi ser oss som ett idrottslag: hög prestation, höga standarder, riktiga resultat. Vår eNPS är +60 och hela bolaget möts på offsite var fjärde månad. Vi tror på radikal transparens, från bolagets ekonomi till hur vi arbetar tillsammans. Förmåner: minst 30 dagars semester, samtliga lagstadgade förmåner och mer därtill, offsites var fjärde månad. Processen: introsamtal (30 min), teknisk genomgång och uppgift (60 min), slutintervju (120 min). Totalt 3,5 timmar. Filed backas av Northzone, Neo, Analog och Raine. Häng med medan \"jag var med när allt började\" fortfarande är sant. Senior Fullstack Engineer at Filed Filed is the AI tax preparer trusted by America's accounting firms. Tax is the backbone of the US economy, worth 5 trillion dollars a year, and the industry is straining under a talent shortage no one has solved. That is what we are fixing. In under two years we have become the market leader. We add millions of dollars of revenue every quarter, hundreds of firms run Filed inside the systems they already use, and we have raised 17.2 million dollars, led by Northzone. Our customers are mid-market and enterprise, including some of the largest firms in the world. What you'll build and drive The architecture behind the workflows tax professionals live in every day, from document intake through review to delivery Deep integrations with the tax software firms already use, and the technical trade-offs that come with them The pipelines that move documents, data, and returns reliably at scale, through the most intense weeks of tax season You'll own entire feature areas, from architecture decisions through delivery, and set technical direction together with product and tax experts. You'll raise the b",
-      "match_score": 87,
-      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "9ba9ae43e66f14",
-      "title": "Senior Systemutvecklare - var med och utveckla viktiga lösningar",
-      "company": "Trafikverket",
-      "location": "Borlänge",
-      "region": "Dalarnas län",
-      "category": "internship_tech",
-      "source": "Platsbanken",
-      "url": "https://trv.heroma.se/prod/TRVpp01/ExternWebbV2/LedigaJobb/EW2PageAnnons.aspx?arenderef=8507162185908498510",
-      "published_at": "2026-12-23T17:06:30",
-      "deadline": "2027-01-20",
-      "employment_type": "Heltid",
-      "description": "Är du erfaren systemutvecklare och vill ta ett större tekniskt ansvar? Hos oss får du arbeta med komplexa system, bidra med din erfarenhet tillsammans med kompetenta kollegor och vara med och påverka både tekniska lösningar och hur vi utvecklar dem. Arbetsuppgifter Som senior systemutvecklare är du en viktig del av det tekniska utvecklingsarbetet. Du arbetar framför allt med utveckling och programmering, men med din erfarenhet är du också med och påverkar hur vi tar oss an våra utmaningar - från de första diskussionerna om behov och krav till färdig IT-lösning. En viktig del av rollen är att bidra med helhetsperspektiv, identifiera tekniska möjligheter och utmaningar samt verka för lösningar som är hållbara över tid. En vanlig dag kan innebära att du utvecklar och vidareutvecklar komplexa IT-system med höga krav på kvalitet och tillgänglighet deltar i dialoger kring krav och föreslår tekniska lösningar utifrån verksamhetens behov agerar som tekniskt bollplank och stöd i design- och arkitekturfrågor stöttar kollegor och delar med dig av din tekniska erfarenhet Vårt erbjudande: Vi är glada över att ha rankats högt i undersökningar om Sveriges mest attraktiva arbetsgivare. Vi kan bland annat erbjuda dig en stimulerande tjänst, där du i ett tvärfunktionellt team får bidra på riktigt till utvecklingen av våra system. Arbetet ger goda möjligheter att utvecklas och är flexibelt så du ges också möjlighet att arbeta på distans upp till två dagar i veckan. Klicka in på länken för att läsa om våra förmåner: Att jobba på Trafikverket - www.trafikverket.se Kvalifikationer Vem är du? Vi lägger stor vikt vid dina personliga egenskaper och värdesätter att du har stort tekniskt intresse, är analytisk och lösningsorienterad. Du tar gärna initiativ för att hitta kvalitativa lösningar och driver arbetet framåt. Din förmåga att se helheten och omsätta verksamhetens behov till fungerande IT-lösningar är god. Du trivs bäst i team och drivs av att utveckla både dig själv och dina kollegor men är samtidigt självgående i din roll. Vi söker dig som mångårig aktuell erfarenhet av systemutveckling genom hela utvecklingskedjan: krav, design, programmering, test och driftsättning mångårig aktuell erfarenhet av programmering inom Microsoftplattformen med C#, .NET och SQL aktuell erfarenhet av att arbeta i en tekniskt ledande roll, exempelvis Lead Developer högskole-/universitetsutbildning inom IT om minst 180 hp, alternativt annan utbildning i kombination med erfarenhet som vi bedömer likvärdig mycket goda kunskaper i svenska och engelska i tal och skrift. Det är meriterande om du aktuell erfarenhet av arbete inom mjukvaruarkitektur aktuell erfarenhet av Angular och JavaScript erfarenhet av test- och driftsättningsautomation erfarenhet av utveckling i komplexa IT-miljöer erfarenhet från agila arbetsmetoder Övrig information Rekryterande chef är nåbar för eventuella frågor om tjänsten från 7/1-27. För att undvika att du missar viktig information om din ansökan behöver du se till att hålla dig uppdaterad via Min karriärsida! Vi använder främst mail (från mejladress: noreply@heroma.se) för att göra utskick och kallelser. Kolla din inkorg och även skräppost/SPAM regelbundet under denna tid för att vara säker på att du får all information från oss! Du kan med fördel även lägga till den mejladressen i dina mejlkontakter. #LI-Hybrid #LI-LG1 Ansökan De frågor som du får besvara när du skickar in din ansökan kommer att ligga till grund för det första urvalet vi gör. Om det int",
-      "match_score": 86,
-      "match_reason": "Tech/AI internship",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Volumental is the footwear industry’s leading FitTech™ company, using 3D scanning and machine learning to match people with shoes that truly fit."
     },
     {
       "id": "0febb06353a032",
@@ -780,7 +953,17 @@
       "match_score": 86,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "JavaScript",
+        "Java",
+        "C# / .NET",
+        "AI / ML",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Vill du bidra till allas rätt att läsa på sina villkor? Myndigheten för tillgängliga medier (MTM) söker nu en systemutvecklare med fokus på test och kvalitetssäkring som vill bidra till myndighetens demokratiska…"
     },
     {
       "id": "04b3d75fe29cf5",
@@ -798,7 +981,13 @@
       "match_score": 86,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Är du ingenjören som gärna fördjupar dig i tekniska problem och vill förstå hur olika system hänger ihop?"
     },
     {
       "id": "2da8f6a37a7087",
@@ -816,7 +1005,12 @@
       "match_score": 86,
       "match_reason": "Coding/AI role · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: At Ericsson, we are shaping the future of connectivity."
     },
     {
       "id": "6ae3045b111a5d",
@@ -834,7 +1028,17 @@
       "match_score": 86,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Java",
+        "SQL",
+        "AI / ML",
+        "Docker",
+        "Kubernetes",
+        "Swedish"
+      ],
+      "summary": "Är du en kreativ backendutvecklare med intresse för att jobba med databaser? Drivs du av att göra nytta och påverka samhället på riktigt? Då kan det här vara en roll för dig."
     },
     {
       "id": "08530e4b8114c6",
@@ -852,7 +1056,17 @@
       "match_score": 86,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "C# / .NET"
+      ],
+      "summary": "Om oss Vi är ett konsultföretag som arbetar med innovation, digital transformation och utveckling av hållbara tekniska lösningar."
     },
     {
       "id": "6a4b72b714d33e",
@@ -870,7 +1084,13 @@
       "match_score": 86,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Driv digitaliseringen av framtidens produktion genom att utveckla och konfigurera MES-lösningar i en avancerad tillverkningsmiljö. Vill du bidra till en mer datadriven och effektiv produktion?"
     },
     {
       "id": "042f5bc914c16e",
@@ -888,7 +1108,17 @@
       "match_score": 83,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "React",
+        "SQL",
+        "AI / ML",
+        "LLM / Agents"
+      ],
+      "summary": "Vill du vara med och bidra till att skapa Sveriges bästa hälso- och sjukvård och ett hållbart samhälle med tillväxt i hela Västra Götaland?"
     },
     {
       "id": "2502ba885ac09d",
@@ -906,7 +1136,12 @@
       "match_score": 83,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Join Ericsson Radio as a Radio Technical Support Engineer and help shape the future of customer support!"
     },
     {
       "id": "706b27260c3a31",
@@ -924,25 +1159,14 @@
       "match_score": 83,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "1409a8840705d4",
-      "title": "First Line Team Lead till IT-konsultbolag",
-      "company": "Nordicrule AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "it_support",
-      "source": "Platsbanken",
-      "url": "https://www.nordicrule.se/jobs/77-first-line-team-lead-till-it-konsultbolag/?pnty_src=platsbanken",
-      "published_at": "2026-12-09T10:24:15",
-      "deadline": "2027-01-17",
-      "employment_type": "Heltid",
-      "description": "Vill du kombinera ditt tekniska intresse med möjligheten att leda och utveckla ett team inom IT-support? Trivs du i en roll där du får skapa struktur, coacha kollegor och bidra till en supportleverans av högsta kvalitet? Nordicrule söker nu en First Line Team Lead till ett växande IT-konsultbolag med specialistkompetens inom Microsofts plattformar och tjänster. Här får du en central roll med ansvar för den dagliga supportverksamheten, samtidigt som du får möjlighet att påverka arbetssätt, utveckla teamet och växa i ditt ledarskap. OM FÖRETAGET Vår kund är ett svenskt IT-konsultbolag som hjälper företag att modernisera och effektivisera sina IT-miljöer genom lösningar inom molntjänster, IT-säkerhet, modern arbetsplats, data och AI. Bolaget har en stark position inom Microsofts ekosystem och arbetar nära sina kunder för att skapa moderna, säkra och långsiktigt hållbara IT-lösningar. Företagskulturen präglas av entreprenörskap, kunskapsdelning och samarbete. Här erbjuds en arbetsmiljö med korta beslutsvägar, stort individuellt ansvar och goda möjligheter att påverka verksamhetens fortsatta utveckling. OM ROLLEN Som First Line Team Lead ansvarar du för att leda och koordinera det dagliga arbetet inom First Line Support. Du säkerställer att teamet har rätt förutsättningar att leverera effektiv och kvalitativ IT-support till bolagets företagskunder. Du arbetar nära supportteknikerna, stöttar i tekniska frågor och driver förbättringar inom ärendehantering, processer och leveranskvalitet. En viktig del av rollen är även att följa upp teamets prestation genom nyckeltal och identifiera möjligheter till effektivisering. Rollen innebär operativt ledarskap utan formellt personalansvar initialt, men med möjlighet att på sikt ta ett större ledaransvar. Du rapporterar till Head of IT Support. DINA HUVUDSAKLIGA ARBETSUPPGIFTER Leda och prioritera First Line-teamets dagliga arbete samt coacha och utveckla medarbetarna Stötta teknikerna i felsökning, incidenthantering och eskaleringsbeslut Följa upp nyckeltal såsom SLA, ärendevolymer, backlogg och lösningsgrad Identifiera förbättringsområden och utveckla processer, dokumentation och arbetssätt Säkerställa effektiv samverkan mellan First Line, Second Line och övriga supportfunktioner Driva förbättringar inom automatisering, AI och systemstöd för att effektivisera supportleveransen VI SÖKER DIG SOM Har minst 5 års erfarenhet av operativ IT-support eller Service Desk Har erfarenhet av att leda och koordinera andra i det dagliga arbetet, exempelvis som Team Lead eller projektledare Har erfarenhet av att följa upp leverans, analysera nyckeltal och driva förbättringsåtgärder Har god teknisk förståelse för Microsoft 365, Windows, Entra ID/Active Directory och Intune Har kunskap inom klienthantering, behörigheter, identitet samt grundläggande nätverk och infrastruktur Har erfarenhet av ITSM, strukturerad ärendehantering och arbete med SLA:er Har erfarenhet av kundkontakt och ett starkt service- och kvalitetsfokus Har arbetat med att utveckla processer och arbetssätt inom IT-support Det är meriterande om du har erfarenhet av Power BI, Dynamics 365 Customer Service eller Pingaway Formellt personalansvar ITIL eller motsvarande ITSM-ramverk, gärna med certifiering Som person är du trygg, tydlig och lösningsorienterad med ett genuint intresse för att utveckla andra. Du trivs med att ta ansvar, skapa struktur och driva förbättringar. Du är samtidigt prestigelös, kommunikativ och handlingskraftig, med förmågan att behål",
-      "match_score": 83,
-      "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents",
+        "Azure"
+      ],
+      "summary": "Vill du bygga AI som gör jobbet enklare för våra kunder? Som teknisk AI-konsult hos oss kombinerar du teknisk kompetens och affärsförståelse för att utveckla lösningar nära kunden."
     },
     {
       "id": "2b64910156dde7",
@@ -960,7 +1184,17 @@
       "match_score": 83,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "AI / ML",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Swedish"
+      ],
+      "summary": "På Softhouse hjälper vi kunder att ta steget från experiment till driftsäkra AI- och ML-lösningar som fungerar i verkligheten."
     },
     {
       "id": "5664dfd1e7dd44",
@@ -978,7 +1212,15 @@
       "match_score": 82,
       "match_reason": "IT/Tech support · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Active Directory",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Sök ett utvecklande konsultuppdrag hos vår kund där du får arbeta med avancerad problemlösning i en stöttande miljö med stark laganda."
     },
     {
       "id": "1693a2ebb45203",
@@ -996,7 +1238,15 @@
       "match_score": 82,
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "C# / .NET",
+        "AI / ML",
+        "Swedish"
+      ],
+      "summary": "Vill du arbeta med programmering, bildanalys och avancerad teknik i en miljö där du snabbt får se effekten av ditt arbete?"
     },
     {
       "id": "8a82f741b34243",
@@ -1014,7 +1264,17 @@
       "match_score": 82,
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Docker",
+        "AWS",
+        "Embedded"
+      ],
+      "summary": "Vill du vara med och utveckla molntjänsterna bakom uppkopplade produkter som används i människors hem världen över?"
     },
     {
       "id": "11e94fad135c7b",
@@ -1032,7 +1292,12 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": true,
+      "duration": "12-18 months · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Job Description We are looking for an experienced SAP SuccessFactors Employee Central specialist to strengthen a company's HR systems team with deep technical and functional expertise."
     },
     {
       "id": "65fd3a2ed13105",
@@ -1050,25 +1315,16 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "80a57bcf33684e",
-      "title": "Senior Developer in Test Orchestration",
-      "company": "Ericsson AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://ericsson-ab.contactrh.com/jobs/9669/44651576",
-      "published_at": "2026-12-23T23:25:03",
-      "deadline": "2027-01-04",
-      "employment_type": "Heltid",
-      "description": "Company description: Ericsson AB Job description: Join our Team About this opportunity: We are currently seeking a passionate and skilled Senior Software Developer to join our multi functional team dedicated to developing the next generation of test environment platforms for radio software. Our mission is on one hand to automate the provisioning, booking and life cycle management of test environments for radio and digital network solutions. And on the other hand, develop test data analytics and quality intelligence platform, enabling engineering organizations across R&D to collect, process, analyze and visualize large-scale verification data. In this role, you will be involved in all stages of the software development lifecycle, including: • Software design and integration • Verification and simulation • Tool development • Product Lifecycle Management (PLM) support • Documentation You will also play a key role in shaping the future of the product by conducting: • Requirements analysis • System and architectural design • Technical discussions with users and external stakeholders What you will do: • Develop, implement, integrate, and maintain microservices• Be an end-to-end owner of the implemented functionality: from design and implementation through verification and deployment to production support• Collaborate with other design teams and other international cross-functional teams• Drive improvements by coming up with new insights related to our products and processes • Create supporting infrastructure such as monitoring, CI/CD, and test environment• Analyze large-scale verification and test data generated from Ericsson product validation activities• Work with data pipelines, analytics platforms and quality assessment systems• Investigate AI and Machine Learning techniques to extract insights from test execution data• Explore automated quality assessment, anomaly detection and release confidence estimation • Develop and evaluate data-driven approaches supporting engineering decision making • Contribute to scalable data platform solutions handling millions of test results and measurements • Design, prototype and validate analytical models and cloud-native software solutions • Present findings and recommendations The skills you bring: • Proficiency in Java, Spring Boot, and/or Python for full stack development and automation • Hands-on experience with cloud-native technologies such as Docker, Kubernetes, and Helm • Knowledge of CI/CD pipelines and automation tools, including Jenkins, Artifactory, and SonarQube • Strong written and verbal communication skills in English • Ability to quickly learn and adapt to new technologies and business domains • A collaborative mindset and self-driven attitude with a passion for continuous improvement• A proactive, solution-oriented approach to problem-solving and innovation and great analytical skills • Understanding of software testing practices, including unit, integration, and functional testing It's a plus if you have: • Experience with telecommunication • Experience with generative AI-based coding buddies (e.g. GitHub Copilot) • Experience with shell scripting in Linux environment • Experience with REST API Design • Experience with MongoDB/document databases • Prior work experience in Scrum We follow Lean and Agile methodologies and value continuous improvement, innovation, and learning as part of our everyday work. If you're looking for an opportunity where your contributions truly make an impact",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "C / C++",
+        "Linux",
+        "Git",
+        "Embedded",
+        "English"
+      ],
+      "summary": "🚀 We're Hiring: Senior C++ Software Developer – Sensor Signal Processing & Automated Driving Company: Hykmann Global Business Solutions AB Role: Senior C++ Software Developer Specialisation: Sensor Signal Processing &…"
     },
     {
       "id": "2bd1640e3104b1",
@@ -1086,7 +1342,14 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Java",
+        "AI / ML"
+      ],
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: We are currently seeking a passionate and skilled Software Developer to join our cross-functional team developing the next…"
     },
     {
       "id": "e6ea91c80a43cb",
@@ -1104,7 +1367,17 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "Java",
+        "C# / .NET",
+        "C / C++",
+        "AI / ML"
+      ],
+      "summary": "Hittar du felet i koden innan någon annan gör det? Vi söker en säkerhetsingenjör som äger arbetet med statisk kodanalys. Om uppdraget Ett industriföretag med uppkopplade produkter höjer nivån på sin produktsäkerhet."
     },
     {
       "id": "07c17d57438cb5",
@@ -1122,7 +1395,17 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Java",
+        "C# / .NET",
+        "C / C++",
+        "Kubernetes",
+        "Linux"
+      ],
+      "summary": "Vill du arbeta med tekniskt utmanande uppdrag och fortsätta utvecklas tillsammans med kompetenta kollegor?"
     },
     {
       "id": "517cf70bc0f559",
@@ -1140,25 +1423,10 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "095ed87479c3ef",
-      "title": "Senior utbildare och funktionsstöd för fordonsförvaltningssystem",
-      "company": "Agile Resources AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://recruit.agile.nu/apply/jp-7e4191d5a7607cdd?source=platsbanken",
-      "published_at": "2026-12-23T11:15:54",
-      "deadline": "2027-01-22",
-      "employment_type": "Heltid",
-      "description": "Driv utbildning och funktionsstöd vid införandet av ett nationellt fordonsförvaltningssystem för regional tågtrafik. En aktör inom regional kollektivtrafik inför ett fordonsförvaltningssystem för datadriven tillgångsförvaltning av spårfordon. Nu söker vi en senior utbildare som vill skapa förutsättningar för en lyckad övergång från projekt till förvaltning. Du får en central roll i att göra systemet användbart, begripligt och väl förankrat hos användare i hela Sverige. Om rollen Ansvara för utbildning och funktionsstöd inför, under och efter produktionssättning. Arbeta nära förvaltning, projektorganisation, användarverksamhet och systemleverantörer. Stötta etableringen av ett gemensamt arbetssätt för systemets användare. Genomföra utbildningsinsatser för bland annat fordonsansvariga, controllers, verkstadschefer och järnvägsingenjörer. Det här kommer du göra Planera, koordinera, utveckla och hålla rollbaserade utbildningar. Ta fram och förvalta kursplaner, kurskalender, utbildningsregister och utbildningsmaterial. Genomföra kompetensinventeringar och föreslå utvecklade utbildningsupplägg för olika roller. Producera instruktionsfilmer och material för lärarledda utbildningar, självstudier och distansstöd. Delta i acceptanstester samt bidra till dokumentation och användarstöd. Vi söker dig som har Högskole- eller universitetsutbildning inom IT, IT-förvaltning, datavetenskap eller systemvetenskap, alternativt minst fem års relevant erfarenhet från komplex IT-miljö. Minst fem års erfarenhet av att utforma och leda utbildningar inom järnväg eller en jämförbar komplex verksamhet. Erfarenhet av att initiera, planera och driva minst två förändringsinsatser kopplade till nya utbildningar och dokumentation. Mycket god kunskap om E2M. Mycket god förmåga att kommunicera på svenska och engelska, i tal och skrift. Meriterande: utbildning inom pedagogik, metodik, presentationsteknik, projektledning eller järnvägsteknik samt erfarenhet av LMS och spårfordon. Teknik & Verktyg E2M LMS för planering och uppföljning av lärande. Digitala utbildningsformat, instruktionsfilmer och användardokumentation. Acceptanstest och systemnära användarstöd. Praktisk information Ort: Stockholm. Arbetssätt: arbete på plats, med resor till användarverksamheter på olika orter i Sverige. Språk: svenska och engelska.",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "About this opportunity: We are looking for a curious algorithm developer with digital signal processing (DSP) skills and a foundation in RF and power amplifiers (PAs) to join our team."
     },
     {
       "id": "ef81f6b92232df",
@@ -1176,7 +1444,12 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället."
     },
     {
       "id": "bb8714e8c676d1",
@@ -1194,7 +1467,13 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Networking",
+        "Swedish"
+      ],
+      "summary": "Om rollen Som systemintegratör kommer du att omsätta driftkort och funktionsbeskrivningar till fungerande styrfunktioner och integrationer."
     },
     {
       "id": "83dd2ff76b6795",
@@ -1212,7 +1491,17 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "8 månader",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "Java",
+        "C# / .NET",
+        "C / C++",
+        "Rust"
+      ],
+      "summary": "Drivs du av att utveckla smarta mjukvarulösningar och arbeta med modern teknik? Vill du arbeta i en spännande och teknikintensiv miljö? Vi söker nu en mjukvaruutvecklare till vår kund i Solna."
     },
     {
       "id": "fe9f92eaa292e9",
@@ -1230,7 +1519,15 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "C / C++",
+        "Rust",
+        "Swedish",
+        "English"
+      ],
+      "summary": "1 plats(er). Vill du göra samhällsnytta och bidra till Sveriges oberoende i världen? Vi söker just nu systemutvecklare till avdelningen för cyberverksamhet. På FRA är varje arbetsuppgift en del av något större."
     },
     {
       "id": "bc250c99d127a0",
@@ -1248,7 +1545,17 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Java",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "GCP"
+      ],
+      "summary": "H&M is reshaping the future of promotions and customer incentives at a global scale! We are driving a major transformation across all our channels, involving significant architectural improvements, and unlocking endless…"
     },
     {
       "id": "4a0515d1199b08",
@@ -1266,25 +1573,12 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "1003215753f908",
-      "title": "Senior Data Engineer – Software Engineering & Cloud",
-      "company": "SwedQ AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://career.swedq.se/jobs/8924971-senior-data-engineer-software-engineering-cloud/applications/new?promotion=2353618-arbetsformedlingen",
-      "published_at": "2026-12-21T14:41:21",
-      "deadline": "2027-06-19",
-      "employment_type": "Heltid",
-      "description": "Providing Value & Impact – SwedQ At SwedQ, we're looking for a Senior Data Engineer with a strong software engineering background who enjoys solving complex technical challenges, designing scalable architectures and building systems that handle large volumes of data. Maybe you started your career as a backend developer and gradually moved into data engineering. Maybe you've spent the last few years building distributed systems, optimizing data pipelines and exploring cloud-native technologies. Either way, we appreciate engineers who understand what happens under the hood. What you'll be doing As a consultant at SwedQ, you'll work alongside experienced engineers, architects, data scientists and product teams, taking ownership of technical solutions from initial design to production. Your responsibilities may include: Designing and developing scalable batch and real-time data pipelines. Building and maintaining data lakes, data warehouses and modern data platforms. Developing distributed systems, microservices and event-driven architectures. Designing data models and optimizing large-scale data processing. Developing backend services, APIs and system integrations. Implementing automated testing, CI/CD and Infrastructure as Code. Establishing monitoring, alerting, data quality and governance practices. Optimizing system performance, reliability and cloud infrastructure costs. Building infrastructure that enables machine learning and AI-powered applications. Contributing to architectural decisions, code reviews and engineering best practices. Who are you? 5+ years of professional experience within Data Engineering, Backend Development or Software Engineering. Strong programming skills in Python and experience with additional languages such as Go, Java or Scala. Advanced SQL skills and a solid understanding of relational and non-relational databases. Hands-on experience with designing, building and operating production-grade data pipelines. Strong experience with cloud platforms, preferably GCP or AWS. Solid understanding of distributed systems, scalability and event-driven architectures. Experience with ETL/ELT processes, data modelling and workflow orchestration. Experience with containerization, infrastructure automation and CI/CD. Strong understanding of software engineering principles, design patterns and clean code. Experience working with production monitoring, troubleshooting and incident management. Ability to independently make architectural decisions and communicate technical solutions to different stakeholders. Fluent in English. Area Technologies Programming Python, Go, Scala, Java, SQL Cloud GCP, AWS, Azure Data Engineering Apache Spark, Airflow, dbt, Apache Beam Streaming Kafka, Pub/Sub, Kinesis, Flink Data Platforms BigQuery, Snowflake, Databricks, ClickHouse, Apache Iceberg Databases PostgreSQL, DynamoDB, Redis, Elasticsearch Backend FastAPI, Django, REST, GraphQL Infrastructure Terraform, Docker, Kubernetes, CloudFormation Observability Grafana, Prometheus, Kibana, CloudWatch AI & ML Kubeflow, Vertex AI, Pandas, NumPy We don't expect you to tick every box. We're interested in your engineering fundamentals, the complexity of the problems you've solved and your ability to adapt to new technologies. Nice to have Previous experience as a Backend or Full-Stack Developer. Experience processing millions of events daily in distributed environments. Experience designing serverless and cloud-native architectures. Experience with real",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Are you a Salesforce Platform Engineer ready to take ownership of business-critical technology? Join St1’s Nordic Business Technology team and help enable a secure, stable, and well-governed Salesforce platform."
     },
     {
       "id": "521bc0decc24d1",
@@ -1302,43 +1596,12 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "774d82784ace20",
-      "title": "Senior iOS Software Engineer",
-      "company": "H & M Hennes & Mauritz GBC AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://jobs.smartrecruiters.com/HMGroup/744000167812928-senior-ios-software-engineer-",
-      "published_at": "2026-12-18T11:36:55",
-      "deadline": "2027-01-17",
-      "employment_type": "Heltid",
-      "description": "Job Description Great mobile experiences start with great engineering. If you’re passionate about iOS and enjoy turning complex challenges into simple, seamless experiences, this is an opportunity to make an impact on scale. Your work will contribute to the experiences used by millions of people across the world. You’ll combine hands-on development with technical influence, collaboration and the opportunity to shape how we evolve our iOS experience. WHAT YOU’LL DO Build iOS experiences at scale, developing high-quality, user-facing features with Swift, SwiftUI. Help shape our iOS architecture, contributing to technical decisions and the continued evolution of the app. Influence how we build, from code quality and reviews to development standards and engineering practices. Collaborate beyond your immediate team, working with Product, Design, QA, backend engineers and other mobile teams to solve shared challenges. Take on complex engineering problems, including performance, concurrency and maintainability. Share your expertise, mentoring colleagues, exchanging knowledge and helping teams adopt strong iOS practices. Explore what’s next for mobile, bringing new ideas, technologies and approaches into how we build and improve the experience. See the impact of your work, with features and improvements reaching millions of users around the world. WHO YOU’LL WORK WITH You’ll join our App Foundation team, working alongside experienced engineers and collaborating closely with Product, Design, QA and other engineering teams. Together, you’ll build strong foundations for our iOS experiences, share knowledge and continuously improve how we build and deliver mobile products. WHO YOU ARE We are looking for people with... Strong iOS expertise with Swift, SwiftUI, with a solid understanding of the iOS SDK including Foundation Models and Core Animation. Strong architectural thinking, with experience using patterns such as MVVM and designing scalable, maintainable solutions. A passion for great user experiences, partnering closely with Design and understanding accessibility. Experience with A/B testing is a plus. Performance and problem-solving skills, confidently using Xcode and Instruments to debug, optimise and tackle complex technical challenges. Experience with APIs and networking, including RESTful APIs, asynchronous programming and robust error handling. An interest in AI and curiosity about how it can enhance mobile development and user experiences could be a good to have. And people who have: Problem-solving mindset, with curiosity to find practical solutions to complex challenges. Collaborative spirit, enjoying working with different teams and perspectives. Clear communication skills, making technical ideas easy to understand and discuss. Adaptability, feeling comfortable with change and new ways of working. Growth mindset, open to feedback, learning and sharing knowledge with others. WHO WE ARE H&M Group is a global company of strong fashion brands and ventures. Our goal is to prove that there is no compromise between exceptional design, affordable prices, and sustainable solutions. We want to liberate fashion for the many, and our customers are at the heart of every decision we make. We are made up of thousands of passionate and talented colleagues united by our shared culture and values. Together, we want to use our power, our scale, and our knowledge to push the fashion industry towards a more inclusive and sustainable future. WHY YOU’LL LOV",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "2b7582d023e683",
-      "title": "Senior Electrical Engineer Vehicle Diagnostics & Control Systems",
-      "company": "Hykmann Global Business Solutions AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://www.hykmann.com/sv/careers/jobs/7171be2f-3e9b-4e27-99e5-4bb24440bb3a",
-      "published_at": "2026-12-17T21:00:00",
-      "deadline": "2027-01-16",
-      "employment_type": "Heltid",
-      "description": "🚀 We’re Hiring: Senior Electrical Engineer – Vehicle Diagnostics & Control Systems Company: Hykmann Global Business Solutions AB Role: Senior Electrical Engineer / Development Engineer Specialisation: Vehicle Diagnostics & Automotive Electrical Systems Seniority: Senior Location: Södertälje, Sweden Work Model: On-site (100%) Start Date: 11 January 2027 Duration: Until 30 December 2027 Workload: Full-time (100%) Application Deadline: 22 December 2026 About the Role Hykmann Global Business Solutions AB is looking for a technically skilled Senior Electrical Engineer with a strong understanding of vehicle electrical systems, diagnostics and troubleshooting. You will contribute to the development of reliable diagnostic methods and troubleshooting solutions for vehicle control systems, helping workshops identify technical issues and perform efficient, cost-effective repairs. The role involves working throughout the product development lifecycle, analysing technical information, developing diagnostic procedures, preparing engineering documentation and conducting testing and verification activities. You will also investigate reported field issues and contribute to continuous improvements in vehicle diagnostic solutions. Key Responsibilities Develop and implement diagnostic and troubleshooting methods for vehicle electrical control systems. Collect, analyse and process technical information relating to electrical components and control systems. Prepare and maintain technical documentation, electrical schematics and system descriptions. Maintain accurate technical information in underlying systems to support workshop operations. Test and verify diagnostic methods, including calibration and spare parts programming. Investigate reported technical issues and identify root causes. Contribute to improvements in diagnostic products and troubleshooting solutions. Prepare technical documentation for technical support teams and training centres. Support the development of specifications for specialised diagnostic, calibration and troubleshooting tools. Collaborate with engineering, technical support and other stakeholders. Take ownership of assigned technical activities and monitor relevant developments in vehicle technology. Mandatory Skills & Experience Relevant post-secondary education in Electrical Engineering, Mechatronics or a related technical discipline, or equivalent professional experience. Good technical understanding of automotive electrical components and their control mechanisms. Understanding of vehicle electrical systems, electronic control units (ECUs) and diagnostic processes. Ability to analyse, interpret and process complex technical information. Experience preparing structured technical documentation and troubleshooting procedures. Strong analytical, diagnostic and technical problem-solving skills. Ability to independently plan, organise and manage technical assignments. Genuine technical interest and understanding of vehicle technology. Advanced proficiency in Swedish and good proficiency in English, both spoken and written. Additional Merits Knowledge of XML and its application in technical or production systems. Knowledge of TypeScript. Experience with vehicle diagnostics and electrical control systems. Knowledge of Electric Vehicles (EVs) and related technologies. Understanding of automotive electronics and vehicle communication systems. Training or experience in safe working practices involving electric vehicles. Experience with ",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML"
+      ],
+      "summary": "Utveckla informationsarkitektur och gemensamma arbetssätt som informationsarkitekt på UR i Stockholm. På UR bidrar du till utbildning och bildning i hela Sverige."
     },
     {
       "id": "45876949c291c4",
@@ -1356,7 +1619,10 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Permanent · Full-time",
+      "skills": [],
+      "summary": "In short Where: Above’s studio in Stockholm, with part of the week at the client's office. Permanent, full-time."
     },
     {
       "id": "c8e1d0037081b1",
@@ -1374,7 +1640,13 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "SQL",
+        "AI / ML"
+      ],
+      "summary": "YOUR MISSION AT VOI As our Process Engineer, you’ll help make every vehicle repair safe, clear and efficient, from supplier instructions to the workshop bench."
     },
     {
       "id": "a76f9de8631cd2",
@@ -1392,7 +1664,14 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "Networking",
+        "Swedish"
+      ],
+      "summary": "Introduction IDS/iServ systems are the market leader in Sweden in inter carrier wholesale billing where the system is used for the billing of communications between telecommunication operators' networks and for a…"
     },
     {
       "id": "7512c290bcb384",
@@ -1410,7 +1689,17 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "AI / ML",
+        "LLM / Agents",
+        "English"
+      ],
+      "summary": "Sellpy’s vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens."
     },
     {
       "id": "f30c80f3100298",
@@ -1428,43 +1717,16 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "24cc4cfe72f871",
-      "title": "Senior TechOps Engineer",
-      "company": "Lyten AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://lyten.wd503.myworkdayjobs.com/Lyten_EU_Career_Site/job/Stockholm-Sweden/Senior-TechOps-Engineer_JR100993",
-      "published_at": "2026-12-14T16:05:20",
-      "deadline": "2027-04-30",
-      "employment_type": "Heltid",
-      "description": "Lyten is leading an industrial revolution through Lyten 3D Graphene™, a breakthrough supermaterial unlocking a new generation of products — from lithium–sulfur batteries and energy storage systems to concrete admixtures, lightweight composites, and next-generation sensors that are revolutionizing industries. Together, these innovations are making a massive global improvement and driving real-world impact across energy, mobility, construction, and defense. At Lyten, we believe the most meaningful careers begin with purpose — and with people who want to make a difference. We're not just developing advanced supermaterials — we're about to change the world as we know it, reshaping how energy is stored, how products are built, and how progress is made. We're entering an exciting growth phase, scaling production across the U.S. and Europe and expanding our team of engineers, scientists, and innovators. Apply now to join our team and be part of something bigger than yourself — where collaboration, creativity, and purpose come together to build the technologies that will define the next century. As a Senior Engineer TechOps, they will be responsible for the development and maintenance of the TechOps landscape, ensuring the reliability, performance, and scalability of production systems. This role focuses on monitoring and maintaining high availability across environments while developing automation scripts and tools to streamline operations. The (Senior) Engineer TechOps will collaborate closely with development, QA, and infrastructure teams to support deployment pipelines and CI/CD processes, troubleshooting and resolving technical issues across cloud, on-premises, and hybrid environments. They will implement and manage system monitoring, alerting, and logging solutions while participating in on-call rotations and incident response efforts. This position requires strong technical expertise in scripting, cloud platforms, and system architecture, combined with a proactive mindset to identify and drive improvements in system reliability, scalability, and operational efficiency. Overall areas of responsibilities and activities System Monitoring & Maintenance: Monitor and maintain production systems to ensure high availability and optimal performance across all environments. Implement and manage comprehensive system monitoring, alerting, and logging solutions to proactively identify and address potential issues before they impact operations. Automation & Tooling Development: Develop and maintain automation scripts and tools using languages such as Python, Bash, or PowerShell to streamline operations and reduce manual effort. Identify opportunities for automation and implement solutions that improve operational efficiency and consistency. CI/CD & Deployment Support: Collaborate with development, QA, and infrastructure teams to support deployment pipelines and CI/CD processes. Ensure smooth and reliable software releases through effective coordination and technical support across the development lifecycle. Troubleshooting & Incident Response: Troubleshoot and resolve technical issues across various environments including cloud, on-premises, and hybrid infrastructures. Participate in on-call rotations and incident response efforts, ensuring rapid resolution of critical issues and minimal service disruption. Continuous Improvement & Documentation: Identify and drive improvements in system reliability, scalability, and efficiency through proactive analy",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "f0afc1e154ae3f",
-      "title": "Senior Software Engineer to Yabie",
-      "company": "Needo Recruitment Sthlm AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://needo.se/lediga-jobb/3369-senior-software-engineer-to-yabie/?pnty_src=platsbanken",
-      "published_at": "2026-12-14T09:43:51",
-      "deadline": "2027-02-26",
-      "employment_type": "Heltid",
-      "description": "Do you want to be a part building the next generation of platforms within fintech? Do you have solid experience in backend development and Java, and enjoy taking technical ownership? Are you excited by the opportunity to influence architecture, integrations and scalable solutions in a growing tech company? Then the role as Senior Software Engineer to Yabie could be the right opportunity for you! About Yabie Yabie is a Swedish fintech company that has been developing cloud-based POS systems and payment solutions since 2017. By combining payments, point-of-sale systems, sales and other features into a single platform, Yabie helps businesses simplify their daily operations and run their businesses more efficiently. Yabie continues to develop its technology and organisation to create even better and more scalable solutions. About the role as Senior Software Engineer As a Senior Software Engineer at Yabie, you will become an important part of the backend team and take clear ownership of developing and maintaining the systems that power Yabie's platform. Part of the role also involves expanding Yabie's API capabilities, including APIs and MCP setup, so that more partners can integrate with their solution. You will work hands-on with Java and Spring Boot, building backend services, APIs and integrations that connect Yabie's platform with partners and external systems. Your work will involve everything from designing new solutions to improving existing integrations, with a strong focus on quality, scalability and maintainability. The tech team consists of approximately 20 people with expertise in backend development, mobile development, QA and DevOps. You will join the backend team alongside nine other backend developers. You will work closely with both the product teams and other developers, with great opportunities to influence technical solutions and ways of working. Your main responsibilities: Develop and maintain backend services and REST APIs using Java and Spring Boot. Design and develop integrations between Yabie, partners and external systems. Contribute to architecture and scalable technical solutions. Troubleshoot, optimise and improve existing services. About you We are looking for someone with a post-secondary education in Computer Science, Software Development or a similar field, alternatively equivalent professional experience. You have approximately five or more years of experience in backend development and have worked with Java and Spring Boot in a production environment. You have solid experience in API development, REST, integrations and databases, as well as an understanding of microservices and scalable systems. Experience with AWS is an advantage, as is working with API Gateways such as Kong. As a person, you are self-driven, curious and enjoy taking ownership of the bigger picture. You like understanding how different systems connect and feel comfortable developing technical solutions independently rather than simply implementing predefined specifications. You enjoy collaborating with others and are happy to share your technical knowledge with the team. Important for the position: Approximately 5+ years of experience in backend development, including Java, Spring Boot, REST, integrations and API development. Experience with databases such as PostgreSQL and MongoDB, as well as AWS. Understanding of microservices and software architecture. Extensive experience with AI-assisted development and modern AI tools. Fluent in Eng",
-      "match_score": 80,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Azure",
+        "Linux",
+        "M365 / Windows",
+        "Active Directory",
+        "Networking"
+      ],
+      "summary": "Job Description We are looking for an experienced Systems Engineer to design, implement, operate and improve enterprise infrastructure platforms that support business and manufacturing operations."
     },
     {
       "id": "377b7348d79be9",
@@ -1482,7 +1744,14 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "Azure",
+        "English"
+      ],
+      "summary": "The opportunity Are you passionate about cybersecurity and interested in turning complex security challenges into practical solutions?"
     },
     {
       "id": "42398c790c33be",
@@ -1500,7 +1769,13 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AWS",
+        "Git"
+      ],
+      "summary": "Ready to streamline build pipelines, optimize developer workflows, and evolve hybrid cloud environments in an international software company?"
     },
     {
       "id": "b45d8ac62cfd68",
@@ -1518,7 +1793,10 @@
       "match_score": 80,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "What makes Cognizant a unique place to work? The combination of rapid growth and an international and innovative environment!"
     },
     {
       "id": "d53189005ca0cc",
@@ -1536,7 +1814,14 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Active Directory",
+        "Networking"
+      ],
+      "summary": "2nd Line IT Support Technician | Onsite & Workplace Support Är du en driven IT-tekniker som brinner för teknik, problemlösning och riktigt bra service? Då kan det här vara rätt utmaning för dig!"
     },
     {
       "id": "0c05cf02e2fa41",
@@ -1554,7 +1839,12 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Networking"
+      ],
+      "summary": "Nu söker vi en RF-ingenjör som vill bidra till utvecklingen av testanläggningar inom telekom. Här får du kombinera din erfarenhet av RF-system och radiokommunikation med teknisk problemlösning och utveckling av…"
     },
     {
       "id": "a731acef91a8f1",
@@ -1572,7 +1862,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Tjänstebeskrivning & erbjudande Är du en serviceinriktad problemlösare med ett stort teknikintresse? Talar du finska och trivs i en roll där du får kombinera IT med daglig kontakt med människor?"
     },
     {
       "id": "9130200ebccc0e",
@@ -1590,7 +1886,14 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "JavaScript",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om tjänsten Är du en erfaren ServiceNow-utvecklare som trivs med tekniska utmaningar, utveckling och samarbete?"
     },
     {
       "id": "54fd9affd1fd61",
@@ -1608,25 +1911,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "d40bb8d013932e",
-      "title": "Senior IT-säkerhetskonsult – SOC & utveckling",
-      "company": "Maxitech AB",
-      "location": "Göteborg",
-      "region": "Västra Götalands län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://maxitech-se.intelliplan.net/jobb/1219/ansokningssida",
-      "published_at": "2026-12-22T15:47:05",
-      "deadline": "2027-01-20",
-      "employment_type": "Heltid",
-      "description": "Om tjänsten Vill du kombinera din tekniska kompetens inom cybersäkerhet med kundrelationer, problemlösning och utveckling? Hos NTT Security får du en central roll där du inte bara arbetar med att förstå och hantera cyberhot, utan också hjälper kunder att stärka sitt säkerhetsarbete, utvecklar tekniska lösningar och bidrar till framtidens säkerhetstjänster. Vi på Maxitech söker nu en Senior Cyber Security Advisor till NTT Security i Göteborg. Här väntar en varierad roll med stort inflytande för dig som har en stark teknisk grund inom cybersäkerhet, trivs i mötet med människor och motiveras av att hitta lösningar på komplexa utmaningar. NTT Security bedriver en avancerad säkerhetsverksamhet där ett erfaret SOC-team arbetar dygnet runt med att övervaka, analysera och hantera cyberhot för ett stort antal kunder. Nu vill de stärka teamet med en senior specialist som kan bidra med teknisk expertis, kundfokus och utvecklingsdriv. Du erbjuds • En roll med stort inflytande och frihet under ansvar, där du får påverka både kundernas säkerhetsarbete och utvecklingen av NTT Securitys tjänster. • En varierad vardag som kombinerar teknik och kundrelationer, där du fungerar som en betrodd teknisk rådgivare. • Möjlighet att arbeta med avancerad cybersäkerhet och teknisk utveckling, tillsammans med erfarna och kunniga kollegor. • En långsiktig utvecklingsmöjlighet i en internationell säkerhetsverksamhet, där initiativ, nya idéer och kompetensutveckling uppmuntras. Arbetsuppgifter I rollen får du möjlighet att ta ett steg bortom den traditionella SOC-analytikerns arbetsuppgifter. Du blir en viktig teknisk rådgivare och ett ansikte utåt mot kunderna, samtidigt som du fortsätter arbeta nära tekniken. Som kundens Trusted Advisor bygger du långsiktiga relationer, leder tekniska dialoger och hjälper kunder att förstå säkerhetshändelser, hantera risker och utveckla sitt säkerhetsarbete. Du får också möjlighet att påverka hur NTT Security arbetar och utvecklar sina tjänster. Det kan handla om att förbättra detektioner, automatisera arbetsflöden eller anpassa tekniska lösningar efter verksamhetens behov. Du samarbetar nära både SOC-teamet och utvecklingsavdelningen för att omsätta idéer och nya funktioner till praktisk nytta. Vidare kommer du att: • Agera teknisk rådgivare och Trusted Advisor för kunder, bygga långsiktiga relationer och stötta dem i deras säkerhetsarbete. • Leda tekniska kundmöten, incidentgenomgångar och uppföljningar samt presentera analyser och förbättringsförslag. • Vara en senior teknisk resurs vid komplexa säkerhetsincidenter och stötta kollegor i utredningar och åtgärder. • Identifiera förbättringsmöjligheter och bidra till utveckling av detektioner, automatisering, integrationer och tekniska lösningar. • Samarbeta med utvecklingsteamet och stötta kundansvariga med teknisk expertis vid presentationer, kundbesök och demonstrationer. Din profil Vi söker dig som har byggt upp en stabil teknisk grund inom cybersäkerhet och som nu vill använda din erfarenhet i en bredare och mer rådgivande roll. Du har sannolikt arbetat några år inom exempelvis SOC, MDR, incidenthantering eller som teknisk säkerhetskonsult. Kanske arbetar du redan i en senior roll, eller så känner du att du är redo att ta nästa steg och få större ansvar, mer kundkontakt och möjlighet att påverka. Vi ser gärna att du har: • Flera års relevant erfarenhet av operativt eller tekniskt cybersäkerhetsarbete, gärna omkring 4–5 år eller mer • God förståelse för säkerhetsincidenter, logg",
-      "match_score": 76,
-      "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Linux",
+        "Networking",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Har du erfarenhet av teknisk IT-support, ett genuint teknikintresse och trivs med att lösa komplexa problem? Till ett innovativt techbolag inom storskalig videostreaming söker vi nu en Technical Support Engineer."
     },
     {
       "id": "cdd0bb37b06451",
@@ -1644,7 +1937,14 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Duration not specified",
+      "skills": [
+        "Azure",
+        "M365 / Windows",
+        "Active Directory"
+      ],
+      "summary": "OM ROLLEN // MAKE IMPACT WHERE IT MATTERS Som 2nd line-tekniker arbetar du med mer komplexa ärenden som eskaleras från 1st line."
     },
     {
       "id": "7c1b6ffa65f512",
@@ -1662,7 +1962,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Active Directory"
+      ],
+      "summary": "Är du en driven och lösningsorienterad IT-supporttekniker som vill utvecklas vidare inom IT? Har du minst ett års erfarenhet av servicedesk och trivs i en roll där du får kombinera teknisk problemlösning med kontakt med…"
     },
     {
       "id": "9ed8f01da50de2",
@@ -1680,7 +1986,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Duration not specified",
+      "skills": [],
+      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm."
     },
     {
       "id": "33f9d598523de6",
@@ -1698,7 +2007,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm."
     },
     {
       "id": "9ffff86e45cfcb",
@@ -1716,25 +2028,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "bdb146083705a7",
-      "title": "Senior Software Developer - Adaptive Cruise Control",
-      "company": "Volvo Business Services Aktiebolag",
-      "location": "Göteborg",
-      "region": "Västra Götalands län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://volvo-information-technology-ab.contactrh.com/jobs/9669/44646653",
-      "published_at": "2026-12-21T17:25:05",
-      "deadline": "2027-01-10",
-      "employment_type": "Heltid",
-      "description": "Company description: \"Founded in 1927, the Volvo Group is committed to driving prosperity and shaping the future landscape through sustainable transport, mobility, and infrastructure solutions. By offering trucks, buses, construction equipment, power solutions for marine and industrial applications, financing and services that increase our customers’ uptime and productivity. Our headquarters are in Gothenburg, Sweden. Volvo Group shares are listed on Nasdaq Stockholm.\" Job description:Shaping tomorrow's technology At Function & Software Defined Vehicles, we are passionate about shaping tomorrow’s technology to create excellent sustainable transport and infrastructure solutions to make the world a better place for future generations. We provide innovative, safe, and driver-friendly solutions, we develop top-quality services, and we make our customer operations more efficient by using excellent data insights. We support the Volvo Group engineering community with innovative tools and methods. Your future team The Efficient Driving team is responsible for Adaptive Cruise Control (ACC) and Driver Coaching (DECO). We develop and deliver advanced on-board software solutions that balance driving efficiency, safety, and driver comfort, contributing to a seamless and optimized customer experience. Through Driver Coaching, we empower drivers to continuously improve their performance through fair, transparent, and motivating feedback. With Adaptive Cruise Control, which you will be part of, we contribute to safer and more relaxed driving by maintaining optimal speed and distance in diverse traffic conditions. We also contribute to the development of the future cruise function. What you will do As an Adaptive Cruise Control Developer, you will play a key role in shaping the future of ACC. Your responsibilities will span four main areas: Algorithm Design & Development, System Integration, Testing, Calibration & Validation, and Technical Leadership, working closely with cross-functional teams to deliver high-quality solutions. Key Responsibilities: Algorithm Design & Development Lead the development of Adaptive Cruise Control (ACC), Stop‑and‑Go, and related longitudinal motion control features. Design algorithms for target selection, gap control, jerk shaping, cut‑in/cut‑out handling, and predictive speed control. Develop model‑based and model‑free control strategies (PID, feed‑forward, MPC). Optimize performance for real‑time embedded environments (latency, memory, determinism). System Integration Integrate ACC logic with perception (camera/radar) and fusion systems. Work with ECU platform teams to ensure compliance with timing budgets, safety monitors, and diagnostics. Support integration on test benches (MIL/SIL/HIL) and vehicle prototypes. Testing, Calibration & Validation Define KPIs, test plans, and acceptance criteria for ACC. Conduct testing in simulation, proving grounds, and public‑road environments. Analyze logs, triage field issues, and refine control parameters and decision logic. Collaborate with data engineering to mine challenging scenarios (e.g., winter traction, glare, dense traffic). Technical Leadership Mentor junior developers and guide cross-functional work. Lead design reviews and contribute to architectural decisions. Drive continuous improvement in development processes, tooling, and validation strategies. Who are you? You are a strong problem solver with an analytical mindset and the ability to understand complex system behav",
-      "match_score": 76,
-      "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Är du en serviceinriktad problemlösare som ser vad som behöver göras och gärna tar tag i det direkt? Trivs du i en varierad roll där du får kombinera praktiskt arbete med daglig kontakt med människor?"
     },
     {
       "id": "00d14fa8f963d2",
@@ -1752,7 +2052,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "The Civil Engineering Technician will provide operational and technical support during civil construction activities within industrial construction projects."
     },
     {
       "id": "fc9322d09b0e6d",
@@ -1770,7 +2073,10 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Vill du påverka och göra skillnad på riktigt? Här bidrar du till att skapa trygghet för människor och samhällen. Det du gör spelar roll."
     },
     {
       "id": "4feef06190961f",
@@ -1788,7 +2094,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Embedded",
+        "English"
+      ],
+      "summary": "Join a global leader in digital media and help shape the future of programmatic advertising in the Nordics by bridging the gap between top-tier agencies and cutting-edge ad tech."
     },
     {
       "id": "188dd7283b04e2",
@@ -1806,7 +2118,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Azure",
+        "Networking",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Kundtjänst och på-plats-support (onsite) som gillar att ge service sökes till välkänd kund inom restaurangDin nya roll Vi letar efter dig som gillar att lösa problem och hjälpa andra."
     },
     {
       "id": "5a1b194baf3f79",
@@ -1824,7 +2144,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "We offer you At the Stockholm School of Economics (SSE), reliable technology is essential for world-class education and an excellent experience for students, faculty and staff."
     },
     {
       "id": "d5d1e4ae71ae96",
@@ -1842,7 +2165,12 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Active Directory"
+      ],
+      "summary": "FOI-PERS- 2026-1247 Är du en IT-supporttekniker som tar egna initiativ, trivs med teknisk problemlösning och vill utvecklas vidare inom IT?"
     },
     {
       "id": "0e240820aece6a",
@@ -1860,7 +2188,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Networking",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Vill du arbeta med att säkerställa en stabil, säker och välfungerande utskriftsmiljö i en samhällsviktig verksamhet?"
     },
     {
       "id": "95b8657a4ccf52",
@@ -1878,7 +2214,14 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Networking",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Du har ett genuint teknikintresse, erfarenhet av teknisk support och trivs med att lösa problem. Hos Team8 blir du en del av vårt kundserviceteam med specialistkompetens inom print, digital signage och mötesrumsteknik."
     },
     {
       "id": "a2a03cb9361704",
@@ -1896,7 +2239,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Vill du arbeta i en miljö där människor, musikstilar och konstnärliga uttryck möts varje dag? KMH är en levande mötesplats för allt från klassisk musik och jazz till pop-, folk- och elektroakustisk musik."
     },
     {
       "id": "928ed7d6698ce5",
@@ -1914,7 +2260,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "The Mechanical Engineering Technician will provide technical support to engineering and site teams during mechanical installation activities within industrial construction projects."
     },
     {
       "id": "513ff35ba3c5c4",
@@ -1932,7 +2281,17 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Linux",
+        "Git",
+        "Active Directory",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Plats: Lund. Hur får du egenutvecklade system och kommersiella komponenter att fungera tillsammans i en distribuerad IT-miljö ombord?"
     },
     {
       "id": "dfaddad53e0b85",
@@ -1950,7 +2309,12 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Hos Rexel får du möjlighet att bygga din kompetens inom systemförvaltning, arbeta nära erfarna kollegor och bidra till att utveckla och förbättra verksamhetens IT-system."
     },
     {
       "id": "5c6a3cd619d5df",
@@ -1968,7 +2332,14 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Har du ett intresse för IT och vill arbeta extra vid sidan av studierna eller ett annat arbete? Vi söker nu en onsite-tekniker till en av våra kunder i Stockholm."
     },
     {
       "id": "3b93d6b09b7f47",
@@ -1986,7 +2357,12 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "English"
+      ],
+      "summary": "Tjänstebeskrivning & erbjudande Är du dansktalande, serviceinriktad och har ett intresse för teknik? Trivs du i en roll där du får hjälpa människor, lösa problem och ta stort eget ansvar?"
     },
     {
       "id": "f9866d3c21112d",
@@ -2004,7 +2380,16 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Go",
+        "AWS",
+        "Linux",
+        "Networking"
+      ],
+      "summary": "Är du en utvecklare med erfarenhet av Go och ett brett tekniskt intresse? Då kan det här vara ditt nästa jobb."
     },
     {
       "id": "9ccdff3a5caa26",
@@ -2022,25 +2407,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "d8314376b40c14",
-      "title": "Senior Data Engineer",
-      "company": "Castra Group AB",
-      "location": "Göteborg",
-      "region": "Västra Götalands län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://karriar.castra.se/jobs/8882534-senior-data-engineer/applications/new?promotion=2343627-arbetsformedlingen",
-      "published_at": "2026-12-15T09:09:44",
-      "deadline": "2027-06-13",
-      "employment_type": "Heltid",
-      "description": "Vill du ta ditt konsultande till nästa nivå hos en av Sveriges bästa arbetsgivare? Ja, vi vet vad du tänker. Du har hört det förut. Men tro oss, det har du inte. Sök jobbet och kolla själv! Nu letar vi efter en Senior Data Engineer som vill vara med och utveckla smarta, skalbara datalösningar i en teknikintensiv miljö. Vi söker dig som gillar att kombinera programmering, problemlösning och moderna datateknologier – och som vill bidra till lösningar som skapar verkligt värde för verksamheten. Vem är du? Vi söker dig som har gedigen erfarenhet inom Data Engineering och trivs med att utveckla moderna och skalbara datalösningar. Du har ett intresse för data och molnteknik och uppskattar att arbeta tillsammans med andra för att skapa effektiva lösningar som möter verksamhetens behov. Med din tekniska kompetens och erfarenhet bidrar du till att driva utvecklingen framåt. Rollen ⌨️ Som Senior Data Engineer får du bidra till utvecklingen, driften och den kontinuerliga förbättringen av datalösningar och datapipelines. Du kommer att arbeta i en datatung miljö där moderna moln- och datateknologier används för att bygga skalbara lösningar och möjliggöra datadrivna produkter och beslut. Beroende på team och uppdragsområde kan arbetsuppgifterna bland annat innebära att: Designa, utveckla och underhålla skalbara datapipelines och datalösningar. Arbeta med ETL/ELT-processer och dataintegration. Bearbeta, transformera och hantera stora datamängder. Utveckla lösningar i molnbaserade dataplattformar. Bidra till datamodellering och säkerställa god datakvalitet. Skapa och upprätthålla tillförlitliga och effektiva dataflöden. Arbeta med CI/CD och Infrastructure as Code. Samarbeta med Data Engineers, Software Engineers och andra tekniska och verksamhetsnära intressenter. Erfarenhet 📝 Vi söker dig som är trygg i det praktiska arbetet som Data Engineer och som vill fortsätta utvecklas inom moderna data- och molnplattformar. För att vara aktuell för rollen behöver du ha: Minst 5 års erfarenhet som Data Engineer. Gedigen erfarenhet av Python och SQL. Erfarenhet av att utveckla och underhålla datapipelines samt arbeta med ETL/ELT-processer. Erfarenhet av molnbaserade dataplattformar, exempelvis Microsoft Azure. Erfarenhet av Databricks och/eller Snowflake. God förståelse för datahantering, datatransformation och datakvalitet. Det är meriterande om du även har erfarenhet av: Apache Spark / PySpark. Airflow och/eller dbt. Kafka. Terraform och Infrastructure as Code. Docker och Kubernetes. Git, GitHub Actions och CI/CD. Power BI och Grafana. Den exakta teknikmiljön varierar beroende på vilket team och uppdragsområde du kommer att tillhöra. Vi ser därför gärna att du har en bred teknisk förståelse och en nyfikenhet på att lära dig nya verktyg och teknologier. Du är trygg i både svenska och engelska, i tal och skrift, då flera uppdrag kräver det i det dagliga samarbetet med kund. Samtidigt vet vi att ingen checkar varje box. Känner du igen dig i det mesta? Då tycker vi definitivt att du ska söka. Varför Castra? ✨ What’s in it for you? Castra är en entreprenörsdriven konsultgrupp inom IT, management och systemutveckling. Bolaget ägs gemensamt av medarbetarna och tillsammans bygger vi det företag vi själva vill jobba på. Vår vision är att vi ska vara Sveriges bästa arbetsgivare för konsulter. Att vi blivit certifierade av Great Place to Work® fem år i rad är ett bevis på våra höga mål kring företagskultur. Våra tankar om delaktighet, påverkansmöjligheter och respekt för ",
-      "match_score": 76,
-      "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "GCP",
+        "Git",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om rollen I rollen som 1st Line Supporttekniker är du ofta användarnas första kontakt vid tekniska problem och IT-relaterade frågor."
     },
     {
       "id": "3c6156719444ab",
@@ -2058,7 +2433,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Har du erfarenhet av kundservice via telefon och ett intresse för teknik? Hos Axel Group erbjuds du en varierad kundserviceroll i ett sammansvetsat team, där du varje dag bidrar till trygga och pålitliga lösningar som…"
     },
     {
       "id": "bce343a0b709aa",
@@ -2076,7 +2454,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Vill du kombinera ditt intresse för teknik och problemlösning med att ge förstklassig service? Just nu söker vi på Academic Work en finsktalande IT Service Desk-medarbetare till vår kund i centrala Stockholm."
     },
     {
       "id": "1c6bd0433589c4",
@@ -2094,7 +2475,16 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Azure",
+        "M365 / Windows",
+        "Active Directory",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Vill du arbeta nära användarna och vara den som får IT-vardagen att fungera? Vi söker nu en Onsite-tekniker som kommer att stötta verksamheten med både teknisk support och praktisk hantering av IT-utrustning."
     },
     {
       "id": "b9e3197114401a",
@@ -2112,7 +2502,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "AI / ML",
+        "M365 / Windows",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Role –Technical Process Executive Technology – IT Support Location – Malmö Job Description Today, the corporate landscape is dynamic, and the world ahead is full of possibilities!"
     },
     {
       "id": "cdb003ca9a8482",
@@ -2130,7 +2528,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället."
     },
     {
       "id": "c269706fb03b8d",
@@ -2148,25 +2549,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "b1d0fce9ffd310",
-      "title": "Senior Technical Process Executive - Malmö",
-      "company": "Infosys Technologies (Sweden) AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "it_support",
-      "source": "Platsbanken",
-      "url": "https://digitalcareers.infosys.com/global-careers/company-job/description/reqid/148579BR",
-      "published_at": "2026-12-10T10:22:10",
-      "deadline": "2027-01-09",
-      "employment_type": "Heltid",
-      "description": "Job Description Today, the corporate landscape is dynamic, and the world ahead is full of possibilities! None of the amazing things we do at Infosys would be possible without an equally amazing culture, the environment where ideas can flourish and where you are empowered to move forward as far as your ideas will take you. At Infosys, we assure that your career will never stand still, we will inspire you to build what’s next and we will navigate further together. Our journey of learnability, values and trusted relationships with our clients continue to be the cornerstones of our organization and these values are upheld only because of our people. Your Role You provide end user support on-site, maintain hardware and fixes technical problems, provide first-time resolution by troubleshooting and diagnosing or escalating faults (or both) to service desk managers, incident & problem managers and coordinates with remote teams for technical issues to investigate and resolve. Application and OS Maintenance: Provide maintenance and support services for applications and operating systems, either directly to users or through service delivery functions Diagnostic Troubleshooting: Gather extensive diagnostic information, analyze problems, and resolve issues related to end-user computing (EUC) devices Incident and Problem Management: Investigate and resolve incidents and problems affecting EUC devices, peripherals, and installed software Performance Monitoring: Monitor and address performance-related issues User Training and Advice: Provide advice, training, and corrections (permanent or temporary) to users Documentation and Enhancements: Update or create documentation, manipulate data, and define enhancements Collaboration: Collaborate closely with colleagues specializing in different areas (e.g., database administration, network support), vendors, and third-party support provider Required Prior experience in a customer-focused end-user support role is valuable. This could include roles like Help Desk Technician, Desktop Support Specialist, or similar positions · Swedish & English language proficiency Customer-Focused Support: Experience in a customer-focused end-user support function covering EUC and software/OS installations and support Incident Resolution: Proficiency in incident resolution, requests, changes, and problem-solving activities delivered within agreed service level agreements (SLAs) Microsoft Product Knowledge: Good knowledge of Microsoft’s product offerings, including high-level capabilities and competitor products. Personal Besides the professional qualifications of the candidates, we place great importance in addition to various forms personality profile. These include: • High analytical skills • A high degree of initiative and flexibility • High customer orientation • High quality awareness • Excellent verbal and written communication skills About Infosys Infosys is a global leader in next-generation digital services and consulting. We enable clients in 59 countries to navigate their digital transformation. With over four decades of experience in managing the systems and workings of global enterprises, we expertly steer clients, in 59 countries, as they navigate their digital transformation powered by cloud and AI. We enable them with an AI-first core, empower the business with agile digital at scale and drive continuous improvement with always-on learning through the transfer of digital skills, expertise, and ideas from our innov",
-      "match_score": 76,
-      "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "IT-bemanning är ett socialt och personligt IT-konsultföretag där vi värdesätter den enskilda medarbetaren."
     },
     {
       "id": "00f02a3d3198d0",
@@ -2184,7 +2573,13 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "C / C++",
+        "Embedded"
+      ],
+      "summary": "🚀 We’re Hiring: Embedded Firmware / Software Developer – FPGA, VHDL & C++ Company: Hykmann Global Business Solutions AB Role: Embedded Firmware / Software Developer Seniority: Junior, Mid-level and Senior opportunities…"
     },
     {
       "id": "93ec3de9dad754",
@@ -2202,7 +2597,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "SNABBFAKTA Omfattning: Heltid Arbetstider: Måndag till fredag, kl.08-17.00. Ort: Stockholms City Startdatum: Februari Anställningsform: Särskild visstidsanställning Du kommer att arbeta hos ett väletablerat bolag med…"
     },
     {
       "id": "8f23d0bd87eb2a",
@@ -2220,7 +2618,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "We are looking for an experienced and solution-oriented Technical Support Engineer to join our team in Sweden."
     },
     {
       "id": "bc4635b1bf4317",
@@ -2238,7 +2642,13 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Tavana IT söker en supporttekniker i Helpdesk med erfarenhet av IT-support. Vi har i uppdrag att hitta en tillmötesgående, lyhörd och lösningsfokuserad person med ett gott öga för kundservice."
     },
     {
       "id": "79826edb1b363c",
@@ -2256,7 +2666,15 @@
       "match_score": 76,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Python",
+        "Docker",
+        "Azure",
+        "Networking"
+      ],
+      "summary": "Looking for your next challenge as a Senior DevOps Engineer in the automotive industry? Keep reading!"
     },
     {
       "id": "776657cd2283fe",
@@ -2274,7 +2692,12 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Are you a service-oriented problem solver? On behalf of our client, we are currently looking for an IT Support Technician in Stockholm for a 1-year temporary position."
     },
     {
       "id": "7c1ed421f5c258",
@@ -2292,7 +2715,15 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Networking",
+        "Swedish",
+        "English"
+      ],
+      "summary": "We are looking for an IT Support Technician to join our growing IT operations team. You will be the first point of contact for technical support, ensuring our clients and internal systems run smoothly."
     },
     {
       "id": "263e1f1dcd496a",
@@ -2310,7 +2741,10 @@
       "match_score": 76,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Customer Care & Sales Representative till Forenom Vill du arbeta i en kundnära roll där service kombineras med försäljning och aktiv kundbearbetning?"
     },
     {
       "id": "60cf27d25c0550",
@@ -2328,7 +2762,10 @@
       "match_score": 72,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Tycker du om att kombinera teknik med problemlösning och kontakt med människor? Vi söker nu en engagerad kollega som vill stötta servicetekniker inom batterier, litiumteknik och säkerhetslösningar."
     },
     {
       "id": "912cb1b87fefb5",
@@ -2346,7 +2783,14 @@
       "match_score": 72,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Elkraftstekniker till DEUTZ Nordic Redo för nästa steg i karriären? Är du en erfaren elkraftstekniker som vill ta nästa steg?"
     },
     {
       "id": "244d68c8d93b4e",
@@ -2364,7 +2808,12 @@
       "match_score": 72,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Networking"
+      ],
+      "summary": "Har du god erfarenhet av tunga maskiner och är den som kollegorna vänder sig till när felsökningen blir komplicerad?"
     },
     {
       "id": "10d324c7efdc57",
@@ -2382,7 +2831,13 @@
       "match_score": 72,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Visual Art is a global tech and media group driven by a passion for people, creativity, and design."
     },
     {
       "id": "9c79ab4c670d5d",
@@ -2400,7 +2855,12 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Om tjänsten Studerar du eller har du en annan huvudsaklig sysselsättning på minst 50%? Är du på jakt efter ett extrajobb på dagtid (6.30-15.30)? Då kan detta vara tjänsten för dig!"
     },
     {
       "id": "a5710054fb7da1",
@@ -2418,7 +2878,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Lager- och servicemedarbetare till Moovon i Älvsjö Gillar du att ta ansvar, få saker gjorda och ha varierande arbetsdagar? Då kan det här vara jobbet för dig! Moovon söker en ny medarbetare till vårt team i Älvsjö."
     },
     {
       "id": "06fc5b771f7e79",
@@ -2436,7 +2902,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort",
+        "Swedish"
+      ],
+      "summary": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig!"
     },
     {
       "id": "4b15247a9a9612",
@@ -2454,7 +2926,10 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm."
     },
     {
       "id": "bfaa6bbbec006e",
@@ -2472,7 +2947,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort"
+      ],
+      "summary": "Om företaget Vår kund är ett stabilt och väletablerat företag inom sin bransch som arbetar med säkerhetsprodukter och tekniska lösningar för företag och organisationer."
     },
     {
       "id": "f579e37c39a9d5",
@@ -2490,7 +2971,12 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "B-körkort"
+      ],
+      "summary": "Om tjänsten Cleverex Bemanning söker just nu en terminaloperatör för heltidsarbete hos vår kund Yilport i Rosersberg."
     },
     {
       "id": "e35bd91b4d2d19",
@@ -2508,7 +2994,12 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i södra Stockholm!"
     },
     {
       "id": "ef00a71ca2105d",
@@ -2526,7 +3017,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Next Bemanning söker nu lagerarbetare för extrajobb hos vår kund i Stockholm. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet."
     },
     {
       "id": "62c27765d7e333",
@@ -2544,7 +3041,14 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Duration not specified",
+      "skills": [
+        "Truckkort",
+        "B-körkort",
+        "Swedish"
+      ],
+      "summary": "Ambulerande lagerpersonal sökes – Storstockholm Gillar du ett aktivt arbete, högt tempo och varierande arbetsuppgifter? Då kan du vara den vi söker!"
     },
     {
       "id": "6fa8afb0bff042",
@@ -2562,7 +3066,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort"
+      ],
+      "summary": "Är du en flexibel och engagerad person som trivs i en varierande arbetsmiljö? Vill du samla värdefull erfarenhet inom lager, logistik och transport? Då kan detta vara jobbet för dig!"
     },
     {
       "id": "9a9756a32d6e3f",
@@ -2580,7 +3090,12 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "English"
+      ],
+      "summary": "Om tjänsten Till ett företag i centrala Stockholm söker vi nu en positiv och lite händig person som vill bidra till att leverera livsförändrande teknik."
     },
     {
       "id": "e7c4e01cecc75b",
@@ -2598,7 +3113,12 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Athletic Work söker flexibel behovspersonal inom lager och logistik – Stockholm Gillar du att hålla igång, ta ansvar och vara en person som andra kan lita på?"
     },
     {
       "id": "29149326e89fc0",
@@ -2616,7 +3136,10 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [],
+      "summary": "Trivs du i en praktisk roll där struktur, ansvar och ett fungerande lagerflöde står i centrum? Till Unique söker vi dig som har erfarenhet av lager eller logistik och vill ta ansvar för det dagliga arbetet på lagret."
     },
     {
       "id": "a2b433efdf7e88",
@@ -2634,7 +3157,13 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Truckkort",
+        "Swedish"
+      ],
+      "summary": "Är du en noggrann och ansvarstagande person som trivs i ett högt arbetstempo? Har du truckkort och möjlighet att arbeta extra i Kungens Kurva? Lernia söker nu truckförare för extrajobb hos en av våra kunder."
     },
     {
       "id": "13db12faf64ad8",
@@ -2652,7 +3181,14 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort",
+        "Swedish"
+      ],
+      "summary": "Vi på Blå Bemanning & Rekrytering söker nu efter flera lagerarbetare till vår samarbetspartner i södra Stockholm. Om Jobbet: Du kommer att arbeta på ett lager med att plocka och packa varor."
     },
     {
       "id": "a381bc4edae890",
@@ -2670,7 +3206,12 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
     },
     {
       "id": "4f2d6cb24e53ea",
@@ -2688,7 +3229,12 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
     },
     {
       "id": "3f613c13f53919",
@@ -2706,7 +3252,12 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
     },
     {
       "id": "290f970b3ad943",
@@ -2724,7 +3275,12 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
     },
     {
       "id": "879bb418880daf",
@@ -2742,7 +3298,10 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "6 månader · Part-time",
+      "skills": [],
+      "summary": "Du har ett genuint intresse för dagligvaruhandel och drivs av att skapa välfyllda, inspirerande och välorganiserade hyllor."
     },
     {
       "id": "174fb2aa6c7491",
@@ -2760,7 +3319,12 @@
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Om tjänsten Är du student, har ett annat deltidsjobb eller någon annan huvudsaklig sysselsättning? Vi söker nu flexibla och arbetsvilliga extrajobbare för uppdrag hos våra kunder i Eskilstuna."
     },
     {
       "id": "315bccb30ef5bd",
@@ -2778,7 +3342,12 @@
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i Enköping!"
     },
     {
       "id": "bf83002180318f",
@@ -2796,7 +3365,10 @@
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [],
+      "summary": "✨ ICA Baronen söker serviceinriktad medarbetare på deltid! ✨ Är du en positiv och engagerad person som trivs i ett högt tempo och gillar varierande arbetsuppgifter? Då kan du vara den vi söker!"
     },
     {
       "id": "d319b6de096ba5",
@@ -2814,7 +3386,14 @@
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Truckkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Är du en erfaren truckförare som trivs i en fartfylld lagermiljö? Har du god truckvana, särskilt av skjutstativtruck och höglyftande plocktruck? Behärskar du både svenska och engelska? Då kan vi ha jobbet för dig!"
     },
     {
       "id": "d0aa98b7815d7a",
@@ -2832,7 +3411,12 @@
       "match_score": 59,
       "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande."
     },
     {
       "id": "f00e151031c3db",
@@ -2850,7 +3434,10 @@
       "match_score": 59,
       "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Part-time",
+      "skills": [],
+      "summary": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm"
     },
     {
       "id": "bb28246854b787",
@@ -2868,7 +3455,12 @@
       "match_score": 59,
       "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker!"
     },
     {
       "id": "7a3e0e113e24e8",
@@ -2886,7 +3478,10 @@
       "match_score": 59,
       "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false
+      "is_new": false,
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [],
+      "summary": "Vill du ha ett extrajobb där du snabbt bygger värdefulla skills, får ta ansvar och arbetar i en kvalitetsdriven känd caféverksamhet?"
     }
   ]
 }
