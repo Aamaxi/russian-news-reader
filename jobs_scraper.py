@@ -315,9 +315,15 @@ def classify_job(title: str, description: str, hint: str = "") -> str:
             d,
         )
     )
-    is_tech = bool(
+    is_non_software_eng = bool(
         re.search(
-            r"\b(software|developer|utvecklare|programmer|programmerare|coding|python|javascript|typescript|java|c\+\+|rust|ai\b|machine\s+learning|\bml\b|llm|data\s+scien|backend|frontend|fullstack|devops|cloud|cyber|engineering|engineer|data\s+engineer)\b",
+            r"\b(nuclear|kärnkraft|mechanical|maskiningenjör|civil\s+engineer|byggingenjör|chemical\s+engineer|kemiingenjör|electrical\s+power|elkraft|hvac|vvs|process\s+engineer|manufacturing\s+engineer)\b",
+            t,
+        )
+    )
+    is_tech = (not is_non_software_eng) and bool(
+        re.search(
+            r"\b(software|developer|utvecklare|systemutvecklare|programmer|programmerare|coding|python|javascript|typescript|react|node\.?js|java\b|c\+\+|rust\b|ai\s+engineer|ml\s+engineer|machine\s+learning|llm\b|data\s+scien|data\s+engineer|backend|frontend|fullstack|full[\s-]?stack|devops|cloud\s+engineer|cyber\s*security|embedded\s+(?:software|systems?))\b",
             d,
         )
     )
