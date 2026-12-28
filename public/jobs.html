@@ -593,6 +593,9 @@
             Hide Senior / Lead / Manager roles (keep internships &amp; junior/mid)
           </label>
 
+          <label class="field-label" for="home-area-input">My Home Area / Preferred Places (auto-detected from CV)</label>
+          <input type="text" id="home-area-input" class="input" style="margin-bottom:0.75rem;" placeholder="e.g. Stockholm, Solna, Kista, Östermalm">
+
           <label class="field-label" for="include-keywords">Boost / Priority Keywords (comma-separated)</label>
           <input type="text" id="include-keywords" class="input" placeholder="e.g. python, ai, machine learning, internship, stockholm">
 
@@ -623,9 +626,13 @@
 
     <div class="search-row">
       <input type="search" id="job-search" class="input" placeholder="Search company, role, skill, or city…">
-      <select id="location-filter" class="select" aria-label="Filter by location">
-        <option value="all">All Sweden &amp; Remote</option>
-        <option value="stockholm">Stockholm &amp; Remote</option>
+      <select id="location-filter" class="select" aria-label="Filter by place">
+        <option value="stockholm_housing">📍 Stockholm, Housing or Remote</option>
+        <option value="stockholm_only">📍 Stockholm Only</option>
+        <option value="near_cv">🏠 Near My CV Area + Stockholm</option>
+        <option value="housing_only">🛏 Offers Free Housing (Anywhere)</option>
+        <option value="remote_only">💻 Remote Only</option>
+        <option value="all">🇸🇪 All Sweden</option>
       </select>
     </div>
 
@@ -678,6 +685,31 @@
     const HARD_ELDERLY_RE = /\b(äldreomsorg\w*|äldreboende\w*|hemtjänst\w*|vårdbiträde\w*|underskötersk\w*|personlig\s+assisten\w*|äldrevård\w*|sjukskötersk\w*|boendestödjare\w*|elderly\s+care|nursing\s+home|home\s+care)\b/i;
     const SENIOR_ROLE_RE = /\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|engineering\s+manager|it[\s-]?chef|utvecklingschef|avdelningschef)\b/i;
     const ENTRY_OVERRIDE_RE = /\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|junior|student|entry[\s-]?level)\b/i;
+    const STOCKHOLM_AREA_RE = /\b(stockholm\w*|solna|sundbyberg|kista|nacka|täby|danderyd|lidingö|huddinge|botkyrka|haninge|tyresö|järfälla|sollentuna|upplands[\s-]?väsby|upplands[\s-]?bro|vallentuna|sigtuna|märsta|arlanda|södertälje|värmdö|österåker|nynäshamn|ekerö|salem|norrtälje|bromma|kungsholmen|södermalm|östermalm|vasastan|barkarby|farsta|skärholmen|älvsjö|liljeholmen|hammarby|sickla|arenastaden|flemingsberg|tumba)\b/i;
+    const REMOTE_RE = /\b(remote|distans|hemarbete|work\s+from\s+home|worldwide|europe|anywhere)\b/i;
+    const HOUSING_RE = /\b(boende\s+ingår|fri\s+bostad|fritt\s+boende|gratis\s+boende|personalboende|personalbostad|vi\s+ordnar\s+boende|hjälper\s+(?:dig\s+)?med\s+boende|bostad\s+erbjuds|boende\s+erbjuds|free\s+housing|housing\s+(?:provided|included|offered)|accommodation\s+(?:provided|included|offered)|relocation\s+package|relocation\s+support)\b/i;
+    const CV_PLACES = [
+      "Täby", "Solna", "Sundbyberg", "Kista", "Nacka", "Danderyd", "Lidingö",
+      "Huddinge", "Botkyrka", "Haninge", "Tyresö", "Järfälla", "Sollentuna",
+      "Upplands Väsby", "Upplands-Bro", "Vallentuna", "Sigtuna", "Märsta",
+      "Södertälje", "Värmdö", "Österåker", "Nynäshamn", "Ekerö", "Salem",
+      "Norrtälje", "Bromma", "Kungsholmen", "Södermalm", "Östermalm", "Vasastan",
+      "Farsta", "Älvsjö", "Liljeholmen", "Hammarby", "Flemingsberg", "Tumba",
+      "Uppsala", "Stockholm",
+    ];
+
+    function detectAreasFromCv(cvText) {
+      if (!cvText) return "";
+      const head = cvText.slice(0, 1400).toLowerCase();
+      const found = [];
+      for (const p of CV_PLACES) {
+        if (head.includes(p.toLowerCase())) {
+          found.push(p);
+          if (found.length >= 3) break;
+        }
+      }
+      return found.join(", ");
+    }
 
     const CAT_LABELS = {
       internship_tech: "Tech & AI Internship",
@@ -693,6 +725,8 @@
         cvText: "",
         coverTemplate: "",
         hideSenior: true,
+        locationFilter: "stockholm_housing",
+        homeArea: "Stockholm",
         enabledCategories: {
           internship_tech: true,
           coding_ai: true,
@@ -737,7 +771,6 @@
       syncKey: localStorage.getItem(SYNC_KEY) || "",
       activeTab: "all",
       search: "",
-      locationFilter: "all",
       expandedIds: new Set(),
       activeJob: null,
       activeDocTab: "cv",
@@ -819,6 +852,11 @@
       $("include-keywords").value = app.user.includeKeywords || "";
       $("exclude-keywords").value = app.user.excludeKeywords || DEFAULT_EXCLUDES;
       $("hide-senior-check").checked = app.user.hideSenior !== false;
+      if (!app.user.homeArea && app.user.cvText) {
+        app.user.homeArea = detectAreasFromCv(app.user.cvText) || "Stockholm";
+      }
+      $("home-area-input").value = app.user.homeArea || "Stockholm";
+      $("location-filter").value = app.user.locationFilter || "stockholm_housing";
       document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
         cb.checked = app.user.enabledCategories[cb.dataset.cat] !== false;
       });
@@ -827,10 +865,29 @@
       alertBtn.classList.toggle("is-ok", Boolean(app.user.alertsEnabled));
     }
 
+    function getJobPlaceFlags(job) {
+      const locStr = `${job.location || ""} ${job.region || ""} ${job.title || ""}`;
+      const isStockholm = job.is_stockholm !== undefined ? Boolean(job.is_stockholm) : STOCKHOLM_AREA_RE.test(locStr);
+      const isRemote = job.is_remote !== undefined ? Boolean(job.is_remote) : REMOTE_RE.test(locStr);
+      const offersHousing = job.offers_housing !== undefined
+        ? Boolean(job.offers_housing)
+        : HOUSING_RE.test(`${job.title || ""} ${(job.description || "").slice(0, 2000)}`);
+
+      const homeAreas = String(app.user.homeArea || detectAreasFromCv(app.user.cvText) || "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => s.length >= 3);
+      const locLower = locStr.toLowerCase();
+      const isNearHome = homeAreas.some((area) => locLower.includes(area));
+
+      return { isStockholm, isRemote, offersHousing, isNearHome };
+    }
+
     function getEffectiveScore(job) {
       const ai = app.user.aiScores?.[job.id];
+      const place = getJobPlaceFlags(job);
       if (ai && Number.isFinite(ai.score)) {
-        return { score: ai.score, reason: ai.reason || job.match_reason || "", isAi: true };
+        return { score: ai.score, reason: ai.reason || job.match_reason || "", isAi: true, place };
       }
       let score = Number(job.match_score) || 55;
       const inc = String(app.user.includeKeywords || "")
@@ -842,7 +899,9 @@
       for (const kw of inc) {
         if (hay.includes(kw)) bonus += 3;
       }
-      return { score: Math.min(99, score + Math.min(12, bonus)), reason: job.match_reason || "", isAi: false };
+      if (place.isNearHome) bonus += 4;
+      if (place.offersHousing) bonus += 3;
+      return { score: Math.min(99, score + Math.min(14, bonus)), reason: job.match_reason || "", isAi: false, place };
     }
 
     function passesUserFilters(job) {
@@ -873,12 +932,13 @@
       if (app.activeTab === "support" && job.category !== "it_support") return false;
       if (app.activeTab === "fallback" && !["warehouse", "grocery_retail", "restaurant"].includes(job.category)) return false;
 
-      if (app.locationFilter === "stockholm") {
-        const loc = `${job.location || ""} ${job.region || ""}`.toLowerCase();
-        if (!/(stockholm|solna|kista|sundbyberg|nacka|täby|huddinge|södertälje|remote|distans|worldwide|europe)/.test(loc)) {
-          return false;
-        }
-      }
+      const place = getJobPlaceFlags(job);
+      const locMode = app.user.locationFilter || "stockholm_housing";
+      if (locMode === "stockholm_housing" && !(place.isStockholm || place.isRemote || place.offersHousing)) return false;
+      if (locMode === "stockholm_only" && !place.isStockholm) return false;
+      if (locMode === "near_cv" && !(place.isNearHome || place.isStockholm)) return false;
+      if (locMode === "housing_only" && !place.offersHousing) return false;
+      if (locMode === "remote_only" && !place.isRemote) return false;
 
       if (app.search) {
         const q = app.search.toLowerCase();
@@ -916,8 +976,8 @@
 
       if (!visible.length) {
         container.innerHTML = `<div class="panel empty-state">
-          <p style="margin:0 0 0.4rem;font-weight:600;color:var(--ink);">No matching jobs in this view yet.</p>
-          <p style="margin:0;">Adjust your category checkboxes in <strong>My CV &amp; Filters</strong> or wait for the next automated 2-hour scrape.</p>
+          <p style="margin:0 0 0.4rem;font-weight:600;color:var(--ink);">No matching jobs for this place/filter.</p>
+          <p style="margin:0;">Try switching the place dropdown (e.g. <strong>All Sweden</strong>) or adjusting your filters in <strong>My CV &amp; Filters</strong>.</p>
         </div>`;
         return;
       }
@@ -946,6 +1006,8 @@
               <div class="job-badges">
                 <span class="badge ${scoreCls}">${eff.score}% ${eff.isAi ? "CV match" : "match"}</span>
                 ${job.is_new ? '<span class="badge is-new">NEW</span>' : ""}
+                ${eff.place.offersHousing ? '<span class="badge is-high">🏠 Housing offered</span>' : ""}
+                ${eff.place.isNearHome ? '<span class="badge is-med">📍 Near you</span>' : ""}
                 <span class="badge is-duration">📅 ${esc(durationLabel)}</span>
                 <span class="badge">${esc(catLabel)}</span>
                 <span class="badge">${esc(job.source || "")}</span>
@@ -1037,8 +1099,14 @@
         if (!extracted) throw new Error("No readable text found in that PDF (is it a scanned image?). Paste your CV text manually instead.");
         $("cv-textarea").value = extracted;
         app.user.cvText = extracted;
+        const detectedArea = detectAreasFromCv(extracted);
+        if (detectedArea) {
+          app.user.homeArea = detectedArea;
+          $("home-area-input").value = detectedArea;
+        }
         saveUserState(true);
-        status.textContent = `Loaded ${file.name} (${extracted.length} chars) ✓`;
+        renderJobs();
+        status.textContent = `Loaded ${file.name} (${extracted.length} chars${detectedArea ? ` · Area: ${detectedArea}` : ""}) ✓`;
       } catch (err) {
         status.textContent = err.message || "Could not read file.";
       } finally {
@@ -1314,6 +1382,7 @@
       app.user.coverTemplate = $("cover-template-input").value;
       app.user.includeKeywords = $("include-keywords").value;
       app.user.excludeKeywords = $("exclude-keywords").value;
+      app.user.homeArea = $("home-area-input").value.trim() || detectAreasFromCv(app.user.cvText) || "Stockholm";
       app.user.hideSenior = $("hide-senior-check").checked;
       document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
         app.user.enabledCategories[cb.dataset.cat] = cb.checked;
@@ -1371,7 +1440,8 @@
     });
 
     $("location-filter").addEventListener("change", (e) => {
-      app.locationFilter = e.target.value;
+      app.user.locationFilter = e.target.value;
+      saveUserState(true);
       renderJobs();
     });
 

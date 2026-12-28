@@ -268,6 +268,20 @@ def extract_summary(description: str) -> str:
     return (cut[:last_space] if last_space > 80 else cut).rstrip(" ,;:-") + "…"
 
 
+STOCKHOLM_AREA_RE = re.compile(
+    r"\b(stockholm\w*|solna|sundbyberg|kista|nacka|täby|danderyd|lidingö|huddinge|botkyrka|haninge|tyresö|järfälla|sollentuna|upplands[\s-]?väsby|upplands[\s-]?bro|vallentuna|sigtuna|märsta|arlanda|södertälje|värmdö|österåker|nynäshamn|ekerö|salem|norrtälje|bromma|kungsholmen|södermalm|östermalm|vasastan|barkarby|farsta|skärholmen|älvsjö|liljeholmen|hammarby|sickla|arenastaden|flemingsberg|tumba)\b",
+    re.IGNORECASE,
+)
+REMOTE_RE = re.compile(
+    r"\b(remote|distans|hemarbete|work\s+from\s+home|worldwide|europe|anywhere)\b",
+    re.IGNORECASE,
+)
+HOUSING_OFFERED_RE = re.compile(
+    r"\b(boende\s+ingår|fri\s+bostad|fritt\s+boende|gratis\s+boende|personalboende|personalbostad|vi\s+ordnar\s+boende|hjälper\s+(?:dig\s+)?med\s+boende|bostad\s+erbjuds|boende\s+erbjuds|free\s+housing|housing\s+(?:provided|included|offered)|accommodation\s+(?:provided|included|offered)|relocation\s+package|relocation\s+support)\b",
+    re.IGNORECASE,
+)
+
+
 def enrich_job(
     job: dict[str, Any],
     raw_duration: str = "",
@@ -277,11 +291,15 @@ def enrich_job(
 ) -> dict[str, Any]:
     title = job.get("title", "")
     desc = job.get("description", "")
+    loc_text = f"{job.get('location', '')} {job.get('region', '')}"
     job["duration"] = job.get("duration") or extract_duration(
         title, desc, raw_duration, working_hours or job.get("employment_type", ""), emp_type
     )
     job["skills"] = job.get("skills") or extract_skills(title, desc)
     job["summary"] = job.get("summary") or extract_summary(desc)
+    job["is_stockholm"] = bool(STOCKHOLM_AREA_RE.search(loc_text) or STOCKHOLM_AREA_RE.search(title))
+    job["is_remote"] = bool(REMOTE_RE.search(loc_text) or REMOTE_RE.search(title))
+    job["offers_housing"] = bool(HOUSING_OFFERED_RE.search(f"{title} {desc[:2500]}"))
     if apply_email and not job.get("apply_email"):
         job["apply_email"] = apply_email
     return job
