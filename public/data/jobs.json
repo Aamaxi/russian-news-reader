@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28T11:59:38+00:00",
-  "total": 252,
-  "new_count": 110,
+  "updated_at": "2026-12-28T12:25:25+00:00",
+  "total": 260,
+  "new_count": 11,
   "sources": [
-    "Direct Company Portals (Ericsson Eightfold, Ashby, SmartRecruiters, Lever, Greenhouse)",
+    "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
     "JobbSafari.se",
     "Remotive"
@@ -30,12 +30,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "a869f4ead55eb8",
@@ -60,12 +60,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "4eb32631515e66",
@@ -92,12 +92,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "a1240c6e5e188a",
@@ -124,12 +124,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e7c07a9a9a81af",
@@ -156,12 +156,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "95f0737ba49a34",
@@ -188,12 +188,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "94f7254794dfbd",
@@ -220,12 +220,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "eed3c3cd70ccaf",
@@ -252,12 +252,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "bd51d119aed32a",
@@ -282,12 +282,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "2f9af0c6b2396f",
@@ -314,12 +314,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "115da8227154f7",
@@ -346,12 +346,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ca17a47ce88fea",
@@ -378,12 +378,42 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
+    },
+    {
+      "id": "f12353ce6778be",
+      "title": "Operatörer - sommarjobb",
+      "company": "VPK Packaging AB",
+      "location": "Norrköping",
+      "region": "Östergötlands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://vpk.teamtailor.com/jobs/8911893-sommarvikarier-operatorer-norrkoping",
+      "published_at": "2026-12-28T13:03:55",
+      "deadline": "2027-03-14",
+      "employment_type": "Heltid",
+      "description": "VPK Packaging söker Operatörer för sommaren 2027 VPK Nordic är en av Nordens ledande leverantörer inom hållbara förpackningslösningar. Våra produkter inkluderar wellpappförpackningar, displayer och förpackningsmaskiner. Som en strategisk partner i kundens leveranskedja är VPK Packaging en lojal partner som är pålitlig, innovativ och bidrar till att våra kunder når sina mål. Hållbarhet är en prioritet för oss och vi jobbar hårt med att minska vår egen och våra kunders klimatpåverkan. Vi söker operatörer till sommaren i vår produktionsverksamhet i Norrköping. Du kommer att få arbeta med ett fantastiskt team vid en eller flera maskiner i vår produktion. Tillsammans ansvarar ni för tillverkningsprocessen av våra produkter. Säkerhet och kvalitet är det viktigaste inom VPK och du kommer tillsammans med teamet ansvar för att ni tillsammans säkerställer både säkert arbete i kombination av kvalitetshantering av tillverkande produkt. Vi söker dig Minst gymnasieutbildning, gärna inom industri eller teknik. Minst 18 år Lösningsorienterad Värderingsskapande genom samarbete och produktivitet God kommunikation för att säkra god produktivitet och kvalitet God datakunskap Meriterande - truckkort Arbetstiden Vår sommarperiod sträcker sig över juni-augusti och vi är intresserad av att man kan arbeta över hela sommarperioden. Vi går skiftgång både i produktion och i logistiken. Vissa positioner kan vara dagtid. Har du en teknisk bakgrund av tillverkande industri eller du kanske går en utbildning i industriteknisk linje och behöver ett sommarjobb, då är det dig vi söker. Ansökan: Du ansöker via vår hemsida www.vpkgroup.com/sv/working-at-vpk I din ansökan vill vi att du skriver under vilken period du kan arbeta, hela perioden eller delar av perioden juni-augusti. Välkommen med din ansökan! Facklig representant Mikael Eriksson, GS ordförande lokalt. grafiska.norrkoping@vpkgroup.com Vi arbetar löpande med urval i rekryteringsprocessen och tjänsten kan komma att tillsättas innan sista ansökningsdatum.",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "VPK Packaging söker Operatörer för sommaren 2027 VPK Nordic är en av Nordens ledande leverantörer inom hållbara förpackningslösningar. Våra produkter inkluderar wellpappförpackningar, displayer och förpackningsmaskiner.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "No prior experience required",
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "ab80af9e733b7b",
@@ -406,12 +436,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "a187ac96fa0c83",
@@ -437,12 +467,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "8f1932097f5d86",
@@ -469,12 +499,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "High school (Gymnasium)",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "54fbf13108cb1c",
@@ -501,12 +531,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "ec9c6e4301d016",
@@ -531,12 +561,208 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
+      "is_new": false
+    },
+    {
+      "id": "3d3ead4a3ca657",
+      "title": "Summer job 2027 for university/college and high school students",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/summer-job-2027-for-universitycollege-and-high-school-students2",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Duration not specified",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "4d6419b63a053d",
+      "title": "Program Management Co-Op (Summer 2027)",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/program-management-co-op-summer-20271",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
       "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "8d98a5be55fe90",
+      "title": "Co-Op, Program Management (Summer 2027)",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/co-op-program-management-summer-2027",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "c086cff3ef27db",
+      "title": "Co-Op, Contracts Summer 2027",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/co-op-contracts-summer-2027",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "1d85fe4713a851",
+      "title": "Co-Op, IT Support Professional Summer 2027",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/co-op-it-support-professional-summer-2027",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "0b2720e7e024a9",
+      "title": "Co-Op, Supply Chain (Summer 2027)",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/co-op-supply-chain-summer-2027",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "9af0fd69158ac4",
+      "title": "Systems Engineering Co-Op (Summer 2027)",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "summer_internship",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/systems-engineering-co-op-summer-2027",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Summer",
+      "skills": [],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 95,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "477ceadaf68204",
@@ -563,12 +789,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "212400dff286e1",
@@ -593,12 +819,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "1d0183634c0586",
@@ -621,12 +847,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "679d832664c931",
@@ -652,12 +878,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "High school (Gymnasium)",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "8651a2ed18e957",
@@ -683,12 +909,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "High school (Gymnasium)",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "014ed15152ec93",
@@ -714,12 +940,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "8b7878ebdfa8ea",
@@ -744,13 +970,13 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "arbeidere@stappan.no",
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "0ee29f27936bcb",
@@ -773,12 +999,12 @@
       "offers_housing": false,
       "is_summer": true,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "707dcfe42c0b18",
@@ -804,12 +1030,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 97,
       "match_reason": "Tech/AI internship · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ddfbe729f56d8f",
@@ -835,12 +1061,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "5a1b194baf3f79",
@@ -863,12 +1089,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "132197f90b550e",
@@ -898,12 +1124,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e76926225535d5",
@@ -933,12 +1159,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "012fd9e74f95ac",
@@ -963,12 +1189,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's / PhD",
+      "experience_req": "No experience requirement stated",
       "match_score": 90,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "Expects Master's / PhD",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "cdbcd7a96053a4",
@@ -993,12 +1219,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's / PhD",
+      "experience_req": "No experience requirement stated",
       "match_score": 90,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Expects Master's / PhD",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e82bfc5bddd200",
@@ -1023,12 +1249,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "74aa85fdb0760f",
@@ -1053,12 +1279,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a19ccc2bac057a",
@@ -1083,12 +1309,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "c49387ca7e2a58",
@@ -1114,12 +1340,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "644de333e2a8f8",
@@ -1145,12 +1371,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2c6064e68c020a",
@@ -1177,12 +1403,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2c4b393d986818",
@@ -1207,12 +1433,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "0e2630eb99faca",
@@ -1240,12 +1466,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "1fe1db4bbaad1b",
@@ -1275,12 +1501,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "96327eff6cf10e",
@@ -1305,12 +1531,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d22fa9d0eec483",
@@ -1335,12 +1561,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "157b4a39052062",
@@ -1365,12 +1591,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "75b18c2c402dcf",
@@ -1397,12 +1623,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "cf64c57e01fe48",
@@ -1427,12 +1653,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "6628e2388fb534",
@@ -1461,12 +1687,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "799ea5d4f6e121",
@@ -1492,12 +1718,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "41e23562473580",
@@ -1527,12 +1753,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects several yrs experience",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "3306973f0762bb",
@@ -1562,12 +1788,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4c3e5cae3656f6",
@@ -1592,12 +1818,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3bd42ce669d50d",
@@ -1622,12 +1848,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3590b9f66f8b0c",
@@ -1657,12 +1883,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "962c4f4087ecba",
@@ -1690,12 +1916,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e96f5eba96b006",
@@ -1723,12 +1949,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "766aac418d5546",
@@ -1754,12 +1980,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2751517d3d93d7",
@@ -1784,12 +2010,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d57325964fc14f",
@@ -1819,12 +2045,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a6a27b2a41e493",
@@ -1851,12 +2077,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4904ad4a65385b",
@@ -1886,12 +2112,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "41f37a742691a4",
@@ -1918,12 +2144,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ccf888c8e2894a",
@@ -1953,12 +2179,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2dbe9bff53b867",
@@ -1988,12 +2214,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's student / degree",
+      "experience_req": "No prior experience required",
       "match_score": 86,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "Expects Master's student / degree",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "c89cdb545231ec",
@@ -2019,12 +2245,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4a6c32c693d7fe",
@@ -2053,12 +2279,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 3+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 3+ yrs experience"
+      "is_new": false
     },
     {
       "id": "a25c81f5f14d8d",
@@ -2086,12 +2312,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects several yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "ced0ff37422fa0",
@@ -2120,13 +2346,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "Expects 9+ yrs experience",
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "Expects 9+ yrs experience"
+      "is_new": false
     },
     {
       "id": "9691cc05dfa335",
@@ -2156,13 +2382,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "hr@hykmann.com",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "b2afdb87fdf581",
@@ -2187,12 +2413,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 4–5 yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 4–5 yrs experience"
+      "is_new": false
     },
     {
       "id": "75cf70d75223db",
@@ -2220,12 +2446,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "7a50e2eac5c0e1",
@@ -2255,12 +2481,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "68c900676c3871",
@@ -2289,12 +2515,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "75f5f31054b9d4",
@@ -2354,12 +2580,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "89e47c56bedb91",
@@ -2384,12 +2610,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "47c466c4448b70",
@@ -2417,12 +2643,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 1+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 1+ yrs experience"
+      "is_new": false
     },
     {
       "id": "658ba041aade08",
@@ -2447,12 +2673,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3ea878aab0f708",
@@ -2477,12 +2703,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "5ba85809c9b867",
@@ -2512,13 +2738,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "c6c12e14fefd1a",
@@ -2544,12 +2770,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "b05a77fe613ff2",
@@ -2579,12 +2805,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "045a02030821d7",
@@ -2613,12 +2839,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d16a82ca006e1a",
@@ -2644,12 +2870,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d49b8662d86256",
@@ -2674,12 +2900,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a02e141bea7a8e",
@@ -2704,13 +2930,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "alexander@fostira.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "769480d6ca1658",
@@ -2735,12 +2961,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "c41add57a3a524",
@@ -2766,12 +2992,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "98e0681b5dfd90",
@@ -2796,12 +3022,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "13f43dc9a28260",
@@ -2826,12 +3052,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2dfbd7df9f0102",
@@ -2859,12 +3085,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "0e4be656253629",
@@ -2890,12 +3116,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "1b68d3f85be94c",
@@ -2925,12 +3151,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a1107339f35d2e",
@@ -2959,12 +3185,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ca6fbae59829a5",
@@ -2990,12 +3216,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "55af28c5cde493",
@@ -3025,13 +3251,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects several yrs experience",
       "apply_email": "rekrytering@tobedone.nu",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "8184c2741ae8f7",
@@ -3057,12 +3283,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d3e5ff0f5a8731",
@@ -3121,12 +3347,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f1d7be3848d771",
@@ -3152,12 +3378,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "812b9c0f78c23d",
@@ -3187,12 +3413,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "5a152cb717dae7",
@@ -3218,12 +3444,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ac5ea700bedd80",
@@ -3248,12 +3474,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e3661432d02833",
@@ -3281,12 +3507,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ffc616c9009c9b",
@@ -3316,12 +3542,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects several yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "644fcddcf84f16",
@@ -3346,12 +3572,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "c9be253a045898",
@@ -3379,12 +3605,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a20588638163b7",
@@ -3411,12 +3637,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "6a975805ea16b3",
@@ -3445,12 +3671,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "91e26f76207059",
@@ -3475,12 +3701,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a3d0989ace0b19",
@@ -3506,12 +3732,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a479ade61df589",
@@ -3537,12 +3763,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "abe11229c68d5a",
@@ -3567,12 +3793,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "c5ac6b224782a5",
@@ -3597,12 +3823,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3048559f53979d",
@@ -3627,12 +3853,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "1403a9f6167e74",
@@ -3657,12 +3883,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "904781da00955e",
@@ -3689,12 +3915,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "48c805816a1f4a",
@@ -3720,12 +3946,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 2+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 2+ yrs experience"
+      "is_new": false
     },
     {
       "id": "df86f1dcb41b50",
@@ -3751,12 +3977,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "14955aef3baed2",
@@ -3782,12 +4008,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "d43072413644e4",
@@ -3813,12 +4039,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "65504f86af3c45",
@@ -3847,12 +4073,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 2–5 yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 2–5 yrs experience"
+      "is_new": false
     },
     {
       "id": "31cb093f7defd8",
@@ -3878,12 +4104,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d3d99bab142639",
@@ -3911,12 +4137,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f70925fc053365",
@@ -3942,12 +4168,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4c5ef0d1d8f30a",
@@ -3976,12 +4202,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 7+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 7+ yrs experience"
+      "is_new": false
     },
     {
       "id": "74aa8200d8e5df",
@@ -4011,12 +4237,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3eff91b516ee21",
@@ -4041,12 +4267,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2da8f6a37a7087",
@@ -4071,12 +4297,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No prior experience required",
       "match_score": 84,
       "match_reason": "Coding/AI role · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "e646952e615387",
@@ -4106,12 +4332,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 3+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 3+ yrs experience"
+      "is_new": false
     },
     {
       "id": "046ccb664ac144",
@@ -4137,12 +4363,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f5cb24720ef0a3",
@@ -4165,12 +4391,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "064d15ef2e14fd",
@@ -4193,12 +4419,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "e7862de7acc393",
@@ -4223,12 +4449,12 @@
       "offers_housing": true,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 10+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 10+ yrs experience"
+      "is_new": false
     },
     {
       "id": "c4f453862d6fa5",
@@ -4253,12 +4479,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f736809f16caac",
@@ -4283,12 +4509,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f80799dbfd705b",
@@ -4317,12 +4543,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 3+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 3+ yrs experience"
+      "is_new": false
     },
     {
       "id": "5c5eea580c3220",
@@ -4350,12 +4576,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ccc1cf94775250",
@@ -4380,12 +4606,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "78d818bcf07630",
@@ -4410,12 +4636,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "c056368f1a739f",
@@ -4442,12 +4668,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "7983659491c256",
@@ -4474,12 +4700,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "eae801e6f0c86e",
@@ -4504,12 +4730,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "39f33ba08613be",
@@ -4534,12 +4760,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 6+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 6+ yrs experience"
+      "is_new": false
     },
     {
       "id": "926cde0d4349dd",
@@ -4565,12 +4791,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "04b7891b16227a",
@@ -4597,12 +4823,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 7+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 7+ yrs experience"
+      "is_new": false
     },
     {
       "id": "00f653eab2f36a",
@@ -4629,12 +4855,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "19d2cdf06b21d0",
@@ -4661,12 +4887,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2502ba885ac09d",
@@ -4691,12 +4917,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's student / degree",
+      "experience_req": "No experience requirement stated",
       "match_score": 81,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Expects Master's student / degree",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "df6819dbc373c0",
@@ -4865,12 +5091,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects several yrs experience",
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "5664dfd1e7dd44",
@@ -4898,12 +5124,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "Expects 1+ yrs experience",
       "match_score": 80,
       "match_reason": "IT/Tech support · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "Expects 1+ yrs experience"
+      "is_new": false
     },
     {
       "id": "1693a2ebb45203",
@@ -4931,12 +5157,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's or Master's student",
+      "experience_req": "No experience requirement stated",
       "match_score": 80,
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's or Master's student",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "8a82f741b34243",
@@ -4966,12 +5192,70 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's student / degree",
+      "experience_req": "No prior experience required",
       "match_score": 80,
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Expects Master's student / degree",
-      "experience_req": "No prior experience required"
+      "is_new": false
+    },
+    {
+      "id": "d93a7bcf4101b1",
+      "title": "Professional Software Engineer",
+      "company": "Volvo Group",
+      "location": "Göteborg, SE, 417 55",
+      "region": "Sweden",
+      "category": "coding_ai",
+      "source": "Volvo Group Careers",
+      "url": "https://jobs.volvogroup.com/job/G%C3%B6teborg-Professional-Software-Engineer-417-55/1372617855/",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "Transport is at the core of modern society. Imagine using your expertise to shape sustainable transport and infrastructure solutions for the future. If you seek to make a difference on a global scale, working with next-gen technologies and the sharpest collaborative teams, then we could be a perfect match.",
+      "duration": "Duration not specified",
+      "skills": [],
+      "summary": "Transport is at the core of modern society. Imagine using your expertise to shape sustainable transport and infrastructure solutions for the future.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 79,
+      "match_reason": "Coding/AI role",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "a44841329813b0",
+      "title": "Experience Embedded Software Developer",
+      "company": "Saab",
+      "location": "Sweden",
+      "region": "Sweden",
+      "category": "coding_ai",
+      "source": "Saab Careers",
+      "url": "https://www.saab.com/career/job-opportunities/experience-embedded-software-developer",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "",
+      "duration": "Duration not specified",
+      "skills": [
+        "Embedded"
+      ],
+      "summary": "",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 79,
+      "match_reason": "Coding/AI role",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "531fdcb65d059a",
@@ -5001,12 +5285,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's or Master's student",
+      "experience_req": "Expects several yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "Bachelor's or Master's student",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "e5b46487ad8379",
@@ -5031,12 +5315,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "65fd3a2ed13105",
@@ -5065,13 +5349,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "hr@hykmann.com",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "2bd1640e3104b1",
@@ -5098,12 +5382,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "7ddbfa597bd35e",
@@ -5128,12 +5412,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 4–8 yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 4–8 yrs experience"
+      "is_new": false
     },
     {
       "id": "08f86f0d11bd9d",
@@ -5198,13 +5482,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": true,
+      "education_req": "Expects Master's student / degree",
+      "experience_req": "Expects several yrs experience",
       "apply_email": "personal@omicron.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Expects Master's student / degree",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "517cf70bc0f559",
@@ -5227,12 +5511,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No prior experience required",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "bb8714e8c676d1",
@@ -5258,12 +5542,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "fd1dea151ed9a4",
@@ -5288,12 +5572,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "fe9f92eaa292e9",
@@ -5389,12 +5673,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 6+ yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 6+ yrs experience"
+      "is_new": false
     },
     {
       "id": "c72b43153c2e9f",
@@ -5421,12 +5705,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "University student",
+      "experience_req": "Expects several yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "University student",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "a76f9de8631cd2",
@@ -5453,13 +5737,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "hr@ids.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "377b7348d79be9",
@@ -5486,12 +5770,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "42398c790c33be",
@@ -5517,12 +5801,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "b45d8ac62cfd68",
@@ -5545,12 +5829,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 4–8 yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 4–8 yrs experience"
+      "is_new": false
     },
     {
       "id": "ab236a615d9fcc",
@@ -5576,12 +5860,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "55caec3f22bc2c",
@@ -5606,12 +5890,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "560bbfe8be6f26",
@@ -5640,12 +5924,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d9e77da45f09cb",
@@ -5670,12 +5954,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "21141a59d3354b",
@@ -5700,12 +5984,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 7+ yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 7+ yrs experience"
+      "is_new": false
     },
     {
       "id": "e7847d2d6d21b0",
@@ -5733,12 +6017,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "7afcab3aa0754c",
@@ -5763,12 +6047,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "dba1a91109a98a",
@@ -5793,12 +6077,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's or Master's student",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's or Master's student",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d53189005ca0cc",
@@ -5825,12 +6109,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 2+ yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 2+ yrs experience"
+      "is_new": false
     },
     {
       "id": "453c20ed74137e",
@@ -5893,12 +6177,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4410f9450df571",
@@ -6026,12 +6310,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "54fd9affd1fd61",
@@ -6059,12 +6343,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d8b54c751ed4ce",
@@ -6287,12 +6571,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 2+ yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 2+ yrs experience"
+      "is_new": false
     },
     {
       "id": "7c1b6ffa65f512",
@@ -6318,12 +6602,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "8958bda743d82d",
@@ -6377,13 +6661,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "6221f7266d930a",
@@ -6411,12 +6695,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's or Master's student",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's or Master's student",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "d5d1e4ae71ae96",
@@ -6441,12 +6725,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "High school (Gymnasium)",
+      "experience_req": "Expects several yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "High school (Gymnasium)",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     },
     {
       "id": "95b8657a4ccf52",
@@ -6473,12 +6757,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "928ed7d6698ce5",
@@ -6501,13 +6785,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "513ff35ba3c5c4",
@@ -6570,12 +6854,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f9866d3c21112d",
@@ -6637,13 +6921,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "cv@norla.se",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "08530e4b8114c6",
@@ -6708,12 +6992,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "bce343a0b709aa",
@@ -6736,12 +7020,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 1–2 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 1–2 yrs experience"
+      "is_new": false
     },
     {
       "id": "1c6bd0433589c4",
@@ -6770,12 +7054,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "b9e3197114401a",
@@ -6803,12 +7087,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "1d26b13097771b",
@@ -6835,12 +7119,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "Expects 1–2 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "Expects 1–2 yrs experience"
+      "is_new": false
     },
     {
       "id": "c269706fb03b8d",
@@ -6866,12 +7150,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "00f02a3d3198d0",
@@ -6897,13 +7181,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's or Master's student",
+      "experience_req": "No experience requirement stated",
       "apply_email": "hr@hykmann.com",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's or Master's student",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "8f23d0bd87eb2a",
@@ -6929,13 +7213,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
       "apply_email": "recruitment@everlinkip.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "bc4635b1bf4317",
@@ -6961,12 +7245,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "79826edb1b363c",
@@ -6994,12 +7278,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 5+ yrs experience",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 5+ yrs experience"
+      "is_new": false
     },
     {
       "id": "776657cd2283fe",
@@ -7024,12 +7308,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "Expects 3–5 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects 3–5 yrs experience"
+      "is_new": false
     },
     {
       "id": "7c1ed421f5c258",
@@ -7057,13 +7341,41 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "workatravionnordic@gmail.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
+      "is_new": false
+    },
+    {
+      "id": "88ab06c38bf9ab",
+      "title": "Extrajobb student: Truckförare till Flexpoolen Volvo Cars",
+      "company": "Volvo Cars",
+      "location": "Gothenburg, SE, 40531",
+      "region": "Sweden",
+      "category": "warehouse",
+      "source": "Volvo Cars Careers",
+      "url": "https://jobs.volvocars.com/job/Gothenburg-Extrajobb-student-Truckf%C3%B6rare-till-Flexpoolen-Volvo-Cars-40531/1427902033/",
+      "published_at": "",
+      "deadline": "",
+      "employment_type": "",
+      "description": "Det handlar inte om bilar. Det handlar om människor.",
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [],
+      "summary": "Det handlar inte om bilar. Det handlar om människor.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
       "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "experience_req": "No experience requirement stated",
+      "match_score": 73,
+      "match_reason": "Warehouse/logistics fallback · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "7bad80337e4c31",
@@ -7086,12 +7398,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "77d9991b85d101",
@@ -7142,12 +7454,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "244d68c8d93b4e",
@@ -7172,12 +7484,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "9c79ab4c670d5d",
@@ -7202,12 +7514,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a5710054fb7da1",
@@ -7233,13 +7545,13 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "apply_email": "jobb@moovon.se",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "06fc5b771f7e79",
@@ -7265,12 +7577,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4b15247a9a9612",
@@ -7293,12 +7605,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "f579e37c39a9d5",
@@ -7323,12 +7635,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "455e512058caa2",
@@ -7353,12 +7665,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No prior experience required",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "No prior experience required"
+      "is_new": false
     },
     {
       "id": "e35bd91b4d2d19",
@@ -7383,12 +7695,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "ef00a71ca2105d",
@@ -7414,12 +7726,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "62c27765d7e333",
@@ -7446,12 +7758,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "6fa8afb0bff042",
@@ -7477,12 +7789,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "e7c4e01cecc75b",
@@ -7507,12 +7819,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "29149326e89fc0",
@@ -7535,12 +7847,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a2b433efdf7e88",
@@ -7566,12 +7878,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "13db12faf64ad8",
@@ -7598,12 +7910,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "23b64b274ec8ab",
@@ -7629,12 +7941,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "a381bc4edae890",
@@ -7659,12 +7971,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "4f2d6cb24e53ea",
@@ -7689,12 +8001,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "3f613c13f53919",
@@ -7719,12 +8031,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "290f970b3ad943",
@@ -7749,12 +8061,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "879bb418880daf",
@@ -7777,12 +8089,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "315bccb30ef5bd",
@@ -7807,12 +8119,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "bf83002180318f",
@@ -7835,12 +8147,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Grocery/retail fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d319b6de096ba5",
@@ -7867,12 +8179,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
+      "is_new": false
     },
     {
       "id": "d0aa98b7815d7a",
@@ -7897,103 +8209,12 @@
       "offers_housing": false,
       "is_summer": false,
       "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
       "match_score": 59,
       "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
-    },
-    {
-      "id": "f00e151031c3db",
-      "title": "Waynes Coffee pkhuset",
-      "company": "Sleep Good AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "restaurant",
-      "source": "Platsbanken",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31876986",
-      "published_at": "2026-12-19T21:05:55",
-      "deadline": "2027-01-18",
-      "employment_type": "Heltid",
-      "description": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm",
-      "duration": "Tills vidare · Part-time",
-      "skills": [],
-      "summary": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "apply_email": "Hanibal.silvson@hotmail.com",
-      "match_score": 59,
-      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
-    },
-    {
-      "id": "bb28246854b787",
-      "title": "Servis/barista",
-      "company": "Caffè L'Antico AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "restaurant",
-      "source": "Platsbanken",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31845780",
-      "published_at": "2026-12-13T18:38:05",
-      "deadline": "2027-01-12",
-      "employment_type": "Heltid",
-      "description": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker! Vi är ett etablerat café med en varm och välkomnande atmosfär där kvalitet, service och upplevelse står i fokus. Hos oss kompletteras kaffet även med servering av vin och öl i en avslappnad miljö. Nu söker vi dig som vill bli en del av vårt team och arbeta med både barista och servering. Om tjänsten Som barista och serveringspersonal hos oss kommer du att: Tillaga kaffe och drycker med hög kvalitet Servera vin och öl på ett professionellt sätt Ge personlig och varm service till våra gäster Arbeta med servering, kassa och daglig drift Bidra till en positiv stämning i teamet Vi söker dig som: . Behärskar svenska i tal och skrift Har erfarenhet från café, restaurang eller service (krav) Är social, stresstålig och gillar att arbeta i team Har ett genuint intresse för service (och gärna kaffe eller dryck) Är flexibel och kan arbeta både vardagar och helger Har kunskap om alkohollagen (meriterande) Är minst 20 år (Serverings ansvarig enig med alkohollag) (2010:1622) Vi erbjuder: En härlig arbetsplats med familjär känsla Möjlighet att utvecklas inom kaffe och service Ett varierande arbete i ett högt tempo Låter detta som något för dig? Skicka din ansökan med CV och en kort presentation till oss – vi ser fram emot att höra från dig! Start: Enligt överenskommelse Omfattning: Deltid / Heltid",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "Swedish"
-      ],
-      "summary": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker!",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "apply_email": "Espresso@caffelantico.se",
-      "match_score": 59,
-      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated"
-    },
-    {
-      "id": "0773f6a0164feb",
-      "title": "Kock till restaurang på norra Öland",
-      "company": "sandvikfood handelsbolag",
-      "location": "Borgholm",
-      "region": "Kalmar län",
-      "category": "restaurant",
-      "source": "Platsbanken",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31900122",
-      "published_at": "2026-12-24T19:40:10",
-      "deadline": "2027-01-23",
-      "employment_type": "Heltid",
-      "description": "Sandviks Kvarn på Öland är en av världens största väderkvarnar och utan jämförelse Nordens största från 1856. Runt kvarnen ligger cafeteria, kiosk,restaurang,museum, flygfält, grill och pizzeria. Inför sommarsäsongen 2027 söker vi en kock till vår restaurang. Vi ser gärna att du har några års erfarenhet från yrket som kock. Du behöver också vara van vid att jobba i ett högt tempo, då det periodvis kan vara mycket gäster som besöker oss. Gratis boende kan ordnas nära till jobbet Sandvik Windmill at the swedish island Öland, is one of the biggest windmills in the world. Behind the mill its a café, kiosk, golf courses, airfields, grill and pizzeria. For the summer season 2027 we are looking for a chef to our restaurant. We prefer that you have a few years experience in the profession as a chef. You also need to be used to working fast, then it can periodically be a lot of guests who visit us. Free accommodation can be arranged close to work",
-      "duration": "3 månader · Full-time",
-      "skills": [
-        "Swedish"
-      ],
-      "summary": "Sandviks Kvarn på Öland är en av världens största väderkvarnar och utan jämförelse Nordens största från 1856. Runt kvarnen ligger cafeteria, kiosk,restaurang,museum, flygfält, grill och pizzeria.",
-      "is_stockholm": false,
-      "is_remote": false,
-      "offers_housing": true,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "apply_email": "info@sandvikskvarn.se",
-      "match_score": 55,
-      "match_reason": "Restaurant/café fallback",
-      "first_seen": "2026-12-28",
-      "is_new": false,
-      "education_req": "No specific degree required",
-      "experience_req": "Expects several yrs experience"
+      "is_new": false
     }
   ]
 }
