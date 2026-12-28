@@ -237,14 +237,89 @@ ACCEPTS_BACHELOR_RE = re.compile(
 )
 
 
+PHD_RE = re.compile(
+    r"\b(phd\s+(?:student|degree|candidate|required|in\b)|doktorand|doctoral\s+degree|postdoc|ph\.?d\.?)\b",
+    re.IGNORECASE,
+)
+MASTER_RE = re.compile(
+    r"\b(master'?s?\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required|or\s+phd|in\b)|civilingenjörsexamen)\b",
+    re.IGNORECASE,
+)
+UNIVERSITY_STUDENT_RE = re.compile(
+    r"\b(university\s+student|högskolestudent|universitetsstudent|currently\s+enrolled|studerande|student\s+in|pursuing\s+a\s+degree|exjobb|thesis)\b",
+    re.IGNORECASE,
+)
+HIGH_SCHOOL_RE = re.compile(
+    r"\b(gymnasieutbildning|gymnasium|high\s+school)\b",
+    re.IGNORECASE,
+)
+EXP_YEARS_RE = re.compile(
+    r"(?:\b(?:at\s+least|minimum(?:\s+of)?|min\.?|minst)\s+)?(\d{1,2}\s*(?:\+|–|-|to|till)\s*\d{0,2}\s*(?:years?|yrs?|år|års)(?:\s+of)?\s+(?:relevant\s+|professional\s+|industry\s+|work\s+|arbetslivs)?(?:experience|erfarenhet)|(?:\b(?:at\s+least|minimum(?:\s+of)?|minst)\s+)(\d{1,2})\s*(?:years?|yrs?|år|års)(?:\s+of)?\s+(?:relevant\s+|professional\s+|industry\s+|work\s+|arbetslivs)?(?:experience|erfarenhet))",
+    re.IGNORECASE,
+)
+EXP_FEW_YEARS_RE = re.compile(
+    r"\b(flera\s+års\s+erfarenhet|några\s+års\s+erfarenhet|ett\s+par\s+års\s+erfarenhet|several\s+years\s+of\s+(?:relevant\s+)?experience|multiple\s+years\s+of\s+experience)\b",
+    re.IGNORECASE,
+)
+NO_EXP_RE = re.compile(
+    r"\b(no\s+(?:prior\s+)?experience\s+(?:required|needed)|ingen\s+(?:tidigare\s+)?erfarenhet\s+krävs|nyexaminerad|recent\s+graduate|entry[\s-]?level|summer\s+intern|sommarjobb|praktik)\b",
+    re.IGNORECASE,
+)
+
+
 def requires_graduate_degree(title: str, description: str) -> bool:
-    text = f"{title} {(description or '')[:2200]}"
+    text = f"{title} {(description or '')[:3500]}"
     if not REQUIRES_GRAD_RE.search(text):
         return False
     # If they explicitly say "Bachelor's or Master's", bachelor students ARE eligible!
     if ACCEPTS_BACHELOR_RE.search(text):
         return False
     return True
+
+
+def extract_requirements(title: str, description: str) -> tuple[str, str]:
+    """Always return explicit (education_req, experience_req) strings for every posting."""
+    text = f"{title} {(description or '')[:3500]}"
+
+    has_phd = bool(PHD_RE.search(text))
+    has_master = bool(MASTER_RE.search(text))
+    has_bachelor = bool(ACCEPTS_BACHELOR_RE.search(text))
+
+    if has_phd and not has_bachelor and not has_master:
+        edu = "Expects PhD student / PhD"
+    elif (has_master or has_phd) and not has_bachelor:
+        edu = "Expects Master's / PhD" if has_phd else "Expects Master's student / degree"
+    elif has_bachelor and (has_master or has_phd):
+        edu = "Bachelor's or Master's student"
+    elif has_bachelor:
+        edu = "Bachelor's / Undergraduate"
+    elif UNIVERSITY_STUDENT_RE.search(text):
+        edu = "University student"
+    elif HIGH_SCHOOL_RE.search(text):
+        edu = "High school (Gymnasium)"
+    else:
+        edu = "No specific degree required"
+
+    m_yrs = EXP_YEARS_RE.search(text)
+    if m_yrs:
+        raw = re.sub(r"\s+", " ", (m_yrs.group(0) or "").strip())
+        # Normalize nicely e.g. "3+ years experience"
+        num_m = re.search(r"(\d{1,2}\s*(?:\+|–|-|to|till)\s*\d{0,2}|\d{1,2})", raw)
+        if num_m:
+            yrs = re.sub(r"\s+", "", num_m.group(1)).replace("to", "–").replace("till", "–").replace("-", "–")
+            if "+" not in yrs and "–" not in yrs and re.search(r"least|min", raw, re.I):
+                yrs += "+"
+            exp = f"Expects {yrs} yrs experience"
+        else:
+            exp = f"Expects {raw[:40]}"
+    elif EXP_FEW_YEARS_RE.search(text):
+        exp = "Expects several yrs experience"
+    elif NO_EXP_RE.search(text):
+        exp = "No prior experience required"
+    else:
+        exp = "No experience requirement stated"
+
+    return edu, exp
 
 SKILL_RULES: list[tuple[str, str]] = [
     ("Python", r"\bpython\b"),
@@ -412,6 +487,9 @@ def enrich_job(
     job["offers_housing"] = bool(HOUSING_OFFERED_RE.search(f"{title} {desc[:2500]}"))
     job["is_summer"] = bool(SUMMER_ROLE_RE.search(f"{title} {raw_duration} {desc[:1200]}"))
     job["requires_grad_degree"] = requires_graduate_degree(title, desc)
+    edu_req, exp_req = extract_requirements(title, desc)
+    job["education_req"] = edu_req
+    job["experience_req"] = exp_req
     if apply_email and not job.get("apply_email"):
         job["apply_email"] = apply_email
     return job
