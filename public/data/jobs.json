@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T18:52:05+00:00",
+  "updated_at": "2026-12-28T20:54:42+00:00",
   "total": 260,
-  "new_count": 2,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -5411,7 +5411,7 @@
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ad20e620005c7f",
@@ -7749,7 +7749,7 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7e2477a5a39da6",
