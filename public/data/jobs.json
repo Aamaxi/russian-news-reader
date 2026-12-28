@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T12:25:25+00:00",
+  "updated_at": "2026-12-28T12:52:17+00:00",
   "total": 260,
-  "new_count": 11,
+  "new_count": 1,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -413,7 +413,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ab80af9e733b7b",
@@ -594,7 +594,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4d6419b63a053d",
@@ -622,7 +622,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8d98a5be55fe90",
@@ -650,7 +650,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c086cff3ef27db",
@@ -678,7 +678,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1d85fe4713a851",
@@ -706,7 +706,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "0b2720e7e024a9",
@@ -734,7 +734,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9af0fd69158ac4",
@@ -762,7 +762,7 @@
       "match_score": 95,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "477ceadaf68204",
@@ -2220,6 +2220,42 @@
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
       "is_new": false
+    },
+    {
+      "id": "2614028ae1319b",
+      "title": "AI Engineer / Backend Developer",
+      "company": "Redfield Aktiebolag",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31904937",
+      "published_at": "2026-12-28T13:47:35",
+      "deadline": "2027-01-27",
+      "employment_type": "Heltid",
+      "description": "Company Overview At Redfield, we help companies in Europe use AI in their daily work. We don't just talk about AI. We use it ourselves every day. We are a small, diverse team who work fast, test new ideas, and deliver results that usually take much bigger teams. We believe AI should make our clients more independent, not dependent on us. When we build a system for a client, we hand over the code and knowledge so their own team can run and improve it. Position Summary You will work directly with our clients on short, fast projects (usually a few weeks). Instead of just talking or making slides, you will build real, working AI systems. Your main tasks will be: Context Engineering: Build smart pipelines that connect AI models to real company documents, data, and expertise so the AI gives accurate answers. Knowledge Graphs & Search: Build systems using Knowledge Graphs and vector databases to help AI understand how different pieces of information connect. AI Tools & Agents: Build tools and integrations that let AI safely use client APIs, databases, and workflows. Required Qualifications Education Minimum: Master's degree in Artificial Intelligence, Computer Science, Machine Learning, or related field Preferred: Currently pursuing PhD in AI/ML or already holds a doctoral degree Technical Skills Python: Expert-level proficiency with modern Python development practices RAG Systems: Proven experience designing and implementing Retrieval-Augmented Generation architectures Chatbots: Hands-on experience building conversational AI systems and chatbot platforms Graph Databases: Experience with graph database technologies for knowledge representation and relationship modeling Vector Stores: Proficiency with vector databases and embedding systems for semantic search and retrieval Analytics: Excellent analytical capabilities with experience in data processing, statistical analysis, and machine learning pipelines Deployment: Strong experience with GitHub for version control, CI/CD, and deployment workflows Backend Development: Solid understanding of backend architecture patterns, APIs, and microservices Additional Requirements Strong problem-solving and analytical thinking abilities Knowledge of database systems (SQL and NoSQL) Understanding of software engineering best practices Excellent English communication skills - both written and verbal Ability to work independently and in collaborative team environments Legal Requirements Swedish Residency: Must be located in Sweden and possess a valid Swedish personnummer (personal identity number) What We Offer Competitive salary commensurate with experience and qualifications Opportunity to work on cutting-edge AI projects Work in an European setting with diverse teams Application Process Please submit your application including: Detailed CV highlighting relevant AI and backend development experience Cover letter explaining your interest in AI systems development Public GitHub repository showcasing your coding skills and relevant projects Portfolio or examples of previous work with RAG systems, chatbots, or AI analytics Academic transcripts and degree certificates",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Python",
+        "SQL",
+        "AI / ML",
+        "LLM / Agents",
+        "Git",
+        "Swedish"
+      ],
+      "summary": "Company Overview At Redfield, we help companies in Europe use AI in their daily work. We don't just talk about AI. We use it ourselves every day.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": true,
+      "education_req": "Expects Master's / PhD",
+      "experience_req": "No experience requirement stated",
+      "apply_email": "info@redfield.ai",
+      "match_score": 85,
+      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "c89cdb545231ec",
@@ -5225,7 +5261,7 @@
       "match_score": 79,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a44841329813b0",
@@ -5255,7 +5291,7 @@
       "match_score": 79,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "531fdcb65d059a",
@@ -7375,7 +7411,7 @@
       "match_score": 73,
       "match_reason": "Warehouse/logistics fallback · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7bad80337e4c31",
@@ -8183,36 +8219,6 @@
       "experience_req": "No experience requirement stated",
       "match_score": 62,
       "match_reason": "Warehouse/logistics fallback",
-      "first_seen": "2026-12-28",
-      "is_new": false
-    },
-    {
-      "id": "d0aa98b7815d7a",
-      "title": "Är du vår nästa servicestjärna?",
-      "company": "Heat Restauranger AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "restaurant",
-      "source": "Platsbanken",
-      "url": "https://karriar.heatrestauranger.se/jobs/8939222-ar-du-var-nasta-servicestjarna?promotion=2360732-arbetsformedlingen",
-      "published_at": "2026-12-23T10:49:50",
-      "deadline": "2027-06-21",
-      "employment_type": "Heltid",
-      "description": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande. Vårt fokus är lunchbuffé tillagad från grunden i våra egna kök, men vi jobbar även med catering av alla de slag till företag i våra närområden. Våra menyer är centralt planerade och utifrån recept kan vi bibehålla Heats kvalitet och hjärta Vi finns för närvarande i Malmö, Stockholm, Eskilstuna, Uppsala, Västerås, Örebro, Gävle, Sandviken, Sundsvall, Östersund och Umeå. Om tjänsten Att vara restaurangmedarbetare hos oss innebär omväxling och ett stundtals högt tempo. Du möter våra gäster i matsalen och i kassan, du tar hand om våra kalla och varma bufféer och ser till att de är snygga, påfyllda och rena. Du kommer också att få förbereda dressingar och olika tillbehör till den kalla buffén. Alla i teamet hjälps åt för att ge våra gäster deras bästa stund på dagen. Tjänsten är en tillsvidareanställning på heltid (100 %) med en inledande provanställning på sex månader, med placering på Heat Kista. Tillträde enligt överenskommelse. Om dig Du har någon tidigare erfarenhet av gästservice inom fastfood, restaurang eller café. Som person är du engagerad, social, positiv, lösningsfokuserad, ansvarsfull och gillar att jobba i team. All kommunikation hos oss sker på svenska så du måste vara flytande i språket i både tal och skrift. Vi erbjuder Ett roligt och omväxlande arbete i ett ambitiöst växande företag med kollektivavtal (Visita/HRF), friskvårdsbidrag, rabatterade naprapatbesök, rabatter på vårt sortiment, årlig kickoff och ett gott samarbete med kollegor och chefer. Goda utvecklingsmöjligheter finns för rätt person! Varmt välkommen med din ansökan och till Heatfamiljen!",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "Swedish"
-      ],
-      "summary": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande.",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated",
-      "match_score": 59,
-      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
       "is_new": false
     }
