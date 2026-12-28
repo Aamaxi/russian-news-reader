@@ -1469,9 +1469,124 @@
       } catch {}
     });
 
+    // --- Local Auto-Apply Queue (Batch Tailor + Export JSON) ---
+    function loadProfileUI() {
+      const p = app.user.profile || {};
+      $("prof-name").value = p.name || "";
+      $("prof-email").value = p.email || "";
+      $("prof-phone").value = p.phone || "";
+      $("prof-github").value = p.github || "";
+    }
+
+    function saveProfileFromInputs() {
+      app.user.profile = {
+        name: $("prof-name").value.trim(),
+        email: $("prof-email").value.trim(),
+        phone: $("prof-phone").value.trim(),
+        github: $("prof-github").value.trim(),
+      };
+      saveUserState(true);
+    }
+
+    $("bot-toggle-btn").addEventListener("click", () => {
+      loadProfileUI();
+      $("bot-panel").hidden = !$("bot-panel").hidden;
+    });
+    $("close-bot-btn").addEventListener("click", () => {
+      saveProfileFromInputs();
+      $("bot-panel").hidden = true;
+    });
+
+    $("batch-tailor-btn").addEventListener("click", async () => {
+      saveProfileFromInputs();
+      const wantedJobs = (app.feed.jobs || []).filter(
+        (j) => app.user.wanted?.[j.id] && !app.user.applied?.[j.id] && !app.user.hidden?.[j.id]
+      );
+      if (!wantedJobs.length) {
+        $("bot-status-msg").textContent = "Star some jobs with '☆ Want this' first!";
+        return;
+      }
+      const btn = $("batch-tailor-btn");
+      btn.disabled = true;
+      let done = 0;
+      for (const job of wantedJobs) {
+        const cacheKey = `${job.id}::auto`;
+        if (!app.user.tailoredCache?.[cacheKey]) {
+          $("bot-status-msg").textContent = `Tailoring ${done + 1} / ${wantedJobs.length}: ${job.company} — ${job.title}…`;
+          try {
+            const res = await fetch("/api/jobs", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "tailor",
+                cvText: app.user.cvText,
+                coverTemplate: app.user.coverTemplate,
+                language: "auto",
+                job: { title: job.title, company: job.company, location: job.location, description: job.description },
+              }),
+            });
+            const data = await res.json();
+            if (res.ok && data?.cv) {
+              app.user.tailoredCache[cacheKey] = data;
+              saveUserState(true);
+            }
+          } catch {}
+        }
+        done += 1;
+      }
+      btn.disabled = false;
+      $("bot-status-msg").textContent = `Ready! ${done} wanted ${done === 1 ? "job" : "jobs"} tailored — click Export apply-queue.json.`;
+    });
+
+    $("export-queue-btn").addEventListener("click", () => {
+      saveProfileFromInputs();
+      const wantedJobs = (app.feed.jobs || []).filter(
+        (j) => app.user.wanted?.[j.id] && !app.user.applied?.[j.id] && !app.user.hidden?.[j.id]
+      );
+      if (!wantedJobs.length) {
+        $("bot-status-msg").textContent = "No wanted jobs to export — click '☆ Want this' on jobs first.";
+        return;
+      }
+      const items = wantedJobs.map((job) => {
+        const tailored = app.user.tailoredCache?.[`${job.id}::auto`]
+          || app.user.tailoredCache?.[`${job.id}::sv`]
+          || app.user.tailoredCache?.[`${job.id}::en`]
+          || null;
+        const cl = tailored?.cover_letter || null;
+        const coverText = cl
+          ? [cl.greeting || "", ...(cl.paragraphs || []), cl.signoff || ""].filter(Boolean).join("\n\n")
+          : "";
+        return {
+          id: job.id,
+          title: job.title,
+          company: job.company,
+          location: job.location,
+          url: job.url,
+          apply_email: job.apply_email || "",
+          cv: tailored?.cv || null,
+          cover_letter_subject: cl?.subject || `Application: ${job.title}`,
+          cover_letter_text: coverText,
+        };
+      });
+      const blob = new Blob(
+        [JSON.stringify({ exported_at: new Date().toISOString(), profile: app.user.profile || {}, items }, null, 2)],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "apply-queue.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      $("bot-status-msg").textContent = `Exported ${items.length} jobs to apply-queue.json ✓`;
+    });
+
     // --- Init ---
     async function init() {
       hydratePrefsUI();
+      loadProfileUI();
       try {
         const res = await fetch("data/jobs.json", { cache: "no-store" });
         if (res.ok) {
