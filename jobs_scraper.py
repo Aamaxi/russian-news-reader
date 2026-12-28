@@ -61,11 +61,16 @@ ELDERLY_CARE_RE = re.compile("|".join(ELDERLY_CARE_PATTERNS), re.IGNORECASE)
 
 # Arbetsförmedlingen JobSearch API queries covering all desired tracks
 PLATSBANKEN_QUERIES = [
-    # Priority 1: Tech / AI / Coding internships & student roles
+    # Priority 0: Summer 2027 Student Internships & Sommarjobb
+    ("summer internship 2027 stockholm", "summer_internship", 45),
+    ("sommarjobb 2027 student stockholm", "summer_internship", 45),
+    ("sommarpraktik IT utvecklare ingenjör", "summer_internship", 45),
+    ("sommarjobb IT programmering AI teknik", "summer_internship", 45),
+    ("sommarjobb lager butik stockholm", "summer_internship", 35),
+    # Priority 1: Year-round Tech / AI / Coding internships & student roles
     ("internship software developer", "internship_tech", 40),
     ("praktik programmering utvecklare", "internship_tech", 40),
     ("AI machine learning internship trainee", "internship_tech", 30),
-    ("sommarjobb utvecklare IT programmering", "internship_tech", 30),
     ("student developer software engineer stockholm", "internship_tech", 30),
     # Priority 1b: Junior / Coding / AI roles
     ("junior utvecklare programmerare python", "coding_ai", 35),
@@ -282,6 +287,12 @@ HOUSING_OFFERED_RE = re.compile(
 )
 
 
+SUMMER_ROLE_RE = re.compile(
+    r"\b(sommarjobb\w*|sommarpraktik\w*|sommarvikariat\w*|sommarstudent\w*|sommaranställning\w*|feriearbete\w*|sommar\s*202\d|summer\s+intern\w*|summer\s+job\w*|summer\s+student\w*|summer\s+202\d|juni\s*[-–]\s*augusti|june\s*[-–]\s*august)\b",
+    re.IGNORECASE,
+)
+
+
 def enrich_job(
     job: dict[str, Any],
     raw_duration: str = "",
@@ -300,6 +311,7 @@ def enrich_job(
     job["is_stockholm"] = bool(STOCKHOLM_AREA_RE.search(loc_text) or STOCKHOLM_AREA_RE.search(title))
     job["is_remote"] = bool(REMOTE_RE.search(loc_text) or REMOTE_RE.search(title))
     job["offers_housing"] = bool(HOUSING_OFFERED_RE.search(f"{title} {desc[:2500]}"))
+    job["is_summer"] = bool(SUMMER_ROLE_RE.search(f"{title} {raw_duration} {desc[:1200]}"))
     if apply_email and not job.get("apply_email"):
         job["apply_email"] = apply_email
     return job
@@ -307,11 +319,12 @@ def enrich_job(
 
 def classify_job(title: str, description: str, hint: str = "") -> str:
     t = (title or "").lower()
-    d = f"{t} {(description or '')[:500].lower()}"
+    d = f"{t} {(description or '')[:700].lower()}"
 
+    is_summer = bool(SUMMER_ROLE_RE.search(d))
     is_intern = bool(
         re.search(
-            r"\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|student\s+worker|summer\s+intern)\b",
+            r"\b(intern|internship|praktik|praktikant|trainee|sommarjobb|sommarpraktik|exjobb|thesis|student\s+worker|summer\s+intern|student)\b",
             d,
         )
     )
@@ -352,6 +365,8 @@ def classify_job(title: str, description: str, hint: str = "") -> str:
         )
     )
 
+    if is_summer and (is_intern or is_tech or is_support or hint == "summer_internship"):
+        return "summer_internship"
     if is_intern and (is_tech or is_support):
         return "internship_tech"
     if is_support:
@@ -376,14 +391,17 @@ def compute_baseline_score(job: dict[str, Any]) -> tuple[int, str]:
     score = 52
     reasons: list[str] = []
 
-    if cat == "internship_tech":
-        score = 86
+    if cat == "summer_internship":
+        score = 90
+        reasons.append("Summer student internship")
+    elif cat == "internship_tech":
+        score = 84
         reasons.append("Tech/AI internship")
     elif cat == "coding_ai":
-        score = 76
+        score = 74
         reasons.append("Coding/AI role")
     elif cat == "it_support":
-        score = 72
+        score = 70
         reasons.append("IT/Tech support")
     elif cat == "warehouse":
         score = 62
@@ -531,7 +549,7 @@ def scrape_greenhouse() -> list[dict[str, Any]]:
                 continue
 
             category = classify_job(title, description, "coding_ai")
-            if category not in ("internship_tech", "coding_ai", "it_support"):
+            if category not in ("summer_internship", "internship_tech", "coding_ai", "it_support"):
                 continue
 
             job = {
