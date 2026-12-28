@@ -30,7 +30,10 @@
         "AI / ML",
         "LLM / Agents"
       ],
-      "summary": "Company Description Welcome to a world, where your ideas lead to something big. Welcome to Bosch! Bosch Thermoteknik AB in Tranås develops, manufactures, and sells heat pumps for the European market."
+      "summary": "Company Description Welcome to a world, where your ideas lead to something big. Welcome to Bosch! Bosch Thermoteknik AB in Tranås develops, manufactures, and sells heat pumps for the European market.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "132197f90b550e",
@@ -58,7 +61,10 @@
         "SQL",
         "AI / ML"
       ],
-      "summary": "Vill du utvecklas som utvecklare, ta stort eget ansvar och vara med och bygga tekniska lösningar som gör verklig skillnad?"
+      "summary": "Vill du utvecklas som utvecklare, ta stort eget ansvar och vara med och bygga tekniska lösningar som gör verklig skillnad?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "710ffd31114c29",
@@ -85,7 +91,10 @@
         "AI / ML",
         "Git"
       ],
-      "summary": "Välkommen till kommunledningskontoret. Här jobbar du tillsammans med medarbetare på avdelningar för kommunikation, hr, it, ekonomi, upphandling och fastighet samt avdelningarna kvalitet och planering, trygghet och…"
+      "summary": "Välkommen till kommunledningskontoret. Här jobbar du tillsammans med medarbetare på avdelningar för kommunikation, hr, it, ekonomi, upphandling och fastighet samt avdelningarna kvalitet och planering, trygghet och…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "e76926225535d5",
@@ -113,7 +122,10 @@
         "Git",
         "Embedded"
       ],
-      "summary": "ManoMotion is a Swedish deep-tech company developing cutting-edge AI and computer vision technologies that enable machines to understand human movements and intentions."
+      "summary": "ManoMotion is a Swedish deep-tech company developing cutting-edge AI and computer vision technologies that enable machines to understand human movements and intentions.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "3adcaa22e23bcc",
@@ -136,7 +148,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Do you want to join the technological revolution? Tendium is looking for an ambitious individual in a customer-facing role, ready for the next step in their career!"
+      "summary": "Do you want to join the technological revolution? Tendium is looking for an ambitious individual in a customer-facing role, ready for the next step in their career!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "59fc008feed3f8",
@@ -160,7 +175,10 @@
         "Python",
         "Linux"
       ],
-      "summary": "Om kunden Vår kund är verksam inom försvarsindustrin och utvecklar avancerade tekniska system där driftsäkerhet och tillförlitlighet är centrala delar."
+      "summary": "Om kunden Vår kund är verksam inom försvarsindustrin och utvecklar avancerade tekniska system där driftsäkerhet och tillförlitlighet är centrala delar.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9490ce5462f24c",
@@ -185,7 +203,10 @@
         "SQL",
         "Swedish"
       ],
-      "summary": "Vill du ha ett meningsfullt arbete och bidra till ett säkrare Sverige i en osäker värld? Militära underrättelse- och säkerhetstjänsten (Must) söker nu Systemutvecklare för applikationssektionen vid kontoret för…"
+      "summary": "Vill du ha ett meningsfullt arbete och bidra till ett säkrare Sverige i en osäker värld? Militära underrättelse- och säkerhetstjänsten (Must) söker nu Systemutvecklare för applikationssektionen vid kontoret för…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ccf888c8e2894a",
@@ -213,7 +234,10 @@
         "LLM / Agents",
         "Git"
       ],
-      "summary": "Om tjänsten Vi söker en junior AI-utvecklare som vill bygga AI-funktioner i en produkt som används av riktiga användare varje dag – från språkmodeller och promptdesign till AI-agenter, API-integrationer och…"
+      "summary": "Om tjänsten Vi söker en junior AI-utvecklare som vill bygga AI-funktioner i en produkt som används av riktiga användare varje dag – från språkmodeller och promptdesign till AI-agenter, API-integrationer och…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "c89cdb545231ec",
@@ -237,7 +261,10 @@
         "AI / ML",
         "LLM / Agents"
       ],
-      "summary": "Apotea AI Team Apotea is Sweden’s largest online pharmacy, and almost all of our software is built in house. The Apotea AI Team is reimagining how work is done at Apotea."
+      "summary": "Apotea AI Team Apotea is Sweden’s largest online pharmacy, and almost all of our software is built in house. The Apotea AI Team is reimagining how work is done at Apotea.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "4a6c32c693d7fe",
@@ -264,7 +291,10 @@
         "AI / ML",
         "Swedish"
       ],
-      "summary": "Job Description We are looking for an experienced Test Developer to drive the shift from manual testing to AI-driven test automation. The role is based in Stockholm; the work arrangement is hybrid."
+      "summary": "Job Description We are looking for an experienced Test Developer to drive the shift from manual testing to AI-driven test automation. The role is based in Stockholm; the work arrangement is hybrid.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a25c81f5f14d8d",
@@ -290,7 +320,10 @@
         "AI / ML",
         "Git"
       ],
-      "summary": "Vill du vara med och utveckla digitala lösningar som bidrar till ett säkert och hållbart digitalt samhälle?"
+      "summary": "Vill du vara med och utveckla digitala lösningar som bidrar till ett säkert och hållbart digitalt samhälle?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "cdbcd7a96053a4",
@@ -313,7 +346,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Company description: Ericsson AB Job description: About this opportunity Ericsson’s Early Career Program is an 18-month journey for you who are recently graduated or have up to five years of relevant experience."
+      "summary": "Company description: Ericsson AB Job description: About this opportunity Ericsson’s Early Career Program is an 18-month journey for you who are recently graduated or have up to five years of relevant experience.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ced0ff37422fa0",
@@ -340,7 +376,10 @@
         "Linux",
         "Swedish"
       ],
-      "summary": "Plats: Stockholm. Vår avdelning levererar ledningssystem både till det svenska flygvapnet och till kunder utomlands."
+      "summary": "Plats: Stockholm. Vår avdelning levererar ledningssystem både till det svenska flygvapnet och till kunder utomlands.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9691cc05dfa335",
@@ -368,7 +407,10 @@
         "Linux",
         "Networking"
       ],
-      "summary": "🚀 We're Hiring: Senior API Integration Specialist – API Management, Azure & GenAI/LLM Integration Company: Hykmann Global Business Solutions AB Role: Senior Integration Specialist / API Manager Administrator…"
+      "summary": "🚀 We're Hiring: Senior API Integration Specialist – API Management, Azure & GenAI/LLM Integration Company: Hykmann Global Business Solutions AB Role: Senior Integration Specialist / API Manager Administrator…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "0242dab9462f6f",
@@ -394,7 +436,10 @@
         "AI / ML",
         "Git"
       ],
-      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Are you passionate about technology, product development, and exploring how automation and AI can improve ways of working?"
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Are you passionate about technology, product development, and exploring how automation and AI can improve ways of working?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "b2afdb87fdf581",
@@ -417,7 +462,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Vill du vara med och bygga framtidens hållbara mjukvarusystem? Utvecklingslandskapet förändras snabbt i takt med att AI omformar hur mjukvara byggs."
+      "summary": "Vill du vara med och bygga framtidens hållbara mjukvarusystem? Utvecklingslandskapet förändras snabbt i takt med att AI omformar hur mjukvara byggs.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "75cf70d75223db",
@@ -443,7 +491,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Driv utvecklingen av säkra och skalbara utvecklarplattformar som gör det enklare för organisationen att leverera mjukvara och AI-lösningar i stor skala."
+      "summary": "Driv utvecklingen av säkra och skalbara utvecklarplattformar som gör det enklare för organisationen att leverera mjukvara och AI-lösningar i stor skala.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "7a50e2eac5c0e1",
@@ -471,7 +522,10 @@
         "Kubernetes",
         "GCP"
       ],
-      "summary": "Bygg skalbara och tillförlitliga datalösningar som stärker sortimentsbeslut hos en internationell aktör inom retail. Vi söker en senior Data Engineer till ett etablerat datateam hos en internationell aktör inom retail."
+      "summary": "Bygg skalbara och tillförlitliga datalösningar som stärker sortimentsbeslut hos en internationell aktör inom retail. Vi söker en senior Data Engineer till ett etablerat datateam hos en internationell aktör inom retail.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "68c900676c3871",
@@ -498,7 +552,10 @@
         "AI / ML",
         "English"
       ],
-      "summary": "At Hemnet, we build one of Sweden’s most widely used digital services. Every day, we help people navigate some of life’s biggest decisions, and that brings high expectations for quality, reliability, and long-term…"
+      "summary": "At Hemnet, we build one of Sweden’s most widely used digital services. Every day, we help people navigate some of life’s biggest decisions, and that brings high expectations for quality, reliability, and long-term…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "e006a80d074427",
@@ -522,7 +579,10 @@
         "AI / ML",
         "English"
       ],
-      "summary": "We are a small team teaching machines to run compliance work end-to-end. Brayns reads how operators actually work: documents, case history, the judgement of senior people, and turns that structure into agents that…"
+      "summary": "We are a small team teaching machines to run compliance work end-to-end. Brayns reads how operators actually work: documents, case history, the judgement of senior people, and turns that structure into agents that…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "89e47c56bedb91",
@@ -545,7 +605,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "⚡️ What We Do Flower is Flexible Power. We are a next-gen energy company leveraging AI and machine learning to make renewable energy stable and always available – even when the sun isn’t shining and the wind isn’t…"
+      "summary": "⚡️ What We Do Flower is Flexible Power. We are a next-gen energy company leveraging AI and machine learning to make renewable energy stable and always available – even when the sun isn’t shining and the wind isn’t…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "47c466c4448b70",
@@ -571,7 +634,10 @@
         "Azure",
         "Networking"
       ],
-      "summary": "Om tjänsten Maxitech söker två erfarna API Management-specialister till en större verksamhet i Solna."
+      "summary": "Om tjänsten Maxitech söker två erfarna API Management-specialister till en större verksamhet i Solna.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "3e1c6f8196ad83",
@@ -598,7 +664,10 @@
         "LLM / Agents",
         "English"
       ],
-      "summary": "Sellpy's vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens."
+      "summary": "Sellpy's vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "5ba85809c9b867",
@@ -626,7 +695,10 @@
         "GCP",
         "English"
       ],
-      "summary": "Plats: Stockholm. About the role We're looking for a Data Engineer consultant to join an established data team at Retail Tech. You'll build and maintain the data foundation behind assortment decisions."
+      "summary": "Plats: Stockholm. About the role We're looking for a Data Engineer consultant to join an established data team at Retail Tech. You'll build and maintain the data foundation behind assortment decisions.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d49b8662d86256",
@@ -649,7 +721,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Energy is getting more complicated. We make it simple. That's our mission – and soon it can be yours too. To make things simple for our customers, we offer one of the widest product ranges in the energy market."
+      "summary": "Energy is getting more complicated. We make it simple. That's our mission – and soon it can be yours too. To make things simple for our customers, we offer one of the widest product ranges in the energy market.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a02e141bea7a8e",
@@ -672,7 +747,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "AI Product Engineer på plats i Stockholm Stockholm | Heltid Vill du bygga framtidens digitala produkter tillsammans med entreprenörer som tänker stort?"
+      "summary": "AI Product Engineer på plats i Stockholm Stockholm | Heltid Vill du bygga framtidens digitala produkter tillsammans med entreprenörer som tänker stort?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "0a9bb25c667aab",
@@ -700,7 +778,10 @@
         "Kubernetes",
         "Azure"
       ],
-      "summary": "Job Description We are looking for an experienced Platform Engineer with a main focus on Databricks and Power BI to operate and further develop a data platform in Azure. The role is based in Stockholm."
+      "summary": "Job Description We are looking for an experienced Platform Engineer with a main focus on Databricks and Power BI to operate and further develop a data platform in Azure. The role is based in Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "1b68d3f85be94c",
@@ -728,7 +809,10 @@
         "AWS",
         "Git"
       ],
-      "summary": "What we do at Qliro At Qliro we deliver safe and simple payments. We are a dedicated partner to our merchants who serve their customers every day. We believe that if our merchants grow, we grow."
+      "summary": "What we do at Qliro At Qliro we deliver safe and simple payments. We are a dedicated partner to our merchants who serve their customers every day. We believe that if our merchants grow, we grow.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d6beed4551c758",
@@ -751,7 +835,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "What we do at Blykalla Blykalla is a global leader in advanced nuclear technology, commercialising the next generation of clean, reliable energy through its lead-cooled reactor, the SEALER."
+      "summary": "What we do at Blykalla Blykalla is a global leader in advanced nuclear technology, commercialising the next generation of clean, reliable energy through its lead-cooled reactor, the SEALER.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a1107339f35d2e",
@@ -778,7 +865,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Bygg nästa generations AI-stödda kreativa produktion genom att omvandla idéer och nya modeller till skalbara arbetsflöden för bild och video. Vill du omsätta generativ AI i praktiska kreativa lösningar?"
+      "summary": "Bygg nästa generations AI-stödda kreativa produktion genom att omvandla idéer och nya modeller till skalbara arbetsflöden för bild och video. Vill du omsätta generativ AI i praktiska kreativa lösningar?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "24aa372b1171c4",
@@ -806,7 +896,10 @@
         "AI / ML",
         "Kubernetes"
       ],
-      "summary": "Bygg och vidareutveckla en säker, skalbar dataplattform i Azure med Databricks, Power BI och AI som centrala byggstenar."
+      "summary": "Bygg och vidareutveckla en säker, skalbar dataplattform i Azure med Databricks, Power BI och AI som centrala byggstenar.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ca6fbae59829a5",
@@ -830,7 +923,10 @@
         "AI / ML",
         "Azure"
       ],
-      "summary": "Are you the kind of Data Engineer who can turn complex data challenges into seamless, scalable solutions?"
+      "summary": "Are you the kind of Data Engineer who can turn complex data challenges into seamless, scalable solutions?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "55af28c5cde493",
@@ -858,7 +954,10 @@
         "GCP",
         "Swedish"
       ],
-      "summary": "Vill du göra data användbar för analys, beslut och AI? To Be Done söker en data engineer eller BI-utvecklare för långsiktiga konsultuppdrag hos myndigheter och företag."
+      "summary": "Vill du göra data användbar för analys, beslut och AI? To Be Done söker en data engineer eller BI-utvecklare för långsiktiga konsultuppdrag hos myndigheter och företag.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d3e5ff0f5a8731",
@@ -884,7 +983,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Om tjänsten Det här är ett konsultuppdrag med mycket goda möjligheter till överrekrytering. I den här rollen får du initialt en anställning hos Bravura, och det är uttalat att vår kund har för avsikt och mål att erbjuda…"
+      "summary": "Om tjänsten Det här är ett konsultuppdrag med mycket goda möjligheter till överrekrytering. I den här rollen får du initialt en anställning hos Bravura, och det är uttalat att vår kund har för avsikt och mål att erbjuda…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "812b9c0f78c23d",
@@ -912,7 +1014,10 @@
         "C# / .NET",
         "C / C++"
       ],
-      "summary": "SENNA is hiring Junior and Senior Software Engineers SENNA is an Engineering & IT firm operating in Sweden. We are looking for junior and senior Software Engineers in Stockholm, Gothenburg and Mälardalen."
+      "summary": "SENNA is hiring Junior and Senior Software Engineers SENNA is an Engineering & IT firm operating in Sweden. We are looking for junior and senior Software Engineers in Stockholm, Gothenburg and Mälardalen.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ac5ea700bedd80",
@@ -935,7 +1040,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Volumental is the footwear industry’s leading FitTech™ company, using 3D scanning and machine learning to match people with shoes that truly fit."
+      "summary": "Volumental is the footwear industry’s leading FitTech™ company, using 3D scanning and machine learning to match people with shoes that truly fit.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "0febb06353a032",
@@ -963,7 +1071,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Vill du bidra till allas rätt att läsa på sina villkor? Myndigheten för tillgängliga medier (MTM) söker nu en systemutvecklare med fokus på test och kvalitetssäkring som vill bidra till myndighetens demokratiska…"
+      "summary": "Vill du bidra till allas rätt att läsa på sina villkor? Myndigheten för tillgängliga medier (MTM) söker nu en systemutvecklare med fokus på test och kvalitetssäkring som vill bidra till myndighetens demokratiska…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "04b3d75fe29cf5",
@@ -987,7 +1098,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Är du ingenjören som gärna fördjupar dig i tekniska problem och vill förstå hur olika system hänger ihop?"
+      "summary": "Är du ingenjören som gärna fördjupar dig i tekniska problem och vill förstå hur olika system hänger ihop?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "2da8f6a37a7087",
@@ -1010,7 +1124,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: At Ericsson, we are shaping the future of connectivity."
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: At Ericsson, we are shaping the future of connectivity.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "6ae3045b111a5d",
@@ -1038,7 +1155,10 @@
         "Kubernetes",
         "Swedish"
       ],
-      "summary": "Är du en kreativ backendutvecklare med intresse för att jobba med databaser? Drivs du av att göra nytta och påverka samhället på riktigt? Då kan det här vara en roll för dig."
+      "summary": "Är du en kreativ backendutvecklare med intresse för att jobba med databaser? Drivs du av att göra nytta och påverka samhället på riktigt? Då kan det här vara en roll för dig.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "08530e4b8114c6",
@@ -1066,7 +1186,10 @@
         "Node.js",
         "C# / .NET"
       ],
-      "summary": "Om oss Vi är ett konsultföretag som arbetar med innovation, digital transformation och utveckling av hållbara tekniska lösningar."
+      "summary": "Om oss Vi är ett konsultföretag som arbetar med innovation, digital transformation och utveckling av hållbara tekniska lösningar.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "6a4b72b714d33e",
@@ -1090,7 +1213,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Driv digitaliseringen av framtidens produktion genom att utveckla och konfigurera MES-lösningar i en avancerad tillverkningsmiljö. Vill du bidra till en mer datadriven och effektiv produktion?"
+      "summary": "Driv digitaliseringen av framtidens produktion genom att utveckla och konfigurera MES-lösningar i en avancerad tillverkningsmiljö. Vill du bidra till en mer datadriven och effektiv produktion?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "042f5bc914c16e",
@@ -1118,7 +1244,10 @@
         "AI / ML",
         "LLM / Agents"
       ],
-      "summary": "Vill du vara med och bidra till att skapa Sveriges bästa hälso- och sjukvård och ett hållbart samhälle med tillväxt i hela Västra Götaland?"
+      "summary": "Vill du vara med och bidra till att skapa Sveriges bästa hälso- och sjukvård och ett hållbart samhälle med tillväxt i hela Västra Götaland?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "2502ba885ac09d",
@@ -1141,7 +1270,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Join Ericsson Radio as a Radio Technical Support Engineer and help shape the future of customer support!"
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: Join Ericsson Radio as a Radio Technical Support Engineer and help shape the future of customer support!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "706b27260c3a31",
@@ -1166,7 +1298,10 @@
         "LLM / Agents",
         "Azure"
       ],
-      "summary": "Vill du bygga AI som gör jobbet enklare för våra kunder? Som teknisk AI-konsult hos oss kombinerar du teknisk kompetens och affärsförståelse för att utveckla lösningar nära kunden."
+      "summary": "Vill du bygga AI som gör jobbet enklare för våra kunder? Som teknisk AI-konsult hos oss kombinerar du teknisk kompetens och affärsförståelse för att utveckla lösningar nära kunden.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "2b64910156dde7",
@@ -1194,7 +1329,10 @@
         "GCP",
         "Swedish"
       ],
-      "summary": "På Softhouse hjälper vi kunder att ta steget från experiment till driftsäkra AI- och ML-lösningar som fungerar i verkligheten."
+      "summary": "På Softhouse hjälper vi kunder att ta steget från experiment till driftsäkra AI- och ML-lösningar som fungerar i verkligheten.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "5664dfd1e7dd44",
@@ -1220,7 +1358,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Sök ett utvecklande konsultuppdrag hos vår kund där du får arbeta med avancerad problemlösning i en stöttande miljö med stark laganda."
+      "summary": "Sök ett utvecklande konsultuppdrag hos vår kund där du får arbeta med avancerad problemlösning i en stöttande miljö med stark laganda.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "1693a2ebb45203",
@@ -1246,7 +1387,10 @@
         "AI / ML",
         "Swedish"
       ],
-      "summary": "Vill du arbeta med programmering, bildanalys och avancerad teknik i en miljö där du snabbt får se effekten av ditt arbete?"
+      "summary": "Vill du arbeta med programmering, bildanalys och avancerad teknik i en miljö där du snabbt får se effekten av ditt arbete?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "8a82f741b34243",
@@ -1274,7 +1418,10 @@
         "AWS",
         "Embedded"
       ],
-      "summary": "Vill du vara med och utveckla molntjänsterna bakom uppkopplade produkter som används i människors hem världen över?"
+      "summary": "Vill du vara med och utveckla molntjänsterna bakom uppkopplade produkter som används i människors hem världen över?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "11e94fad135c7b",
@@ -1297,7 +1444,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Job Description We are looking for an experienced SAP SuccessFactors Employee Central specialist to strengthen a company's HR systems team with deep technical and functional expertise."
+      "summary": "Job Description We are looking for an experienced SAP SuccessFactors Employee Central specialist to strengthen a company's HR systems team with deep technical and functional expertise.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "65fd3a2ed13105",
@@ -1324,7 +1474,10 @@
         "Embedded",
         "English"
       ],
-      "summary": "🚀 We're Hiring: Senior C++ Software Developer – Sensor Signal Processing & Automated Driving Company: Hykmann Global Business Solutions AB Role: Senior C++ Software Developer Specialisation: Sensor Signal Processing &…"
+      "summary": "🚀 We're Hiring: Senior C++ Software Developer – Sensor Signal Processing & Automated Driving Company: Hykmann Global Business Solutions AB Role: Senior C++ Software Developer Specialisation: Sensor Signal Processing &…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "2bd1640e3104b1",
@@ -1349,7 +1502,10 @@
         "Java",
         "AI / ML"
       ],
-      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: We are currently seeking a passionate and skilled Software Developer to join our cross-functional team developing the next…"
+      "summary": "Company description: Ericsson AB Job description: Join our Team About this opportunity: We are currently seeking a passionate and skilled Software Developer to join our cross-functional team developing the next…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "e6ea91c80a43cb",
@@ -1377,7 +1533,10 @@
         "C / C++",
         "AI / ML"
       ],
-      "summary": "Hittar du felet i koden innan någon annan gör det? Vi söker en säkerhetsingenjör som äger arbetet med statisk kodanalys. Om uppdraget Ett industriföretag med uppkopplade produkter höjer nivån på sin produktsäkerhet."
+      "summary": "Hittar du felet i koden innan någon annan gör det? Vi söker en säkerhetsingenjör som äger arbetet med statisk kodanalys. Om uppdraget Ett industriföretag med uppkopplade produkter höjer nivån på sin produktsäkerhet.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "07c17d57438cb5",
@@ -1405,7 +1564,10 @@
         "Kubernetes",
         "Linux"
       ],
-      "summary": "Vill du arbeta med tekniskt utmanande uppdrag och fortsätta utvecklas tillsammans med kompetenta kollegor?"
+      "summary": "Vill du arbeta med tekniskt utmanande uppdrag och fortsätta utvecklas tillsammans med kompetenta kollegor?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "517cf70bc0f559",
@@ -1426,7 +1588,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "About this opportunity: We are looking for a curious algorithm developer with digital signal processing (DSP) skills and a foundation in RF and power amplifiers (PAs) to join our team."
+      "summary": "About this opportunity: We are looking for a curious algorithm developer with digital signal processing (DSP) skills and a foundation in RF and power amplifiers (PAs) to join our team.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ef81f6b92232df",
@@ -1449,7 +1614,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället."
+      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bb8714e8c676d1",
@@ -1473,7 +1641,10 @@
         "Networking",
         "Swedish"
       ],
-      "summary": "Om rollen Som systemintegratör kommer du att omsätta driftkort och funktionsbeskrivningar till fungerande styrfunktioner och integrationer."
+      "summary": "Om rollen Som systemintegratör kommer du att omsätta driftkort och funktionsbeskrivningar till fungerande styrfunktioner och integrationer.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "83dd2ff76b6795",
@@ -1501,7 +1672,10 @@
         "C / C++",
         "Rust"
       ],
-      "summary": "Drivs du av att utveckla smarta mjukvarulösningar och arbeta med modern teknik? Vill du arbeta i en spännande och teknikintensiv miljö? Vi söker nu en mjukvaruutvecklare till vår kund i Solna."
+      "summary": "Drivs du av att utveckla smarta mjukvarulösningar och arbeta med modern teknik? Vill du arbeta i en spännande och teknikintensiv miljö? Vi söker nu en mjukvaruutvecklare till vår kund i Solna.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "fe9f92eaa292e9",
@@ -1527,7 +1701,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "1 plats(er). Vill du göra samhällsnytta och bidra till Sveriges oberoende i världen? Vi söker just nu systemutvecklare till avdelningen för cyberverksamhet. På FRA är varje arbetsuppgift en del av något större."
+      "summary": "1 plats(er). Vill du göra samhällsnytta och bidra till Sveriges oberoende i världen? Vi söker just nu systemutvecklare till avdelningen för cyberverksamhet. På FRA är varje arbetsuppgift en del av något större.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bc250c99d127a0",
@@ -1555,7 +1732,10 @@
         "Azure",
         "GCP"
       ],
-      "summary": "H&M is reshaping the future of promotions and customer incentives at a global scale! We are driving a major transformation across all our channels, involving significant architectural improvements, and unlocking endless…"
+      "summary": "H&M is reshaping the future of promotions and customer incentives at a global scale! We are driving a major transformation across all our channels, involving significant architectural improvements, and unlocking endless…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "4a0515d1199b08",
@@ -1578,7 +1758,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Are you a Salesforce Platform Engineer ready to take ownership of business-critical technology? Join St1’s Nordic Business Technology team and help enable a secure, stable, and well-governed Salesforce platform."
+      "summary": "Are you a Salesforce Platform Engineer ready to take ownership of business-critical technology? Join St1’s Nordic Business Technology team and help enable a secure, stable, and well-governed Salesforce platform.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "521bc0decc24d1",
@@ -1601,7 +1784,10 @@
       "skills": [
         "AI / ML"
       ],
-      "summary": "Utveckla informationsarkitektur och gemensamma arbetssätt som informationsarkitekt på UR i Stockholm. På UR bidrar du till utbildning och bildning i hela Sverige."
+      "summary": "Utveckla informationsarkitektur och gemensamma arbetssätt som informationsarkitekt på UR i Stockholm. På UR bidrar du till utbildning och bildning i hela Sverige.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "45876949c291c4",
@@ -1622,7 +1808,10 @@
       "is_new": false,
       "duration": "Permanent · Full-time",
       "skills": [],
-      "summary": "In short Where: Above’s studio in Stockholm, with part of the week at the client's office. Permanent, full-time."
+      "summary": "In short Where: Above’s studio in Stockholm, with part of the week at the client's office. Permanent, full-time.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "c8e1d0037081b1",
@@ -1646,7 +1835,10 @@
         "SQL",
         "AI / ML"
       ],
-      "summary": "YOUR MISSION AT VOI As our Process Engineer, you’ll help make every vehicle repair safe, clear and efficient, from supplier instructions to the workshop bench."
+      "summary": "YOUR MISSION AT VOI As our Process Engineer, you’ll help make every vehicle repair safe, clear and efficient, from supplier instructions to the workshop bench.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a76f9de8631cd2",
@@ -1671,7 +1863,10 @@
         "Networking",
         "Swedish"
       ],
-      "summary": "Introduction IDS/iServ systems are the market leader in Sweden in inter carrier wholesale billing where the system is used for the billing of communications between telecommunication operators' networks and for a…"
+      "summary": "Introduction IDS/iServ systems are the market leader in Sweden in inter carrier wholesale billing where the system is used for the billing of communications between telecommunication operators' networks and for a…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "7512c290bcb384",
@@ -1699,7 +1894,10 @@
         "LLM / Agents",
         "English"
       ],
-      "summary": "Sellpy’s vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens."
+      "summary": "Sellpy’s vision is to empower everyone to live circularly. We believe that every item deserves a second life, and we see huge financial, social and environmental value in making sure this happens.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "f30c80f3100298",
@@ -1726,7 +1924,10 @@
         "Active Directory",
         "Networking"
       ],
-      "summary": "Job Description We are looking for an experienced Systems Engineer to design, implement, operate and improve enterprise infrastructure platforms that support business and manufacturing operations."
+      "summary": "Job Description We are looking for an experienced Systems Engineer to design, implement, operate and improve enterprise infrastructure platforms that support business and manufacturing operations.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "377b7348d79be9",
@@ -1751,7 +1952,10 @@
         "Azure",
         "English"
       ],
-      "summary": "The opportunity Are you passionate about cybersecurity and interested in turning complex security challenges into practical solutions?"
+      "summary": "The opportunity Are you passionate about cybersecurity and interested in turning complex security challenges into practical solutions?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "42398c790c33be",
@@ -1775,7 +1979,10 @@
         "AWS",
         "Git"
       ],
-      "summary": "Ready to streamline build pipelines, optimize developer workflows, and evolve hybrid cloud environments in an international software company?"
+      "summary": "Ready to streamline build pipelines, optimize developer workflows, and evolve hybrid cloud environments in an international software company?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "b45d8ac62cfd68",
@@ -1796,7 +2003,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "What makes Cognizant a unique place to work? The combination of rapid growth and an international and innovative environment!"
+      "summary": "What makes Cognizant a unique place to work? The combination of rapid growth and an international and innovative environment!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d53189005ca0cc",
@@ -1821,7 +2031,10 @@
         "Active Directory",
         "Networking"
       ],
-      "summary": "2nd Line IT Support Technician | Onsite & Workplace Support Är du en driven IT-tekniker som brinner för teknik, problemlösning och riktigt bra service? Då kan det här vara rätt utmaning för dig!"
+      "summary": "2nd Line IT Support Technician | Onsite & Workplace Support Är du en driven IT-tekniker som brinner för teknik, problemlösning och riktigt bra service? Då kan det här vara rätt utmaning för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "0c05cf02e2fa41",
@@ -1844,7 +2057,10 @@
       "skills": [
         "Networking"
       ],
-      "summary": "Nu söker vi en RF-ingenjör som vill bidra till utvecklingen av testanläggningar inom telekom. Här får du kombinera din erfarenhet av RF-system och radiokommunikation med teknisk problemlösning och utveckling av…"
+      "summary": "Nu söker vi en RF-ingenjör som vill bidra till utvecklingen av testanläggningar inom telekom. Här får du kombinera din erfarenhet av RF-system och radiokommunikation med teknisk problemlösning och utveckling av…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a731acef91a8f1",
@@ -1868,7 +2084,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Tjänstebeskrivning & erbjudande Är du en serviceinriktad problemlösare med ett stort teknikintresse? Talar du finska och trivs i en roll där du får kombinera IT med daglig kontakt med människor?"
+      "summary": "Tjänstebeskrivning & erbjudande Är du en serviceinriktad problemlösare med ett stort teknikintresse? Talar du finska och trivs i en roll där du får kombinera IT med daglig kontakt med människor?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9130200ebccc0e",
@@ -1893,7 +2112,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Om tjänsten Är du en erfaren ServiceNow-utvecklare som trivs med tekniska utmaningar, utveckling och samarbete?"
+      "summary": "Om tjänsten Är du en erfaren ServiceNow-utvecklare som trivs med tekniska utmaningar, utveckling och samarbete?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "54fd9affd1fd61",
@@ -1919,7 +2141,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Har du erfarenhet av teknisk IT-support, ett genuint teknikintresse och trivs med att lösa komplexa problem? Till ett innovativt techbolag inom storskalig videostreaming söker vi nu en Technical Support Engineer."
+      "summary": "Har du erfarenhet av teknisk IT-support, ett genuint teknikintresse och trivs med att lösa komplexa problem? Till ett innovativt techbolag inom storskalig videostreaming söker vi nu en Technical Support Engineer.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "cdd0bb37b06451",
@@ -1944,7 +2169,10 @@
         "M365 / Windows",
         "Active Directory"
       ],
-      "summary": "OM ROLLEN // MAKE IMPACT WHERE IT MATTERS Som 2nd line-tekniker arbetar du med mer komplexa ärenden som eskaleras från 1st line."
+      "summary": "OM ROLLEN // MAKE IMPACT WHERE IT MATTERS Som 2nd line-tekniker arbetar du med mer komplexa ärenden som eskaleras från 1st line.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "7c1b6ffa65f512",
@@ -1968,7 +2196,10 @@
         "M365 / Windows",
         "Active Directory"
       ],
-      "summary": "Är du en driven och lösningsorienterad IT-supporttekniker som vill utvecklas vidare inom IT? Har du minst ett års erfarenhet av servicedesk och trivs i en roll där du får kombinera teknisk problemlösning med kontakt med…"
+      "summary": "Är du en driven och lösningsorienterad IT-supporttekniker som vill utvecklas vidare inom IT? Har du minst ett års erfarenhet av servicedesk och trivs i en roll där du får kombinera teknisk problemlösning med kontakt med…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9ed8f01da50de2",
@@ -1989,7 +2220,10 @@
       "is_new": false,
       "duration": "Duration not specified",
       "skills": [],
-      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm."
+      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "33f9d598523de6",
@@ -2010,7 +2244,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm."
+      "summary": "Fältservicetekniker till uppdrag i Stockholm med omnjed På uppdrag av vår kund söker vi nu en driven och tekniskt intresserad Fältservicetekniker för ett långsiktigt konsultuppdrag i Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9ffff86e45cfcb",
@@ -2034,7 +2271,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Är du en serviceinriktad problemlösare som ser vad som behöver göras och gärna tar tag i det direkt? Trivs du i en varierad roll där du får kombinera praktiskt arbete med daglig kontakt med människor?"
+      "summary": "Är du en serviceinriktad problemlösare som ser vad som behöver göras och gärna tar tag i det direkt? Trivs du i en varierad roll där du får kombinera praktiskt arbete med daglig kontakt med människor?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "00d14fa8f963d2",
@@ -2055,7 +2295,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "The Civil Engineering Technician will provide operational and technical support during civil construction activities within industrial construction projects."
+      "summary": "The Civil Engineering Technician will provide operational and technical support during civil construction activities within industrial construction projects.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "fc9322d09b0e6d",
@@ -2076,7 +2319,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Vill du påverka och göra skillnad på riktigt? Här bidrar du till att skapa trygghet för människor och samhällen. Det du gör spelar roll."
+      "summary": "Vill du påverka och göra skillnad på riktigt? Här bidrar du till att skapa trygghet för människor och samhällen. Det du gör spelar roll.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "4feef06190961f",
@@ -2100,7 +2346,10 @@
         "Embedded",
         "English"
       ],
-      "summary": "Join a global leader in digital media and help shape the future of programmatic advertising in the Nordics by bridging the gap between top-tier agencies and cutting-edge ad tech."
+      "summary": "Join a global leader in digital media and help shape the future of programmatic advertising in the Nordics by bridging the gap between top-tier agencies and cutting-edge ad tech.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "188dd7283b04e2",
@@ -2126,7 +2375,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Kundtjänst och på-plats-support (onsite) som gillar att ge service sökes till välkänd kund inom restaurangDin nya roll Vi letar efter dig som gillar att lösa problem och hjälpa andra."
+      "summary": "Kundtjänst och på-plats-support (onsite) som gillar att ge service sökes till välkänd kund inom restaurangDin nya roll Vi letar efter dig som gillar att lösa problem och hjälpa andra.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "5a1b194baf3f79",
@@ -2147,7 +2399,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "We offer you At the Stockholm School of Economics (SSE), reliable technology is essential for world-class education and an excellent experience for students, faculty and staff."
+      "summary": "We offer you At the Stockholm School of Economics (SSE), reliable technology is essential for world-class education and an excellent experience for students, faculty and staff.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d5d1e4ae71ae96",
@@ -2170,7 +2425,10 @@
       "skills": [
         "Active Directory"
       ],
-      "summary": "FOI-PERS- 2026-1247 Är du en IT-supporttekniker som tar egna initiativ, trivs med teknisk problemlösning och vill utvecklas vidare inom IT?"
+      "summary": "FOI-PERS- 2026-1247 Är du en IT-supporttekniker som tar egna initiativ, trivs med teknisk problemlösning och vill utvecklas vidare inom IT?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "0e240820aece6a",
@@ -2196,7 +2454,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Vill du arbeta med att säkerställa en stabil, säker och välfungerande utskriftsmiljö i en samhällsviktig verksamhet?"
+      "summary": "Vill du arbeta med att säkerställa en stabil, säker och välfungerande utskriftsmiljö i en samhällsviktig verksamhet?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "95b8657a4ccf52",
@@ -2221,7 +2482,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Du har ett genuint teknikintresse, erfarenhet av teknisk support och trivs med att lösa problem. Hos Team8 blir du en del av vårt kundserviceteam med specialistkompetens inom print, digital signage och mötesrumsteknik."
+      "summary": "Du har ett genuint teknikintresse, erfarenhet av teknisk support och trivs med att lösa problem. Hos Team8 blir du en del av vårt kundserviceteam med specialistkompetens inom print, digital signage och mötesrumsteknik.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a2a03cb9361704",
@@ -2242,7 +2506,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Vill du arbeta i en miljö där människor, musikstilar och konstnärliga uttryck möts varje dag? KMH är en levande mötesplats för allt från klassisk musik och jazz till pop-, folk- och elektroakustisk musik."
+      "summary": "Vill du arbeta i en miljö där människor, musikstilar och konstnärliga uttryck möts varje dag? KMH är en levande mötesplats för allt från klassisk musik och jazz till pop-, folk- och elektroakustisk musik.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "928ed7d6698ce5",
@@ -2263,7 +2530,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "The Mechanical Engineering Technician will provide technical support to engineering and site teams during mechanical installation activities within industrial construction projects."
+      "summary": "The Mechanical Engineering Technician will provide technical support to engineering and site teams during mechanical installation activities within industrial construction projects.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "513ff35ba3c5c4",
@@ -2291,7 +2561,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Plats: Lund. Hur får du egenutvecklade system och kommersiella komponenter att fungera tillsammans i en distribuerad IT-miljö ombord?"
+      "summary": "Plats: Lund. Hur får du egenutvecklade system och kommersiella komponenter att fungera tillsammans i en distribuerad IT-miljö ombord?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "dfaddad53e0b85",
@@ -2314,7 +2587,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Hos Rexel får du möjlighet att bygga din kompetens inom systemförvaltning, arbeta nära erfarna kollegor och bidra till att utveckla och förbättra verksamhetens IT-system."
+      "summary": "Hos Rexel får du möjlighet att bygga din kompetens inom systemförvaltning, arbeta nära erfarna kollegor och bidra till att utveckla och förbättra verksamhetens IT-system.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "5c6a3cd619d5df",
@@ -2339,7 +2615,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Har du ett intresse för IT och vill arbeta extra vid sidan av studierna eller ett annat arbete? Vi söker nu en onsite-tekniker till en av våra kunder i Stockholm."
+      "summary": "Har du ett intresse för IT och vill arbeta extra vid sidan av studierna eller ett annat arbete? Vi söker nu en onsite-tekniker till en av våra kunder i Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "3b93d6b09b7f47",
@@ -2362,7 +2641,10 @@
       "skills": [
         "English"
       ],
-      "summary": "Tjänstebeskrivning & erbjudande Är du dansktalande, serviceinriktad och har ett intresse för teknik? Trivs du i en roll där du får hjälpa människor, lösa problem och ta stort eget ansvar?"
+      "summary": "Tjänstebeskrivning & erbjudande Är du dansktalande, serviceinriktad och har ett intresse för teknik? Trivs du i en roll där du får hjälpa människor, lösa problem och ta stort eget ansvar?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "f9866d3c21112d",
@@ -2389,7 +2671,10 @@
         "Linux",
         "Networking"
       ],
-      "summary": "Är du en utvecklare med erfarenhet av Go och ett brett tekniskt intresse? Då kan det här vara ditt nästa jobb."
+      "summary": "Är du en utvecklare med erfarenhet av Go och ett brett tekniskt intresse? Då kan det här vara ditt nästa jobb.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9ccdff3a5caa26",
@@ -2415,7 +2700,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Om rollen I rollen som 1st Line Supporttekniker är du ofta användarnas första kontakt vid tekniska problem och IT-relaterade frågor."
+      "summary": "Om rollen I rollen som 1st Line Supporttekniker är du ofta användarnas första kontakt vid tekniska problem och IT-relaterade frågor.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "3c6156719444ab",
@@ -2436,7 +2724,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Har du erfarenhet av kundservice via telefon och ett intresse för teknik? Hos Axel Group erbjuds du en varierad kundserviceroll i ett sammansvetsat team, där du varje dag bidrar till trygga och pålitliga lösningar som…"
+      "summary": "Har du erfarenhet av kundservice via telefon och ett intresse för teknik? Hos Axel Group erbjuds du en varierad kundserviceroll i ett sammansvetsat team, där du varje dag bidrar till trygga och pålitliga lösningar som…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bce343a0b709aa",
@@ -2457,7 +2748,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Vill du kombinera ditt intresse för teknik och problemlösning med att ge förstklassig service? Just nu söker vi på Academic Work en finsktalande IT Service Desk-medarbetare till vår kund i centrala Stockholm."
+      "summary": "Vill du kombinera ditt intresse för teknik och problemlösning med att ge förstklassig service? Just nu söker vi på Academic Work en finsktalande IT Service Desk-medarbetare till vår kund i centrala Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "1c6bd0433589c4",
@@ -2484,7 +2778,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Vill du arbeta nära användarna och vara den som får IT-vardagen att fungera? Vi söker nu en Onsite-tekniker som kommer att stötta verksamheten med både teknisk support och praktisk hantering av IT-utrustning."
+      "summary": "Vill du arbeta nära användarna och vara den som får IT-vardagen att fungera? Vi söker nu en Onsite-tekniker som kommer att stötta verksamheten med både teknisk support och praktisk hantering av IT-utrustning.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "b9e3197114401a",
@@ -2510,7 +2807,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Role –Technical Process Executive Technology – IT Support Location – Malmö Job Description Today, the corporate landscape is dynamic, and the world ahead is full of possibilities!"
+      "summary": "Role –Technical Process Executive Technology – IT Support Location – Malmö Job Description Today, the corporate landscape is dynamic, and the world ahead is full of possibilities!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "cdb003ca9a8482",
@@ -2531,7 +2831,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället."
+      "summary": "Om kunden Vår kund är ett globalt ledande produktbolag inom försvarsindustrin, verksamma inom många tekniska områden för människors trygghet i samhället.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "c269706fb03b8d",
@@ -2555,7 +2858,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "IT-bemanning är ett socialt och personligt IT-konsultföretag där vi värdesätter den enskilda medarbetaren."
+      "summary": "IT-bemanning är ett socialt och personligt IT-konsultföretag där vi värdesätter den enskilda medarbetaren.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "00f02a3d3198d0",
@@ -2579,7 +2885,10 @@
         "C / C++",
         "Embedded"
       ],
-      "summary": "🚀 We’re Hiring: Embedded Firmware / Software Developer – FPGA, VHDL & C++ Company: Hykmann Global Business Solutions AB Role: Embedded Firmware / Software Developer Seniority: Junior, Mid-level and Senior opportunities…"
+      "summary": "🚀 We’re Hiring: Embedded Firmware / Software Developer – FPGA, VHDL & C++ Company: Hykmann Global Business Solutions AB Role: Embedded Firmware / Software Developer Seniority: Junior, Mid-level and Senior opportunities…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "93ec3de9dad754",
@@ -2600,7 +2909,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "SNABBFAKTA Omfattning: Heltid Arbetstider: Måndag till fredag, kl.08-17.00. Ort: Stockholms City Startdatum: Februari Anställningsform: Särskild visstidsanställning Du kommer att arbeta hos ett väletablerat bolag med…"
+      "summary": "SNABBFAKTA Omfattning: Heltid Arbetstider: Måndag till fredag, kl.08-17.00. Ort: Stockholms City Startdatum: Februari Anställningsform: Särskild visstidsanställning Du kommer att arbeta hos ett väletablerat bolag med…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "8f23d0bd87eb2a",
@@ -2624,7 +2936,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "We are looking for an experienced and solution-oriented Technical Support Engineer to join our team in Sweden."
+      "summary": "We are looking for an experienced and solution-oriented Technical Support Engineer to join our team in Sweden.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bc4635b1bf4317",
@@ -2648,7 +2963,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Tavana IT söker en supporttekniker i Helpdesk med erfarenhet av IT-support. Vi har i uppdrag att hitta en tillmötesgående, lyhörd och lösningsfokuserad person med ett gott öga för kundservice."
+      "summary": "Tavana IT söker en supporttekniker i Helpdesk med erfarenhet av IT-support. Vi har i uppdrag att hitta en tillmötesgående, lyhörd och lösningsfokuserad person med ett gott öga för kundservice.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "79826edb1b363c",
@@ -2674,7 +2992,10 @@
         "Azure",
         "Networking"
       ],
-      "summary": "Looking for your next challenge as a Senior DevOps Engineer in the automotive industry? Keep reading!"
+      "summary": "Looking for your next challenge as a Senior DevOps Engineer in the automotive industry? Keep reading!",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "776657cd2283fe",
@@ -2697,7 +3018,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Are you a service-oriented problem solver? On behalf of our client, we are currently looking for an IT Support Technician in Stockholm for a 1-year temporary position."
+      "summary": "Are you a service-oriented problem solver? On behalf of our client, we are currently looking for an IT Support Technician in Stockholm for a 1-year temporary position.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "7c1ed421f5c258",
@@ -2723,7 +3047,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "We are looking for an IT Support Technician to join our growing IT operations team. You will be the first point of contact for technical support, ensuring our clients and internal systems run smoothly."
+      "summary": "We are looking for an IT Support Technician to join our growing IT operations team. You will be the first point of contact for technical support, ensuring our clients and internal systems run smoothly.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "263e1f1dcd496a",
@@ -2744,7 +3071,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Customer Care & Sales Representative till Forenom Vill du arbeta i en kundnära roll där service kombineras med försäljning och aktiv kundbearbetning?"
+      "summary": "Customer Care & Sales Representative till Forenom Vill du arbeta i en kundnära roll där service kombineras med försäljning och aktiv kundbearbetning?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "60cf27d25c0550",
@@ -2765,7 +3095,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Tycker du om att kombinera teknik med problemlösning och kontakt med människor? Vi söker nu en engagerad kollega som vill stötta servicetekniker inom batterier, litiumteknik och säkerhetslösningar."
+      "summary": "Tycker du om att kombinera teknik med problemlösning och kontakt med människor? Vi söker nu en engagerad kollega som vill stötta servicetekniker inom batterier, litiumteknik och säkerhetslösningar.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "912cb1b87fefb5",
@@ -2790,7 +3123,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Elkraftstekniker till DEUTZ Nordic Redo för nästa steg i karriären? Är du en erfaren elkraftstekniker som vill ta nästa steg?"
+      "summary": "Elkraftstekniker till DEUTZ Nordic Redo för nästa steg i karriären? Är du en erfaren elkraftstekniker som vill ta nästa steg?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "244d68c8d93b4e",
@@ -2813,7 +3149,10 @@
       "skills": [
         "Networking"
       ],
-      "summary": "Har du god erfarenhet av tunga maskiner och är den som kollegorna vänder sig till när felsökningen blir komplicerad?"
+      "summary": "Har du god erfarenhet av tunga maskiner och är den som kollegorna vänder sig till när felsökningen blir komplicerad?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "10d324c7efdc57",
@@ -2837,7 +3176,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Visual Art is a global tech and media group driven by a passion for people, creativity, and design."
+      "summary": "Visual Art is a global tech and media group driven by a passion for people, creativity, and design.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9c79ab4c670d5d",
@@ -2860,7 +3202,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Om tjänsten Studerar du eller har du en annan huvudsaklig sysselsättning på minst 50%? Är du på jakt efter ett extrajobb på dagtid (6.30-15.30)? Då kan detta vara tjänsten för dig!"
+      "summary": "Om tjänsten Studerar du eller har du en annan huvudsaklig sysselsättning på minst 50%? Är du på jakt efter ett extrajobb på dagtid (6.30-15.30)? Då kan detta vara tjänsten för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a5710054fb7da1",
@@ -2884,7 +3229,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Lager- och servicemedarbetare till Moovon i Älvsjö Gillar du att ta ansvar, få saker gjorda och ha varierande arbetsdagar? Då kan det här vara jobbet för dig! Moovon söker en ny medarbetare till vårt team i Älvsjö."
+      "summary": "Lager- och servicemedarbetare till Moovon i Älvsjö Gillar du att ta ansvar, få saker gjorda och ha varierande arbetsdagar? Då kan det här vara jobbet för dig! Moovon söker en ny medarbetare till vårt team i Älvsjö.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "06fc5b771f7e79",
@@ -2908,7 +3256,10 @@
         "Truckkort",
         "Swedish"
       ],
-      "summary": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig!"
+      "summary": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "4b15247a9a9612",
@@ -2929,7 +3280,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm."
+      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bfaa6bbbec006e",
@@ -2953,7 +3307,10 @@
         "Truckkort",
         "B-körkort"
       ],
-      "summary": "Om företaget Vår kund är ett stabilt och väletablerat företag inom sin bransch som arbetar med säkerhetsprodukter och tekniska lösningar för företag och organisationer."
+      "summary": "Om företaget Vår kund är ett stabilt och väletablerat företag inom sin bransch som arbetar med säkerhetsprodukter och tekniska lösningar för företag och organisationer.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "f579e37c39a9d5",
@@ -2976,7 +3333,10 @@
       "skills": [
         "B-körkort"
       ],
-      "summary": "Om tjänsten Cleverex Bemanning söker just nu en terminaloperatör för heltidsarbete hos vår kund Yilport i Rosersberg."
+      "summary": "Om tjänsten Cleverex Bemanning söker just nu en terminaloperatör för heltidsarbete hos vår kund Yilport i Rosersberg.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "e35bd91b4d2d19",
@@ -2999,7 +3359,10 @@
       "skills": [
         "Truckkort"
       ],
-      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i södra Stockholm!"
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i södra Stockholm!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "ef00a71ca2105d",
@@ -3023,7 +3386,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Next Bemanning söker nu lagerarbetare för extrajobb hos vår kund i Stockholm. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet."
+      "summary": "Next Bemanning söker nu lagerarbetare för extrajobb hos vår kund i Stockholm. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "62c27765d7e333",
@@ -3048,7 +3414,10 @@
         "B-körkort",
         "Swedish"
       ],
-      "summary": "Ambulerande lagerpersonal sökes – Storstockholm Gillar du ett aktivt arbete, högt tempo och varierande arbetsuppgifter? Då kan du vara den vi söker!"
+      "summary": "Ambulerande lagerpersonal sökes – Storstockholm Gillar du ett aktivt arbete, högt tempo och varierande arbetsuppgifter? Då kan du vara den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "6fa8afb0bff042",
@@ -3072,7 +3441,10 @@
         "Truckkort",
         "B-körkort"
       ],
-      "summary": "Är du en flexibel och engagerad person som trivs i en varierande arbetsmiljö? Vill du samla värdefull erfarenhet inom lager, logistik och transport? Då kan detta vara jobbet för dig!"
+      "summary": "Är du en flexibel och engagerad person som trivs i en varierande arbetsmiljö? Vill du samla värdefull erfarenhet inom lager, logistik och transport? Då kan detta vara jobbet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "9a9756a32d6e3f",
@@ -3095,7 +3467,10 @@
       "skills": [
         "English"
       ],
-      "summary": "Om tjänsten Till ett företag i centrala Stockholm söker vi nu en positiv och lite händig person som vill bidra till att leverera livsförändrande teknik."
+      "summary": "Om tjänsten Till ett företag i centrala Stockholm söker vi nu en positiv och lite händig person som vill bidra till att leverera livsförändrande teknik.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "e7c4e01cecc75b",
@@ -3118,7 +3493,10 @@
       "skills": [
         "Truckkort"
       ],
-      "summary": "Athletic Work söker flexibel behovspersonal inom lager och logistik – Stockholm Gillar du att hålla igång, ta ansvar och vara en person som andra kan lita på?"
+      "summary": "Athletic Work söker flexibel behovspersonal inom lager och logistik – Stockholm Gillar du att hålla igång, ta ansvar och vara en person som andra kan lita på?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "29149326e89fc0",
@@ -3139,7 +3517,10 @@
       "is_new": false,
       "duration": "Full-time",
       "skills": [],
-      "summary": "Trivs du i en praktisk roll där struktur, ansvar och ett fungerande lagerflöde står i centrum? Till Unique söker vi dig som har erfarenhet av lager eller logistik och vill ta ansvar för det dagliga arbetet på lagret."
+      "summary": "Trivs du i en praktisk roll där struktur, ansvar och ett fungerande lagerflöde står i centrum? Till Unique söker vi dig som har erfarenhet av lager eller logistik och vill ta ansvar för det dagliga arbetet på lagret.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a2b433efdf7e88",
@@ -3163,7 +3544,10 @@
         "Truckkort",
         "Swedish"
       ],
-      "summary": "Är du en noggrann och ansvarstagande person som trivs i ett högt arbetstempo? Har du truckkort och möjlighet att arbeta extra i Kungens Kurva? Lernia söker nu truckförare för extrajobb hos en av våra kunder."
+      "summary": "Är du en noggrann och ansvarstagande person som trivs i ett högt arbetstempo? Har du truckkort och möjlighet att arbeta extra i Kungens Kurva? Lernia söker nu truckförare för extrajobb hos en av våra kunder.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "13db12faf64ad8",
@@ -3188,7 +3572,10 @@
         "B-körkort",
         "Swedish"
       ],
-      "summary": "Vi på Blå Bemanning & Rekrytering söker nu efter flera lagerarbetare till vår samarbetspartner i södra Stockholm. Om Jobbet: Du kommer att arbeta på ett lager med att plocka och packa varor."
+      "summary": "Vi på Blå Bemanning & Rekrytering söker nu efter flera lagerarbetare till vår samarbetspartner i södra Stockholm. Om Jobbet: Du kommer att arbeta på ett lager med att plocka och packa varor.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "a381bc4edae890",
@@ -3211,7 +3598,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "4f2d6cb24e53ea",
@@ -3234,7 +3624,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "3f613c13f53919",
@@ -3257,7 +3650,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "290f970b3ad943",
@@ -3280,7 +3676,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler."
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "879bb418880daf",
@@ -3301,7 +3700,10 @@
       "is_new": false,
       "duration": "6 månader · Part-time",
       "skills": [],
-      "summary": "Du har ett genuint intresse för dagligvaruhandel och drivs av att skapa välfyllda, inspirerande och välorganiserade hyllor."
+      "summary": "Du har ett genuint intresse för dagligvaruhandel och drivs av att skapa välfyllda, inspirerande och välorganiserade hyllor.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "174fb2aa6c7491",
@@ -3324,7 +3726,10 @@
       "skills": [
         "Truckkort"
       ],
-      "summary": "Om tjänsten Är du student, har ett annat deltidsjobb eller någon annan huvudsaklig sysselsättning? Vi söker nu flexibla och arbetsvilliga extrajobbare för uppdrag hos våra kunder i Eskilstuna."
+      "summary": "Om tjänsten Är du student, har ett annat deltidsjobb eller någon annan huvudsaklig sysselsättning? Vi söker nu flexibla och arbetsvilliga extrajobbare för uppdrag hos våra kunder i Eskilstuna.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "315bccb30ef5bd",
@@ -3347,7 +3752,10 @@
       "skills": [
         "Truckkort"
       ],
-      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i Enköping!"
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i Enköping!",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bf83002180318f",
@@ -3368,7 +3776,10 @@
       "is_new": false,
       "duration": "Part-time",
       "skills": [],
-      "summary": "✨ ICA Baronen söker serviceinriktad medarbetare på deltid! ✨ Är du en positiv och engagerad person som trivs i ett högt tempo och gillar varierande arbetsuppgifter? Då kan du vara den vi söker!"
+      "summary": "✨ ICA Baronen söker serviceinriktad medarbetare på deltid! ✨ Är du en positiv och engagerad person som trivs i ett högt tempo och gillar varierande arbetsuppgifter? Då kan du vara den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d319b6de096ba5",
@@ -3393,7 +3804,10 @@
         "Swedish",
         "English"
       ],
-      "summary": "Är du en erfaren truckförare som trivs i en fartfylld lagermiljö? Har du god truckvana, särskilt av skjutstativtruck och höglyftande plocktruck? Behärskar du både svenska och engelska? Då kan vi ha jobbet för dig!"
+      "summary": "Är du en erfaren truckförare som trivs i en fartfylld lagermiljö? Har du god truckvana, särskilt av skjutstativtruck och höglyftande plocktruck? Behärskar du både svenska och engelska? Då kan vi ha jobbet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "d0aa98b7815d7a",
@@ -3416,7 +3830,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande."
+      "summary": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "f00e151031c3db",
@@ -3437,7 +3854,10 @@
       "is_new": false,
       "duration": "Part-time",
       "skills": [],
-      "summary": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm"
+      "summary": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "bb28246854b787",
@@ -3460,7 +3880,10 @@
       "skills": [
         "Swedish"
       ],
-      "summary": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker!"
+      "summary": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     },
     {
       "id": "7a3e0e113e24e8",
@@ -3481,7 +3904,10 @@
       "is_new": false,
       "duration": "Fixed-term / Extra · Part-time",
       "skills": [],
-      "summary": "Vill du ha ett extrajobb där du snabbt bygger värdefulla skills, får ta ansvar och arbetar i en kvalitetsdriven känd caféverksamhet?"
+      "summary": "Vill du ha ett extrajobb där du snabbt bygger värdefulla skills, får ta ansvar och arbetar i en kvalitetsdriven känd caféverksamhet?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false
     }
   ]
 }
