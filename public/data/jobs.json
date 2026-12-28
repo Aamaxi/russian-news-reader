@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T11:37:14+00:00",
-  "total": 103,
-  "new_count": 83,
+  "updated_at": "2026-12-28T11:45:20+00:00",
+  "total": 142,
+  "new_count": 41,
   "sources": [
     "Platsbanken (Arbetsförmedlingen)",
     "Direct Company Boards (Greenhouse)",
@@ -28,11 +28,41 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": true,
+      "requires_grad_degree": false,
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "4eb32631515e66",
+      "title": "Budbilschaufförer sökes till logistikföretag på Arlanda (Sommarjobb)",
+      "company": "Uniflex AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://karriar.uniflex.se/jobs/8884838-budbilschaufforer-sokes-till-logistikforetag-pa-arlanda-sommarjobb/applications/new?promotion=2344772-arbetsformedlingen",
+      "published_at": "2026-12-15T15:02:21",
+      "deadline": "2026-12-29",
+      "employment_type": "Heltid",
+      "description": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig! Vi på Uniflex söker nu budbilschaufförer för sommarjobb hos vår kund på Arlanda. Här får du möjlighet att arbeta hos ett välkänt internationellt logistikföretag där du blir en viktig del av den dagliga verksamheten. Som budbilschaufför ansvarar du för att hämta och leverera paket och försändelser till både företag och privatpersoner. Du utgår från kundens verksamhet på Arlanda och kör en större budbil inom ett tilldelat område. Arbetet är varierande och passar dig som gillar att vara i rörelse, träffa människor och ta eget ansvar. Du arbetar självständigt och är en viktig representant för vår kund, där ett professionellt bemötande och god service är en naturlig del av arbetsdagen. Dina huvudsakliga arbetsuppgifter: Hämta och leverera paket till företag och privatpersoner. Planera och genomföra leveranser på ett effektivt och säkert sätt. Lasta, lossa och hantera paket. Ge god service och säkerställa att leveranser sker enligt gällande rutiner och tidsramar. Vem är du? Vi söker dig som är ansvarstagande, noggrann och trivs med ett självständigt och fysiskt aktivt arbete. Du har ett naturligt servicetänk och tycker om att möta människor i ditt arbete. Eftersom arbetet innebär många leveranser under en arbetsdag är det viktigt att du kan hålla ett högt tempo utan att tumma på kvalitet eller säkerhet. Du behöver vara flexibel, lösningsorienterad och ha lätt för att planera och strukturera ditt arbete. Vi ser även att du har god körvana och känner dig trygg med att framföra en större bil i trafiken. Tidigare erfarenhet av transport eller service är meriterande, men det viktigaste är att du har rätt inställning och en vilja att lära dig. Vi söker dig som: Har B-körkort sedan minst två år tillbaka. Har goda kunskaper i svenska och engelska, både i tal och skrift. Kan arbeta heltid under den aktuella sommarperioden. Meriterande: Tidigare erfarenhet av budkörning, distribution eller transport. Erfarenhet av kundservice eller andra serviceyrken. God lokalkännedom i Stockholm och området kring Arlanda. Anställningsvillkor och övrig information: Tjänsten är ett sommarjobb på heltid med placering hos vår kund på Arlanda. Du blir anställd som konsult hos Uniflex och arbetar ute hos vår kund. Placering: Arlanda Omfattning: Heltid Anställningsform: Tidsbegränsad anställning under sommaren Start: Enligt överenskommelse, varierande startdatum utifrån behov Arbetstider: Måndag till fredag, kl. 09.00–18.00 eller 09.30–18.30 enligt schema. Eftersom arbetet sker inom en säkerhetskänslig verksamhet kommer en bakgrundskontroll och säkerhetsprövning att genomföras som en del av rekryteringsprocessen. Du behöver därför kunna styrka din sysselsättning under de senaste fem åren genom exempelvis arbetsgivarintyg eller studieintyg. Låter detta som ett sommarjobb för dig? Välkommen med din ansökan redan idag! Urval och intervjuer sker löpande. Om företaget Uniflex är ett av Sveriges ledande bemannings- och rekryteringsföretag med över 20 års erfarenhet av att matcha rätt kompetens med rätt arbetsplats. Sedan 2002 har vi hjälpt företag att hitta rätt kompetens inom industri, teknik, produktion, lager och logistik – från operativa roller till produktionsnära ledare och specialister. Genom bemanning, rekrytering och samarbeten med underkonsulter matchar vi varje dag medarbetare med",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 98,
+      "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "707dcfe42c0b18",
@@ -57,11 +87,238 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 97,
       "match_reason": "Tech/AI internship · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "ab80af9e733b7b",
+      "title": "Sommarjobb ICA Maxi Torslanda",
+      "company": "Torslanda Stormarknad AB",
+      "location": "Göteborg",
+      "region": "Västra Götalands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://maxitorslanda.uhigher.com/job-details?job=65f6925f-6ae7-4590-838f-00abb5b2fa77",
+      "published_at": "2026-12-28T08:00:03",
+      "deadline": "2027-01-31",
+      "employment_type": "Deltid",
+      "description": "Är du redo för ett sommarjobb där du får vara en del av ett härligt team, träffa nya människor och utvecklas i en varierande arbetsmiljö? Då ska du söka sommarjobb hos oss på ICA Maxi Torslanda! Vi söker nu engagerade och serviceinriktade medarbetare till flera av våra avdelningar. Hos oss finns en stor variation av arbetsuppgifter. Kassa, varuplock, delikatess, kallskänk, restaurang och e-handel är några av de avdelningar där du kan få möjlighet att arbeta. Vi erbjuder dig: Möjlighet att utvecklas: Hos oss får du lära dig mer om service, kundkontakt och butiksarbete. För rätt person kan det även finnas möjlighet till fortsatt arbete efter sommaren. En trivsam och inkluderande arbetsplats: Vi värdesätter gemenskap och vill att alla ska känna sig välkomna från första dagen. En sommar fylld av gemenskap och glädje: Du blir en del av ett team där vi hjälps åt och tillsammans skapar en bra upplevelse för våra kunder. Arbetsuppgifterna kan variera beroende på avdelning men kan inkludera: Kundservice&Kassa Varupåfyllnad Delikatess och färskvaruhantering Oavsett vart du arbetar i butiken så ska du bemöta våra kunder enligt vårt kund löfte- Vi gör kunden nöjd Vi söker dig som: Är 18år fyllda innan sommaren Är flexibel och kan arbeta varierande arbetstider, inklusive kvällar och helger. Är positiv, glad och älskar att ge god kundservice Kan arbeta hela sommarperioden v25-33 Erfarenhet från butik eller service är meriterande, men inget krav. För oss är din inställning och vilja att lära minst lika viktig! Vill du ansöka? Ansök redan nu direkt från mobilen, inget CV krävs i första steget. Vi vill lära känna dig redan i ansökningsprocessen. Därför prioriterar vi ansökningar där video frågorna är besvarade.",
+      "duration": "Summer · 6 månader · Part-time",
+      "skills": [],
+      "summary": "Är du redo för ett sommarjobb där du får vara en del av ett härligt team, träffa nya människor och utvecklas i en varierande arbetsmiljö? Då ska du söka sommarjobb hos oss på ICA Maxi Torslanda!",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "a187ac96fa0c83",
+      "title": "Sommarjobb på stranden - Surf/SUP-instruktör till Surflogiet Gotland 2027",
+      "company": "Surflogiet AB",
+      "location": "Gotland",
+      "region": "Gotlands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://surflogiet.com/jobs",
+      "published_at": "2026-12-28T00:00:00",
+      "deadline": "2027-05-16",
+      "employment_type": "Deltid",
+      "description": "Vill du jobba en sommar på Gotlands härligaste arbetsplats? Tänk dig en sommar på stranden med Gotlands bästa solnedgångar. På Surflogiet rekryterar vi ett team, för oss är stämningen och gemenskapen viktigast, vi vet att det är den bästa ingrediensen för en bra sommar! Just nu söker vi surf- och SUP-instruktörer till teamet 2027, så tveka inte att skicka in en ansökan! Period: 28 juni till 13 augusti (vecka 26 till 32), under tiden som Kids Summer Surf pågår. Pass: Främst förmiddagspass, fem dagar i veckan. Vi tar hänsyn till dina önskemål vid schemaläggningen. Det här gör du som surf- och SUP-instruktör på Surflogiet Surfingen och surfkulturen är hjärtat i Surflogiet. Som instruktör lär du barn och vuxna att surfa, paddla SUP och kajak, och ser till att alla får uppleva sin första våg. Du håller i Kids Summer Surf för barn mellan 6 och 15 år samt surflektioner för vuxna i både små och stora grupper. Du anpassar lektionerna efter väder, vind och gruppens förutsättningar. Säkerheten kommer alltid först. Du håller koll på brädor, kajaker och övrig utrustning och ser till att allt är på plats efter varje pass. I rollen har du ett nära samarbete med receptionen, som ansvarar för bokningarna, och resten av teamet på stranden. Berätta gärna om ditt bästa surfminne i ansökan! Vi söker dig som - Har erfarenhet som instruktör och är en trygg surfare och SUP-paddlare. - Är social, tycker om människor och gillar att få andra att känna sig välkomna. - Är bra med barn och har tålamod, energi och glädje. - Är strukturerad och ansvarstagande och trivs i en roll med stor frihet. - Är nyfiken, vill utvecklas och är taggad på att göra det tillsammans med oss som ett team! Bra att ha, men inget krav: Utbildning i livräddning eller första hjälpen. Pratar flytande svenska och/eller engelska. Det här får du som anställd på Surflogiet Anordnade personalaktiviteter under hela säsongen. Personalförmåner i restaurangen och på hotellet. Möjlighet att låna SUP, kajak och surfutrustning. Samt möjlighet att delta på wellnessklasser såsom yoga, pilates, breathwork och även bastu. Men VIKTIGAST AV ALLT, en rolig sommar fylld med skratt, sol, sand och minnen med dina nya vänner för livet! Om Surflogiet Precis vid stranden i Tofta på Gotlands västra sida, i skuggan av hundraåriga martallar, ligger Surflogiet. Ett litet paradis med rötterna i surfkulturen och ett stort hjärta för livsstilen och för jorden vi lever på. Här finns 32 bäddar fördelade på 12 tält, en strandbar och restaurang med plats för 150 gäster ute och 60 inne. Vi anordnar bröllop och konferenser, har wellnessklasser och massage, och bastu vid havet. Vi jobbar med lokala och ekologiska råvaror, eget kranvatten och utan plast. Vi älskar att samarbeta med våra grannar och vänner i närområdet. Så tänker vi när vi anställer Vi går inte strikt efter meriter och bryr oss inte särskilt mycket om titlar. Vi vill lära känna dig, vem du är och vad du har gjort. För oss är personen och känslan för teamet minst lika viktiga som kunskaperna du har med dig. En gnista, ett genuint engagemang och en vilja att lära och utvecklas väger minst lika tungt som tidigare erfarenhet. Vi vill ha kul tillsammans, lära av varandra och utvecklas som team. Så var ärlig och framför allt, var dig själv fullt ut i din ansökan! Säsong 2027: Smygöppning 5–6 juni, säsongsöppning 11 juni och öppet varje dag från 17 juni till 14 augusti. Vill du vara med under uppstarten från 24 maj eller hjälpa till med nedstängningen i slutet av augusti f",
+      "duration": "Summer · 3 månader · Part-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Vill du jobba en sommar på Gotlands härligaste arbetsplats? Tänk dig en sommar på stranden med Gotlands bästa solnedgångar.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "8f1932097f5d86",
+      "title": "Handläggare till servicekontoret (Sommarjobb)",
+      "company": "Polismyndigheten",
+      "location": "Östersund",
+      "region": "Jämtlands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://rekrytering.polisen.se/spa/public/apply?guidAssignment=070dc8b2-051b-434d-92e8-d52e609377fb&description=True",
+      "published_at": "2026-12-28T00:00:00",
+      "deadline": "2027-01-10",
+      "employment_type": "Heltid",
+      "description": "Om arbetsplatsen Är du redo för en större uppgift? Polismyndigheten är Sveriges största myndighet med ca 42 000 medarbetare över hela landet. Hos oss får du möjlighet att bidra till Polisens uppdrag – att öka tryggheten och minska brottsligheten i samhället. Servicekontoret är Polismyndighetens ansikte utåt och ofta den första kontakten för allmänheten - en viktig kontaktyta. Verksamheten är både en myndighetsutövning och en servicefunktion med tillgänglighet för såväl extern som intern service. Att tjänstgöra som handläggare service är ett betydelsefullt arbete i att stärka förtroendet för polisverksamheten genom att ha engagemang, kvalitet och säkerhet i handläggningen av ärenden kombinerat med effektivitet. Tjänsten avser ett sommarvikariat under perioden juni till augusti med start enligt överenskommelse. Det kan även finnas möjlighet till förlängning på timmar eller förlängt vikariat några månader efter denna period. Arbetsuppgifter Som semestervikarie på vårt servicekontor kommer du att ha ett viktigt arbete inom ramen för polisens serviceuppdrag. Du kommer att vara allmänheten behjälplig och bland annat arbeta med polismyndighetsärenden i receptionen. Du blir myndighetens ansikte utåt och kanske besökarens första kontakt med polisen. Huvudsakliga arbetsuppgifter: Handlägga pass- och identitetskortsansökningar Andra förekommande arbetsuppgifter kan vara: Ta emot och registrera anmälningar från allmänheten Hantera hittegods Utlämning av beslag Ta emot tillståndshandlingar och inlämnade vapen Ytterligare arbetsuppgifter kan tillkomma då inflödet av ärenden kan variera i hög grad. En förutsättning för att du skall kunna påbörja arbetet som handläggare på servicekontoret är att du blir godkänd och certifierad på den obligatoriska interna utbildningen som inleder de första två veckorna. Arbetstiden är framförallt förlagd under dagtid, däremot kan det förekomma kvällsarbete samt arbete på veckoslut. Det kan förekomma arbete på annan ort inom polisområdet. Kvalifikationer: Vi söker dig som har: Slutförd gymnasieutbildning eller motsvarande kunskaper förvärvade på annat sätt Aktuell arbetslivserfarenhet inom service och administration som innefattat personliga kontakter som arbetsgivaren anser relevant för tjänsten God datavana och lätt för att lära dig nya IT-system Goda kunskaper i svenska och engelska såväl i tal som i skrift B-körkort Det är meriterande om du: Är polisstuderande Har aktuell erfarenhet av administrativt arbete som arbetsgivaren bedömer relevant för tjänsten Aktuell erfarenhet av att arbete i reception som arbetsgivaren bedömer som relevant för tjänsten Har kunskap/färdighet gällande polisiära datasystem såsom RES, hittegods, RAR och Durtvå Har aktuell erfarenhet av arbete inom polisen, annan myndighet eller offentlig förvaltning som arbetsgivaren bedömer som relevant för tjänsten Behärskar ytterligare språk än svenska och engelska som arbetsgivaren bedömer relevant Personliga egenskaper Som handläggare på vårt servicekontor är du polisens ansikte utåt och förväntas arbeta utifrån engagemang, tillgänglighet och effektivitet. Då arbetstempot växlar så tror vi att du är en person som trivs och drivs av detta, samtidigt som det inte påverkar din noggrannhet eller kundbemötande. Vi tror vidare att du har ett serviceinriktat och flexibelt förhållningssätt samt en god samarbetsförmåga. Då arbetet är utåtriktat och med daglig kontakt med människor fäster vi stor vikt vid din kommunikativa förmåga. Du behöver även vara ansvarst",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om arbetsplatsen Är du redo för en större uppgift? Polismyndigheten är Sveriges största myndighet med ca 42 000 medarbetare över hela landet.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "54fbf13108cb1c",
+      "title": "Ta trucken till nya höjder – sommarjobb som skjutstativförare i Norrköping!",
+      "company": "StudentConsulting Sweden AB (publ)",
+      "location": "Norrköping",
+      "region": "Östergötlands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://www.studentconsulting.com/sv/lediga-jobb/norrkoping/ta-trucken-till-nya-hojder--sommarjobb-som-skjutstativforare-i-norrkoping/88677",
+      "published_at": "2026-12-23T11:52:22",
+      "deadline": "2027-03-30",
+      "employment_type": "Heltid",
+      "description": "Har du god erfarenhet av skjutstativtruck och söker ett sommarjobb inom lager och logistik? Då kan detta vara tjänsten för dig! Vi söker nu en driven och noggrann skjutstativförare till en etablerad verksamhet i Norrköping inför sommaren 2027. Om tjänsten I rollen som skjutstativförare kommer du främst att arbeta med truckkörning och godshantering. Du ansvarar för att transportera, placera och lagra gods på ett säkert och effektivt sätt. Eftersom arbetet innebär hantering av gods på höga höjder är det viktigt att du har god körvana och känner dig trygg med att framföra skjutstativtruck. Arbetsuppgifterna omfattar även andra förekommande lageruppgifter, såsom orderplock, sortering, godsmottagning samt hantering av in- och utleveranser. Tjänsten är på heltid under sommaren 2027, med start löpande mellan april och juni. Du blir anställd av StudentConsulting och arbetar som konsult hos vår kund i Norrköping. Detta söker vi Vi söker dig som har gedigen erfarenhet av skjutstativtruck och som arbetar med stort fokus på säkerhet och kvalitet. Du tar ansvar för dina arbetsuppgifter, arbetar strukturerat och har lätt för att anpassa dig när arbetstempot varierar. Du trivs med att arbeta både självständigt och tillsammans med andra. Vidare är du initiativtagande, lösningsorienterad och har en positiv inställning till att hjälpa till med olika arbetsuppgifter när verksamheten behöver det. För att vara aktuell för tjänsten behöver du: Ha giltigt truckkort med behörighet B3. Ha dokumenterad erfarenhet av att arbeta med skjutstativtruck. Kunna kommunicera väl på svenska, både muntligt och skriftligt. Det är meriterande om du även har: Tidigare erfarenhet av lagerarbete och logistik. B-körkort och tillgång till egen bil. Som en del av rekryteringsprocessen kommer ett utdrag ur belastningsregistret att begäras. Är du en erfaren skjutstativförare som vill ta truckkörningen till nya höjder i sommar? Tveka inte att skicka in din ansökan redan idag!",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort",
+        "Swedish"
+      ],
+      "summary": "Har du god erfarenhet av skjutstativtruck och söker ett sommarjobb inom lager och logistik? Då kan detta vara tjänsten för dig!",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "ec9c6e4301d016",
+      "title": "Sommarjobb - Nouryon Göteborg",
+      "company": "Nouryon AB",
+      "location": "Göteborg",
+      "region": "Västra Götalands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://www.nouryon.com/vacancies/2026-sweden-gteborg-summer-jobs-sommarjobb-nouryon-gothenburg-n0015162/",
+      "published_at": "2026-12-22T13:49:35",
+      "deadline": "2027-02-14",
+      "employment_type": "Heltid",
+      "description": "Summer Jobs 2027 within Logistics, Customer Service, Product Safety, Supply Planning and Office Support in Gothenburg Are you looking for an exciting summer job where you can gain valuable experience, develop your skills and be part of an international company? At Nouryon, we offer you the opportunity to work alongside experienced colleagues, gain practical experience and contribute to our daily operations. We are now looking for summer employees to join our Nordic Business Centre, located in our modern office in Gamlestaden, Gothenburg. These are the positions we are looking to fill for summer 2027: Customer Service Representative As a Customer Service Representative, you will manage customer orders throughout the Order-to-Invoice process. You will be the main point of contact for customers, handling their requests and collaborating closely with our Sales, Production, Planning and Logistics teams to ensure excellent customer service. We are looking for someone currently studying engineering, economics, business, logistics or a related field at university. You have excellent communication skills in English, both written and spoken. As a person, you are service-minded, proactive and enjoy working with people. Regulatory/GPS Coordinator (PSRA) As a Regulatory/GPS Coordinator, you will support our Product Safety and Regulatory Affairs team by working with safety documentation, product labels and regulatory information. You will gain valuable insight into chemical regulations such as REACH, CLP and GHS while helping ensure that our products meet regulatory requirements. We are looking for someone currently studying chemical engineering, chemistry or a related field at university. You have good communication skills in English and, as a person, you are analytical, detail-oriented and enjoy working with information and documentation. Supply Planner As a Supply Planner, you will support our supply chain operations by helping ensure product availability while maintaining efficient inventory levels and operational costs. You will work with planning, replenishment and performance monitoring to support our business needs. We are looking for someone currently studying logistics, supply chain management, engineering or a related field at university. You have good communication skills in English and good knowledge of Excel. Experience with SAP is an advantage. As a person, you are analytical, structured and a quick learner. Logistics Specialist As a Logistics Specialist, you will support our daily logistics operations, including shipment planning, coordination, monitoring and reporting. You will help ensure that deliveries are managed efficiently while meeting our service and cost targets. We are looking for someone who has completed upper secondary education, preferably with ongoing university studies in industrial engineering, economics, logistics or a related field. You have good communication skills in both Swedish and English, written and spoken. As a person, you are service-minded, structured and enjoy solving problems. Logistics Specialist – Financial Activities As a Logistics Specialist within Financial Activities, you will support our logistics invoice processes, ensuring accurate handling and follow-up of supplier invoices. You will investigate discrepancies, identify improvements and help develop efficient ways of working. We are looking for someone who has completed upper secondary education, preferably with ongoing university studies in i",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "English"
+      ],
+      "summary": "Summer Jobs 2027 within Logistics, Customer Service, Product Safety, Supply Planning and Office Support in Gothenburg Are you looking for an exciting summer job where you can gain valuable experience, develop your…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 96,
+      "match_reason": "Summer student internship · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "477ceadaf68204",
+      "title": "Väktare till Avarn Security Stockholm sökes inför sommaren 2027",
+      "company": "Avarn Security AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://www.avarnsecurity.se/karriar/lediga-tjanster/?rmpage=job&rmjob=6075&utm_medium=talentech_publishing&utm_source=jobtip",
+      "published_at": "2026-12-15T11:03:05",
+      "deadline": "2027-01-31",
+      "employment_type": "",
+      "description": "Letar du efter ett meningsfullt och socialt sommarjobb där du verkligen gör skillnad? Vill du ha ett arbete som är varierande, utvecklande och där trygghet, omtanke och ansvar står i fokus? Då kan detta vara helt rätt för dig! Om Avarn Security Avarn Security är ett företag med viktigt samhällsengagemang. Varje dag, dygnet runt, gör vi skillnad för människor genom att skapa trygghet i deras vardag. Våra värdeord Ansvar - Omtanke - Samarbete ligger till grund för vårt arbete och hjälper oss att nå vår vision, ”säkerhet och ansvarstagande i världsklass”. Vi söker dig som kan arbeta minst sex veckor under perioden juni till augusti i Stockholmsområdet. Tjänsten är en behovsanställning fokuserad under sommarperioden 2027, med goda möjligheter till fortsatt arbete efter sommaren. Om våra uppdrag Som väktare hos oss finns flera olika inriktningar, vilket gör att du kan hitta den roll som bäst matchar dina styrkor och egenskaper. Du har möjlighet att arbeta inom någon av våra avdelningar: Stationär, Tillsyn, Handel eller Skydd Inom Stationär bevakning finns uppdrag i exempelvis receptioner, bevakningscentraler, museer och kontorsfastigheter där fokus ligger på service, säkerhet och tillträdeskontroll. Inom Tillsyn arbetar du med bilburen bevakning såsom rondering och larmhantering för att skydda fastigheter, verksamheter och områden mot skador, intrång och andra incidenter. Handel verkar i publika miljöer såsom köpcentrum, butiker och evenemangsområden där trygghetsskapande arbete och kontakt med människor står i centrum. På Skydd arbetar du som väktare i hamnmiljö, en del av samhällets säkerhetskritiska infrastruktur. Arbetet innebär bevakning av området, kontroll av personer och fordon samt att upprätthålla och säkerställa efterlevnad av säkerhetsrutiner och regelverk. Oavsett avdelning bidrar du till att skapa trygghet och säkerhet genom ett professionellt och serviceinriktat arbetssätt. Vi söker dig som är ansvarstagande, trygg och har ett gott omdöme. Du är säkerhetsmedveten, flexibel och trivs med att samarbeta med andra samtidigt som du kan arbeta självständigt och fatta egna beslut när situationen kräver det. Kvalifikationer Utöver de personliga egenskaper som vi eftersöker och beskriver i de olika uppdragen, behöver du: Gymnasiekompetens med godkänt resultat i svenska 1 och engelska 5 Körkort B (Krav för de bilburna tjänsterna) God svenska i tal och skrift God engelska i tal Utöver det behöver du vara ostraffad*, drogfri, ha en ordnad ekonomi samt en god hälsa och fysik för att kunna bli anställd på Avarn Security. Det är meriterande om du är utbildad väktare men ej ett krav. Om du ej är utbildad så är det fördelaktigt om du har möjlighet att genomföra en nio dagars väktargrundutbildning (Vu1) under våren 2027. Tidigare arbetslivserfarenhet inom serviceyrken eller andra roller som bedöms relevanta för tjänsten är meriterande. Vi värdesätter mångfald och inkludering och arbetar aktivt för en mer jämställd arbetsmiljö. Då kvinnor är underrepresenterade inom vår bransch ser vi gärna fler ansökningar från kvinnor, men självklart välkomnar vi alla kvalificerade kandidater oavsett kön. * För att kunna anställas inom Avarn Security AB krävs att du blir godkänd av Länsstyrelsen för anställning i ett auktoriserat bevakningsföretag, i enlighet med Lag (1974:191) om bevakningsföretag. Ansökan till Länsstyrelsen hanteras av Avarn Security. Beroende på vilken befattning det gäller kan även en säkerhetsprövning enligt Säkerhetsskyddslagen (2018:585",
+      "duration": "Summer · Fixed-term / Extra",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Letar du efter ett meningsfullt och socialt sommarjobb där du verkligen gör skillnad? Vill du ha ett arbete som är varierande, utvecklande och där trygghet, omtanke och ansvar står i fokus?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 94,
+      "match_reason": "Summer student internship · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "212400dff286e1",
+      "title": "C-chaufförer sökes vid behov",
+      "company": "Bemannix AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://careers.bemannix.se/jobs/8212151-c-chaufforer-sokes-vid-behov/applications/new?promotion=2321913-arbetsformedlingen",
+      "published_at": "2026-12-01T12:35:00",
+      "deadline": "2027-01-31",
+      "employment_type": "",
+      "description": "🚛 Extrajobba som chaufför inom distribution! Vill du ha ett aktivt och självständigt sommarjobb där du är en viktig del av leveranskedjan? Vi söker nu C-chaufförer vid BEHOV inom distribution i södra Stockholm med start efter överenskommelse. Obs! För att söka denna tjänst måste du intyga att du har en annan sysselsättning på 50% såsom annat deltidsjobb, studier eller du är pensionär. Om tjänsten Som C-chaufför i vår resurspool hos oss på Bemannix arbetar du med distribution hos våra olika uppdragsgivare av gods till företag och privatkunder i södra eller norra Stockholm med omnejd. Våra uppdragsgivare, åkerierna, är placerade runtom Storstockholm, både norr och söder. Arbetet innebär lastning, lossning och leverans enligt planerad rutt. Du är företagets ansikte utåt och ansvarar för att leveranser sker tryggt, effektivt och med hög servicekänsla. Arbetsuppgifter Distribution av gods enligt körschema Lastning och lossning av varor Daglig tillsyn av fordon Kundkontakt vid leverans Hantering av fraktdokument och digitala leveranssystem via handdator Arbetstider dagtider måndag-fredag Vi söker dig som Har C-körkort, meriterande om du innehar CE och vana av bil och släp/trailer. Har giltigt YKB Har digitalt förarkort ADR 1.3, meriterande om du har ADR Grund. Behärskar svenska i tal och skrift Är serviceinriktad, punktlig och ansvarstagande Lokalkännedom i Stockholm Erfarenhet av distributionskörning är meriterande, men inget krav. Vi erbjuder Uppdrag vid behov hos flertalet olika uppdragsgivare Bredda ditt kontaktnät Personlig och dedikerad ansvarig perrsonalansvarig som guidar och stöttar löpande Tjänstepension Marknadsmässiga löner styrt av kollektivavtal 📍 Placering: Södra Stockholm 📅 Start: Enligt överenskommelse Låter det här som något för dig? Skicka in din ansökan redan idag – urval sker löpande! Om oss: Bemannix startade sin resa i mars 2014 med visionen att skapa ett företag inom bemanningsbranschen som ska tillhandahålla kvalité och arbeta personligt och familjärt i allt vi åtar oss. Viktigt för oss är att du som anställd ska känna dig trygg hos oss. Därför innehar vi kollektivavtal för samtliga anställda och är auktoriserade via Almega samt erbjuder tjänstepension via FORA. Övrigt: Urval och intervjuer sker löpande, och tjänsten kan tillsättas innan sista ansökningsdagen. Samtliga övriga frågor och funderingar hänvisas till 08-555 687 00 mellan 09:00-16:00 måndag till fredag. Sök tjänsten via ansökningslänken genom att klicka på \"Skicka ansökan.\" Vi tar endast emot ansökningar via vår karriärsida. Ett utdrag ur belastningsregistret tas på samtliga som kommer till anställningsprocessens slutskede. Besök oss på www.bemannix.se för mer information! Varmt välkommen med din ansökan!",
+      "duration": "Summer · Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "🚛 Extrajobba som chaufför inom distribution! Vill du ha ett aktivt och självständigt sommarjobb där du är en viktig del av leveranskedjan?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 94,
+      "match_reason": "Summer student internship · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "1d0183634c0586",
+      "title": "C- och CE- chaufförer sökes för extraarbete i sommar",
+      "company": "Athletic Work Nordic AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://athleticwork.teamtailor.com/jobs/7580416-c-och-ce-chaufforer-sokes-for-extraarbete-i-sommar/applications/new?promotion=2314616-arbetsformedlingen",
+      "published_at": "2026-11-26T10:54:59",
+      "deadline": "2027-05-25",
+      "employment_type": "",
+      "description": "Vi söker c-kort och CE-korts chaufförer för olika uppdrag i sommar! Vill du ha ett aktivt sommarjobb där du får vara ute på vägarna, ta ansvar och arbeta i ett högt tempo? Nu söker vi på Athletic Work flera C-korts chaufförer för extraarbete under sommaren. Det här är ett perfekt uppdrag för dig som gillar frihet under ansvar, trivs med ett rörligt jobb och vill jobba extra under sommaren. Om rollen Som chaufför arbetar du med transporter och leveranser, där punktlighet, struktur och ansvar är avgörande. Du är en viktig del av flödet och ser till att leveranser sker smidigt och professionellt. Arbetet innebär varierande körningar och uppdrag, där du både arbetar självständigt och har kontakt med kunder. Arbetsuppgifter Köra tunglastbil enligt planerade rutter Leverera och hämta enligt uppdrag Säkerställa att uppdragen sker i tid och med kvalitet Ha kontakt med kunder vid leverans Hantera dokumentation kopplat till körningar Vi söker dig som Har C-körkort eller CE-körkort Har giltigt YKB Är ansvarstagande och punktlig Trivs med att arbeta självständigt Har god servicekänsla Gillar ett jobb i rörelse och högt tempo Erfarenhet av distribution eller liknande arbete är meriterande. Vi erbjuder Ett aktivt och varierande sommarjobb Möjlighet till extraarbete och fortsatt uppdrag Ett team med bra energi och samarbete Trygga villkor Ansökan Låter det som något för dig? Skicka in din ansökan redan idag – urval sker löpande. Vilka är vi Vi på Athletic Work har som ambition att förbereda våra konsulter för arbetsdagen som om det vore före match, cup eller annat tävlingstillfälle. Vi tror på att den tysta skolan som idrotten bidrar med är en stor tillgång i arbetslivet. Mer info hittar du på www.athletiwork.se eller www.athleticwork.se/lediga-jobb för att andra tjänster som teamet på Athletic Work tillsätter just nu",
+      "duration": "Summer · Fixed-term / Extra",
+      "skills": [],
+      "summary": "Vi söker c-kort och CE-korts chaufförer för olika uppdrag i sommar! Vill du ha ett aktivt sommarjobb där du får vara ute på vägarna, ta ansvar och arbeta i ett högt tempo?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 94,
+      "match_reason": "Summer student internship · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "132197f90b550e",
@@ -90,11 +347,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "e76926225535d5",
@@ -123,11 +380,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "679d832664c931",
@@ -152,11 +409,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": true,
+      "requires_grad_degree": false,
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "8651a2ed18e957",
@@ -181,11 +438,95 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": true,
+      "requires_grad_degree": false,
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "014ed15152ec93",
+      "title": "Summer Job 2027",
+      "company": "Kongsberg Maritime Sweden AB",
+      "location": "Kristinehamn",
+      "region": "Värmlands län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://www.kongsbergmaritime.com/a-career-with-kongsberg-maritime/vacancies/summer-job-2027/",
+      "published_at": "2026-12-17T15:26:50",
+      "deadline": "2027-03-07",
+      "employment_type": "Heltid",
+      "description": "Are you a student looking for a summer job? Here’s your chance to gather valuable experience in a global technological company with world class products on the marine market. You will also have the chance to connect with future job opportunities as Kongsberg Maritime is always looking for new talents to join the team. At Kongsberg Maritime in Kristinehamn we are now looking for motivated and committed summer workers for the period June - August 2027. We think you should have As a technological engineering company focused on innovative technical solutions for vessel propulsion systems, we are mainly looking for students with relevant education in engineering, communication, sales, supply chain and/or project lead. Since we are a global company, you should have a high level of English. You are a driven and goal-oriented person who takes responsibility of your tasks. You are a team player with positive mindset, and you should feel comfortable in communicating with other departments, both locally and globally. If you match the criteria above and find this opportunity interesting, you are most welcome with your application! Applications should consist of CV and a personal letter stating what education you are attending, what kind of work tasks you are interested in as well as a short presentation of who you are. Applications are welcome in both Swedish and English. Due to our involvement in the naval sector, nationality-related questions and background checks are part of our recruitment process. Where you will be working Kristinehamn, Sweden Last day to apply Please note that your application must be sent through our online recruiting system, in due time; March 7th. Candidates of interest may be offered positions prior to this date. Interested in knowing more? Contact: Annie Blomkvist, HR Specialist +4672 142 47 94, annie.blomkvist@km.kongsberg.com Georgina Fielding, HR Specialist +4676 894 55 92, georgina.fielding@km.kongsberg.com Kongsberg Maritime is a global leader in maritime technology. We deliver advanced solutions to the merchant fleet, offshore, fishing, and naval vessels, setting new standards for safe, efficient, and sustainable operations - both for new builds and existing fleets. In close collaboration with customers and research environments, we develop technology that solves real challenges at sea. Today, more than 30,000 vessels operate with our systems on board. Kongsberg Maritime has more than 8,300 employees in 35 countries. Technologies for sustainable oceans",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Are you a student looking for a summer job? Here’s your chance to gather valuable experience in a global technological company with world class products on the marine market.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 90,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "8b7878ebdfa8ea",
+      "title": "Seasonal Employee - Fish Production and Hospitality-Summer 2027",
+      "company": "Stappan Sjöprodukter AS",
+      "location": "Sweden",
+      "region": "",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31866945",
+      "published_at": "2026-12-17T15:20:06",
+      "deadline": "2027-01-31",
+      "employment_type": "Heltid",
+      "description": "Stappan Sjøprodukter AS is a small, locally owned business specializing in high-quality seafood products and tourism experiences. We primarily focus on welcoming small groups and individual travellers, offering personal service and authentic local experiences. We also have the facilities and capacity to accommodate larger groups, including coach tours, in our restaurant. Located in the picturesque fishing village of Gjesvær, in the municipality of Nordkapp (North Cape), Northern Norway, Stappan Sjøprodukter is surrounded by a rich history and spectacular Arctic nature. Gjesvær has a long history as a trading post and fishing community, dating back to the Viking Age. It is believed to have been one of the first places on Magerøya to have a permanent settlement. Seasonal Employee - Fish Production and Hospitality Employment period: 10 June - 25 August 2027 We are looking for motivated and service-minded seasonal employees to join our team for the summer season. Your main responsibilities will include: . Fish processing and production. . Selling our seafood products. . Preparing and serving food. . General kitchen and restaurant duties. . Welcoming and assisting our guests. Qualifications and personal qualities We would particularly appreciate applicants who: . Have experience in fish processing, especially fish filleting. . Have experience working in a kitchen or restaurant. . Speak and understand English. . Enjoy working with people and providing excellent customer service. . Are responsible, hardworking and eager to learn. Previous experience is an advantage, but not a requirement. The most important thing is that you have a positive attitude, a strong work ethic and a willingness to learn. Full training will be provided in all aspects of the work here at Stappan Sjøprodukter AS in Gjesvær. Applicants interested in returning for several summer seasons will be given priority. What we offer . An exciting and varied summer job in a unique Arctic fishing village. . The opportunity to gain experience in seafood production, tourism and hospitality. . A friendly working environment and full on-the-job training. . Salary by agreement. . Assistance in finding accommodation. How to apply If you are interested in joining our team for the summer of 2027, we would love to hear from you! Please send your application, including your CV to: arbeidere@stappan.no",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "English"
+      ],
+      "summary": "Stappan Sjøprodukter AS is a small, locally owned business specializing in high-quality seafood products and tourism experiences.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "apply_email": "arbeidere@stappan.no",
+      "match_score": 90,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "0ee29f27936bcb",
+      "title": "Sommarpraktik på Folktandvården i Kalmar län",
+      "company": "REGION KALMAR LÄN",
+      "location": "Kalmar",
+      "region": "Kalmar län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://regionkalmar.varbi.com/se/what:job/jobID:993669/type:job/where:125/apply:1",
+      "published_at": "2026-12-02T08:35:24",
+      "deadline": "2027-01-31",
+      "employment_type": "Heltid",
+      "description": "Om dig Är du tandläkar- eller tandhygieniststudent och intresserad av att praktisera hos oss i sommar? Som sommarpraktikant får du möjlighet att lära känna oss som arbetsgivare samtidigt som du får praktisk erfarenhet från det dagliga arbetet på kliniken. Du kan söka oavsett hur många terminer du genomfört. Din framtida arbetsplats Som sommarpraktikant hos oss på Folktandvården får du en inblick i tandvårdens varierande verksamhet. Du får möjlighet att följa med vid olika typer av behandlingar och lära dig mer om hur en klinik fungerar, både i det kliniska arbetet och genom de olika funktioner som bidrar till en välfungerande verksamhet. Vilka praktiska arbetsuppgifter du får utföra anpassas efter hur långt du har kommit i din utbildning. Alla sommarpraktikanter får en introduktion på den klinik där de ska praktisera. Introduktionen omfattar bland annat utbildning i vårt journal- och tidbokningssystem T4. Varje sommar arrangerar vi även en gemensam informationsdag där du får lära känna Folktandvårdens organisation och träffa andra sommarpraktikanter. Det är ett uppskattat tillfälle att utbyta erfarenheter, knyta nya kontakter och lära känna andra som gör sin praktik hos oss. Praktikperiod och tillträdesdatum planeras i dialog med chefen på den klinik där du ska praktisera. Vi har inga fasta praktikperioder, vilket innebär att vi tillsammans kan hitta en period som passar dig och verksamheten. Låter detta intressant? Ansök senast den 31 januari 2027. Berätta om dig själv och dina erfarenheter samt vilken klinik eller ort du är mest intresserad av. Varmt välkommen med din ansökan! Folktandvården Kalmar län Folktandvården består av allmäntandvård med kliniker spridda i hela länet och specialisttandvård i de tre kuststäderna Kalmar, Oskarshamn och Västervik. Här arbetar 400 medarbetare med ett tydligt fokus på hälsoinriktad tandvård utifrån en bred kompetensgrund. Vi tror på målstyrda kliniker med stor frihetsgrad ledda av kompetenta och engagerade chefer och medarbetare. Tillsammans arbetar vi för att ge regionens invånare en bättre livskvalitet genom att skapa förutsättningar för god munhälsa. Region Kalmar län ansvarar för hälso- och sjukvård, tandvård, folkhögskolor, kultur, kollektivtrafik och regional utveckling. Vi är över 7 000 medarbetare som alla jobbar tillsammans för ett friskare, tryggare och rikare liv för länets invånare. Hos oss får du många förmåner och ett av Sveriges bästa kollektivavtal. Vi möter människor i livets alla skeden och har ett meningsfullt och utvecklande arbete – varje dag. Region Kalmar län erbjuder alla medarbetare en anställning på 100%. Om du arbetar deltid men önskar arbeta heltid kan utökning av tjänst erbjudas vid annan arbetsplats. Vi vill att du bifogar CV, personligt brev och för tjänsten relevanta utbildningsbevis till din ansökan. För att kvalitetssäkra rekryteringsprocessen i Region Kalmar län vill vi att du söker tjänsten i vårt rekryteringssystem och inte via e-post eller i pappersformat. Vi tar gärna emot samtal från dig som är intresserad av jobbet men tackar nej till dig som säljer annonser och rekryteringstjänster.",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [],
+      "summary": "Om dig Är du tandläkar- eller tandhygieniststudent och intresserad av att praktisera hos oss i sommar?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "match_score": 90,
+      "match_reason": "Summer student internship",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "ddfbe729f56d8f",
@@ -210,11 +551,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "5a1b194baf3f79",
@@ -236,11 +577,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "ccf888c8e2894a",
@@ -269,11 +610,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "c89cdb545231ec",
@@ -298,11 +639,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "4a6c32c693d7fe",
@@ -330,11 +671,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "a25c81f5f14d8d",
@@ -361,11 +702,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "cdbcd7a96053a4",
@@ -389,11 +730,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "ced0ff37422fa0",
@@ -421,12 +762,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "9691cc05dfa335",
@@ -455,12 +796,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "hr@hykmann.com",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "b2afdb87fdf581",
@@ -484,11 +825,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "75cf70d75223db",
@@ -515,11 +856,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "7a50e2eac5c0e1",
@@ -548,11 +889,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "68c900676c3871",
@@ -580,11 +921,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "75f5f31054b9d4",
@@ -615,7 +956,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -641,11 +982,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "89e47c56bedb91",
@@ -669,11 +1010,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "47c466c4448b70",
@@ -700,11 +1041,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "5ba85809c9b867",
@@ -733,12 +1074,41 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "c6c12e14fefd1a",
+      "title": "Postdoktor inom AI-baserad formellt verifierad kodgenerering",
+      "company": "Kungliga Tekniska Högskolan",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://kth.varbi.com/se/what:job/jobID:1004255/type:job/where:125/apply:1",
+      "published_at": "2026-12-18T12:53:20",
+      "deadline": "2027-02-28",
+      "employment_type": "Heltid",
+      "description": "Arbetsuppgifter AI håller snabbt på att bli den främsta författaren av världens programvara. Dagens modeller genererar kod i en hastighet som ingen människa kan matcha – men hur kan vi lita på kod som vi inte själva har skrivit? Formell verifiering erbjuder en väg till matematiskt garanterad korrekthet, men att förena den med AI-baserad kodgenerering reser djupa och till stor del olösta utmaningar. Som postdoktor angriper du just denna fråga: hur vi kan generera kod med AI och formellt verifiera att den gör det den ska. Arbetet kombinerar modern AI/LLM-baserad kodgenerering med formella metoder för att skapa programvara som är både snabb att ta fram och bevisbart pålitlig. Anställningen är en del av SAFIR (Secure AI for Intelligent Resilience and Confidentiality in the Cloud), ett samarbetsprojekt på 2,5 miljoner euro mellan KTH, Saab, Nvidia, Ericsson, Red Hat, CanaryBit och RISE, som bygger nästa generations säkra och tillförlitliga AI för kritiska områden som telekom, försvar och moln. Du blir en del av forskargruppen Machine-Intelligence for Networks and Distributed Systems (MINDS) vid Institutionen för data- och lärandesystem, Skolan för elektroteknik och datavetenskap (EECS), i en internationell och dynamisk miljö med starka akademiska och industriella samarbeten. Du får tillgång till internationella superdatorresurser och ett toppmodernt labb utrustat med NVIDIA H100- och A100-GPU:er samt tio NVIDIA RTX Pro 6000-GPU:er. Kvalifikationer Krav Avlagd doktorsexamen eller utländsk examen som bedöms motsvara en doktorsexamen. Detta behörighetskrav ska vara uppfyllt senast vid tidpunkten då anställningsbeslutet fattas. Kandidaten har god förmåga att samarbeta med andra forskare. Kandidaten kan utföra sitt arbete med en hög grad av självständighet. Medvetenhet om mångfalds- och likabehandlingsfrågor med särskilt fokus på jämställdhet Meriterande Vid sista ansökningsdag högst tre år sedan doktorsexamen eller en utländsk examen som bedöms motsvara doktorsexamen avlades. Expertis inom formell verifiering. Expertis inom AI. Vi kommer att lägga stor vikt vid personliga egenskaper. Bli en del av KTH KTH formar framtiden genom utbildning, forskning och innovation. Som ett ledande internationellt tekniskt universitet spelar vi en aktiv roll i att driva och medverka i omställningen till ett hållbart samhälle. Här erbjuds du möjligheten att växa och utvecklas på en kreativ och dynamisk arbetsplats med goda arbetsvillkor och förmåner. Jämställdhet, mångfald och lika villkor är en kvalitetsfråga och en självklar del av KTH:s värdegrund som universitet och statlig myndighet. Läs mer om våra förmåner och hur det är att arbeta och utvecklas på KTH. Fackliga representanter Kontaktuppgifter till fackliga representanter. Ansökan Du ansöker via KTH:s rekryteringssystem. Du som sökande har huvudansvaret för att din ansökan är komplett när den skickas in. Ansökan ska innehålla: CV inklusive relevant yrkeserfarenhet och kunskap. Personligt brev, med ditt förväntade datum för doktorsexamen (disputation). Kopia av examensbevis och betyg från dina tidigare universitetsstudier. Översättningar till engelska eller svenska om de ursprungliga dokumenten inte utfärdas på något av dessa språk. Kortfattad redogörelse för varför du vill bedriva forskning, dina akademiska intressen och hur de relaterar till dina tidigare studier och framtida mål. max 2 sidor lång. Ansökan ska vara KTH tillhanda senast sista ansökningsdagen vid midnatt, CET/CEST (Central European Time/Cent",
+      "duration": "6 månader · Full-time",
+      "skills": [
+        "AI / ML",
+        "LLM / Agents"
+      ],
+      "summary": "Arbetsuppgifter AI håller snabbt på att bli den främsta författaren av världens programvara. Dagens modeller genererar kod i en hastighet som ingen människa kan matcha – men hur kan vi lita på kod som vi inte själva har…",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 85,
+      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "d49b8662d86256",
@@ -762,11 +1132,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "a02e141bea7a8e",
@@ -790,12 +1160,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "alexander@fostira.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "1b68d3f85be94c",
@@ -824,11 +1194,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "a1107339f35d2e",
@@ -856,11 +1226,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "ca6fbae59829a5",
@@ -885,11 +1255,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "55af28c5cde493",
@@ -918,12 +1288,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "rekrytering@tobedone.nu",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "d3e5ff0f5a8731",
@@ -983,11 +1353,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "ac5ea700bedd80",
@@ -1011,11 +1381,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "2da8f6a37a7087",
@@ -1039,11 +1409,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 84,
       "match_reason": "Coding/AI role · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "2502ba885ac09d",
@@ -1067,11 +1437,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": true,
       "match_score": 81,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": true
+      "is_new": false
     },
     {
       "id": "df6819dbc373c0",
@@ -1104,7 +1474,7 @@
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1137,7 +1507,7 @@
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1170,7 +1540,7 @@
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1201,7 +1571,7 @@
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1231,11 +1601,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 81,
       "match_reason": "Coding/AI role · AI/Python keywords",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "5664dfd1e7dd44",
@@ -1262,11 +1632,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 80,
       "match_reason": "IT/Tech support · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "1693a2ebb45203",
@@ -1293,11 +1663,44 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": true,
       "match_score": 80,
       "match_reason": "Coding/AI role · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": true
+      "is_new": false
+    },
+    {
+      "id": "8a82f741b34243",
+      "title": "Junior Cloud Backend Engineer inom IoT",
+      "company": "Friday Väst AB",
+      "location": "Malmö",
+      "region": "Skåne län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://pnty-apply.ponty-system.se/friday?id=5477&pnty_src=platsbanken",
+      "published_at": "2026-11-26T18:35:06",
+      "deadline": "2026-12-31",
+      "employment_type": "Heltid",
+      "description": "Vill du vara med och utveckla molntjänsterna bakom uppkopplade produkter som används i människors hem världen över? Här får du börja din karriär i ett tvärfunktionellt team där mjukvara, molnteknik och uppkopplade produkter möts. Du får stöd av erfarna kollegor och möjlighet att växa in i rollen samtidigt som du bidrar med idéer, nyfikenhet och nya perspektiv. Om rollen Som Junior Cloud Software Engineer arbetar du med backendtjänster för företagets IoT-produkter. Du är med och utvecklar och förbättrar molnbaserade lösningar och samarbetar nära kollegor inom bland annat appar, backend och inbyggda system. Du behöver inte kunna allt från start. Det viktigaste är att du har en stabil programmeringsgrund, tycker om att lösa problem och vill utvecklas inom moln och IoT. Exempel på arbetsuppgifter Utveckla och vidareutveckla backendtjänster och API:er. Samarbeta med team som arbetar med appar, molnplattformar och inbyggda system. Testa idéer och ta fram prototyper tillsammans med teamet. Lära dig mer om AWS och hur molntjänster används i uppkopplade produkter. Bidra till kodgranskning, testning och teamets agila arbetssätt. Utforska och använda relevanta verktyg och open source-lösningar. Vem vi söker Vi tror att du är i början av din karriär – kanske nyutexaminerad eller med något års erfarenhet – och vill utvecklas som mjukvaruutvecklare. Du är nyfiken, initiativtagande och tycker om att lära dig tillsammans med andra. Vi ser gärna att du har: En högskole- eller civilingenjörsexamen inom Datateknik eller motsvarande Programmeringskunskaper i exempelvis TypeScript, JavaScript eller Node.js. Bra kunskap och erfarenhet av backendutveckling, API:er och mjukvaruutveckling. Starkt intresse för molntjänster, IoT och uppkopplade produkter. Det är mycket meriterande om du har kommit i kontakt med AWS, databaser, Docker, mikrotjänster eller protokoll som MQTT. Även projekt från utbildningen, examensarbete, praktik eller egna initiativ är relevanta. Du behöver inte ha arbetat med alla tekniker sedan tidigare. OM ANSTÄLLNINGEN: För denna tjänst kommer man börja som konsult via Friday med ambition att gå över i anställning hos kund efter en viss tid. ÖVRIG INFORMATION: Omfattning: Heltid Start: enligt överenskommelse Kontaktperson: Daniel Andersson Lön: Fast månadslön Ansök genom att klicka på länken nedan. Kom ihåg att vara snabb med din ansökan då vi gör löpande urval av kandidater och att annonsen kan stängs ner innan tjänsten är tillsatt om vi gått över till urvals och intervjufasen. I slutskedet av processen kommer vi även begära utdrag från belastningsregistret som man får komma in till Friday och öppna tillsammans med oss. OM FRIDAY: Genom att vara en partner både till våra kandidater och kunder strävar vi efter att hitta den bästa matchningen. Det gör vi genom att lära känna våra kunder och kandidater på riktigt! Vi ser självklart till att kunskaps- och erfarenhetskrav matchar, men framförallt lägger vi vikt vid samsyn kring värderingar och företagskultur som båda parter värdesätter. Vår passion är att hjälpa människor till rätt roll, arbetsplats och sammanhang inom IT och teknik. Därför grundade vi Friday med ambition att hjälpa dig till jobbet som ger dig fredagskänslan – varje dag! Vi riktar oss främst till dig som är i början av din karriär eller studerar vid högskola/universitet inom IT och Teknik. Vår övertygelse är att människor uppnår sin fulla potential när man ser fram emot att gå till jobbet varje morgon. ”Friday – everyday”, hur låt",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Docker",
+        "AWS",
+        "Embedded"
+      ],
+      "summary": "Vill du vara med och utveckla molntjänsterna bakom uppkopplade produkter som används i människors hem världen över?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": true,
+      "match_score": 80,
+      "match_reason": "Coding/AI role · Entry/internship level",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "e5b46487ad8379",
@@ -1321,11 +1724,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "65fd3a2ed13105",
@@ -1353,12 +1756,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "hr@hykmann.com",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "2bd1640e3104b1",
@@ -1384,11 +1787,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "7ddbfa597bd35e",
@@ -1412,11 +1815,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "08f86f0d11bd9d",
@@ -1448,7 +1851,7 @@
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1478,12 +1881,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": true,
       "apply_email": "personal@omicron.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": true
+      "is_new": false
     },
     {
       "id": "517cf70bc0f559",
@@ -1505,11 +1908,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "bb8714e8c676d1",
@@ -1534,11 +1937,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "fe9f92eaa292e9",
@@ -1605,6 +2008,36 @@
       "requires_grad_degree": false
     },
     {
+      "id": "c72b43153c2e9f",
+      "title": "Data Engineer till AcadeMedia, Stockholm",
+      "company": "TNG Group AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://tng.zerolime.se/ams/?7f4f0cb5-28e1-45e2-b003-4a24fbee497a&utm_source=AMS&utm_medium=referral&utm_campaign=data-och-analytics",
+      "published_at": "2026-12-18T11:45:39",
+      "deadline": "2027-01-17",
+      "employment_type": "Heltid",
+      "description": "Som Data Engineer hos AcadeMedia i Stockholm utvecklar du datapipelines i Databricks och växer inom Platform Engineering Är du Data Engineer och vill bredda din kompetens inom Platform Engineering? Hos AcadeMedia i Stockholm får du arbeta med en modern dataplattform där teknik och samhällsnytta möts. Med Databricks, dbt och Azure utvecklar du datalösningar som bidrar till bättre beslutsunderlag och utveckling av utbildningsverksamheten.Du får arbeta med en modern dataplattform i ett mindre team med stort tekniskt mandat. Här finns utrymme att testa nya idéer, påverka tekniska vägval och forma din egen roll. Samtidigt får ditt arbete genomslag i en stor utbildningskoncern, där data används för att förstå och utveckla verksamheten för barn, elever och studerande. Vi erbjuder dig Hos AcadeMedia kombineras det mindre techbolagets handlingsutrymme med den stora organisationens trygghet och genomslagskraft. Du blir en del av ett teknikintresserat team som gärna utforskar nya lösningar och lär sig tillsammans. En modern tech stack med Databricks, Azure, Github och dbt. Möjlighet att utvecklas inom Platform Engineering och Infrastructure as Code. Stort mandat att påverka teknikval, arbetssätt och din egen kompetensutveckling. Utrymme att experimentera med AI och utforska nya tekniska lösningar. Det här gör du hos oss Inledningsvis ligger tyngdpunkten på Data Engineering, där du lär känna AcadeMedias dataplattform, dataflöden och verksamhet. Där du på sikt får möjlighet att fördjupa dig inom plattformens infrastruktur och successivt ta ett större tekniskt helhetsansvar. Dina huvudsakliga arbetsuppgifter är att: Utveckla, optimera och förvalta datapipelines och integrationer i Databricks. Arbeta med datatransformering och modellering i dbt. Vidareutveckla dataplattformen och dess Lakehouse-arkitektur. Säkerställa datakvalitet, spårbarhet, säkerhet och driftsäkerhet. Successivt ta ett större ansvar för Infrastructure as Code, CI/CD och automatisering av plattformen. Samarbeta med verksamheten för att omsätta behov till skalbara datalösningar. Beroende på dina intressen finns även möjlighet att arbeta bredare i den tekniska lösningen, från infrastruktur och databearbetning till analys och visualisering i Power BI. Ditt team och arbetsplats Du tillhör AcadeMedias centrala Data & Analytics-team, ett mindre specialistteam med kompetens inom Data Engineering, Platform Engineering, Analytics Engineering och Data Analytics. Tillsammans stöttar ni koncernen med datalösningar inom bland annat utbildningskvalitet, ekonomi och HR. Teamet har stort förtroende från organisationen och korta vägar från idé till genomförande. Att dela kunskap, utmana befintliga lösningar och utforska nya möjligheter är en naturlig del av vardagen. Du utgår från kontoret i centrala Stockholm med möjlighet till hybridarbete. Mer om dig Vi söker dig som har några års erfarenhet inom Data Engineering och som nu vill bredda din tekniska kompetens mot dataplattformar och infrastruktur. Vi ser att du har: Några års erfarenhet inom Data Engineering Goda kunskaper i Python och SQL. Erfarenhet av att utveckla och förvalta datapipelines i en molnbaserad miljö. Förståelse för datakvalitet och driftsäkerhet. Goda kunskaper i svenska och engelska i tal och skrift. Erfarenhet av Databricks, dbt, Azure, Infrastructure as Code, CI/CD, Lakehouse-arkitektur eller Data Governance är meriterande. Som person är du nyfiken, självgående och tar ägarskap för dina leveranser. Du tar initiativ, vågar fatta",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "AI / ML",
+        "Azure",
+        "Git"
+      ],
+      "summary": "Som Data Engineer hos AcadeMedia i Stockholm utvecklar du datapipelines i Databricks och växer inom Platform Engineering Är du Data Engineer och vill bredda din kompetens inom Platform Engineering?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 78,
+      "match_reason": "Coding/AI role · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
       "id": "a76f9de8631cd2",
       "title": "Support Engineer",
       "company": "IDSS, Information Delivery Systems Sweden AB",
@@ -1628,42 +2061,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "hr@ids.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
-    },
-    {
-      "id": "9490ce5462f24c",
-      "title": "SYSTEMUTVECKLARE VID MUST",
-      "company": "Försvarsmakten",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://web103.reachmee.com/ext/I005/333/main?site=2&validator=a75fbd88f1b2a3a49de2af9c8b7bc228&lang=SE&rmpage=job&rmjob=51457&utm_medium=talentech_publishing&utm_source=jobtip",
-      "published_at": "2026-12-15T00:13:31",
-      "deadline": "2027-01-11",
-      "employment_type": "Heltid",
-      "description": "Vill du ha ett meningsfullt arbete och bidra till ett säkrare Sverige i en osäker värld? Militära underrättelse- och säkerhetstjänsten (Must) söker nu Systemutvecklare för applikationssektionen vid kontoret för informationsteknologi vid Must. Vi står inför stora förändringsprojekt vilket ställer höga krav på din initiativförmåga samtidigt som det ger dig möjligheten att utvecklas och genom din insats bidra till hela Försvarsmaktens verksamhet. Som främsta uppgift kommer du att säkerställa att system kan förvaltas långsiktigt. Du bedömer systemets påverkan i olika ärenden och rekommenderar ändringar till planer, prioritering och arbetar med vidmakthållande, vidareutveckling samt nyutveckling inom dina områden. Allt detta i nära samarbete med kärnverksamheten så att det vi levererar blir precis vad Försvarsmakten behöver. Beredskapstjänstgöring kan förekomma. Om enheten Du kommer tillhöra applikationssektionen vid kontoret för informationsteknologi vid Must. Personliga egenskaperSamarbetsorienterad Du är ödmjuk och prestigelös och skapar tillit i arbetsgrupper och bland medarbetare. Du trivs med att arbeta självständigt men även med att i team anta utmaningar och finna lösningar. Du har lätt att skapa goda relationer och samverka med olika funktioner. Du har ett öppet sätt och lätt för att kommunicera med alla typer av människor. Lösningsorienterad Du är en person som hellre kommer med lösningsförslag än problembeskrivningar. Du är snabbtänkt och har inga problem med att snabbt byta inriktning och omprioritera. Det är även viktigt att vara flexibel för att kunna hantera förändrade förutsättningar. Du är en nyfiken och kreativ person som kan uppnå ett stort förtroende hos våra uppdragsgivare. Strukturerad Ditt arbetssätt präglas av struktur och noggrannhet. Du trivs med att arbeta i en professionell miljö där du har starkt driv och tålamod. Integritet Som person är du trygg i dig själv, med stor integritet och är naturligt säkerhetsmedveten. Försvarsmakten tillvaratar de kvaliteter som mångfald och jämn könsfördelning tillför verksamheten. Vi välkomnar därför sökanden med olika bakgrund och erfarenheter i våra rekryteringar. Stor vikt kommer att läggas vid personlig lämplighet. Kvalifikationer Några års arbetslivserfarenhet inom systemutveckling/programmering eller databashantering Grundläggande kunskaper i //vb.net/c# eller likvärdigt programmeringsspråk Goda kunskaper i SQL God förmåga att uttrycka dig i tal och skrift på svenska Meriterande Erfarenhet från att ha arbetat med IT-infrastruktur från Försvarsmakten eller annan myndighet inom totalförsvaret Erfarenhet av att arbeta med Linux/Unix-operativsystem Erfarenhet av Sybase SQL Server (SAP ASE) Djupgående kunskap i databashanteringssystem Erfarenhet av Azure DevOps Erfarenhet av att bygga applikationer i Windows Forms Erfarenhet av att arbeta i Visual Studio Erfarenhet av säkerhetsarkitektur Högskoleexamen inom systemvetenskap eller annan för tjänsten relevant högskoleutbildning Ovan ställda kvalifikationer ska på begäran kunna verifieras genom intyg, referenser samt arbets- eller urvalstester. För att myndighetens uppdrag ska vara framgångsrikt förutsätts att alla medarbetare uppträder enligt den värdegrund som finns. Försvarsmaktens värdegrund slår vakt om alla människors lika värde, rättvisa och jämlikhet och främjar demokrati och mänskliga rättigheter (läs mer på www.forsvarsmakten.se). Övrigt Anställningsform: Tillsvidareanställning som inleds med provanställning om sex månader ",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "C# / .NET",
-        "SQL",
-        "Swedish"
-      ],
-      "summary": "Vill du ha ett meningsfullt arbete och bidra till ett säkrare Sverige i en osäker värld? Militära underrättelse- och säkerhetstjänsten (Must) söker nu Systemutvecklare för applikationssektionen vid kontoret för…",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "match_score": 78,
-      "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-28",
-      "is_new": false,
-      "is_summer": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "377b7348d79be9",
@@ -1689,11 +2092,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "42398c790c33be",
@@ -1718,11 +2121,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "b45d8ac62cfd68",
@@ -1744,11 +2147,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "dba1a91109a98a",
@@ -1772,39 +2175,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
-    },
-    {
-      "id": "15c70efd89dd79",
-      "title": "Digital Product Designer to an International Technology Company",
-      "company": "Friday Väst AB",
-      "location": "Göteborg",
-      "region": "Västra Götalands län",
-      "category": "coding_ai",
-      "source": "Platsbanken",
-      "url": "https://pnty-apply.ponty-system.se/friday?id=5625&pnty_src=platsbanken",
-      "published_at": "2026-12-28T09:44:16",
-      "deadline": "2027-01-28",
-      "employment_type": "Heltid",
-      "description": "Are you an experienced Digital Product Designer who enjoys creating intuitive user experiences for complex digital products? Do you thrive when taking ownership of design, working closely with developers, and turning user insights into practical solutions? We are looking for a skilled designer who wants to influence product development and make a real impact in an international technology environment. Does this sound like your next career opportunity? Apply today! Job description As a Digital Product Designer, you will join an international technology company developing digital solutions for professional users. You will work closely with a Product Manager and a team of experienced software developers, taking responsibility for UX and UI design across a suite of web-based products. Your main responsibility will be to improve existing user experiences and develop new, intuitive workflows. Building on established user research, personas, and design systems, you will translate insights into practical design solutions, from initial concepts and prototypes to implementation and validation. As the primary designer in the team, you will have significant ownership of design decisions and work closely with developers to ensure consistent, user-friendly solutions. Your main responsibilities will include: Designing and improving UX flows, user journeys, and interfaces for complex web-based applications. Translating existing user research and user needs into practical UX/UI solutions. Creating wireframes, prototypes, and interface designs in Figma. Developing and maintaining design systems, including components and variables. Collaborating with developers throughout implementation to ensure design quality and usability. Conducting user research and usability testing when needed. Using AI-assisted design tools to support ideation, prototyping, and design validation. Ideal candidate To succeed in this role, we believe you have: At least 5 years of experience in digital product design, UX/UI design, or a similar role. Strong practical experience in both UX and UI design, preferably within complex digital products. Advanced proficiency in Figma, including components, variables, and prototyping. Experience designing user journeys and simplifying complex workflows. Experience working with user research, personas, and usability testing. Experience developing or maintaining design systems. Experience collaborating closely with software developers throughout product development. Practical experience using AI tools in design workflows. Fluency in written and spoken English, as the role involves collaboration in an international environment. Experience in SaaS or B2B environments, designing data-intensive applications, or establishing design practices is considered an advantage. Swedish language skills are also a plus. As a person, you are independent, structured, and proactive, with a strong sense of ownership. You enjoy being responsible for design in a smaller development team and are comfortable making decisions and driving improvements forward. You are collaborative, technically curious, and motivated by creating practical, user-friendly solutions. About the client company Our client is an established international technology company developing innovative digital solutions with a strong focus on sustainability and environmental impact. Through advanced technology, the company contributes to more efficient operations and a reduced environmental footprint. ",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "AI / ML"
-      ],
-      "summary": "Are you an experienced Digital Product Designer who enjoys creating intuitive user experiences for complex digital products?",
-      "is_stockholm": false,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "match_score": 74,
-      "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "d53189005ca0cc",
@@ -1830,11 +2205,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "453c20ed74137e",
@@ -1864,7 +2239,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1894,11 +2269,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "4410f9450df571",
@@ -1930,7 +2305,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -1959,7 +2334,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2019,11 +2394,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "54fd9affd1fd61",
@@ -2050,11 +2425,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "d8b54c751ed4ce",
@@ -2084,7 +2459,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2112,7 +2487,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2145,7 +2520,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2176,7 +2551,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2208,7 +2583,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2237,7 +2612,7 @@
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -2264,11 +2639,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "7c1b6ffa65f512",
@@ -2293,11 +2668,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "8958bda743d82d",
@@ -2348,12 +2723,43 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "6221f7266d930a",
+      "title": "Embedded Software Engineer",
+      "company": "Alten Sverige Aktiebolag",
+      "location": "Göteborg",
+      "region": "Västra Götalands län",
+      "category": "coding_ai",
+      "source": "Platsbanken",
+      "url": "https://www.alten.se/career/15776-Mjukvaruutvecklare-Testingenjoerer-ALTEN",
+      "published_at": "2026-12-18T13:54:05",
+      "deadline": "2027-01-11",
+      "employment_type": "Heltid",
+      "description": "Looking for your next challenge as an Embedded Software Engineer in the automotive industry? ALTEN Sweden is continuously looking for experienced Embedded Software Engineers with strong expertise in C and/or C++ programming to our clients in the automotive industry. You will be part of a highly skilled engineering community where collaboration, technical excellence, and personal development are at the core. What we offer Challenging assignments with leading automotive OEMs and Tier 1 suppliers. A strong engineering culture and collaborative international teams. Supportive, coaching leadership and a people-first mindset. The possibility to explore various industries where our clients operate. A personal training budget for internal or external courses. About the role As an Embedded Software Engineer, you will work with the development and maintenance of embedded software solutions in technically advanced environments. You will be involved in different phases of the development lifecycle and collaborate with cross-functional teams to deliver reliable and high-quality software. Main responsibilities: Develop and maintain embedded software for complex systems Participate in software design, implementation, integration, and testing Collaborate with cross-functional teams to support system integration and validation Debug and troubleshoot software issues and contribute to performance optimization Work according to relevant standards, processes, and best practices Your profile: B.Sc. or M.Sc. in Electrical Engineering, Computer Science, Software Engineering, or related field. 5+ years of experience in embedded software development, preferably within the automotive industry. Strong programming skills in C or C++ Fluent in English, both written and spoken. Nice to have: Experience with C++ or Python scripting. Experience with AUTOSAR (Classic and/or Adaptive). Knowledge of MATLAB/Simulink for model-based development. Please note, this is a proactive job advertisement intended to connect with talented professionals and does not currently refer to a specific assignment. We review applications continuously. However, due to the summer holiday period, the processing time may be longer than usual. Applications will be reviewed towards the end of August. About ALTEN ALTEN is one of Europe’s largest technology and IT consulting companies with over 57,000 employees in nearly 30 countries. Our engineers carry out complex and highly technical projects throughout the value chain of the most prestigious companies in all sectors, such as Automotive, Defense, Energy & Environment, Industry, Public services & Government and Life Sciences. In Sweden, we are about 1300 committed employees with 9 offices in 9 cities - from Lund in the south to Skellefteå in the north. For the fifth year in a row, ALTEN has been named one of Sweden's most attractive employers by Karriärföretagen, an award for employers that offer unique career and development opportunities. Welcome to read more about us at alten.se Please note that response times may be longer than usual during the holiday season. Thank you for your patience and understanding, and we look forward to reviewing your application!",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Python",
+        "C / C++",
+        "Embedded",
+        "English"
+      ],
+      "summary": "Looking for your next challenge as an Embedded Software Engineer in the automotive industry? ALTEN Sweden is continuously looking for experienced Embedded Software Engineers with strong expertise in C and/or C++…",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 74,
+      "match_reason": "Coding/AI role",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "d5d1e4ae71ae96",
@@ -2377,11 +2783,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "95b8657a4ccf52",
@@ -2407,11 +2813,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "928ed7d6698ce5",
@@ -2433,12 +2839,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "513ff35ba3c5c4",
@@ -2498,11 +2904,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "f9866d3c21112d",
@@ -2561,12 +2967,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "cv@norla.se",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "08530e4b8114c6",
@@ -2628,11 +3034,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "bce343a0b709aa",
@@ -2654,11 +3060,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "1c6bd0433589c4",
@@ -2686,11 +3092,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "b9e3197114401a",
@@ -2717,11 +3123,41 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "1d26b13097771b",
+      "title": "IT Support Specialist - macOS & Jamf",
+      "company": "Eccera Professionals AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "it_support",
+      "source": "Platsbanken",
+      "url": "https://apply.recman.page/job_post.php?id=495597&apply_only&sub_id=1227&path=ams",
+      "published_at": "2026-12-10T11:39:03",
+      "deadline": "2027-02-08",
+      "employment_type": "Heltid",
+      "description": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis. För dig som kandidat innebär vi en trygg partner som erbjuder spännande uppdrag, personlig utveckling och nära kontakt med våra rådgivare. Vi ser till att du får rätt uppdrag för din kompetens och dina ambitioner – alltid med människan i centrum. För våra kunder betyder det att vi är en pålitlig leverantör som snabbt kan matcha rätt kompetens med rätt behov. Utöver vår egen starka konsultorganisation har vi även ett utökat partnernätverk, vilket gör att vi kan erbjuda ännu större flexibilitet och bredd i leveransen. Samarbete och kvalitet präglar allt vi gör, och våra kärnvärden sammanfattas i vårt löfte: Empowering the Nordics through people. Eccera har 300 anställda och kontor i Stockholm, Göteborg, Malmö och Linköping. Vi är medlem i Almega Kompetensföretagen och följer deras tecknade kollektivavtal med Unionen. Har du erfarenhet av IT-support och ett intresse för Apple-ekosystemet? Vill du arbeta med moderna klientmiljöer där macOS, Jamf och Microsoft 365 står i fokus? Då kan vi på Eccera hjälpa dig! Vi ser en ökad efterfrågan från våra kunder i Stockholm och söker därför flera IT Support Specialists med erfarenhet av macOS och Jamf. Rollen passar dig som trivs nära användarna samtidigt som du vill arbeta med klienthantering, systemadministration, automation och utveckling av moderna IT-miljöer. Som konsult på Eccera får du en trygg anställning och samlar på dig värdefull arbetslivserfarenhet på uppdrag hos våra kunder. Din konsultchef stöttar dig i din utveckling där du hela tiden fyller på med nya erfarenheter och kunskaper. En utmärkt möjlighet att göra karriär. Dina arbetsuppgifter Som IT Support Specialist kan du komma att arbeta med: Support och felsökning i macOS- och Windows-miljöer Administration av Apple-enheter genom Jamf Pro Hantering av Apple School Manager (ASM) eller Apple Business Manager (ABM) Administration av Microsoft 365, Entra ID, Active Directory och Intune Hantering av datorer, skrivare, AV-utrustning och annan klientnära hårdvara Automatisering av återkommande arbetsuppgifter med PowerShell Integrationer mellan olika IT-system och plattformar Användning av AI-verktyg för felsökning, skriptutveckling och dokumentation Arbete med IT-säkerhet, klienthantering och förbättring av användarupplevelsen Samarbete med verksamheten för att säkerställa en stabil och effektiv IT-miljö Din profil För att lyckas i rollen ser vi att du har ett genuint teknikintresse och gillar att kombinera teknisk problemlösning med god service. Krav Minst 1-2 års erfarenhet av IT-support, Service Desk eller onsite-support Erfarenhet av support och administration i macOS-miljöer Erfarenhet av hantering och administration av Apple-enheter genom Jamf Pro Erfarenhet av Microsoft 365, Entra ID, Active Directory och Intune Erfarenhet av felsökning i Windows och macOS Goda kunskaper inom datorer, skrivare och AV-teknik Erfarenhet av PowerShell eller annan automatisering Erfarenhet av integrationer mellan IT-system Erfarenhet av att använda AI-verktyg i det dagliga IT-arbetet God förståelse för nätverk och IT-säkerhet Eftergymnasial IT-utbildning eller motsvarande erfarenhet Flytande svenska och engelska i tal och skrift Meriterande Erfarenhet av Apple School Manager (ASM) eller Apple Business Manager (ABM) Erfarenhet av Google Workspace for Education och Chromebooks Erfarenhe",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "AI / ML",
+        "M365 / Windows",
+        "Active Directory"
+      ],
+      "summary": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 74,
+      "match_reason": "IT/Tech support · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
     },
     {
       "id": "c269706fb03b8d",
@@ -2746,11 +3182,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "00f02a3d3198d0",
@@ -2775,12 +3211,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "hr@hykmann.com",
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "8f23d0bd87eb2a",
@@ -2805,12 +3241,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "recruitment@everlinkip.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "bc4635b1bf4317",
@@ -2835,11 +3271,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "79826edb1b363c",
@@ -2866,11 +3302,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "Coding/AI role",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "776657cd2283fe",
@@ -2894,11 +3330,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "7c1ed421f5c258",
@@ -2925,12 +3361,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "workatravionnordic@gmail.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "7bad80337e4c31",
@@ -2952,11 +3388,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": true,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "77d9991b85d101",
@@ -2981,7 +3417,7 @@
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": true,
+      "is_new": false,
       "requires_grad_degree": false
     },
     {
@@ -3004,11 +3440,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "244d68c8d93b4e",
@@ -3032,11 +3468,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "9c79ab4c670d5d",
@@ -3060,11 +3496,11 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "a5710054fb7da1",
@@ -3089,12 +3525,12 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "apply_email": "jobb@moovon.se",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
     },
     {
       "id": "06fc5b771f7e79",
@@ -3119,11 +3555,686 @@
       "is_remote": false,
       "offers_housing": false,
       "is_summer": false,
+      "requires_grad_degree": false,
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": false,
-      "requires_grad_degree": false
+      "is_new": false
+    },
+    {
+      "id": "4b15247a9a9612",
+      "title": "Redo att ta nästa steg? Ta mer ansvar inom lager & logistik!",
+      "company": "WeStaff Sweden AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://www.westaff.se/jobs/8940135-redo-att-ta-nasta-steg-ta-mer-ansvar-inom-lager-logistik/applications/new?promotion=2361075-arbetsformedlingen",
+      "published_at": "2026-12-23T12:46:39",
+      "deadline": "2027-06-21",
+      "employment_type": "Heltid",
+      "description": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm. För rätt person finns möjlighet att ta ett större ansvar i det dagliga arbetet och fungera som en naturlig samordnande person i teamet. Om tjänsten Du kommer att arbeta operativt med lager och logistik, samtidigt som du får möjlighet att ta ett större ansvar för att arbetet i teamet flyter på. Arbetsuppgifterna kan bland annat innebära: Plock, packning och hantering av material In- och utleveranser Lagerhantering och registrering i system Inventering och lagerkontroll Säkerställa ordning och struktur på lagret Planera och prioritera det dagliga arbetet Vara en stödjande och samordnande person för kollegorna Säkerställa att rutiner och arbetssätt följs Vi söker dig som Har tidigare erfarenhet av lager och logistik Är strukturerad, noggrann och ansvarstagande Trivs med att ta initiativ och se vad som behöver göras Har god systemvana Är kommunikativ och trygg i samarbetet med andra Har förmågan att prioritera och skapa struktur i det dagliga arbetet Vill utvecklas och ta mer ansvar i din nästa roll Har du tidigare arbetat som Teamleader, samordnare eller haft ett informellt ledaransvar är det meriterande. Det viktigaste är dock att du har viljan och drivkraften att ta nästa steg och utvecklas i en mer ansvarstagande roll. Är du redo för nästa steg? Kanske har du redan haft en roll som Teamleader och är redo för en ny utmaning. Eller så har du arbetat några år inom lager och känner att du vill ta mer ansvar, utvecklas och få möjlighet att växa i din roll. Vi söker dig som är trygg i ditt arbete, ser helheten och gärna hjälper både kollegor och verksamheten framåt. Låter det som nästa steg för dig? Skicka in din ansökan så berättar vi mer! Övrigt Start: Omgående/enligt överenskommelse. Omfattning: Heltid Arbetstid: Dagtid måndag-fredag (ca 7-16) Plats: Norra Stockholm. Upplägg: Långsiktigt arbete Ansökan Varmt välkommen med din ansökan via länken nedan! Urval sker löpande och tjänsten kan tillsättas innan sista ansökningsdag. Observera att vi tyvärr inte kan ta emot ansökningar via e-post. Om WeStaff Sweden WeStaff Sweden är ett auktoriserat bemannings- och rekryteringsföretag med uppdrag över hela Sverige. Vi arbetar nära både kunder och kandidater för att skapa långsiktiga och trygga matchningar. Som anställd hos oss erbjuds du en trygg anställning med kollektivavtal, försäkringar och ett närvarande engagemang. Våra värderingar bygger på personlig relation, trygghet och kvalitet – varje dag. Vill du bli en av oss? Ansök nu och bli vår nästa medarbetare. Läs mer om oss på www.westaff.se",
+      "duration": "Tills vidare · Full-time",
+      "skills": [],
+      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "f579e37c39a9d5",
+      "title": "Terminalarbetare till Yilport i Rosersberg sökes!",
+      "company": "Cleverex Bemanning AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://cleverex-se.intelliplan.net/jobb/1208/ansok",
+      "published_at": "2026-12-18T15:18:03",
+      "deadline": "2027-01-28",
+      "employment_type": "Heltid",
+      "description": "Om tjänsten Cleverex Bemanning söker just nu en terminaloperatör för heltidsarbete hos vår kund Yilport i Rosersberg. Yilport är en ledande aktör inom terminal- och logistikindustrin med starkt fokus på värden som integritet, säkerhet och kundorientering. De ansvarar för inkommande leveranser från godståg och strävar efter att erbjuda högkvalitativ service. Initialt kommer du att vara konsult hos oss på Cleverex och arbeta via oss, ute hos Yilports team. Om allt känns bra i samarbetet förväntas du gå över till Yilport på sikt. Du erbjuds • Möjlighet att utveckla dina färdigheter inom logistik. • Att vara en viktig del av ett ledande logistikföretag och påverka verksamheten. • En arbetsplats som uppmuntrar initiativtagande och självständighet. • En dynamisk arbetsmiljö inom logistik och terminalverksamhet. • Utbildning för att bli kranförare. Arbetsuppgifter • Lossa och lasta bilar från biltåget på ett säkert och effektivt sätt. • Hantera gods noggrant och följa säkerhetsprotokoll. • Manövrera kran, container, trailers och lyfta tankar med kranen. • Transportera bilar till angiven plats inom terminalområdet. • Samarbeta med kollegor och överordnade för smidig verksamhet. • Andra arbetsuppgifter inkluderar provtagning av kaffebönor och sopning av containrar. Din profil • Intresse för maskiner • Noggrannhet och ett säkerhetstänk samt förmåga att hantera stress. • God samarbetsförmåga och trivs i en dynamisk arbetsmiljö. • God förståelse för säkerhetsföreskrifter och strikt efterlevnad av dem. • Meriterande med erfarenhet av fysiskt arbete och förmåga att hantera tunga lyft. • Krav på manuellt B- körkort Övrigt • Start: Omgående. • Plats: Rosersberg. • Omfattning: Heltid. • Arbete på heltid från måndag till fredag (2 skift) mellan 05.00-20.00. • Möjligt helgarbete. • Manuellt b-körkort är ett krav då transporter av bilar förekommer i tjänsten. • Godkänd hälsokontroll som ombesörjs av Yilport. Om oss På Cleverex Bemanning arbetar vi med att rekrytera och hyra ut rätt medarbetare till rätt kund. Vårt största fokus ligger på våra kunder, konsulter och kandidater och vårt mål är att du som kandidat ska känna att du hamnat helt rätt! Rekryteringsprocessen hanteras av Cleverex och vi hänvisar alla frågor till rekrytering@cleverex.se.",
+      "duration": "6 månader · Full-time",
+      "skills": [
+        "B-körkort"
+      ],
+      "summary": "Om tjänsten Cleverex Bemanning söker just nu en terminaloperatör för heltidsarbete hos vår kund Yilport i Rosersberg.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "455e512058caa2",
+      "title": "Ingenjör inom logistik och underhållslösningar",
+      "company": "Försvarets Materielverk",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://web103.reachmee.com/ext/I009/632/main?site=5&validator=c6f61e06140a11dea49f645bd32cc38d&lang=SE&rmpage=job&rmjob=7578&utm_medium=talentech_publishing&utm_source=jobtip",
+      "published_at": "2026-12-17T11:01:02",
+      "deadline": "2027-01-07",
+      "employment_type": "Heltid",
+      "description": "Nu söker vi en ingenjör som vill vara med och utveckla system och tjänster som stödjer Försvarsmaktens logistik- och underhållsverksamhet. Hos oss får du arbeta i ett kompetent och engagerat team där du tillsammans med erfarna kollegor bidrar till att skapa förutsättningar för en effektiv, säker och långsiktigt hållbar materiel- och underhållsverksamhet. Om tjänsten Som ingenjör inom logistik och underhållslösningar bidrar du i analyser, utredningar och förbättringsarbete och får en helhetsbild av hur materiel, logistikflöden och underhåll samverkar i verksamheten. Rollen innebär många kontaktytor och ett nära samarbete med både kollegor, Försvarsmakten och externa leverantörer. I rollen ingår att: medverka i projektarbete inom tekniska system och logistik delta i tekniskt analysarbete och kravspecificering för system och tjänster medverka vid tekniska utredningar och utvecklingsuppdrag följa den tekniska utvecklingen inom området delta i upphandling av tjänstestöd samt följa upp avtal bidra till förbättrings- och utvecklingsarbete Tjänsten är placerad i Stockholm. Om dig Vi söker dig som har avslutat eller är på väg att slutföra en utbildning som civilingenjör, högskoleingenjör, officer eller annan utbildning som vi bedömer som likvärdig. Du har mycket goda kunskaper i svenska, både i tal och skrift, samt goda kunskaper i Microsoft Office. Det är meriterande om du har erfarenhet från försvarssektorn, exempelvis genom militärtjänstgöring, sommarjobb, examensarbete eller liknande. Vi ser gärna att du har kunskap om eller erfarenhet av ledningssystem, logistiksystem eller informationssystem. Har du tidigare erfarenhet av drift- och underhållsuppföljning ser vi det som en fördel. För att lyckas i den här rollen ser vi även gärna att du har erfarenhet av att arbeta i projekt. Personliga egenskaper är av stor vikt för oss. Vi välkomnar sökande med olika bakgrund och erfarenheter och söker dig som trivs med att samarbeta med andra människor, är lyhörd och löser problem på ett konstruktivt sätt. Vi ser även att du är självgående, tar egna initiativ och har förmåga att planera och organisera ditt arbete. Du har ett gott omdöme och kan väga samman olika perspektiv för att fatta välgrundade beslut i ditt arbete. FMV – Försvarets materielverk På FMV är du med och bidrar till att göra Sverige och världen säkrare. Vi har i uppdrag att förse det svenska försvaret med den senaste tekniken och kunskapen så att de kan försvara vårt land och våra allierade. Tillsammans med kompetenta och engagerade kollegor får du vara med och utveckla och upphandla det som ibland inte existerar än. Du driver utvecklingen, hela vägen från behov till leverans. Från idé till verklighet. Du kommer att arbeta på vårt verksamhetsområde logistikmateriel som ansvarar för materiel och tjänster inom bland annat logistikstöd, personlig utrustning och fältförplägnadssystem till Försvarsmakten. Hos FMV erbjuds du en trygg anställning med bra förmåner: Kompetensutveckling och karriärmöjligheter Flexibel arbetstid och möjlighet till distansarbete i den mån arbetet tillåter Tjänstepension och friskvårdsbidrag Läs mer om FMV som arbetsgivare och om de förmåner vi erbjuder på vår hemsida: Arbeta på FMV Vill du vara med och utveckla framtidens försvar? Välkommen med din ansökan senast 7 januari 2007. Bra att veta Du ansöker genom att bifoga ditt CV, betyg och intyg på svenska. I ditt CV beskriver du tydligt på vilket sätt du uppfyller efterfrågade kvalifikationer och meriter. För att skap",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Nu söker vi en ingenjör som vill vara med och utveckla system och tjänster som stödjer Försvarsmaktens logistik- och underhållsverksamhet.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "e35bd91b4d2d19",
+      "title": "Vi söker truckförare till södra Stockholm!",
+      "company": "Pokayoke AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://work.pokayoke.se/jobb/1354/ansok",
+      "published_at": "2026-12-16T09:50:06",
+      "deadline": "2026-12-31",
+      "employment_type": "Heltid",
+      "description": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i södra Stockholm! Arbetet är på heltid och arbetstiderna är förlagda dagtid. Arbetspassen varierar mellan 07:00–16:00 och 08:00–17:00, enligt verksamhetens schemaläggning. Det är alltså inte arbetstider som du själv väljer, utan du behöver vara flexibel och kunna arbeta båda tiderna. Dina arbetsuppgifter I rollen som truckförare kommer du att arbeta med varierande lageruppgifter där truckkörning är en central del av arbetet. Du ansvarar för att hantera och förflytta gods på ett säkert och effektivt sätt samt bidra till att det dagliga lagerarbetet flyter på. Vad vi söker Vi söker dig som: Har giltigt truckkort med behörighet A1–B4. Har erfarenhet av lagerarbete och truckkörning. Är noggrann, ansvarstagande och säkerhetsmedveten. Trivs med ett fysiskt arbete och kan arbeta i ett högt tempo. Är flexibel och kan anpassa dig efter verksamhetens arbetstider. Har god samarbetsförmåga och en positiv inställning. Meriterande: Erfarenhet av skjutstativtruck. Erfarenhet av höglyftande truck. Tidigare erfarenhet av arbete inom lager och logistik.",
+      "duration": "6 månader · Full-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i södra Stockholm!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "ef00a71ca2105d",
+      "title": "Extrajobb på lager - Stockholm",
+      "company": "STB Stockholm AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://nextbemanning.se/jobs/lagerarbetare-stockholm-extrajobb/",
+      "published_at": "2026-12-08T09:37:10",
+      "deadline": "2027-01-07",
+      "employment_type": "Deltid",
+      "description": "Next Bemanning söker nu lagerarbetare för extrajobb hos vår kund i Stockholm. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet. Du hjälper till att säkerställa att varor hanteras effektivt, att ordrar skickas i tid och att lagret håller en hög nivå av ordning och struktur. Jobbet passar dig som gillar att hålla ett bra tempo och trivs med fysiska arbetsuppgifter. Om rollen Arbetsuppgifterna kan variera beroende på verksamhetens behov men innefattar bland annat: Plock och pack av kundorder enligt fastställda rutiner Mottagning, kontroll och registrering av inkommande leveranser Sortering, märkning och placering av varor i lagret Hantering av returer och enklare lageradministration Registrering och uppdatering i lagerhanteringssystem Bidra till ordning, struktur och en säker arbetsmiljö Säkerställa ett effektivt och välfungerande logistikflöde Vi söker dig som Vi tror att du är en positiv och ansvarstagande person som gillar att arbeta praktiskt och samarbeta med andra. Vi ser gärna att du: Är noggrann och har ett strukturerat arbetssätt Trivs i ett fysiskt arbete med ett högt tempo Tar ansvar och arbetar självständigt när det behövs Har en positiv inställning och god samarbetsförmåga Är flexibel och kan arbeta vid behov Kommunicerar på svenska eller engelska Har grundläggande datorvana Tidigare erfarenhet av lager eller logistik är meriterande men inget krav. Vi lägger stor vikt vid din inställning, arbetsmoral och vilja att bidra till teamets gemensamma mål. Om tjänsten Plats: Stockholm Anställningsform: Extrajobb / behovsanställning Arbetstider: Flexibla arbetstider – dag, kväll eller helg beroende på verksamhetens behov Start: Omgående eller enligt överenskommelse Ansökan Låter detta som rätt extrajobb för dig? Skicka in din ansökan redan idag. Urval och intervjuer sker löpande och tjänsten kan komma att tillsättas innan sista ansökningsdatum. Öppen för alla Vi fokuserar på din kompetens, inte dina övriga förutsättningar. Vi är öppna för att anpassa rollen eller arbetsplatsen efter dina behov.",
+      "duration": "Tills vidare · Part-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Next Bemanning söker nu lagerarbetare för extrajobb hos vår kund i Stockholm. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "62c27765d7e333",
+      "title": "Ambulerande lagerpersonal sökes – Storstockholm",
+      "company": "Bemannix AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://careers.bemannix.se/jobs/8681371-ambulerande-lagerpersonal-sokes-storstockholm/applications/new?promotion=2329455-arbetsformedlingen",
+      "published_at": "2026-12-07T08:35:31",
+      "deadline": "2027-01-07",
+      "employment_type": "",
+      "description": "Ambulerande lagerpersonal sökes – Storstockholm Gillar du ett aktivt arbete, högt tempo och varierande arbetsuppgifter? Då kan du vara den vi söker! Bemannix söker nu engagerade och flexibla lagerarbetare för ambulerande uppdrag hos våra kunder runt om i Storstockholm. Om tjänsten Som ambulerande lagerarbetare hos Bemannix arbetar du på olika lager och logistikverksamheter utifrån våra kunders behov. Arbetsuppgifterna kan bland annat bestå av: Orderplock och packning. In- och utleveranser. Truckkörning och godshantering. Sortering och övrigt lagerarbete. Arbetstider och arbetsplatser kan variera. Du behöver därför vara flexibel och kunna ta dig till olika arbetsplatser, ibland med kort varsel. Vi söker dig som Är ansvarstagande, noggrann och arbetsvillig. Trivs med fysiskt arbete och ett högt arbetstempo. Har lätt för att samarbeta med nya kollegor. Behärskar svenska i tal och skrift. Är flexibel gällande arbetstider och arbetsplatser. Meriterande: Truckkort A+B, B-körkort och tidigare erfarenhet av lager och logistik. Vi erbjuder Varierande uppdrag hos etablerade företag. Trygga anställningsvillkor enligt kollektivavtal. En personlig konsultchef och löpande stöd. Möjlighet att utvecklas inom lager och logistik. Ansökan Är du redo för nya utmaningar? Skicka in din ansökan redan idag! Urval och intervjuer sker löpande. Välkommen till Bemannix!",
+      "duration": "Fixed-term / Extra",
+      "skills": [
+        "Truckkort",
+        "B-körkort",
+        "Swedish"
+      ],
+      "summary": "Ambulerande lagerpersonal sökes – Storstockholm Gillar du ett aktivt arbete, högt tempo och varierande arbetsuppgifter? Då kan du vara den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "6fa8afb0bff042",
+      "title": "Deltidsjobb inom lager, logistik och transport",
+      "company": "Aura Personal AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://jobb.aurapersonal.se/jobs/6835866-deltidsjobb-inom-lager-logistik-och-transport/applications/new?promotion=2321366-arbetsformedlingen",
+      "published_at": "2026-12-01T11:11:20",
+      "deadline": "2027-03-01",
+      "employment_type": "",
+      "description": "Är du en flexibel och engagerad person som trivs i en varierande arbetsmiljö? Vill du samla värdefull erfarenhet inom lager, logistik och transport? Då kan detta vara jobbet för dig! Vi på Aura Personal söker just nu deltidsanställda ambulerande konsulter för uppdrag inom lager, logistik, transportbranschen och fordonsbranschen. Våra kunder är välkända aktörer i branschen och erbjuder dynamiska arbetsplatser där du får möjlighet att utvecklas. Som ambulerande konsult får du möjlighet att arbeta på olika arbetsplatser, vilket innebär en spännande variation i arbetsuppgifter och arbetsmiljö. Arbetsuppgifter kan inkludera: -Plock och packning av varor -Truckkörning (för dig med truckkort) -Godshantering och in- & utlastning -Transport och distribution -Enklare montering och arbete inom fordonsbranschen Vi söker dig som: -Är flexibel och trivs med varierande arbetsuppgifter -Har en positiv inställning och god arbetsmoral -Är noggrann och ansvarsfull -Har B-körkort (meriterande men ej ett krav) -Har truckkort (meriterande men ej ett krav) Vi erbjuder: -Ett flexibelt deltidsjobb som passar dig som studerar eller vill kombinera med annat arbete -Möjlighet att samla erfarenhet inom flera branscher -Trygg anställning med kollektivavtal Låter detta som något för dig? Skicka in din ansökan redan idag!",
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort"
+      ],
+      "summary": "Är du en flexibel och engagerad person som trivs i en varierande arbetsmiljö? Vill du samla värdefull erfarenhet inom lager, logistik och transport? Då kan detta vara jobbet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "e7c4e01cecc75b",
+      "title": "Flexibelt extrajobb inom lager och logistik – Stockholm",
+      "company": "Athletic Work Nordic AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://athleticwork.teamtailor.com/jobs/8780855-flexibelt-extrajobb-inom-lager-och-logistik-stockholm/applications/new?promotion=2308439-arbetsformedlingen",
+      "published_at": "2026-11-23T12:10:06",
+      "deadline": "2027-05-22",
+      "employment_type": "",
+      "description": "Athletic Work söker flexibel behovspersonal inom lager och logistik – Stockholm Gillar du att hålla igång, ta ansvar och vara en person som andra kan lita på? Vill du ha ett flexibelt jobb där du får hoppa in när behovet finns och göra skillnad i det dagliga arbetet? Då kan det här vara något för dig! Athletic Work söker nu flera drivna och ansvarstagande personer till vår bemanningspool inom lager och logistik. Uppdragen finns vid tre av Stockholms större köpcentrum: Nacka, Solna och Täby. Vi på Athletic Work gillar människor med driv, laganda och rätt inställning. Därför ser vi gärna att du har en idrottsbakgrund eller ett aktivt idrottsintresse. För oss handlar det inte om vilken sport du utövar, utan om egenskaperna du tar med dig från idrotten – disciplin, ansvarstagande, samarbetsförmåga och viljan att alltid bidra till laget. Har du rätt inställning, gillar ett aktivt arbete och trivs med att vara en person som andra kan lita på, då tror vi att du kommer passa bra hos oss. Om rollen Vi söker dig som vill arbeta extra vid behov och vara en viktig del av kundens dagliga verksamhet. Du kommer att täcka upp för ordinarie personal vid exempelvis sjukdom, semester och annan planerad eller oplanerad frånvaro. Det innebär att arbetstillfällena kan variera från vecka till vecka och att vi söker dig som uppskattar flexibilitet och kan vara tillgänglig med relativt kort varsel. Arbetet handlar om att se till att logistiken bakom kulisserna fungerar. Du tar emot leveranser, sorterar gods och ser till att varorna kommer fram till rätt butiker i köpcentrumen. Du blir en del av ett team där alla hjälps åt och där din insats verkligen gör skillnad. Några exempel på arbetsuppgifter Ta emot, sortera och hantera inkommande gods och leveranser. Hantera återvinning. Transportera och leverera varor till kunderna. Hjälpa till med löpande skötsel och ordning på lastkajer och andra arbetsytor. Vid vissa uppdrag köra lätt lastbil och hämta in kärl från inom söderort. Samarbeta med kollegor för att säkerställa att det dagliga arbetet flyter på.på. Vi söker dig som Är flexibel och kan hoppa in vid behov. Är ansvarstagande, punktlig och pålitlig. Trivs med ett fysiskt arbete där du får vara i rörelse. Är noggrann och gillar ordning och struktur. Har en positiv inställning och tycker om att samarbeta. Kan ta egna initiativ och snabbt komma in i nya arbetsuppgifter. Meriterande: Tidigare erfarenhet av lager, logistik eller godsmottagning. Truckkort, särskilt för uppdraget i Westfield Täby. Idrottsbakgrund eller ett aktivt idrottsintresse. B-körkort. Vi letar efter rätt mentalitet På Athletic Work tror vi att rätt inställning tar dig långt. Har du idrottsbakgrund vet du förmodligen vad vi pratar om. Att passa tider, ta ansvar, kämpa även när tempot ökar och alltid bidra till laget. Vi söker personer som förstår vikten av att vara pålitliga. När en kollega är frånvarande behöver verksamheten fungera precis som vanligt – och då är du personen som kliver in och tar ansvar. Vi erbjuder Ett flexibelt extrajobb med varierande arbetstillfällen. Möjlighet att arbeta på tre olika köpcentrum i Stockholm. Ett varierande och aktivt arbete där ingen dag behöver vara den andra lik. En ordentlig introduktion innan du börjar arbeta självständigt. Ett samarbete med Athletic Work där vi värdesätter engagemang, ansvar och laganda. Arbetsplatser: Nacka, Mall of Scandinavia och Westfield Täby, Stockholm. Anställningsform: Behovsanställning / extra vid behov. Arbetstider: Varierar b",
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Athletic Work söker flexibel behovspersonal inom lager och logistik – Stockholm Gillar du att hålla igång, ta ansvar och vara en person som andra kan lita på?",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "29149326e89fc0",
+      "title": "Lagermedarbetare till Unique",
+      "company": "Bravura Sverige AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://ledigajobb.bravura.se/jobs/8680703-lagermedarbetare-till-unique/applications/new?promotion=2287316-arbetsformedlingen",
+      "published_at": "2026-11-09T14:32:24",
+      "deadline": "2027-05-08",
+      "employment_type": "Heltid",
+      "description": "Trivs du i en praktisk roll där struktur, ansvar och ett fungerande lagerflöde står i centrum? Till Unique söker vi dig som har erfarenhet av lager eller logistik och vill ta ansvar för det dagliga arbetet på lagret. Om tjänsten Den här tjänsten är en direktrekrytering vilket innebär att rekryteringsprocessen sker genom Bravura och du anställs direkt hos Unique Cosmetics Sweden AB. Om företaget Unique tillverkar kosmetiska produkter, bland annat hud- och hårvårdsprodukter, med huvudsakligt fokus på hotellsegmentet. Produktionen finns i Hägersten och omfattar hela flödet från beredning och blandning till fyllning och lager. Företaget har vuxit och behöver nu förstärka lagerfunktionen med ytterligare en person. Du blir en del av ett mindre team där flera personer arbetar på lagret. Rollen är praktisk och omfattar hela lagerflödet, från inkommande gods och material till färdiga produkter och utleveranser. Arbetsuppgifter Som lagermedarbetare har du en central och operativ roll i det dagliga lagerflödet. Du ansvarar för att material och färdiga produkter finns på rätt plats vid rätt tid och arbetar genom hela flödet, från godsmottagning till utleverans. Du tar emot och stämmer av inkommande gods, registrerar inleveranser i affärssystemet Monitor och ser till att material plockas fram till produktionen utifrån produktionsplanen. När produktionen är klar hanterar du tillverkningsordrar, lagersaldo och lagerförflyttningar. Du arbetar också med kundorder, plocklistor och bokning av transporter. Rollen innebär att du behöver ha en god förståelse för hur de olika delarna i logistiken hänger ihop. Du arbetar strukturerat på lagret och behöver samtidigt kunna prioritera mellan olika uppgifter när flera saker behöver hanteras parallellt. Dina huvudsakliga arbetsuppgifter är att: Ta emot, kontrollera och registrera inkommande gods Plocka och förse produktionen med material Hantera tillverkningsordrar, lagersaldo och lagerförflyttningar Plocka kundorder och boka transporter Säkerställa ordning och struktur på lagret Utbildning, erfarenhet och personliga egenskaper Erfarenhet av lager och/eller logistik Förståelse för logistiska flöden Förmåga att arbeta strukturerat och hålla god ordning God systemvana Meriterande med erfarenhet av Monitor Meriterande med erfarenhet från lager i en tillverkande verksamhet. För att trivas i rollen tror vi att du är ansvarstagande och uppskattar ordning och struktur i ditt arbete. Du arbetar självständigt, ser vad som behöver göras och tar initiativ när det behövs. Eftersom arbetet innehåller flera parallella uppgifter är det också viktigt att du kan prioritera och behålla överblicken i det dagliga arbetet. Bakgrundskontroll förekommer i rekryteringsprocessen. Övrig information Start: Enligt överenskommelse Plats: Hägersten, Stockholm Lön: Enligt överenskommelse Vi använder en kompetensbaserad metodik i alla rekryteringsprocesser för att säkerställa fördomsfria urval. Vi jobbar också med löpande urval, vilket innebär att vi tar ner annonsen när tillräckligt många kandidater har ansökt. Om du blir aktuell för tjänsten kommer vi att kontakta dig för en första telefonintervju. Oavsett om du går vidare i processen eller inte så kommer du att få återkoppling på din ansökan. Har du frågor? Hör gärna av dig! 📧 info@bravura.se 📞 010-171 47 10 Vi rekommenderar att du skickar in din ansökan omgående då vi gör ett löpande urval. Välkommen med din ansökan! #Nextgen",
+      "duration": "Tills vidare · Full-time",
+      "skills": [],
+      "summary": "Trivs du i en praktisk roll där struktur, ansvar och ett fungerande lagerflöde står i centrum? Till Unique söker vi dig som har erfarenhet av lager eller logistik och vill ta ansvar för det dagliga arbetet på lagret.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "a2b433efdf7e88",
+      "title": "Lagerarbete Extra | Kungens Kurva | Lernia",
+      "company": "Lernia Bemanning AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://www.lernia.se/jobb/lager-och-logistik/stockholm-lagerarbete-extra-solna-lernia-8354076/",
+      "published_at": "2026-11-02T14:40:10",
+      "deadline": "2027-03-08",
+      "employment_type": "Deltid",
+      "description": "Är du en noggrann och ansvarstagande person som trivs i ett högt arbetstempo? Har du truckkort och möjlighet att arbeta extra i Kungens Kurva? Lernia söker nu truckförare för extrajobb hos en av våra kunder. Du måste ha en annan sysselsättning på minst 50% med studier eller arbete. Som lagerarbetare blir du en viktig del av det dagliga logistikflödet. Du arbetar med plockning och packning, lagerhantering och lastning eller lossning i en verksamhet där säkerhet, kvalitet och effektivitet står i fokus. Om uppdraget I rollen som lagerarbetare arbetar du med att hantera gods inom lager- eller terminalverksamheten. Arbetsuppgifterna kan exempelvis innebära, lastning och lossning, plock och pack samt ordning och reda på lagret. Uppdraget passar dig som vill kombinera studier eller annan sysselsättning med ett flexibelt extrajobb. Arbetstiderna kan variera och arbete på vardagar, kvällar eller helger kan förekomma. Arbetsuppgifter Lastning och lossning av inkommande och utgående leveranser Plocka, sortera och placera varor på rätt plats Hantera och kontrollera lagerartiklar Arbeta utifrån säkerhetsrutiner och instruktioner Bidra till ordning och struktur på arbetsplatsen Utföra övriga lager- och terminaluppgifter vid behov Vi söker dig som har Erfarenhet av lagerarbete God förståelse för svenska i tal och skrift Förmåga att arbeta noggrant och följa säkerhetsrutiner Möjlighet att arbeta extra vid behov Annan huvudsaklig sysselsättning på minst 50 procent, exempelvis studier eller annat arbete Det är meriterande om du har erfarenhet av arbete inom lager, logistik eller terminal samt vana av att arbeta i digitala lagersystem. Vem är du? För att trivas i rollen tror vi att du är en noggrann och arbetsvillig person som tar ansvar för dina arbetsuppgifter. Du har ett säkerhetstänk, är flexibel och kan snabbt sätta dig in i nya rutiner. Vidare är du punktlig, serviceinriktad och trivs med att arbeta både självständigt och tillsammans med kollegor. Som konsult på Lernia representerar du både dig själv och oss ute hos kund. Därför värdesätter vi ett professionellt bemötande, hög arbetsmoral och en vilja att bidra till verksamhetens framgång. Om tjänsten Extrajobb som bemanningskonsult Placering: Kungens Kurva Arbetstid: Varierande arbetstider enligt verksamhetens behov Omfattning: Extra vid behov Start: Enligt överenskommelse Som en av oss Som anställd bemanningskonsult hos oss får du alltid en marknadsmässig lön, semester, pensionsavsättning, försäkringar och anslutning till vårt kollektivavtal. Vi vill att du ska må bra hos oss så självklart erbjuder vi våra konsulter friskvårdsbidrag och företagshälsovård. Under din anställning har du en konsultchef som är ansvarig för ditt uppdrag och ser till att du trivs på din arbetsplats och stöttar dig samt utvecklar dig i din yrkesroll. Välkommen med din ansökan! Låter detta som ett extrajobb för dig? Skicka in din ansökan redan idag. Urval och intervjuer sker löpande, så tjänsten kan komma att tillsättas innan sista ansökningsdag.",
+      "duration": "6 månader · Part-time",
+      "skills": [
+        "Truckkort",
+        "Swedish"
+      ],
+      "summary": "Är du en noggrann och ansvarstagande person som trivs i ett högt arbetstempo? Har du truckkort och möjlighet att arbeta extra i Kungens Kurva? Lernia söker nu truckförare för extrajobb hos en av våra kunder.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "13db12faf64ad8",
+      "title": "Lagerarbetare Sökes på Heltid till Södra Stockholm",
+      "company": "Blå Bemanning & Rekrytering AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://jobb.blabemanning.se/jobs/8614854-lagerarbetare-sokes-pa-heltid-till-sodra-stockholm?promotion=2264482-arbetsformedlingen",
+      "published_at": "2026-10-26T12:56:45",
+      "deadline": "2027-04-24",
+      "employment_type": "Heltid",
+      "description": "Vi på Blå Bemanning & Rekrytering söker nu efter flera lagerarbetare till vår samarbetspartner i södra Stockholm. Om Jobbet: Du kommer att arbeta på ett lager med att plocka och packa varor. Du arbetar efter en plocklista och använder antingen truck eller bur i arbetet. Du samarbetar också med inleveranser och utleveranser. Arbetet innebär även hantering av tyngre gods, vilket gör att jobbet kan vara fysiskt krävande. Arbetet är varierande och kan ge dig möjlighet att utvecklas inom lager och logistik. Arbetsuppgifter Ta emot leveranser av gods och material Scanna produkter i systemet Plocka samt packa varor efter plocklista Säkerställa att gods och last är korrekt placerade och säkrade Om dig Vi söker dig som är noggrann, punktlig och ansvarstagande. Du trivs med att arbeta i ett högt tempo. Arbetet är fysiskt, därför är det viktigt att du är i god form och klarar av att arbeta med tyngre varor. Krav: Truckkort A och B Svenska i tal och skrift God fysisk form Erfarenhet av truckkörning med plock Meriterande: Körkort B Plats: Södra Stockholm Lön: enl.ök Arbetstid: 06-15 Omfattning: Heltid Om oss: Vi på Blå Bemanning brinner för det som många tar för givet, de som faktiskt får hjulen att snurra. Blue-Collar arbetare, det är det vi finns till för. Som konsult hos oss får du en dedikerad kontaktperson som följer dig hela vägen, inte ett callcenter eller en ny röst varje gång. Vi investerar tid i din utveckling, öppnar dörrar till nya uppdrag och ser till att du har rätt förutsättningar för att trivas och växa i din yrkesroll. Välkommen till Blå!",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Truckkort",
+        "B-körkort",
+        "Swedish"
+      ],
+      "summary": "Vi på Blå Bemanning & Rekrytering söker nu efter flera lagerarbetare till vår samarbetspartner i södra Stockholm. Om Jobbet: Du kommer att arbeta på ett lager med att plocka och packa varor.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "23b64b274ec8ab",
+      "title": "Administratör till ny enhet i Försvarsmakten",
+      "company": "Försvarsmakten",
+      "location": "Jönköping",
+      "region": "Jönköpings län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://web103.reachmee.com/ext/I005/333/main?site=2&validator=a75fbd88f1b2a3a49de2af9c8b7bc228&lang=SE&rmpage=job&rmjob=51622&utm_medium=talentech_publishing&utm_source=jobtip",
+      "published_at": "2026-12-28T08:41:04",
+      "deadline": "2027-01-07",
+      "employment_type": "Heltid",
+      "description": "Administratör till ny enhet i Försvarsmakten Om tjänsten Vill du bidra till att bygga militär förmåga från grunden och samtidigt vara med och etablera en ny stab i Jönköping? Som administratör vid Försvarsmaktens logistik (FMLOG)/Försörjningsenhet Syd stab (FörsE Syd) får du en roll i staben som spindeln i nätet vid uppbyggnaden av en ny organisation i en fas som präglas av utveckling, etablering och förändring. Tjänsten innebär att du kommer få möjlighet tillsammans med övriga medarbetare att forma de praktiska-, administrativa funktionerna, strukturer och rutiner i takt med att staben och verksamheten utvecklas. Detta är en befattning för dig som trivs i en etableringsfas, där alla delar ännu inte är fullt ut på plats. Om enheten FMLOG/FörsE Syd är en nyetablerad enhet inom Försvarsmakten med ansvar för logistik till militärbaser och förband inom Militärregion Väst och Syd. Enheten befinner sig i en uppbyggnadsfas med ansvar för att etablera en stab i Jönköping samt förrådsverksamhet vid flera orter i södra och västra Sverige. Verksamheten präglas av tillväxt, successivt ökade leveranser och behov av att utveckla fungerande strukturer, samverkan och arbetssätt över tid. Staben planeras bestå av både militär och civil personal med en bred samlad kompetens. Stabens uppdrag är att stödja och leda FörsE Syd i att omhänderta hela enhetens verksamhets- och ansvarsområde samt att bidra till sammanhållna arbetssätt och prioriteringar i en verksamhet under uppbyggnad. Huvudsakliga arbetsuppgifter Som administratör stödjer du chefer och stabsmedlemmar med flertalet administrativa och praktiska uppgifter. Du jobbar direkt under stabschefen och ansvarar och stödjer med bland annat: • Administrativa uppgifter som informationshantering, ärendehantering, beställningar, inventeringar mm. • Ingå i och stödja ledningen vid incidenter och operationer. • Verka som kommendant, vilket innebär viss planering, bokningar av mat och boende mm. • Framtagande av underlag för skrivelser och rapporter. • Förbereda för möten och föredragningar samt protokoll och sekreterarfunktion. • Materielansvarig. Kvalifikationer: · Civil befattning · Minst gymnasieexamen · God dator och dokumentationserfarenhet. · Körkort *B*** - manuell · Goda kunskaper i svenska och engelska i både tal och skrift. Meriterande · Tidigare jobbat administrativt eller med stabsarbete. · Genomförd militär grundutbildning. Personliga egenskaper Vi söker dig som har en mycket hög serviceanda, är ansvarstagande och duktig på att strukturera ditt arbete. Vidare är du flexibel och prestigelös och har lätt för att ta dig an nya arbetsuppgifter av både praktisk som administrativ karaktär. Du har god förmåga att se helheten, göra prioriteringar samt ta initiativ. Du är beredd att kavla upp ärmarna och laget är för dig viktigare än jaget! Stor vikt kommer läggas vid personliga egenskaper och lämplighet. Övrigt Anställningen är en heltids tillsvidareanställning som inleds med 6 månaders provanställning för dig som inte redan arbetar inom Försvarsmakten. I anställningen ingår internationell arbetsskyldighet samt en skyldighet att krigsplaceras. Det ingår även att genomföra militära utbildningar, övningar samt tjänsteresor. Arbetsort: Jönköping Tillträde: Enligt överenskommelse Välkommen med din ansökan senast 2027-01-07. Din ansökan ska innehålla CV samt personligt brev. Vid frågor om tjänsten kontakta stabschef mj Richard Ottosson, vid frågor om rekryteringsprocessen kontakta Johanna Holm, HR- Generalist B",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Swedish",
+        "English"
+      ],
+      "summary": "Administratör till ny enhet i Försvarsmakten Om tjänsten Vill du bidra till att bygga militär förmåga från grunden och samtidigt vara med och etablera en ny stab i Jönköping?",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Warehouse/logistics fallback",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "a381bc4edae890",
+      "title": "Butiksmedarbetare (extrajobb), Willys Stockholm Bromma",
+      "company": "WiLLY:S AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://jobb.axfood.se/job/Butiksmedarbetare-%28extrajobb%29%2C-Willys-Stockholm-Bromma/21968-sv_SE/",
+      "published_at": "2026-12-22T08:15:45",
+      "deadline": "2027-01-05",
+      "employment_type": "Deltid",
+      "description": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler. Välkommen till Willys. Hos oss behövs alla. Om jobbet Nu söker vi dig som vill bli en del av vårt härliga gäng på Willys Stockholm Bromma, och som kan arbeta extra vid behov. Det perfekta jobbet för dig som pluggar eller som har en annan sysselsättning och vill jobba lite mer. Tjänsten innebär kort och gott att du bidrar till att våra kunder kan handla bra och hållbar mat till riktigt bra priser. Tjänsten avser: Timanställning vid behov. Tillträde: 2026-12-28 eller enligt överenskommelse. Arbetstider: Du kommer att variera mellan att arbeta tidig morgon, dagtid, kvällar och helger. Krav: Vi välkomnar sökande i alla åldrar, men med hänvisning till Arbetsmiljöverkets föreskrifter AFS 2023:2 kapitel 8 och bilaga 2, anställer vi inte personer under 16 år beroende på arbetsuppgifternas art. Du behöver ha goda kunskaper i svenska (tal och skrift). Här kommer lite mer om tjänsten: Tillsammans med dina kollegor sköter du den dagliga driften i butiken, som att se till att butiken är välfylld och ser fin ut Du möter våra kunder med kunskap, fingertoppskänsla och ett stort leende, oavsett om kunden behöver hjälp att hitta en vara eller att betala för den Om oss För oss är rätt inställning och vilja att utvecklas viktigare än erfarenhet och utbildning. Vi jobbar tillsammans som ett lag, då vi ser att ett riktigt bra samarbete ger det bästa resultatet – samtidigt som vi har kul på jobbet. Lite mer om oss kommer här: Vi är ansluta till Handelsanställdas kollektivavtal där schyssta villkor som pension, försäkringar och bra OB-ersättning ingår. Vår stora hjärtefråga är att se till att alla ska ha råd med bra mat. Vi öppnar tex egna butiker i socialt utsatta områden och hjälper andra att öppna sociala matbutiker. Hållbarhet är viktigt för oss och vi arbetar till exempel alltid med att minska vårt matsvinn. Du får erfarenheter – om t ex försäljning, service och om att driva butik – som du kommer att ha nytta av oavsett vad du väljer att göra längre fram. Läs mer om hur det är att jobba hos oss här. Om dig Willys växer och utvecklas hela tiden, och det gillar du också att göra. Du vill gärna lära dig nya saker, tycker om att utmanas och drivs av att ta ett större ansvar. Det är också toppen om du: Ser när något behöver göras, kavlar upp ärmarna och får det gjort. Det är en fördel om du har jobbat i butik eller med service, men det är inte ett krav. Du pratar, skriver och förstår svenska. Många av våra kunder talar fler språk än det, så om du gör detsamma är det toppen! Om du vill veta mer om vad tjänsten innebär, kontakta Ayman Saleh, ayman.saleh@willys.se. Vi ser gärna att du vid intresse skickar din ansökan så snart som möjligt, då tjänsten kan komma att tillsättas före sista ansökningsdag den 2027-01-05. Vi tar endast emot ansökningar via våra jobbsidor. För att ta reda på om just du är den vi söker så innehåller vår rekryteringsprocess både tester och intervjuer. Vi kontrollerar ID och gör bakgrundskontroller vid samtliga rekryteringar. Läs mer: Så går det till när du söker jobb inom Axfood Observera att vi inte under denna rekryteringsprocess kommer be dig logga in med ditt Bank-id eller scanna någon QR-kod. Vid frågor kontakta Medarbetarsupporten via kontaktformulär.",
+      "duration": "6 månader · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "4f2d6cb24e53ea",
+      "title": "Butiksmedarbetare, kassa/checkout, Willys Stockholm Vinsta",
+      "company": "WiLLY:S AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://jobb.axfood.se/job/Butiksmedarbetare%2C-kassacheckout%2C-Willys-Stockholm-Vinsta/21959-sv_SE/",
+      "published_at": "2026-12-21T09:59:40",
+      "deadline": "2027-01-04",
+      "employment_type": "Deltid",
+      "description": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler. Välkommen till Willys. Hos oss behövs alla. Om jobbet Vi söker dig som gillar mat, människor och försäljning och vill bli en del av vårt härliga gäng på Willys Vinsta! I kassalinjen hjälper vi våra kunder att checka ut sina varor, vilket gör avdelningen till en viktig plats i butiken där vi har chansen att ge ett gott sista intryck av oss. Tjänsten avser: Tillsvidareanställning på 8 timmar i veckan. Provanställning tillämpas. Tillträde: 2027-01-01 eller enligt överenskommelse. Arbetstider: Du kommer att variera mellan att arbeta tidig morgon, dagtid, kvällar och helger. Krav: Gymnasial utbildning, goda kunskaper i svenska (tal och skrift). Vi välkomnar sökande i alla åldrar, men med hänvisning till Arbetsmiljöverkets föreskrifter AFS 2023:2 kapitel 8 och bilaga 2, anställer vi inte personer under 18 år beroende på arbetsuppgifternas art. Här kommer lite mer om tjänsten: Tillsammans med dina kollegor sköter du den dagliga driften i kassalinjen. Du ser till att våra kunder kan avsluta sina köp på ett bra och smidigt sätt med hjälp av våra utcheckningsalternativ. I kassalinjen möter du massor av kunder dagligen, alltid med härlig energi, kunskap, fingertoppskänsla och ett stort leende. Om oss För oss är rätt inställning och vilja att utvecklas viktigare än erfarenhet och utbildning. Vi jobbar tillsammans som ett lag, då vi ser att ett riktigt bra samarbete ger det bästa resultatet – samtidigt som vi har kul på jobbet. Lite mer om oss kommer här: Vi är ansluta till Handelsanställdas kollektivavtal där schyssta villkor som pension, försäkringar och bra OB-ersättning ingår. Du får friskvårdsbidrag, personalrabatt och personalerbjudanden efter en tids anställning. Vår stora hjärtefråga är att se till att alla ska ha råd med bra mat. Vi öppnar tex egna butiker i socialt utsatta områden och hjälper andra att öppna sociala matbutiker. Hållbarhet är viktigt för oss och vi arbetar till exempel alltid med att minska vårt matsvinn. Vi ger dig bra möjligheter att växa genom olika ansvarsområden och utbildningar. Många som börjat sin resa som butiksmedarbetare på Willys är idag teamchefer, butikschefer eller har en specialistroll på vårt supportkontor. Läs mer om hur det är att jobba hos oss här. Om dig Willys växer och utvecklas hela tiden, och det gillar du också att göra. Du vill gärna lära dig nya saker, tycker om att utmanas och drivs av att ta ett större ansvar. Det är också toppen om: Du är social, framåt och ett riktigt proffs på kundbemötande. Du ser när något behöver göras, kavlar upp ärmarna och får det gjort. Det är en fördel om du har jobbat i butik eller med service, men det är inte ett krav. Du pratar, skriver och förstår svenska. Många av våra kunder talar fler språk än det, så om du gör detsamma är det toppen! Om du vill veta mer om vad tjänsten innebär, kontakta Fredrik Åhs, fredrik.ahs@willys.se. Vi ser gärna att du vid intresse skickar din ansökan så snart som möjligt, då tjänsten kan komma att tillsättas före sista ansökningsdag den 2027-01-04. Vi tar endast emot ansökningar via våra jobbsidor. För att ta reda på om just du är den vi söker så innehåller vår rekryteringsprocess både tester och intervjuer. Vi kontrollerar ID och gör bakgrundskontroller vid samtliga rekryteringar. Läs mer: Så går det till när du söker jobb i",
+      "duration": "Tills vidare · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "3f613c13f53919",
+      "title": "Butiksmedarbetare (extrajobb), Willys Vinsta",
+      "company": "WiLLY:S AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://jobb.axfood.se/willys/job/Butiksmedarbetare-%28extrajobb%29%2C-Willys-Vinsta/21950-sv_SE/",
+      "published_at": "2026-12-18T09:24:35",
+      "deadline": "2027-01-03",
+      "employment_type": "",
+      "description": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler. Välkommen till Willys. Hos oss behövs alla. Om jobbet Nu söker vi dig som vill bli en del av vårt härliga gäng på Willys Vinsta, och som kan arbeta extra vid behov. Det perfekta jobbet för dig som pluggar eller som har en annan sysselsättning och vill jobba lite mer. Tjänsten innebär kort och gott att du bidrar till att våra kunder kan handla bra och hållbar mat till riktigt bra priser. Tjänsten avser: Timanställning vid behov. Tillträde: 2026-12-28 eller enligt överenskommelse. Arbetstider: Du kommer att variera mellan att arbeta tidig morgon, dagtid, kvällar och helger. Krav: Vi välkomnar sökande i alla åldrar, men med hänvisning till Arbetsmiljöverkets föreskrifter AFS 2023:2 kapitel 8 och bilaga 2, anställer vi inte personer under 16 år beroende på arbetsuppgifternas art. Du behöver ha goda kunskaper i svenska (tal och skrift). Här kommer lite mer om tjänsten: Tillsammans med dina kollegor sköter du den dagliga driften i butiken, som att se till att butiken är välfylld och ser fin ut Du möter våra kunder med kunskap, fingertoppskänsla och ett stort leende, oavsett om kunden behöver hjälp att hitta en vara eller att betala för den Om oss För oss är rätt inställning och vilja att utvecklas viktigare än erfarenhet och utbildning. Vi jobbar tillsammans som ett lag, då vi ser att ett riktigt bra samarbete ger det bästa resultatet – samtidigt som vi har kul på jobbet. Lite mer om oss kommer här: Vi är ansluta till Handelsanställdas kollektivavtal där schyssta villkor som pension, försäkringar och bra OB-ersättning ingår. Vår stora hjärtefråga är att se till att alla ska ha råd med bra mat. Vi öppnar tex egna butiker i socialt utsatta områden och hjälper andra att öppna sociala matbutiker. Hållbarhet är viktigt för oss och vi arbetar till exempel alltid med att minska vårt matsvinn. Du får erfarenheter – om t ex försäljning, service och om att driva butik – som du kommer att ha nytta av oavsett vad du väljer att göra längre fram. Läs mer om hur det är att jobba hos oss här. Om dig Willys växer och utvecklas hela tiden, och det gillar du också att göra. Du vill gärna lära dig nya saker, tycker om att utmanas och drivs av att ta ett större ansvar. Det är också toppen om du: Ser när något behöver göras, kavlar upp ärmarna och får det gjort. Det är en fördel om du har jobbat i butik eller med service, men det är inte ett krav. Du pratar, skriver och förstår svenska. Många av våra kunder talar fler språk än det, så om du gör detsamma är det toppen! Om du vill veta mer om vad tjänsten innebär, kontakta Fredrik Åhs, fredrik.ahs@willys.se. Vi ser gärna att du vid intresse skickar din ansökan så snart som möjligt, då tjänsten kan komma att tillsättas före sista ansökningsdag den 2027-01-03. Vi tar endast emot ansökningar via våra jobbsidor. För att ta reda på om just du är den vi söker så innehåller vår rekryteringsprocess både tester och intervjuer. Vi kontrollerar ID och gör bakgrundskontroller vid samtliga rekryteringar. Läs mer: Så går det till när du söker jobb inom Axfood Observera att vi inte under denna rekryteringsprocess kommer be dig logga in med ditt Bank-id eller scanna någon QR-kod. Vid frågor kontakta Medarbetarsupporten via kontaktformulär.",
+      "duration": "Fixed-term / Extra · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "290f970b3ad943",
+      "title": "Butiksmedarbetare, team färsk, Willys Stockholm Sköndal",
+      "company": "WiLLY:S AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://jobb.axfood.se/job/Butiksmedarbetare%2C-team-f%C3%A4rsk%2C-Willys-Stockholm-Sk%C3%B6ndal/21922-sv_SE/",
+      "published_at": "2026-12-16T09:45:55",
+      "deadline": "2026-12-30",
+      "employment_type": "Deltid",
+      "description": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler. Välkommen till Willys. Hos oss behövs alla. Vi söker dig som gillar mat, människor och försäljning och vill bli en del av vårt härliga gäng på Willys Stockholm Sköndal! Tjänsten innebär kort och gott att du bidrar till att våra kunder kan handla bra och hållbar mat till riktigt bra priser. Tjänsten avser: Tillsvidareanställning på 8 timmar i veckan. Provanställning tillämpas. Tillträde: 2027-01-11 eller enligt överenskommelse. Arbetstider: Du kommer att variera mellan att arbeta tidig morgon, dagtid, kvällar och helger. Krav: Gymnasial utbildning, goda kunskaper i svenska (tal och skrift). Vi välkomnar sökande i alla åldrar, men med hänvisning till Arbetsmiljöverkets föreskrifter AFS 2023:2 kapitel 8 och bilaga 2, anställer vi inte personer under 18 år beroende på arbetsuppgifternas art. Här kommer lite mer om tjänsten: Tillsammans med dina kollegor sköter du den omväxlande dagliga driften på färskvaruavdelningen, som att se till att butiken är välfylld och ser fin ut. Du möter våra kunder med kunskap, fingertoppskänsla och ett stort leende, oavsett om kunden behöver hjälp att hitta en vara eller att betala för den. Efter ett tag kommer du även att lägga beställningar och planera försäljningen samt bidra till att butiken når sina försäljnings- och lönsamhetsmål. Om oss För oss är rätt inställning och vilja att utvecklas viktigare än erfarenhet och utbildning. Vi jobbar tillsammans som ett lag, då vi ser att ett riktigt bra samarbete ger det bästa resultatet – samtidigt som vi har kul på jobbet. Lite mer om oss kommer här: Vi är ansluta till Handelsanställdas kollektivavtal där schyssta villkor som pension, försäkringar och bra OB-ersättning ingår. Du får friskvårdsbidrag, personalrabatt och personalerbjudanden efter en tids anställning. Vår stora hjärtefråga är att se till att alla ska ha råd med bra mat. Vi öppnar tex egna butiker i socialt utsatta områden och hjälper andra att öppna sociala matbutiker. Hållbarhet är viktigt för oss och vi arbetar till exempel alltid med att minska vårt matsvinn. Vi ger dig bra möjligheter att växa genom olika ansvarsområden och utbildningar. Många som börjat sin resa som butiksmedarbetare på Willys är idag teamchefer, butikschefer eller har en specialistroll på vårt supportkontor. Läs mer om hur det är att jobba hos oss här. Om dig Willys växer och utvecklas hela tiden, och det gillar du också att göra. Du vill gärna lära dig nya saker, tycker om att utmanas och drivs av att ta ett större ansvar. Det är också toppen om du: Ser när något behöver göras, kavlar upp ärmarna och får det gjort. Det är en fördel om du har jobbat i butik eller med service, men det är inte ett krav. Du pratar, skriver och förstår svenska. Många av våra kunder talar fler språk än det, så om du gör detsamma är det toppen! Om du vill veta mer om vad tjänsten innebär, kontakta Jimmy Engelmark, jimmy.engelmark@willys.se. Vi ser gärna att du vid intresse skickar din ansökan så snart som möjligt, då tjänsten kan komma att tillsättas före sista ansökningsdag den 2026-12-30. Vi tar endast emot ansökningar via våra jobbsidor. För att ta reda på om just du är den vi söker så innehåller vår rekryteringsprocess både tester och intervjuer. Vi kontrollerar ID och gör bakgrundskontroller vid samtliga rekryteringar. Läs mer: Så går d",
+      "duration": "Tills vidare · Part-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "På Willys jobbar vi varje dag för att kunna leverera Sveriges billigaste matkasse, så att fler kan äta bra mat varje dag. Ett jobb på Willys är helt enkelt ett jobb som gör gott och som känns bra i magen för fler.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "879bb418880daf",
+      "title": "Butiksmedarbetare kolonial och packad färsk",
+      "company": "Stormarknaden i Bromma AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://maxibromma.uhigher.com/job-details?job=4dfc70f0-7e58-45fa-9d99-7d2c91b77574",
+      "published_at": "2026-12-16T07:52:16",
+      "deadline": "2027-03-16",
+      "employment_type": "Deltid",
+      "description": "Du har ett genuint intresse för dagligvaruhandel och drivs av att skapa välfyllda, inspirerande och välorganiserade hyllor. Du trivs i en fartfylld arbetsmiljö där dagarna är varierande och där du får möjlighet att ta ansvar och egna initiativ. Vi söker dig som är positiv, självgående och lösningsorienterad med ett engagemang för både försäljning och kundservice. Vi söker dig som: Har erfarenhet av arbete inom dagligvaruhandel, gärna på avdelning kolonial eller packade färskvaror i minst 1 år. Är positiv, stresstålig och van att arbeta efter rutiner. Trivs med att samarbeta i ett lag och har hög arbetsmoral. Är flexibel och kan arbeta varierande arbetstider. Vi erbjuder dig: En trygg anställning med kollektivavtal. Ett arbetsklimat där vi värdesätter lagarbete och där laget alltid står före jaget. Personalrabatt och andra förmåner. Omfattning och tillträde: Vi söker en tjänst på deltid 20-30h/v. Provanställning 6 månader tillämpas. Arbetet innebär varierande arbetstider samt arbete varannan helg. Intervjuer sker löpande och tjänsten kan komma att tillsättas innan sista ansökningsdagen. Lön enligt Handels kollektivavtal. Du ska ha fyllt 18 år. Vi ser fram emot att höra från dig och att du blir en del av vårt fantastiska team på ICA Maxi Bromma. Intervjuer sker löpande och tjänsten kan komma att tillsättas innan sista ansökningsdag. ICA Maxi Bromma, som öppnade i mars 2021, är en av de snabbast växande butikerna i branschen, med en imponerande butiksyta på 11.000 kvadratmeter. Vi är stolta över att erbjuda en arbetsplats där vi värdesätter medarbetare och deras engagemang. Tillsammans bygger vi en framgång och skapar en arbetsplats där både medarbetare och företag kan växa.",
+      "duration": "6 månader · Part-time",
+      "skills": [],
+      "summary": "Du har ett genuint intresse för dagligvaruhandel och drivs av att skapa välfyllda, inspirerande och välorganiserade hyllor.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "315bccb30ef5bd",
+      "title": "Vi söker truckförare till Enköping",
+      "company": "Pokayoke AB",
+      "location": "Enköping",
+      "region": "Uppsala län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://work.pokayoke.se/jobb/1374/ansok",
+      "published_at": "2026-12-08T10:49:55",
+      "deadline": "2027-01-07",
+      "employment_type": "Heltid",
+      "description": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i Enköping! Arbetet är på heltid och arbetstiderna är förlagda kvällstid, dagtidsarbete kan förekomma. Det är alltså inte arbetstider som du själv väljer, utan du behöver vara flexibel och kunna arbeta båda tiderna. Dina arbetsuppgifter I rollen som truckförare kommer du att arbeta med varierande lageruppgifter där truckkörning är en central del av arbetet. Du ansvarar för att hantera och förflytta gods på ett säkert och effektivt sätt samt bidra till att det dagliga lagerarbetet flyter på. Vad vi söker Vi söker dig som: Har giltigt truckkort med behörighet A1–B4. Har erfarenhet av lagerarbete och truckkörning. Är noggrann, ansvarstagande och säkerhetsmedveten. Trivs med ett fysiskt arbete och kan arbeta i ett högt tempo. Är flexibel och kan anpassa dig efter verksamhetens arbetstider. Har god samarbetsförmåga och en positiv inställning. Meriterande: Erfarenhet av skjutstativtruck. Erfarenhet av höglyftande truck. Tidigare erfarenhet av arbete inom lager och logistik.",
+      "duration": "6 månader · Full-time",
+      "skills": [
+        "Truckkort"
+      ],
+      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en truckförare för heltidsarbete hos våra kunder i Enköping!",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Warehouse/logistics fallback",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "bf83002180318f",
+      "title": "Butiksmedarbetare ICA Baronen",
+      "company": "Emelie Lindholm Livs AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "grocery_retail",
+      "source": "Platsbanken",
+      "url": "https://supermarketbaronen.uhigher.com/job-details?job=830da5d3-105a-4b60-9653-4c6955d42fcf",
+      "published_at": "2026-12-01T12:50:15",
+      "deadline": "2027-01-31",
+      "employment_type": "Deltid",
+      "description": "✨ ICA Baronen söker serviceinriktad medarbetare på deltid! ✨ Är du en positiv och engagerad person som trivs i ett högt tempo och gillar varierande arbetsuppgifter? Då kan du vara den vi söker! Vi på ICA Baronen söker nu en flexibel medarbetare till vår butik. Rollen innebär arbete på flera av våra avdelningar, vilket ger dig en omväxlande och utvecklande vardag. Dina arbetsuppgifter kan bland annat vara: Kassaarbete och kundservice Påfyllning och ordning på golvet Plock och skötsel av frukt & grönt Arbete i delikatessavdelningen Övriga butikssysslor som uppkommer i den dagliga driften Vi söker dig som: Är serviceinriktad och trivs med kundkontakt Är flexibel och gillar att ta ansvar Har lätt för att samarbeta och hålla högt tempo Är noggrann, punktlig och positiv Om tjänsten: Anställningsform: Deltid Arbetstider: Varierande, men främst dagtid Tillträde: Enligt överenskommelse Låter det som något för dig? Skicka in din ansökan och bli en del av vårt härliga team – tillsammans skapar vi den bästa butiksupplevelsen för våra kunder!",
+      "duration": "Tills vidare · Part-time",
+      "skills": [],
+      "summary": "✨ ICA Baronen söker serviceinriktad medarbetare på deltid! ✨ Är du en positiv och engagerad person som trivs i ett högt tempo och gillar varierande arbetsuppgifter? Då kan du vara den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Grocery/retail fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "d319b6de096ba5",
+      "title": "Truckförare med erfarenhet av skjutstativ och höglyftande plocktruck",
+      "company": "Shark Bemanning AB",
+      "location": "Upplands Väsby",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://sharkbemanning.teamtailor.com/jobs/8760622-truckforare-med-erfarenhet-av-skjutstativ-och-hoglyftande-plocktruck/applications/new?promotion=2301768-arbetsformedlingen",
+      "published_at": "2026-11-18T11:32:18",
+      "deadline": "2027-05-17",
+      "employment_type": "Heltid",
+      "description": "Är du en erfaren truckförare som trivs i en fartfylld lagermiljö? Har du god truckvana, särskilt av skjutstativtruck och höglyftande plocktruck? Behärskar du både svenska och engelska? Då kan vi ha jobbet för dig! SHARK Bemanning söker nu en erfaren och ansvarstagande truckförare till ett spännande uppdrag hos en av våra kunder inom lager och logistik i Rosersberg. Vi söker dig som har gedigen erfarenhet av truckkörning, är noggrann i ditt arbete och trivs i ett högt tempo där säkerhet, effektivitet och kvalitet står i fokus. Om tjänsten Som truckförare arbetar du i en större lager- och logistikverksamhet där du blir en viktig del av det dagliga flödet. Arbetet innebär varierande uppgifter inom truckkörning, godshantering och lagerlogistik. Du kommer framför allt att arbeta med skjutstativtruck (B3) och höglyftande plocktruck (B4). Du ansvarar för att gods hanteras och förflyttas på ett effektivt och säkert sätt samtidigt som du bidrar till att lagerverksamheten fungerar smidigt. Arbetsuppgifter Truckkörning med framför allt skjutstativtruck (B3) och höglyftande plocktruck (B4). Godshantering och förflyttning av varor inom lagret. Lastning och lossning av inkommande och utgående gods. Plockning och hantering av lagerartiklar. Förflyttning och placering av gods på lagerplatser. Löpande lagerhantering och materialförflyttning. Säkerställa att gods hanteras korrekt och enligt gällande rutiner. Bidra till ordning, struktur och säkerhet på arbetsplatsen. Samarbeta med kollegor för att upprätthålla ett effektivt lagerflöde. Vi söker dig som För att trivas och lyckas i rollen ser vi att du är en erfaren truckförare som känner dig trygg bakom trucken och har god vana av att hantera olika typer av gods i en större lagerverksamhet. Vi söker dig som: Har gedigen och dokumenterad erfarenhet av truckkörning inom lager eller logistik. Har särskilt god erfarenhet av skjutstativtruck (B3) och höglyftande plocktruck (B4). Har giltigt truckkort A1–A4 och B1–B4. Behärskar svenska och engelska i tal och skrift. Har god förståelse för lagerflöden och godshantering. Är noggrann, ansvarstagande och säkerhetsmedveten. Trivs med att arbeta i ett högt tempo. Har god samarbetsförmåga och en positiv inställning. Kan arbeta både självständigt och i team. Erfarenhet av skjutstativtruck (B3) och höglyftande plocktruck (B4) är särskilt viktigt för tjänsten. Vi erbjuder Ett spännande uppdrag hos en etablerad aktör inom logistikbranschen. En arbetsplats med högt tempo och varierande arbetsuppgifter. Arbetstider på dagtid, måndag till fredag. En engagerad konsultchef från SHARK Bemanning som följer dig under uppdraget. Möjlighet att utvecklas inom lager och logistik. Om tjänsten Arbetsplats: Rosersberg, Stockholm. Arbetstider: Måndag–fredag kl. 07.00–16.00. Tjänst: Truckförare / Lagermedarbetare. Anställning: Konsultuppdrag via SHARK Bemanning. Om SHARK Bemanning SHARK Bemanning är ett bemannings- och rekryteringsföretag med fokus på lager, logistik, transport, e-handel och industri. Vi tror på nära samarbeten, engagerade medarbetare och långsiktiga relationer. Som konsult hos oss får du en personlig konsultchef som finns tillgänglig under hela ditt uppdrag och arbetar för att du ska trivas och utvecklas i din roll. Ansökan Låter detta som rätt utmaning för dig? Skicka in din ansökan redan idag! Urval och intervjuer sker löpande och tjänsten kan komma att tillsättas innan sista ansökningsdatum. Välkommen med din ansökan till SHARK Bemanning!",
+      "duration": "6 månader · Full-time",
+      "skills": [
+        "Truckkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Är du en erfaren truckförare som trivs i en fartfylld lagermiljö? Har du god truckvana, särskilt av skjutstativtruck och höglyftande plocktruck? Behärskar du både svenska och engelska? Då kan vi ha jobbet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 62,
+      "match_reason": "Warehouse/logistics fallback",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "d0aa98b7815d7a",
+      "title": "Är du vår nästa servicestjärna?",
+      "company": "Heat Restauranger AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "restaurant",
+      "source": "Platsbanken",
+      "url": "https://karriar.heatrestauranger.se/jobs/8939222-ar-du-var-nasta-servicestjarna?promotion=2360732-arbetsformedlingen",
+      "published_at": "2026-12-23T10:49:50",
+      "deadline": "2027-06-21",
+      "employment_type": "Heltid",
+      "description": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande. Vårt fokus är lunchbuffé tillagad från grunden i våra egna kök, men vi jobbar även med catering av alla de slag till företag i våra närområden. Våra menyer är centralt planerade och utifrån recept kan vi bibehålla Heats kvalitet och hjärta Vi finns för närvarande i Malmö, Stockholm, Eskilstuna, Uppsala, Västerås, Örebro, Gävle, Sandviken, Sundsvall, Östersund och Umeå. Om tjänsten Att vara restaurangmedarbetare hos oss innebär omväxling och ett stundtals högt tempo. Du möter våra gäster i matsalen och i kassan, du tar hand om våra kalla och varma bufféer och ser till att de är snygga, påfyllda och rena. Du kommer också att få förbereda dressingar och olika tillbehör till den kalla buffén. Alla i teamet hjälps åt för att ge våra gäster deras bästa stund på dagen. Tjänsten är en tillsvidareanställning på heltid (100 %) med en inledande provanställning på sex månader, med placering på Heat Kista. Tillträde enligt överenskommelse. Om dig Du har någon tidigare erfarenhet av gästservice inom fastfood, restaurang eller café. Som person är du engagerad, social, positiv, lösningsfokuserad, ansvarsfull och gillar att jobba i team. All kommunikation hos oss sker på svenska så du måste vara flytande i språket i både tal och skrift. Vi erbjuder Ett roligt och omväxlande arbete i ett ambitiöst växande företag med kollektivavtal (Visita/HRF), friskvårdsbidrag, rabatterade naprapatbesök, rabatter på vårt sortiment, årlig kickoff och ett gott samarbete med kollegor och chefer. Goda utvecklingsmöjligheter finns för rätt person! Varmt välkommen med din ansökan och till Heatfamiljen!",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Om oss På Heat är kärleken till god mat och service vår största passion! Vi erbjuder våra gäster vällagad mat och ett varmt och personligt bemötande.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "match_score": 59,
+      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "f00e151031c3db",
+      "title": "Waynes Coffee pkhuset",
+      "company": "Sleep Good AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "restaurant",
+      "source": "Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31876986",
+      "published_at": "2026-12-19T21:05:55",
+      "deadline": "2027-01-18",
+      "employment_type": "Heltid",
+      "description": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm",
+      "duration": "Tills vidare · Part-time",
+      "skills": [],
+      "summary": "Söker en barista någon som har jobbat i café tidigare, söker en som kan jobba hel / deltid ring för mer info 0736944730 waynes Coffee i Pkhuset brevid NK varuhuset i Stockholm",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "apply_email": "Hanibal.silvson@hotmail.com",
+      "match_score": 59,
+      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "bb28246854b787",
+      "title": "Servis/barista",
+      "company": "Caffè L'Antico AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "restaurant",
+      "source": "Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31845780",
+      "published_at": "2026-12-13T18:38:05",
+      "deadline": "2027-01-12",
+      "employment_type": "Heltid",
+      "description": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker! Vi är ett etablerat café med en varm och välkomnande atmosfär där kvalitet, service och upplevelse står i fokus. Hos oss kompletteras kaffet även med servering av vin och öl i en avslappnad miljö. Nu söker vi dig som vill bli en del av vårt team och arbeta med både barista och servering. Om tjänsten Som barista och serveringspersonal hos oss kommer du att: Tillaga kaffe och drycker med hög kvalitet Servera vin och öl på ett professionellt sätt Ge personlig och varm service till våra gäster Arbeta med servering, kassa och daglig drift Bidra till en positiv stämning i teamet Vi söker dig som: . Behärskar svenska i tal och skrift Har erfarenhet från café, restaurang eller service (krav) Är social, stresstålig och gillar att arbeta i team Har ett genuint intresse för service (och gärna kaffe eller dryck) Är flexibel och kan arbeta både vardagar och helger Har kunskap om alkohollagen (meriterande) Är minst 20 år (Serverings ansvarig enig med alkohollag) (2010:1622) Vi erbjuder: En härlig arbetsplats med familjär känsla Möjlighet att utvecklas inom kaffe och service Ett varierande arbete i ett högt tempo Låter detta som något för dig? Skicka din ansökan med CV och en kort presentation till oss – vi ser fram emot att höra från dig! Start: Enligt överenskommelse Omfattning: Deltid / Heltid",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Vi söker barista & serveringspersonal till vårt café Älskar du kaffe, människor och ett högt tempo? Då kanske du är den vi söker!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "apply_email": "Espresso@caffelantico.se",
+      "match_score": 59,
+      "match_reason": "Restaurant/café fallback · Stockholm/Remote",
+      "first_seen": "2026-12-28",
+      "is_new": true
+    },
+    {
+      "id": "0773f6a0164feb",
+      "title": "Kock till restaurang på norra Öland",
+      "company": "sandvikfood handelsbolag",
+      "location": "Borgholm",
+      "region": "Kalmar län",
+      "category": "restaurant",
+      "source": "Platsbanken",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31900122",
+      "published_at": "2026-12-24T19:40:10",
+      "deadline": "2027-01-23",
+      "employment_type": "Heltid",
+      "description": "Sandviks Kvarn på Öland är en av världens största väderkvarnar och utan jämförelse Nordens största från 1856. Runt kvarnen ligger cafeteria, kiosk,restaurang,museum, flygfält, grill och pizzeria. Inför sommarsäsongen 2027 söker vi en kock till vår restaurang. Vi ser gärna att du har några års erfarenhet från yrket som kock. Du behöver också vara van vid att jobba i ett högt tempo, då det periodvis kan vara mycket gäster som besöker oss. Gratis boende kan ordnas nära till jobbet Sandvik Windmill at the swedish island Öland, is one of the biggest windmills in the world. Behind the mill its a café, kiosk, golf courses, airfields, grill and pizzeria. For the summer season 2027 we are looking for a chef to our restaurant. We prefer that you have a few years experience in the profession as a chef. You also need to be used to working fast, then it can periodically be a lot of guests who visit us. Free accommodation can be arranged close to work",
+      "duration": "3 månader · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Sandviks Kvarn på Öland är en av världens största väderkvarnar och utan jämförelse Nordens största från 1856. Runt kvarnen ligger cafeteria, kiosk,restaurang,museum, flygfält, grill och pizzeria.",
+      "is_stockholm": false,
+      "is_remote": false,
+      "offers_housing": true,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "apply_email": "info@sandvikskvarn.se",
+      "match_score": 55,
+      "match_reason": "Restaurant/café fallback",
+      "first_seen": "2026-12-28",
+      "is_new": true
     }
   ]
 }
