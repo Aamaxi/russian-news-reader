@@ -410,6 +410,7 @@ body {
   flex-direction: column;
   width: 100%;
   text-align: left;
+  text-decoration: none;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -2563,16 +2564,16 @@ button,
   pointer-events: none;
 }
 
-/* On PC/desktop (mouse), keep top header visible and fade cleanly instead of sliding sideways */
+/* On PC/desktop (mouse), render article as a real normal-flow page with a single scrollbar */
 @media (min-width: 641px) and (hover: hover) {
-  .site-header {
-    z-index: 55;
-    background: var(--bg);
-  }
-
   .reader-view {
-    top: 57px;
-    padding-top: 1.5rem;
+    position: static;
+    inset: auto;
+    z-index: auto;
+    background: transparent;
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
+    padding: 0 0 3.5rem;
     transform: none !important;
     transition: opacity 0.16s ease;
   }

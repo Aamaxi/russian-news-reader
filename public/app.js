@@ -1400,12 +1400,18 @@
     const showCategory = state.filter === "news";
     const fragment = document.createDocumentFragment();
     for (const { article, index } of visible) {
-      const card = document.createElement("button");
-      card.type = "button";
+      const card = document.createElement("a");
+      card.href = `#article-${index}`;
       card.className = "article-card";
       card.dataset.articleId = getArticleId(article);
       if (isRead(article)) card.classList.add("is-read");
-      card.addEventListener("click", () => openArticle(index, true));
+      card.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        event.preventDefault();
+        openArticle(index, true);
+      });
 
       if (article.image) {
         card.classList.add("is-hero");
@@ -1584,14 +1590,23 @@
       state.readerCloseTimer = null;
     }
 
+    const desktopMode = window.matchMedia("(min-width: 641px) and (hover: hover)").matches;
+    if (desktopMode && state.activeView === "list") {
+      state.desktopListScrollY = window.scrollY;
+    }
+
     state.activeView = "reader";
     els.cardsView.hidden = true;
     els.tutorView.hidden = true;
     els.studyView.hidden = true;
-    els.listView.hidden = false;
+    els.listView.hidden = desktopMode;
 
     els.readerView.style.overflowY = "";
-    if (pushHash) {
+    if (desktopMode) {
+      els.readerView.classList.remove("is-slide-out");
+      els.readerView.hidden = false;
+      window.scrollTo(0, 0);
+    } else if (pushHash) {
       els.readerView.classList.add("is-slide-out");
       els.readerView.hidden = false;
       els.readerView.scrollTop = 0;
@@ -1606,8 +1621,9 @@
   }
 
   function closeArticle(clearHash = false) {
+    const desktopMode = window.matchMedia("(min-width: 641px) and (hover: hover)").matches;
     const returningFromReader = state.activeView === "reader";
-    const shouldAnimate = state.animateNextClose;
+    const shouldAnimate = state.animateNextClose && !desktopMode;
     state.animateNextClose = false;
     state.activeIndex = null;
     state.activeView = "list";
@@ -1632,6 +1648,9 @@
       els.studyView.hidden = true;
       els.listView.hidden = false;
       updateActiveNavUI("list");
+      if (desktopMode) {
+        window.scrollTo(0, state.desktopListScrollY || 0);
+      }
     } else {
       hideReaderImmediately();
       els.cardsView.hidden = true;
