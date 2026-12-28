@@ -518,20 +518,10 @@
     return true;
   }
 
-  function getInitialTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(THEME_KEY, theme);
-    const isDark = theme === "dark";
-    els.themeIcon.textContent = isDark ? "☀" : "☾";
-    els.themeLabel.textContent = isDark ? "Light" : "Dark";
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", "dark");
     const meta = document.getElementById("theme-color-meta");
-    if (meta) meta.setAttribute("content", isDark ? "#141312" : "#faf9f6");
+    if (meta) meta.setAttribute("content", "#141312");
   }
 
   function updateActiveNavUI(view) {
@@ -3494,11 +3484,6 @@
       closeMobileMenu();
     });
 
-    els.themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") || "light";
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
     els.tutorBtn.addEventListener("click", () => openTutorView(true));
     els.tutorBackBtn.addEventListener("click", () => closeArticle(true));
     els.startExamBtn.addEventListener("click", startExam);
@@ -4782,7 +4767,7 @@
   }
 
   async function init() {
-    applyTheme(getInitialTheme());
+    applyTheme();
     updateSyncUI();
     updateDueBadge();
     bindEvents();

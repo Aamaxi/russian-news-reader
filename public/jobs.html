@@ -1,22 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Jobs Radar — Swedish Internships, CV Tailor &amp; Cover Letters</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("russian-reader-theme");
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -577,7 +566,6 @@
         <button type="button" class="btn-ghost" id="bot-toggle-btn">🤖 Auto-Apply Queue</button>
         <button type="button" class="btn-ghost" id="prefs-toggle-btn">📄 My CV &amp; Filters</button>
         <a href="index.html" class="btn-ghost">← Back</a>
-        <button type="button" class="btn-ghost" id="theme-btn" aria-label="Toggle theme">Theme</button>
       </div>
     </div>
   </header>
@@ -1664,13 +1652,6 @@
       syncPrefsFromInputs();
       saveUserState(true);
       renderJobs();
-    });
-
-    $("theme-btn").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("russian-reader-theme", next); } catch {}
     });
 
     $("prefs-toggle-btn").addEventListener("click", () => {
