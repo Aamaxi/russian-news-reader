@@ -622,9 +622,13 @@
             <label class="cat-check"><input type="checkbox" data-cat="restaurant" checked> Restaurant &amp; Café</label>
           </div>
 
-          <label class="cat-check" style="margin-bottom:0.75rem;">
+          <label class="cat-check" style="margin-bottom:0.45rem;">
             <input type="checkbox" id="hide-senior-check" checked>
-            Hide Senior / Lead / Manager roles (keep internships &amp; junior/mid)
+            Hide Senior / Lead / Manager / Chef roles
+          </label>
+          <label class="cat-check" style="margin-bottom:0.75rem;">
+            <input type="checkbox" id="hide-grad-check" checked>
+            Hide Master's / PhD-only roles (keep Bachelor &amp; open roles)
           </label>
 
           <label class="field-label" for="home-area-input">My Home Area / Preferred Places (auto-detected from CV)</label>
@@ -718,8 +722,10 @@
     const SYNC_KEY = "russian-reader-sync-key";
     const DEFAULT_EXCLUDES = "äldreomsorg, hemtjänst, äldreboende, vårdbiträde, undersköterska, personlig assistent, äldrevård, sjuksköterska, omsorg, elderly care";
     const HARD_ELDERLY_RE = /\b(äldreomsorg\w*|äldreboende\w*|hemtjänst\w*|vårdbiträde\w*|underskötersk\w*|personlig\s+assisten\w*|äldrevård\w*|sjukskötersk\w*|boendestödjare\w*|elderly\s+care|nursing\s+home|home\s+care)\b/i;
-    const SENIOR_ROLE_RE = /\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|engineering\s+manager|it[\s-]?chef|utvecklingschef|avdelningschef)\b/i;
+    const SENIOR_ROLE_RE = /\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|manager\b|\w*chef\b|projektledare|forskare|doktorand|phd\b|postdoc|expert\b)\b/i;
     const ENTRY_OVERRIDE_RE = /\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|junior|student|entry[\s-]?level)\b/i;
+    const REQUIRES_GRAD_RE = /\b(master'?s\s+(?:student|degree|level|program|thesis)|masterstudent|masterexamen|pursuing\s+a\s+master|enrolled\s+in\s+a\s+master|m\.?sc\.?\s+(?:student|degree|required)|civilingenjörsexamen|phd\s+(?:student|degree|candidate|required)|doktorand|doctoral\s+degree|postdoc)\b/i;
+    const ACCEPTS_BACHELOR_RE = /\b(bachelor|kandidat|undergraduate|högskoleingenjör|b\.?sc\.?|first[\s-]?year|second[\s-]?year)\b/i;
     const STOCKHOLM_AREA_RE = /\b(stockholm\w*|solna|sundbyberg|kista|nacka|täby|danderyd|lidingö|huddinge|botkyrka|haninge|tyresö|järfälla|sollentuna|upplands[\s-]?väsby|upplands[\s-]?bro|vallentuna|sigtuna|märsta|arlanda|södertälje|värmdö|österåker|nynäshamn|ekerö|salem|norrtälje|bromma|kungsholmen|södermalm|östermalm|vasastan|barkarby|farsta|skärholmen|älvsjö|liljeholmen|hammarby|sickla|arenastaden|flemingsberg|tumba)\b/i;
     const REMOTE_RE = /\b(remote|distans|hemarbete|work\s+from\s+home|worldwide|europe|anywhere)\b/i;
     const HOUSING_RE = /\b(boende\s+ingår|fri\s+bostad|fritt\s+boende|gratis\s+boende|personalboende|personalbostad|vi\s+ordnar\s+boende|hjälper\s+(?:dig\s+)?med\s+boende|bostad\s+erbjuds|boende\s+erbjuds|free\s+housing|housing\s+(?:provided|included|offered)|accommodation\s+(?:provided|included|offered)|relocation\s+package|relocation\s+support)\b/i;
@@ -765,11 +771,18 @@
       );
     }
 
+    function isGradOnlyJob(job) {
+      if (job.requires_grad_degree !== undefined) return Boolean(job.requires_grad_degree);
+      const txt = `${job.title || ""} ${(job.description || "").slice(0, 2200)}`;
+      return REQUIRES_GRAD_RE.test(txt) && !ACCEPTS_BACHELOR_RE.test(txt);
+    }
+
     function createDefaultUserState() {
       return {
         cvText: "",
         coverTemplate: "",
         hideSenior: true,
+        hideGrad: true,
         locationFilter: "stockholm_housing",
         homeArea: "Stockholm",
         enabledCategories: {
@@ -898,6 +911,7 @@
       $("include-keywords").value = app.user.includeKeywords || "";
       $("exclude-keywords").value = app.user.excludeKeywords || DEFAULT_EXCLUDES;
       $("hide-senior-check").checked = app.user.hideSenior !== false;
+      $("hide-grad-check").checked = app.user.hideGrad !== false;
       if (!app.user.homeArea && app.user.cvText) {
         app.user.homeArea = detectAreasFromCv(app.user.cvText) || "Stockholm";
       }
@@ -957,6 +971,10 @@
       if (HARD_ELDERLY_RE.test(text)) return false;
 
       if (app.user.hideSenior !== false && SENIOR_ROLE_RE.test(job.title || "") && !ENTRY_OVERRIDE_RE.test(job.title || "")) {
+        return false;
+      }
+
+      if (app.user.hideGrad !== false && isGradOnlyJob(job)) {
         return false;
       }
 
@@ -1242,7 +1260,7 @@
               company: j.company,
               location: j.location,
               category: j.category,
-              snippet: (j.description || "").slice(0, 300),
+              snippet: (j.description || "").slice(0, 950),
             })),
           }),
         });
@@ -1455,12 +1473,18 @@
       app.user.excludeKeywords = $("exclude-keywords").value;
       app.user.homeArea = $("home-area-input").value.trim() || detectAreasFromCv(app.user.cvText) || "Stockholm";
       app.user.hideSenior = $("hide-senior-check").checked;
+      app.user.hideGrad = $("hide-grad-check").checked;
       document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
         app.user.enabledCategories[cb.dataset.cat] = cb.checked;
       });
     }
 
     $("hide-senior-check").addEventListener("change", () => {
+      syncPrefsFromInputs();
+      saveUserState(true);
+      renderJobs();
+    });
+    $("hide-grad-check").addEventListener("change", () => {
       syncPrefsFromInputs();
       saveUserState(true);
       renderJobs();
