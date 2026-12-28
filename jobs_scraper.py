@@ -1567,13 +1567,15 @@ def notify_high_match_jobs(new_jobs: list[dict[str, Any]]) -> None:
     )[0]
     prefix = "☀️ New Summer Internship" if top.get("category") == "summer_internship" else "🎯 New Job Match"
     extra = f" (+{len(new_jobs) - 1} more)" if len(new_jobs) > 1 else ""
+    job_id = str(top.get("id") or "").strip()
+    target_url = f"/jobs.html?job={urllib.parse.quote(job_id)}" if job_id else "/jobs.html"
     payload = json.dumps(
         {
             "action": "notify_job",
             "secret": notify_secret,
             "title": f"{prefix}: {top.get('company')}{extra}",
             "body": f"{top.get('title')} ({top.get('location')})",
-            "url": "/jobs.html",
+            "url": target_url,
             "count": len(new_jobs),
         }
     ).encode("utf-8")

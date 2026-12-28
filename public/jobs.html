@@ -374,6 +374,11 @@
     }
 
     .job-card.is-wanted { border-color: var(--accent); }
+    .job-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
+      scroll-margin-top: 76px;
+    }
     .job-card.is-applied { opacity: 0.78; }
 
     .job-top {
@@ -928,6 +933,7 @@
       syncKey: localStorage.getItem(SYNC_KEY) || "",
       activeTab: "summer",
       search: "",
+      targetJobId: (new URLSearchParams(window.location.search).get("job") || "").trim(),
       expandedIds: new Set(),
       activeJob: null,
       activeDocTab: "cv",
@@ -1148,6 +1154,7 @@
     }
 
     function passesUserFilters(job) {
+      if (app.targetJobId && job.id === app.targetJobId) return true;
       if (!passesBaseFilters(job)) return false;
 
       if (app.activeTab === "wanted") return Boolean(app.user.wanted?.[job.id]);
@@ -1202,6 +1209,9 @@
         .filter(passesUserFilters)
         .map((j) => ({ job: j, eff: getEffectiveScore(j) }))
         .sort((a, b) => {
+          const aT = app.targetJobId && a.job.id === app.targetJobId ? 1 : 0;
+          const bT = app.targetJobId && b.job.id === app.targetJobId ? 1 : 0;
+          if (aT !== bT) return bT - aT;
           const aW = app.user.wanted?.[a.job.id] ? 1 : 0;
           const bW = app.user.wanted?.[b.job.id] ? 1 : 0;
           if (aW !== bW) return bW - aW;
@@ -1232,6 +1242,7 @@
         const isWanted = Boolean(app.user.wanted?.[job.id]);
         const isApplied = Boolean(app.user.applied?.[job.id]);
         const isExpanded = app.expandedIds.has(job.id);
+        const isHighlighted = Boolean(app.targetJobId && job.id === app.targetJobId);
         let scoreBadgeHtml = "";
         if (eff.isAi && eff.score !== null) {
           const scoreCls = eff.score >= 75 ? "is-high" : eff.score >= 50 ? "is-med" : "is-low";
@@ -1243,7 +1254,8 @@
         }
 
         const card = document.createElement("article");
-        card.className = `job-card${isWanted ? " is-wanted" : ""}${isApplied ? " is-applied" : ""}`;
+        card.id = `job-card-${job.id}`;
+        card.className = `job-card${isWanted ? " is-wanted" : ""}${isApplied ? " is-applied" : ""}${isHighlighted ? " is-highlighted" : ""}`;
 
         const deadlineStr = job.deadline ? ` · Apply by ${job.deadline}` : "";
         const catLabel = CAT_LABELS[job.category] || job.category;
@@ -1936,7 +1948,25 @@
           }
         }
       } catch {}
+      if (app.targetJobId) {
+        const target = (app.feed.jobs || []).find((j) => j.id === app.targetJobId);
+        if (target) {
+          app.expandedIds.add(target.id);
+          if (!isSummerJob(target) && app.activeTab === "summer") {
+            app.activeTab = "all";
+            document.querySelectorAll("#feed-tabs .tab-btn").forEach((b) => {
+              b.classList.toggle("active", b.dataset.tab === "all");
+            });
+          }
+        }
+      }
       renderJobs();
+      if (app.targetJobId) {
+        const cardEl = document.getElementById(`job-card-${app.targetJobId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
       await pullCloudState();
       autoScoreVisibleJobs(false);
     }
