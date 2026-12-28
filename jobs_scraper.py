@@ -133,6 +133,160 @@ def is_elderly_care(title: str, description: str, occupation: str = "") -> bool:
     return bool(ELDERLY_CARE_RE.search(head))
 
 
+SENIOR_ROLE_RE = re.compile(
+    r"\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|engineering\s+manager|it[\s-]?chef|utvecklingschef|avdelningschef)\b",
+    re.IGNORECASE,
+)
+ENTRY_OVERRIDE_RE = re.compile(
+    r"\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|junior|student|entry[\s-]?level)\b",
+    re.IGNORECASE,
+)
+
+SKILL_RULES: list[tuple[str, str]] = [
+    ("Python", r"\bpython\b"),
+    ("TypeScript", r"\btypescript\b"),
+    ("JavaScript", r"\bjavascript\b"),
+    ("React", r"\breact\b"),
+    ("Node.js", r"\bnode\.?js\b"),
+    ("Java", r"\bjava\b(?!script)"),
+    ("C# / .NET", r"(?:\bc#|c-sharp|\.net\b)"),
+    ("C / C++", r"(?:\bc\+\+|\bembedded\s+c\b)"),
+    ("Go", r"\bgolang\b|\bgo\s+developer\b"),
+    ("Rust", r"\brust\b"),
+    ("SQL", r"\b(?:sql|postgres|postgresql|mysql|mariadb)\b"),
+    ("AI / ML", r"\b(?:machine\s+learning|deep\s+learning|pytorch|tensorflow|\bai\b|artificiell\s+intelligens)\b"),
+    ("LLM / Agents", r"\b(?:llm|openai|langchain|rag\b|generative\s+ai|gen\s*ai)\b"),
+    ("Docker", r"\bdocker\b"),
+    ("Kubernetes", r"\b(?:kubernetes|k8s)\b"),
+    ("AWS", r"\baws\b|amazon\s+web\s+services"),
+    ("Azure", r"\bazure\b"),
+    ("GCP", r"\bgcp\b|google\s+cloud"),
+    ("Linux", r"\blinux\b|\bubuntu\b"),
+    ("Git", r"\bgit\b|\bgithub\b|\bgitlab\b"),
+    ("M365 / Windows", r"\b(?:microsoft\s*365|office\s*365|m365|intune|windows\s+server)\b"),
+    ("Active Directory", r"\b(?:active\s+directory|entra\s+id)\b"),
+    ("Networking", r"\b(?:tcp/ip|nätverk|networking|cisco|firewall|vpn)\b"),
+    ("Embedded", r"\b(?:embedded|inbyggda\s+system|firmware|rtos)\b"),
+    ("Truckkort", r"\btruckkort\b|\btruck\s+[ab]\d?\b"),
+    ("B-körkort", r"\bb[\s-]?körkort\b|\bkörkort\s+b\b"),
+    ("Swedish", r"\b(?:svenska|swedish)\b"),
+    ("English", r"\b(?:engelska|english)\b"),
+]
+COMPILED_SKILLS = [(label, re.compile(pat, re.IGNORECASE)) for label, pat in SKILL_RULES]
+
+
+def is_senior_role(title: str) -> bool:
+    t = title or ""
+    if ENTRY_OVERRIDE_RE.search(t):
+        return False
+    return bool(SENIOR_ROLE_RE.search(t))
+
+
+def extract_duration(
+    title: str,
+    description: str,
+    raw_duration: str = "",
+    working_hours: str = "",
+    emp_type: str = "",
+) -> str:
+    combined = f"{title} {raw_duration} {emp_type} {description[:1200]}"
+    parts: list[str] = []
+
+    # Detect seasonal / internship timing
+    if re.search(r"\b(sommarjobb|sommarvikariat|sommar\s*202\d|summer\s+intern|summer\s+202\d|juni\s*[-–]\s*augusti|june\s*[-–]\s*august)\b", combined, re.IGNORECASE):
+        parts.append("Summer")
+    elif re.search(r"\b(vår\s*202\d|vårtermin|spring\s+202\d|spring\s+intern)\b", combined, re.IGNORECASE):
+        parts.append("Spring")
+    elif re.search(r"\b(höst\s*202\d|hösttermin|autumn\s+202\d|fall\s+202\d)\b", combined, re.IGNORECASE):
+        parts.append("Autumn")
+
+    # Detect explicit month/week duration (e.g. "6 månader", "3-6 months", "10 weeks")
+    m_dur = re.search(
+        r"\b(\d{1,2}\s*[-–]\s*\d{1,2}\s*(?:månader|mån|veckor|months?|weeks?)|\d{1,2}\s*(?:månader|mån|veckor|months?|weeks?))\b",
+        combined,
+        re.IGNORECASE,
+    )
+    if m_dur:
+        parts.append(m_dur.group(1).strip())
+    elif raw_duration:
+        rd_l = raw_duration.lower()
+        if "tillsvidare" in rd_l:
+            parts.append("Permanent (Tillsvidare)")
+        elif "6 månader eller längre" in rd_l:
+            parts.append("6+ months")
+        elif "3 månader" in rd_l:
+            parts.append("3–6 months")
+        elif "11 dagar" in rd_l or "3 mån" in rd_l:
+            parts.append("Short-term (<3 mo)")
+        elif "sommar" in rd_l:
+            if "Summer" not in parts:
+                parts.append("Summer")
+        else:
+            parts.append(raw_duration)
+    elif re.search(r"\b(tillsvidare|permanent)\b", combined, re.IGNORECASE):
+        parts.append("Permanent")
+    elif re.search(r"\b(visstid|tidsbegränsad|fixed[\s-]?term|vikariat|extrajobb|behovsanställning)\b", combined, re.IGNORECASE):
+        parts.append("Fixed-term / Extra")
+
+    # Working hours (Full-time / Part-time)
+    wh_src = f"{working_hours} {title} {description[:500]}".lower()
+    if "deltid" in wh_src or "part-time" in wh_src or "part time" in wh_src or "extrajobb" in wh_src:
+        parts.append("Part-time")
+    elif "heltid" in wh_src or "full-time" in wh_src or "full time" in wh_src or working_hours:
+        parts.append("Full-time" if "heltid" in wh_src or "full" in wh_src else working_hours)
+
+    # Deduplicate preserving order
+    clean: list[str] = []
+    for p in parts:
+        if p and p not in clean:
+            clean.append(p)
+    return " · ".join(clean[:3]) if clean else "Duration not specified"
+
+
+def extract_skills(title: str, description: str) -> list[str]:
+    text = f"{title} {description[:2500]}"
+    found: list[str] = []
+    for label, regex in COMPILED_SKILLS:
+        if regex.search(text):
+            found.append(label)
+            if len(found) >= 6:
+                break
+    return found
+
+
+def extract_summary(description: str) -> str:
+    text = strip_html(description)
+    if not text:
+        return ""
+    if len(text) <= 220:
+        return text
+    cut = text[:220]
+    last_dot = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if last_dot >= 95:
+        return cut[: last_dot + 1].strip()
+    last_space = cut.rfind(" ")
+    return (cut[:last_space] if last_space > 80 else cut).rstrip(" ,;:-") + "…"
+
+
+def enrich_job(
+    job: dict[str, Any],
+    raw_duration: str = "",
+    working_hours: str = "",
+    emp_type: str = "",
+    apply_email: str = "",
+) -> dict[str, Any]:
+    title = job.get("title", "")
+    desc = job.get("description", "")
+    job["duration"] = job.get("duration") or extract_duration(
+        title, desc, raw_duration, working_hours or job.get("employment_type", ""), emp_type
+    )
+    job["skills"] = job.get("skills") or extract_skills(title, desc)
+    job["summary"] = job.get("summary") or extract_summary(desc)
+    if apply_email and not job.get("apply_email"):
+        job["apply_email"] = apply_email
+    return job
+
+
 def classify_job(title: str, description: str, hint: str = "") -> str:
     t = (title or "").lower()
     d = f"{t} {(description or '')[:500].lower()}"
@@ -278,7 +432,7 @@ def scrape_platsbanken() -> list[dict[str, Any]]:
             description = strip_html(desc_obj.get("text") or desc_obj.get("text_formatted") or "")
             occupation = strip_html((hit.get("occupation") or {}).get("label"))
 
-            if not title or is_elderly_care(title, description, occupation):
+            if not title or is_elderly_care(title, description, occupation) or is_senior_role(title):
                 continue
 
             addr = hit.get("workplace_address") or {}
@@ -292,12 +446,15 @@ def scrape_platsbanken() -> list[dict[str, Any]]:
                 or hit.get("webpage_url")
                 or (f"https://arbetsformedlingen.se/platsbanken/annonser/{ad_id}" if ad_id else "")
             )
+            apply_email = str(app_details.get("email") or "").strip()
             if not apply_url:
                 continue
 
             published = str(hit.get("publication_date") or "")[:19]
             deadline = str(hit.get("application_deadline") or "")[:10]
-            emp_type = strip_html((hit.get("working_hours_type") or {}).get("label"))
+            working_hours = strip_html((hit.get("working_hours_type") or {}).get("label"))
+            raw_duration = strip_html((hit.get("duration") or {}).get("label"))
+            emp_type_label = strip_html((hit.get("employment_type") or {}).get("label"))
             category = classify_job(title, description, hint)
 
             job = {
@@ -311,9 +468,10 @@ def scrape_platsbanken() -> list[dict[str, Any]]:
                 "url": apply_url,
                 "published_at": published,
                 "deadline": deadline,
-                "employment_type": emp_type,
+                "employment_type": working_hours,
                 "description": description[:3500],
             }
+            enrich_job(job, raw_duration=raw_duration, working_hours=working_hours, emp_type=emp_type_label, apply_email=apply_email)
             score, reason = compute_baseline_score(job)
             job["match_score"] = score
             job["match_reason"] = reason
@@ -337,7 +495,7 @@ def scrape_greenhouse() -> list[dict[str, Any]]:
         for item in data.get("jobs") or []:
             title = strip_html(item.get("title"))
             location = strip_html((item.get("location") or {}).get("name")) or "Sweden"
-            if not title or not sweden_re.search(location):
+            if not title or not sweden_re.search(location) or is_senior_role(title):
                 continue
 
             description = strip_html(item.get("content"))
@@ -366,6 +524,7 @@ def scrape_greenhouse() -> list[dict[str, Any]]:
                 "employment_type": "",
                 "description": description[:3500],
             }
+            enrich_job(job)
             score, reason = compute_baseline_score(job)
             job["match_score"] = min(98, score + 4)  # Direct major company board bonus
             job["match_reason"] = reason
@@ -391,7 +550,7 @@ def scrape_remotive() -> list[dict[str, Any]]:
         title = strip_html(item.get("title"))
         company = strip_html(item.get("company_name")) or "Remote Company"
         loc = strip_html(item.get("candidate_required_location")) or "Worldwide"
-        if not title or not europe_re.search(loc) or not entry_re.search(title):
+        if not title or not europe_re.search(loc) or not entry_re.search(title) or is_senior_role(title):
             continue
 
         description = strip_html(item.get("description"))
@@ -417,6 +576,7 @@ def scrape_remotive() -> list[dict[str, Any]]:
             "employment_type": strip_html(item.get("job_type")),
             "description": description[:3500],
         }
+        enrich_job(job)
         score, reason = compute_baseline_score(job)
         job["match_score"] = score
         job["match_reason"] = reason
@@ -436,7 +596,7 @@ def deduplicate_jobs(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return (is_direct, len(j.get("description") or ""))
 
     for job in candidates:
-        if is_elderly_care(job.get("title", ""), job.get("description", "")):
+        if is_elderly_care(job.get("title", ""), job.get("description", "")) or is_senior_role(job.get("title", "")):
             continue
         url_norm = str(job.get("url") or "").split("?")[0].rstrip("/").lower()
         key = dedupe_key(job.get("company", ""), job.get("title", ""))
@@ -518,7 +678,7 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
     # Keep unexpired existing jobs within retention window
     retained: list[dict[str, Any]] = []
     for old in existing_jobs:
-        if is_elderly_care(old.get("title", ""), old.get("description", "")):
+        if is_elderly_care(old.get("title", ""), old.get("description", "")) or is_senior_role(old.get("title", "")):
             continue
         deadline = str(old.get("deadline") or "")[:10]
         if deadline and deadline < today_iso:
@@ -527,6 +687,7 @@ def update_jobs(output_path: Path = JOBS_PATH) -> None:
         if seen_date and seen_date < cutoff_iso:
             continue
         old["is_new"] = False
+        enrich_job(old)
         retained.append(old)
 
     # Deduplicate fresh + retained (fresh wins on ties if richer/newer)

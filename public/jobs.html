@@ -377,6 +377,40 @@
       color: var(--ink-muted);
     }
 
+    .job-summary {
+      margin: 0.45rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .job-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-top: 0.52rem;
+    }
+
+    .skill-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .badge.is-duration {
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface-subtle));
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
     .job-desc {
       margin-top: 0.7rem;
       padding: 0.75rem;
@@ -554,6 +588,11 @@
             <label class="cat-check"><input type="checkbox" data-cat="restaurant" checked> Restaurant &amp; Café</label>
           </div>
 
+          <label class="cat-check" style="margin-bottom:0.75rem;">
+            <input type="checkbox" id="hide-senior-check" checked>
+            Hide Senior / Lead / Manager roles (keep internships &amp; junior/mid)
+          </label>
+
           <label class="field-label" for="include-keywords">Boost / Priority Keywords (comma-separated)</label>
           <input type="text" id="include-keywords" class="input" placeholder="e.g. python, ai, machine learning, internship, stockholm">
 
@@ -618,6 +657,7 @@
           <button type="button" class="btn-ghost btn-sm" id="modal-regen-btn">↻ Regenerate</button>
           <button type="button" class="btn-ghost btn-sm" id="modal-copy-btn">📋 Copy</button>
           <button type="button" class="btn-primary btn-sm" id="modal-print-btn">🖨 Print / Save PDF</button>
+          <a href="#" class="btn-ghost btn-sm" id="modal-email-link" hidden>✉ Email Draft</a>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm" id="modal-apply-link">Apply ↗</a>
         </div>
       </div>
@@ -636,6 +676,8 @@
     const SYNC_KEY = "russian-reader-sync-key";
     const DEFAULT_EXCLUDES = "äldreomsorg, hemtjänst, äldreboende, vårdbiträde, undersköterska, personlig assistent, äldrevård, sjuksköterska, omsorg, elderly care";
     const HARD_ELDERLY_RE = /\b(äldreomsorg\w*|äldreboende\w*|hemtjänst\w*|vårdbiträde\w*|underskötersk\w*|personlig\s+assisten\w*|äldrevård\w*|sjukskötersk\w*|boendestödjare\w*|elderly\s+care|nursing\s+home|home\s+care)\b/i;
+    const SENIOR_ROLE_RE = /\b(senior|sr\.?|staff\s+engineer|principal|architect|arkitekt|tech\s+lead|team\s+lead|lead\s+(?:engineer|developer|software|data|ml|ai|architect|devops)|head\s+of|director|vp\b|vice\s+president|chief\b|cto\b|cio\b|engineering\s+manager|it[\s-]?chef|utvecklingschef|avdelningschef)\b/i;
+    const ENTRY_OVERRIDE_RE = /\b(intern|internship|praktik|praktikant|trainee|sommarjobb|exjobb|thesis|junior|student|entry[\s-]?level)\b/i;
 
     const CAT_LABELS = {
       internship_tech: "Tech & AI Internship",
@@ -650,6 +692,7 @@
       return {
         cvText: "",
         coverTemplate: "",
+        hideSenior: true,
         enabledCategories: {
           internship_tech: true,
           coding_ai: true,
@@ -727,7 +770,6 @@
         localStorage.setItem(JOBS_STATE_KEY, JSON.stringify(app.user));
       } catch {}
       if (pushCloud && app.syncKey && app.syncKey.length >= 3) {
-        // Keep KV payload compact by trimming tailoredCache to 8 most recent entries
         const slimCache = {};
         for (const [k, v] of Object.entries(app.user.tailoredCache || {}).slice(-8)) {
           slimCache[k] = v;
@@ -776,6 +818,7 @@
       $("cover-template-input").value = app.user.coverTemplate || "";
       $("include-keywords").value = app.user.includeKeywords || "";
       $("exclude-keywords").value = app.user.excludeKeywords || DEFAULT_EXCLUDES;
+      $("hide-senior-check").checked = app.user.hideSenior !== false;
       document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
         cb.checked = app.user.enabledCategories[cb.dataset.cat] !== false;
       });
@@ -808,6 +851,10 @@
       const text = `${job.title || ""} ${job.company || ""} ${(job.description || "").slice(0, 800)}`;
       if (HARD_ELDERLY_RE.test(text)) return false;
 
+      if (app.user.hideSenior !== false && SENIOR_ROLE_RE.test(job.title || "") && !ENTRY_OVERRIDE_RE.test(job.title || "")) {
+        return false;
+      }
+
       const excludes = String(app.user.excludeKeywords || "")
         .split(",")
         .map((s) => s.trim().toLowerCase())
@@ -835,7 +882,8 @@
 
       if (app.search) {
         const q = app.search.toLowerCase();
-        if (!`${job.title} ${job.company} ${job.location} ${job.description || ""}`.toLowerCase().includes(q)) {
+        const skillsStr = Array.isArray(job.skills) ? job.skills.join(" ") : "";
+        if (!`${job.title} ${job.company} ${job.location} ${job.duration || ""} ${skillsStr} ${job.description || ""}`.toLowerCase().includes(q)) {
           return false;
         }
       }
@@ -886,6 +934,11 @@
 
         const deadlineStr = job.deadline ? ` · Apply by ${job.deadline}` : "";
         const catLabel = CAT_LABELS[job.category] || job.category;
+        const durationLabel = job.duration || job.employment_type || "Duration not specified";
+        const skillsHtml = Array.isArray(job.skills) && job.skills.length
+          ? `<div class="job-skills">${job.skills.map((s) => `<span class="skill-chip">${esc(s)}</span>`).join("")}</div>`
+          : "";
+        const summaryText = job.summary || (job.description ? job.description.slice(0, 210) + (job.description.length > 210 ? "…" : "") : "");
 
         card.innerHTML = `
           <div class="job-top">
@@ -893,12 +946,15 @@
               <div class="job-badges">
                 <span class="badge ${scoreCls}">${eff.score}% ${eff.isAi ? "CV match" : "match"}</span>
                 ${job.is_new ? '<span class="badge is-new">NEW</span>' : ""}
+                <span class="badge is-duration">📅 ${esc(durationLabel)}</span>
                 <span class="badge">${esc(catLabel)}</span>
                 <span class="badge">${esc(job.source || "")}</span>
               </div>
               <h3 class="job-title">${esc(job.title)}</h3>
               <p class="job-meta"><strong>${esc(job.company)}</strong> · ${esc(job.location)}${esc(deadlineStr)}</p>
               ${eff.reason ? `<p class="job-reason">${esc(eff.reason)}</p>` : ""}
+              ${summaryText && !isExpanded ? `<p class="job-summary">${esc(summaryText)}</p>` : ""}
+              ${skillsHtml}
             </div>
           </div>
           ${isExpanded ? `<div class="job-desc">${esc(job.description || "No full description provided — open the Apply link to view details.")}</div>` : ""}
@@ -907,7 +963,7 @@
             <a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">Apply ↗</a>
             <button type="button" class="btn-ghost btn-sm ${isWanted ? "is-active" : ""}" data-action="want">${isWanted ? "★ Wanted" : "☆ Want this"}</button>
             <button type="button" class="btn-ghost btn-sm ${isApplied ? "is-ok" : ""}" data-action="apply">${isApplied ? "✓ Applied" : "Mark applied"}</button>
-            <button type="button" class="btn-ghost btn-sm" data-action="expand">${isExpanded ? "Hide details" : "Details"}</button>
+            <button type="button" class="btn-ghost btn-sm" data-action="expand">${isExpanded ? "Hide full ad" : "Full ad"}</button>
             <button type="button" class="btn-ghost btn-sm" data-action="hide" aria-label="Hide job">✕</button>
           </div>
         `;
@@ -1124,6 +1180,20 @@
         ${(cl.paragraphs || []).map((p) => `<p class="cl-p">${esc(p)}</p>`).join("")}
         <p class="cl-p" style="white-space:pre-line;margin-top:1.1rem;">${esc(cl.signoff || "Best regards,\n[Your Name]")}</p>
       `;
+
+      const emailLink = $("modal-email-link");
+      if (app.activeJob?.apply_email) {
+        const subj = cl.subject || `Application: ${app.activeJob.title}`;
+        const bodyText = [
+          cl.greeting || "",
+          ...(cl.paragraphs || []),
+          cl.signoff || "",
+        ].filter(Boolean).join("\n\n");
+        emailLink.href = `mailto:${encodeURIComponent(app.activeJob.apply_email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`;
+        emailLink.hidden = false;
+      } else {
+        emailLink.hidden = true;
+      }
     }
 
     async function runTailor(job, forceFresh = false) {
@@ -1174,6 +1244,7 @@
       app.activeJob = job;
       $("modal-job-title").textContent = `${job.title} — ${job.company}`;
       $("modal-apply-link").href = job.url || "#";
+      $("modal-email-link").hidden = true;
       $("tailor-modal").hidden = false;
       setDocTab("cv");
       runTailor(job, false);
@@ -1243,10 +1314,17 @@
       app.user.coverTemplate = $("cover-template-input").value;
       app.user.includeKeywords = $("include-keywords").value;
       app.user.excludeKeywords = $("exclude-keywords").value;
+      app.user.hideSenior = $("hide-senior-check").checked;
       document.querySelectorAll("#cat-checks input[data-cat]").forEach((cb) => {
         app.user.enabledCategories[cb.dataset.cat] = cb.checked;
       });
     }
+
+    $("hide-senior-check").addEventListener("change", () => {
+      syncPrefsFromInputs();
+      saveUserState(true);
+      renderJobs();
+    });
 
     $("theme-btn").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
