@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T14:54:50+00:00",
+  "updated_at": "2026-12-28T16:54:09+00:00",
   "total": 260,
-  "new_count": 7,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -317,7 +317,7 @@
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2f9af0c6b2396f",
@@ -441,7 +441,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "acb0e17853fa8f",
@@ -469,7 +469,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f12353ce6778be",
@@ -2308,7 +2308,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2614028ae1319b",
@@ -5416,7 +5416,7 @@
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "531fdcb65d059a",
@@ -7571,7 +7571,7 @@
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7bad80337e4c31",
@@ -7715,7 +7715,7 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-28",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9c79ab4c670d5d",
