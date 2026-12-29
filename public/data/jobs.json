@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T12:55:24+00:00",
+  "updated_at": "2026-12-29T14:57:44+00:00",
   "total": 260,
-  "new_count": 7,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -9,6 +9,38 @@
     "Remotive"
   ],
   "jobs": [
+    {
+      "id": "4eb32631515e66",
+      "title": "Budbilschaufförer sökes till logistikföretag på Arlanda (Sommarjobb)",
+      "company": "Uniflex AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://karriar.uniflex.se/jobs/8884838-budbilschaufforer-sokes-till-logistikforetag-pa-arlanda-sommarjobb/applications/new?promotion=2368283-arbetsformedlingen",
+      "published_at": "2026-12-29T14:43:47",
+      "deadline": "2027-01-12",
+      "employment_type": "Heltid",
+      "description": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig! Vi på Uniflex söker nu budbilschaufförer för sommarjobb hos vår kund på Arlanda. Här får du möjlighet att arbeta hos ett välkänt internationellt logistikföretag där du blir en viktig del av den dagliga verksamheten. Som budbilschaufför ansvarar du för att hämta och leverera paket och försändelser till både företag och privatpersoner. Du utgår från kundens verksamhet på Arlanda och kör en större budbil inom ett tilldelat område. Arbetet är varierande och passar dig som gillar att vara i rörelse, träffa människor och ta eget ansvar. Du arbetar självständigt och är en viktig representant för vår kund, där ett professionellt bemötande och god service är en naturlig del av arbetsdagen. Dina huvudsakliga arbetsuppgifter: Hämta och leverera paket till företag och privatpersoner. Planera och genomföra leveranser på ett effektivt och säkert sätt. Lasta, lossa och hantera paket. Ge god service och säkerställa att leveranser sker enligt gällande rutiner och tidsramar. Vem är du? Vi söker dig som är ansvarstagande, noggrann och trivs med ett självständigt och fysiskt aktivt arbete. Du har ett naturligt servicetänk och tycker om att möta människor i ditt arbete. Eftersom arbetet innebär många leveranser under en arbetsdag är det viktigt att du kan hålla ett högt tempo utan att tumma på kvalitet eller säkerhet. Du behöver vara flexibel, lösningsorienterad och ha lätt för att planera och strukturera ditt arbete. Vi ser även att du har god körvana och känner dig trygg med att framföra en större bil i trafiken. Tidigare erfarenhet av transport eller service är meriterande, men det viktigaste är att du har rätt inställning och en vilja att lära dig. Vi söker dig som: Har B-körkort sedan minst två år tillbaka. Har goda kunskaper i svenska och engelska, både i tal och skrift. Kan arbeta heltid under den aktuella sommarperioden. Meriterande: Tidigare erfarenhet av budkörning, distribution eller transport. Erfarenhet av kundservice eller andra serviceyrken. God lokalkännedom i Stockholm och området kring Arlanda. Anställningsvillkor och övrig information: Tjänsten är ett sommarjobb på heltid med placering hos vår kund på Arlanda. Du blir anställd som konsult hos Uniflex och arbetar ute hos vår kund. Placering: Arlanda Omfattning: Heltid Anställningsform: Tidsbegränsad anställning under sommaren Start: Enligt överenskommelse, varierande startdatum utifrån behov Arbetstider: Måndag till fredag, kl. 09.00–18.00 eller 09.30–18.30 enligt schema. Eftersom arbetet sker inom en säkerhetskänslig verksamhet kommer en bakgrundskontroll och säkerhetsprövning att genomföras som en del av rekryteringsprocessen. Du behöver därför kunna styrka din sysselsättning under de senaste fem åren genom exempelvis arbetsgivarintyg eller studieintyg. Låter detta som ett sommarjobb för dig? Välkommen med din ansökan redan idag! Urval och intervjuer sker löpande. Om företaget Uniflex är ett av Sveriges ledande bemannings- och rekryteringsföretag med över 20 års erfarenhet av att matcha rätt kompetens med rätt arbetsplats. Sedan 2002 har vi hjälpt företag att hitta rätt kompetens inom industri, teknik, produktion, lager och logistik – från operativa roller till produktionsnära ledare och specialister. Genom bemanning, rekrytering och samarbeten med underkonsulter matchar vi varje dag medarbetare med",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [
+        "B-körkort",
+        "Swedish",
+        "English"
+      ],
+      "summary": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
+      "match_score": 98,
+      "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
+      "first_seen": "2026-12-29",
+      "is_new": false
+    },
     {
       "id": "af0aabdc948a8e",
       "title": "Sommarjobb elevassistent / kolloledare",
@@ -64,38 +96,6 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
-      "is_new": false
-    },
-    {
-      "id": "4eb32631515e66",
-      "title": "Budbilschaufförer sökes till logistikföretag på Arlanda (Sommarjobb)",
-      "company": "Uniflex AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "summer_internship",
-      "source": "Platsbanken",
-      "url": "https://karriar.uniflex.se/jobs/8884838-budbilschaufforer-sokes-till-logistikforetag-pa-arlanda-sommarjobb/applications/new?promotion=2344772-arbetsformedlingen",
-      "published_at": "2026-12-15T15:02:21",
-      "deadline": "2026-12-29",
-      "employment_type": "Heltid",
-      "description": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig! Vi på Uniflex söker nu budbilschaufförer för sommarjobb hos vår kund på Arlanda. Här får du möjlighet att arbeta hos ett välkänt internationellt logistikföretag där du blir en viktig del av den dagliga verksamheten. Som budbilschaufför ansvarar du för att hämta och leverera paket och försändelser till både företag och privatpersoner. Du utgår från kundens verksamhet på Arlanda och kör en större budbil inom ett tilldelat område. Arbetet är varierande och passar dig som gillar att vara i rörelse, träffa människor och ta eget ansvar. Du arbetar självständigt och är en viktig representant för vår kund, där ett professionellt bemötande och god service är en naturlig del av arbetsdagen. Dina huvudsakliga arbetsuppgifter: Hämta och leverera paket till företag och privatpersoner. Planera och genomföra leveranser på ett effektivt och säkert sätt. Lasta, lossa och hantera paket. Ge god service och säkerställa att leveranser sker enligt gällande rutiner och tidsramar. Vem är du? Vi söker dig som är ansvarstagande, noggrann och trivs med ett självständigt och fysiskt aktivt arbete. Du har ett naturligt servicetänk och tycker om att möta människor i ditt arbete. Eftersom arbetet innebär många leveranser under en arbetsdag är det viktigt att du kan hålla ett högt tempo utan att tumma på kvalitet eller säkerhet. Du behöver vara flexibel, lösningsorienterad och ha lätt för att planera och strukturera ditt arbete. Vi ser även att du har god körvana och känner dig trygg med att framföra en större bil i trafiken. Tidigare erfarenhet av transport eller service är meriterande, men det viktigaste är att du har rätt inställning och en vilja att lära dig. Vi söker dig som: Har B-körkort sedan minst två år tillbaka. Har goda kunskaper i svenska och engelska, både i tal och skrift. Kan arbeta heltid under den aktuella sommarperioden. Meriterande: Tidigare erfarenhet av budkörning, distribution eller transport. Erfarenhet av kundservice eller andra serviceyrken. God lokalkännedom i Stockholm och området kring Arlanda. Anställningsvillkor och övrig information: Tjänsten är ett sommarjobb på heltid med placering hos vår kund på Arlanda. Du blir anställd som konsult hos Uniflex och arbetar ute hos vår kund. Placering: Arlanda Omfattning: Heltid Anställningsform: Tidsbegränsad anställning under sommaren Start: Enligt överenskommelse, varierande startdatum utifrån behov Arbetstider: Måndag till fredag, kl. 09.00–18.00 eller 09.30–18.30 enligt schema. Eftersom arbetet sker inom en säkerhetskänslig verksamhet kommer en bakgrundskontroll och säkerhetsprövning att genomföras som en del av rekryteringsprocessen. Du behöver därför kunna styrka din sysselsättning under de senaste fem åren genom exempelvis arbetsgivarintyg eller studieintyg. Låter detta som ett sommarjobb för dig? Välkommen med din ansökan redan idag! Urval och intervjuer sker löpande. Om företaget Uniflex är ett av Sveriges ledande bemannings- och rekryteringsföretag med över 20 års erfarenhet av att matcha rätt kompetens med rätt arbetsplats. Sedan 2002 har vi hjälpt företag att hitta rätt kompetens inom industri, teknik, produktion, lager och logistik – från operativa roller till produktionsnära ledare och specialister. Genom bemanning, rekrytering och samarbeten med underkonsulter matchar vi varje dag medarbetare med",
-      "duration": "Summer · 3 månader · Full-time",
-      "skills": [
-        "B-körkort",
-        "Swedish",
-        "English"
-      ],
-      "summary": "Om tjänsten Är du en ansvarstagande och serviceinriktad person som trivs bakom ratten? Vill du ha ett aktivt och självständigt arbete under sommaren? Då kan detta vara rätt möjlighet för dig!",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": true,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required",
-      "match_score": 98,
-      "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2026-12-29",
       "is_new": false
     },
@@ -2308,7 +2308,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "31bfc617ca076f",
@@ -2343,7 +2343,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ede782ebe49230",
@@ -2378,7 +2378,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "bb21865580fabd",
@@ -2412,7 +2412,7 @@
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ec3d1f5fc308df",
@@ -5610,7 +5610,7 @@
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "420568660a1c4c",
@@ -7864,7 +7864,7 @@
       "match_score": 70,
       "match_reason": "IT/Tech support",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "e01ccbc34fdf85",
@@ -8016,6 +8016,65 @@
       "is_new": false
     },
     {
+      "id": "06fc5b771f7e79",
+      "title": "Lagermedarbetare till Norra Stockholm",
+      "company": "WeStaff Sweden AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://www.westaff.se/jobs/8952459-lagermedarbetare-till-norra-stockholm/applications/new?promotion=2368393-arbetsformedlingen",
+      "published_at": "2026-12-29T15:38:06",
+      "deadline": "2027-06-27",
+      "employment_type": "Heltid",
+      "description": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig! Vi på WeStaff Sweden söker nu en lagerarbetare till ett etablerat industriföretag i norra Stockholm. Du blir en viktig del av verksamheten och arbetar nära produktionen med att säkerställa att rätt material finns på rätt plats i rätt tid. Om tjänsten I rollen arbetar du huvudsakligen med att plocka material och förse produktionen med det material som behövs. Du kommer även att arbeta med avsyning och kontroll av material samt säkerställa att material hanteras enligt gällande rutiner. Tjänsten innehåller även vissa administrativa delar och periodvis arbete vid godsmottagningen. Du får därför en varierad roll där du kombinerar praktiskt lagerarbete med enklare administration och kontakt med interna funktioner. Exempel på arbetsuppgifter: Plocka och förse produktionen med material Avsyning och kontroll av material Registrera och skrota material i system Packa tillbehör och material till kund Utreda och hantera materialavvikelser Kommunicera via e-post med interna kontaktpersoner Ta emot leveranser och registrera inkommande gods enligt rutiner Informera berörda personer om inkommande leveranser Sortera och hantera skrot samt säkerställa korrekt källsortering Truckkörning och övriga förekommande lageruppgifter Vem är du? Vi söker dig som är noggrann, ansvarstagande och strukturerad. Du har ett praktiskt arbetssätt och trivs med att arbeta enligt tydliga rutiner, samtidigt som du kan ta eget ansvar och se vad som behöver göras. Du har lätt för att samarbeta med andra och kommunicerar obehindrat på svenska. Eftersom rollen innehåller både praktiska och administrativa moment är det viktigt att du är ordningsam och har ett öga för detaljer. Krav Erfarenhet av lager, logistik, produktion eller liknande Truckkort A+B God svenska i tal och skrift God datorvana Noggrann och strukturerad i ditt arbetssätt Meriterande Erfarenhet av godsmottagning Erfarenhet av arbete inom industri eller produktion Erfarenhet av materialhantering och lageradministration Vana av att arbeta i lagersystem eller affärssystem Övrigt Start: Omgående enligt överenskommelse Omfattning: Heltid Arbetstid: Dagtid, måndag–fredag Plats: Norra Stockholm Upplägg: Långsiktigt Ansökan Varmt välkommen med din ansökan via länken nedan! Urval sker löpande och tjänsten kan tillsättas innan sista ansökningsdag. Observera att vi tyvärr inte kan ta emot ansökningar via e-post. Om WeStaff Sweden WeStaff Sweden är ett auktoriserat bemannings- och rekryteringsföretag med uppdrag över hela Sverige. Vi arbetar nära både kunder och kandidater för att skapa långsiktiga och trygga matchningar. Som anställd hos oss erbjuds du en trygg anställning med kollektivavtal, försäkringar och ett närvarande engagemang. Våra värderingar bygger på personlig relation, trygghet och kvalitet – varje dag. Vill du bli en av oss? Ansök nu och bli vår nästa medarbetare. Läs mer om oss på www.westaff.se",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Truckkort",
+        "Swedish"
+      ],
+      "summary": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig!",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-29",
+      "is_new": false
+    },
+    {
+      "id": "4b15247a9a9612",
+      "title": "Redo att ta nästa steg? Ta mer ansvar inom lager & logistik!",
+      "company": "WeStaff Sweden AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://www.westaff.se/jobs/8952379-redo-att-ta-nasta-steg-ta-mer-ansvar-inom-lager-logistik/applications/new?promotion=2368370-arbetsformedlingen",
+      "published_at": "2026-12-29T15:28:57",
+      "deadline": "2027-06-27",
+      "employment_type": "Heltid",
+      "description": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm. För rätt person finns möjlighet att ta ett större ansvar i det dagliga arbetet och fungera som en naturlig samordnande person i teamet. Om tjänsten Du kommer att arbeta operativt med lager och logistik, samtidigt som du får möjlighet att ta ett större ansvar för att arbetet i teamet flyter på. Arbetsuppgifterna kan bland annat innebära: Plock, packning och hantering av material In- och utleveranser Lagerhantering och registrering i system Inventering och lagerkontroll Säkerställa ordning och struktur på lagret Planera och prioritera det dagliga arbetet Vara en stödjande och samordnande person för kollegorna Säkerställa att rutiner och arbetssätt följs Vi söker dig som Har tidigare erfarenhet av lager och logistik Är strukturerad, noggrann och ansvarstagande Trivs med att ta initiativ och se vad som behöver göras Har god systemvana Är kommunikativ och trygg i samarbetet med andra Har förmågan att prioritera och skapa struktur i det dagliga arbetet Vill utvecklas och ta mer ansvar i din nästa roll Har du tidigare arbetat som Teamleader, samordnare eller haft ett informellt ledaransvar är det meriterande. Det viktigaste är dock att du har viljan och drivkraften att ta nästa steg och utvecklas i en mer ansvarstagande roll. Är du redo för nästa steg? Kanske har du redan haft en roll som Teamleader och är redo för en ny utmaning. Eller så har du arbetat några år inom lager och känner att du vill ta mer ansvar, utvecklas och få möjlighet att växa i din roll. Vi söker dig som är trygg i ditt arbete, ser helheten och gärna hjälper både kollegor och verksamheten framåt. Låter det som nästa steg för dig? Skicka in din ansökan så berättar vi mer! Övrigt Start: Omgående/enligt överenskommelse. Omfattning: Heltid Arbetstid: Dagtid måndag-fredag (ca 7-16) Plats: Norra Stockholm. Upplägg: Långsiktigt arbete Ansökan Varmt välkommen med din ansökan via länken nedan! Urval sker löpande och tjänsten kan tillsättas innan sista ansökningsdag. Observera att vi tyvärr inte kan ta emot ansökningar via e-post. Om WeStaff Sweden WeStaff Sweden är ett auktoriserat bemannings- och rekryteringsföretag med uppdrag över hela Sverige. Vi arbetar nära både kunder och kandidater för att skapa långsiktiga och trygga matchningar. Som anställd hos oss erbjuds du en trygg anställning med kollektivavtal, försäkringar och ett närvarande engagemang. Våra värderingar bygger på personlig relation, trygghet och kvalitet – varje dag. Vill du bli en av oss? Ansök nu och bli vår nästa medarbetare. Läs mer om oss på www.westaff.se",
+      "duration": "Tills vidare · Full-time",
+      "skills": [],
+      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No experience requirement stated",
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-29",
+      "is_new": false
+    },
+    {
       "id": "b8848930534e5c",
       "title": "HR-generalist till Försvarsmaktens Logistik",
       "company": "Försvarsmakten",
@@ -8043,7 +8102,7 @@
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c7b606f2e03bba",
@@ -8165,65 +8224,6 @@
       "education_req": "No specific degree required",
       "experience_req": "No experience requirement stated",
       "apply_email": "jobb@moovon.se",
-      "match_score": 66,
-      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
-      "is_new": false
-    },
-    {
-      "id": "06fc5b771f7e79",
-      "title": "Lagermedarbetare till Norra Stockholm",
-      "company": "WeStaff Sweden AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "warehouse",
-      "source": "Platsbanken",
-      "url": "https://www.westaff.se/jobs/8940158-lagermedarbetare-till-norra-stockholm/applications/new?promotion=2361086-arbetsformedlingen",
-      "published_at": "2026-12-23T12:53:52",
-      "deadline": "2027-06-21",
-      "employment_type": "Heltid",
-      "description": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig! Vi på WeStaff Sweden söker nu en lagerarbetare till ett etablerat industriföretag i norra Stockholm. Du blir en viktig del av verksamheten och arbetar nära produktionen med att säkerställa att rätt material finns på rätt plats i rätt tid. Om tjänsten I rollen arbetar du huvudsakligen med att plocka material och förse produktionen med det material som behövs. Du kommer även att arbeta med avsyning och kontroll av material samt säkerställa att material hanteras enligt gällande rutiner. Tjänsten innehåller även vissa administrativa delar och periodvis arbete vid godsmottagningen. Du får därför en varierad roll där du kombinerar praktiskt lagerarbete med enklare administration och kontakt med interna funktioner. Exempel på arbetsuppgifter: Plocka och förse produktionen med material Avsyning och kontroll av material Registrera och skrota material i system Packa tillbehör och material till kund Utreda och hantera materialavvikelser Kommunicera via e-post med interna kontaktpersoner Ta emot leveranser och registrera inkommande gods enligt rutiner Informera berörda personer om inkommande leveranser Sortera och hantera skrot samt säkerställa korrekt källsortering Truckkörning och övriga förekommande lageruppgifter Vem är du? Vi söker dig som är noggrann, ansvarstagande och strukturerad. Du har ett praktiskt arbetssätt och trivs med att arbeta enligt tydliga rutiner, samtidigt som du kan ta eget ansvar och se vad som behöver göras. Du har lätt för att samarbeta med andra och kommunicerar obehindrat på svenska. Eftersom rollen innehåller både praktiska och administrativa moment är det viktigt att du är ordningsam och har ett öga för detaljer. Krav Erfarenhet av lager, logistik, produktion eller liknande Truckkort A+B God svenska i tal och skrift God datorvana Noggrann och strukturerad i ditt arbetssätt Meriterande Erfarenhet av godsmottagning Erfarenhet av arbete inom industri eller produktion Erfarenhet av materialhantering och lageradministration Vana av att arbeta i lagersystem eller affärssystem Övrigt Start: Omgående enligt överenskommelse Omfattning: Heltid Arbetstid: Dagtid, måndag–fredag Plats: Norra Stockholm Upplägg: Långsiktigt Ansökan Varmt välkommen med din ansökan via länken nedan! Urval sker löpande och tjänsten kan tillsättas innan sista ansökningsdag. Observera att vi tyvärr inte kan ta emot ansökningar via e-post. Om WeStaff Sweden WeStaff Sweden är ett auktoriserat bemannings- och rekryteringsföretag med uppdrag över hela Sverige. Vi arbetar nära både kunder och kandidater för att skapa långsiktiga och trygga matchningar. Som anställd hos oss erbjuds du en trygg anställning med kollektivavtal, försäkringar och ett närvarande engagemang. Våra värderingar bygger på personlig relation, trygghet och kvalitet – varje dag. Vill du bli en av oss? Ansök nu och bli vår nästa medarbetare. Läs mer om oss på www.westaff.se",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "Truckkort",
-        "Swedish"
-      ],
-      "summary": "Är du noggrann, strukturerad och trivs i en praktisk roll där du får ta ansvar? Då kan detta vara rätt möjlighet för dig!",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated",
-      "match_score": 66,
-      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
-      "is_new": false
-    },
-    {
-      "id": "4b15247a9a9612",
-      "title": "Redo att ta nästa steg? Ta mer ansvar inom lager & logistik!",
-      "company": "WeStaff Sweden AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "warehouse",
-      "source": "Platsbanken",
-      "url": "https://www.westaff.se/jobs/8940135-redo-att-ta-nasta-steg-ta-mer-ansvar-inom-lager-logistik/applications/new?promotion=2361075-arbetsformedlingen",
-      "published_at": "2026-12-23T12:46:39",
-      "deadline": "2027-06-21",
-      "employment_type": "Heltid",
-      "description": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm. För rätt person finns möjlighet att ta ett större ansvar i det dagliga arbetet och fungera som en naturlig samordnande person i teamet. Om tjänsten Du kommer att arbeta operativt med lager och logistik, samtidigt som du får möjlighet att ta ett större ansvar för att arbetet i teamet flyter på. Arbetsuppgifterna kan bland annat innebära: Plock, packning och hantering av material In- och utleveranser Lagerhantering och registrering i system Inventering och lagerkontroll Säkerställa ordning och struktur på lagret Planera och prioritera det dagliga arbetet Vara en stödjande och samordnande person för kollegorna Säkerställa att rutiner och arbetssätt följs Vi söker dig som Har tidigare erfarenhet av lager och logistik Är strukturerad, noggrann och ansvarstagande Trivs med att ta initiativ och se vad som behöver göras Har god systemvana Är kommunikativ och trygg i samarbetet med andra Har förmågan att prioritera och skapa struktur i det dagliga arbetet Vill utvecklas och ta mer ansvar i din nästa roll Har du tidigare arbetat som Teamleader, samordnare eller haft ett informellt ledaransvar är det meriterande. Det viktigaste är dock att du har viljan och drivkraften att ta nästa steg och utvecklas i en mer ansvarstagande roll. Är du redo för nästa steg? Kanske har du redan haft en roll som Teamleader och är redo för en ny utmaning. Eller så har du arbetat några år inom lager och känner att du vill ta mer ansvar, utvecklas och få möjlighet att växa i din roll. Vi söker dig som är trygg i ditt arbete, ser helheten och gärna hjälper både kollegor och verksamheten framåt. Låter det som nästa steg för dig? Skicka in din ansökan så berättar vi mer! Övrigt Start: Omgående/enligt överenskommelse. Omfattning: Heltid Arbetstid: Dagtid måndag-fredag (ca 7-16) Plats: Norra Stockholm. Upplägg: Långsiktigt arbete Ansökan Varmt välkommen med din ansökan via länken nedan! Urval sker löpande och tjänsten kan tillsättas innan sista ansökningsdag. Observera att vi tyvärr inte kan ta emot ansökningar via e-post. Om WeStaff Sweden WeStaff Sweden är ett auktoriserat bemannings- och rekryteringsföretag med uppdrag över hela Sverige. Vi arbetar nära både kunder och kandidater för att skapa långsiktiga och trygga matchningar. Som anställd hos oss erbjuds du en trygg anställning med kollektivavtal, försäkringar och ett närvarande engagemang. Våra värderingar bygger på personlig relation, trygghet och kvalitet – varje dag. Vill du bli en av oss? Ansök nu och bli vår nästa medarbetare. Läs mer om oss på www.westaff.se",
-      "duration": "Tills vidare · Full-time",
-      "skills": [],
-      "summary": "Har du erfarenhet av lager och logistik och känner att du är redo att ta nästa steg i karriären? Vi söker nu efter en driven och ansvarstagande lagerarbetare till en teknisk verksamhet i Norra Stockholm.",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-29",
