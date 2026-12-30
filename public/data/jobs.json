@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T22:54:37+00:00",
+  "updated_at": "2026-12-30T06:53:11+00:00",
   "total": 260,
-  "new_count": 0,
+  "new_count": 2,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -9,6 +9,34 @@
     "Remotive"
   ],
   "jobs": [
+    {
+      "id": "b14bb69aa46f0b",
+      "title": "Sommarjobb Lärare / Kolloledare",
+      "company": "Utepedagogik Sverige Aktiebolag",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "summer_internship",
+      "source": "Platsbanken",
+      "url": "https://www.utepedagogik.se/sommarjobb-2/",
+      "published_at": "2026-12-30T00:00:00",
+      "deadline": "2027-01-12",
+      "employment_type": "Heltid",
+      "description": "Vill du bredda dina kunskaper som pedagog och samtidigt utvecklas som människa? Sök då sommarjobb som kolloledare på vår kollogård Akka i sommar. Arbetsuppgifter Som kolloledare på Akkas kollogård ansvarar du för barn i åldrarna 9–13 år samt planerar och leder verksamheten för denna grupp. Vår profil är tydligt inriktad på friluftsliv och utepedagogik. Deltagarna bor i tält under hela sin vistelse, och större delen av verksamheten bedrivs utomhus. Kollo innebär dygnet runt-verksamhet för både deltagare och ledare. Barnen sover i tält på området, medan personalen bor i hus i närheten av gården. En gång per period har du sovande jour, vilket innebär att du övernattar i tält för att finnas nära barnen under natten. Du behöver därför känna dig trygg med att vara hemifrån i minst sex veckor. I rollen ansvarar du för att skapa en trygg och strukturerad vardag, leda aktiviteter samt vara en närvarande vuxen som vägleder barnen i deras utveckling och beslut. Vem söker vi? En stor del av uppdraget handlar om att möta barnens behov och vara ett stabilt stöd i deras vardag. För att lyckas i rollen behöver du vara trygg i dig själv och i ditt ledarskap, kunna sätta tydliga gränser och samtidigt bygga goda relationer. Du ska känna dig bekväm med att föra samtal kring livsfrågor och fungera som en förebild. Arbetet har många likheter med skolans värld, där struktur och gränssättning kombineras med relationsskapande för att skapa ett tryggt klimat. Personliga egenskaper Vi söker dig som är: Ansvarstagande Lösningsorienterad Bra på att hantera flera uppgifter samtidigt Initiativrik och kreativ Tydlig i din gränssättning Strukturerad och punktlig Samarbetsvillig Trygg i dig själv och i din pedagogiska roll Det är viktigt att du kan ge och ta emot feedback samt har ambitionen att utveckla både verksamheten och dig själv tillsammans med oss. Du behöver vara flexibel och uthållig, då arbetet är både fysiskt och mentalt krävande. Att våga ta plats i en grupp, bjuda på dig själv och fatta beslut när det behövs är viktiga delar av uppdraget. Vi värdesätter humor och god social kompetens. Erfarenhet Du som söker bör ha ett stort intresse för friluftsliv eller erfarenhet av utepedagogik, då merparten av verksamheten sker utomhus. Under sommaren genomför vi bland annat hajker, flottebygge, klättring, paddling, bad och matlagning över öppen eld. Vi erbjuder även skapande aktiviteter som teater, dans och sång. Disco, fotbollsturneringar och temadagar är också en del av programmet. Erfarenhet av arbete med barn i mellanstadieåldern är meriterande, liksom erfarenhet från grundskola eller fritidsverksamhet. Meriterande erfarenheter/kompetenser Kollo- eller lägerverksamhet Friluftsliv Sjukvård Paddling Teater Sång och musik Sport och idrott Matlagning Engagemang i föreningsliv Om företaget Utepedagogik Sverige AB bedriver kollo/lägerverksamhet på ett antal olika kollogårdar runt om i Sverige för barn och ungdomar i åldrarna 9-16 år, med inriktning på äventyr och vår verksamhet är inriktad på utepedagogisk verksamhet. Hörnstenarna i Utepedagogik Sverige AB pedagogiska kolloverksamhet är: säkerhet, kvalitet, trygghet och gemenskap, samt att utbildade vuxna med en bred kompetens utgör en god förebild. Våra ledord är \"hos oss ska en känna sig så pass trygg att en får vara som den vill vara\". Anställningsvillkor Tjänsten omfattar heltidsjobb. Du måste kunna närvara på våra utbildningsdagar på plats på kollogården i Värmland den 6 maj - 9 maj, samt 6 -11 juni. Under sommare",
+      "duration": "Summer · 3 månader · Full-time",
+      "skills": [],
+      "summary": "Vill du bredda dina kunskaper som pedagog och samtidigt utvecklas som människa? Sök då sommarjobb som kolloledare på vår kollogård Akka i sommar.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": true,
+      "requires_grad_degree": false,
+      "education_req": "No specific degree required",
+      "experience_req": "No prior experience required",
+      "match_score": 98,
+      "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
+      "first_seen": "2026-12-30",
+      "is_new": true
+    },
     {
       "id": "4eb32631515e66",
       "title": "Budbilschaufförer sökes till logistikföretag på Arlanda (Sommarjobb)",
@@ -38,35 +66,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2026-12-29",
-      "is_new": false
-    },
-    {
-      "id": "af0aabdc948a8e",
-      "title": "Sommarjobb elevassistent / kolloledare",
-      "company": "Utepedagogik Sverige Aktiebolag",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "summer_internship",
-      "source": "Platsbanken",
-      "url": "https://www.utepedagogik.se/sommarjobb-2/",
-      "published_at": "2026-12-27T00:00:00",
-      "deadline": "2027-01-09",
-      "employment_type": "Heltid",
-      "description": "Vill du arbeta i ett engagerat team som skapar en sommar fylld av äventyr, gemenskap och naturupplevelser? Vill du samtidigt utvecklas både i din pedagogroll och som person? Sök då tjänsten som resursperson på vår kollogård Akka, med cirka 50 deltagare i åldern 9–12 år. Arbetsuppgifter Som resursperson på Akka har du ett särskilt ansvar för att ge individuellt och situationsanpassat stöd till barn i åldern 9–12 år. Stödbehovet kan variera mellan olika perioder under sommaren och från dag till dag. Ibland krävs tätare närvaro och extra struktur, medan behovet vid andra tillfällen är mindre. Eftersom behoven ser olika ut över tid ingår det även i rollen att planera och leda aktiviteter när utrymme finns. Du är därmed en aktiv del av verksamheten och delar ansvaret för att genomföra friluftsaktiviteter, gruppövningar och övrigt programinnehåll tillsammans med kollegorna. Vår verksamhet är tydligt inriktad på friluftsliv och utepedagogik – deltagarna bor i tält under vistelsen, och naturen är vår främsta arena. Personal bor i hus i närheten av gården. En gång per period har du sovande jour, vilket innebär att du övernattar i tält för att finnas nära deltagarna under natten. Kolloverksamheten pågår dygnet runt, och du är en del av ett arbetslag som gemensamt ansvarar för trygghet, struktur och gemenskap under hela dagen. Du behöver därför trivas med att arbeta utomhus i varierande väder och vara bekväm i en aktiv och fysisk miljö. Vem söker vi? Vi söker dig som trivs i naturen och som har ett genuint intresse för att arbeta nära barn. Du är trygg i dig själv och i din yrkesroll, kan skapa struktur och tydlighet samt bygga tillitsfulla relationer. Du förstår att barns behov kan förändras över tid och kan anpassa ditt arbetssätt därefter. Samtidigt är du flexibel nog att kliva in och ta ansvar för aktiviteter och gruppledning när situationen tillåter. Personliga egenskaper Vi söker dig som är: Ansvarstagande Lösningsfokuserad Initiativrik och kreativ Strukturerad och ordningsam Punktlig Tydlig i din gränssättning Samarbetsinriktad Trygg i din pedagogiska roll Du behöver kunna ge och ta emot feedback samt ha en vilja att utveckla både verksamheten och dig själv. Arbetet kan vara både fysiskt och mentalt krävande, vilket ställer krav på uthållighet och flexibilitet. Vi värdesätter humor, värme och god social förmåga. Erfarenhet Ett stort intresse för friluftsliv är en viktig förutsättning, och erfarenhet av utepedagogik är meriterande. På Akka är naturen vårt klassrum. Under sommaren genomför vi bland annat hajker, flottebygge, paddling, bad, samarbetsövningar och matlagning över öppen eld. Vi arbetar även med skapande aktiviteter såsom teater, dans och musik samt arrangerar disco, turneringar och temadagar. Erfarenhet av arbete med barn i behov av särskilt stöd är särskilt meriterande, liksom bakgrund inom skola, fritidshem eller annan pedagogisk verksamhet Erfarenhet/kompetens inom något av dessa områden är också önskvärt; kollo/lägerverksamhet friluftsliv sjukvård paddling teater sång, musik sport, idrott matlagning Om företaget Utepedagogik Sverige AB bedriver kollo/lägerverksamhet på olika kollogårdar för barn och ungdomar i åldrarna 9-16 år med inriktning på äventyr och vår verksamhet är inriktad på utepedagogisk verksamhet. Hörnstenarna i Utepedagogik Sverige AB pedagogiska kolloverksamhet är: säkerhet, kvalitet, trygghet och gemenskap, samt att utbildade vuxna med en bred kompetens utgör en god förebild. Våra ledord är \"på våra gårdar sk",
-      "duration": "Summer · 3 månader · Full-time",
-      "skills": [],
-      "summary": "Vill du arbeta i ett engagerat team som skapar en sommar fylld av äventyr, gemenskap och naturupplevelser? Vill du samtidigt utvecklas både i din pedagogroll och som person?",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": true,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No prior experience required",
-      "match_score": 98,
-      "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -96,7 +96,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -128,7 +128,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -160,7 +160,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -192,7 +192,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -224,7 +224,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -256,7 +256,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -286,7 +286,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -348,7 +348,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -380,7 +380,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -412,7 +412,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -440,7 +440,7 @@
       "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -468,7 +468,7 @@
       "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -526,7 +526,7 @@
       "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -557,7 +557,7 @@
       "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -619,7 +619,7 @@
       "experience_req": "No prior experience required",
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -647,7 +647,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -675,7 +675,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -703,7 +703,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -731,7 +731,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -759,7 +759,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -787,7 +787,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -815,7 +815,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 95,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -847,7 +847,7 @@
       "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -877,7 +877,7 @@
       "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -905,7 +905,7 @@
       "experience_req": "No prior experience required",
       "match_score": 94,
       "match_reason": "Summer student internship · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -936,7 +936,7 @@
       "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -967,7 +967,7 @@
       "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -998,7 +998,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 90,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1029,7 +1029,7 @@
       "apply_email": "arbeidere@stappan.no",
       "match_score": 90,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1057,7 +1057,7 @@
       "experience_req": "No prior experience required",
       "match_score": 90,
       "match_reason": "Summer student internship",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1088,7 +1088,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 97,
       "match_reason": "Tech/AI internship · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1119,7 +1119,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1147,7 +1147,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 88,
       "match_reason": "Tech/AI internship · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1182,7 +1182,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1217,7 +1217,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 91,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1247,7 +1247,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 90,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1307,7 +1307,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1337,7 +1337,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1367,7 +1367,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1398,7 +1398,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1429,7 +1429,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1461,7 +1461,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1491,7 +1491,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1524,7 +1524,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1559,7 +1559,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1589,7 +1589,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1619,7 +1619,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1649,7 +1649,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1681,7 +1681,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1711,7 +1711,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1745,7 +1745,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1776,7 +1776,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1811,7 +1811,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1846,7 +1846,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1876,7 +1876,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1906,7 +1906,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1941,7 +1941,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -1974,7 +1974,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2007,7 +2007,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2038,7 +2038,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2068,7 +2068,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2103,7 +2103,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2135,7 +2135,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2170,7 +2170,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2202,7 +2202,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 89,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2237,7 +2237,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 87,
       "match_reason": "Coding/AI role · AI/Python keywords · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2272,7 +2272,7 @@
       "experience_req": "No prior experience required",
       "match_score": 86,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2307,7 +2307,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2342,7 +2342,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2377,7 +2377,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2411,7 +2411,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2441,7 +2441,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2471,7 +2471,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2506,7 +2506,7 @@
       "apply_email": "nyttjobb@houseofrecruitment.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2542,7 +2542,7 @@
       "apply_email": "info@redfield.ai",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2573,7 +2573,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2607,7 +2607,7 @@
       "experience_req": "Expects 3+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2640,7 +2640,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2675,7 +2675,7 @@
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2711,7 +2711,7 @@
       "apply_email": "hr@hykmann.com",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2809,7 +2809,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2843,7 +2843,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -2938,7 +2938,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3001,7 +3001,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3031,7 +3031,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3067,7 +3067,7 @@
       "apply_email": "info@ndpconsult.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3098,7 +3098,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3133,7 +3133,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3167,7 +3167,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3198,7 +3198,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3228,7 +3228,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3259,7 +3259,7 @@
       "apply_email": "alexander@fostira.se",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3289,7 +3289,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3320,7 +3320,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3350,7 +3350,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3380,7 +3380,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3413,7 +3413,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3444,7 +3444,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3479,7 +3479,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3544,7 +3544,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3580,7 +3580,7 @@
       "apply_email": "rekrytering@tobedone.nu",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3611,7 +3611,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3675,7 +3675,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3706,7 +3706,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3741,7 +3741,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3772,7 +3772,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3802,7 +3802,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3835,7 +3835,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3870,7 +3870,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3900,7 +3900,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3933,7 +3933,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3965,7 +3965,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -3999,7 +3999,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4029,7 +4029,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4060,7 +4060,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4091,7 +4091,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4121,7 +4121,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4151,7 +4151,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4181,7 +4181,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4211,7 +4211,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4243,7 +4243,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4274,7 +4274,7 @@
       "experience_req": "Expects 2+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4305,7 +4305,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4336,7 +4336,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4367,7 +4367,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4401,7 +4401,7 @@
       "experience_req": "Expects 2–5 yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4432,7 +4432,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4465,7 +4465,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4496,7 +4496,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4530,7 +4530,7 @@
       "experience_req": "Expects 7+ yrs experience",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4565,7 +4565,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4595,7 +4595,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 85,
       "match_reason": "Coding/AI role · AI/Python keywords",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4625,7 +4625,7 @@
       "experience_req": "No prior experience required",
       "match_score": 84,
       "match_reason": "Coding/AI role · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4660,7 +4660,7 @@
       "experience_req": "Expects 3+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4691,7 +4691,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4719,7 +4719,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4747,7 +4747,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4777,7 +4777,7 @@
       "experience_req": "Expects 10+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4807,7 +4807,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4837,7 +4837,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4871,7 +4871,7 @@
       "experience_req": "Expects 3+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4904,7 +4904,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4934,7 +4934,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4964,7 +4964,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -4996,7 +4996,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5028,7 +5028,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5058,7 +5058,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5088,7 +5088,7 @@
       "experience_req": "Expects 6+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5119,7 +5119,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5151,7 +5151,7 @@
       "experience_req": "Expects 7+ yrs experience",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5183,7 +5183,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5215,7 +5215,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 82,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5245,7 +5245,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 81,
       "match_reason": "IT/Tech support · AI/Python keywords · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5452,7 +5452,7 @@
       "experience_req": "Expects 1+ yrs experience",
       "match_score": 80,
       "match_reason": "IT/Tech support · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5485,7 +5485,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 80,
       "match_reason": "Coding/AI role · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5520,7 +5520,7 @@
       "experience_req": "No prior experience required",
       "match_score": 80,
       "match_reason": "Coding/AI role · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5548,7 +5548,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 79,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5578,7 +5578,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 79,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5609,7 +5609,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5642,7 +5642,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5673,7 +5673,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5709,7 +5709,7 @@
       "apply_email": "alex@neelrecruit.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5744,7 +5744,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5774,7 +5774,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5809,7 +5809,7 @@
       "apply_email": "hr@hykmann.com",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5841,7 +5841,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -5871,7 +5871,7 @@
       "experience_req": "Expects 4–8 yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6003,7 +6003,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6104,7 +6104,7 @@
       "experience_req": "Expects 6+ yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6136,7 +6136,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6169,7 +6169,7 @@
       "apply_email": "hr@ids.se",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6201,7 +6201,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6291,7 +6291,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6321,7 +6321,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6355,7 +6355,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6385,7 +6385,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6415,7 +6415,7 @@
       "experience_req": "Expects 7+ yrs experience",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6448,7 +6448,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6478,7 +6478,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 78,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6508,7 +6508,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6538,7 +6538,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6570,7 +6570,7 @@
       "experience_req": "Expects 2+ yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6638,7 +6638,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -6804,7 +6804,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7032,7 +7032,7 @@
       "experience_req": "Expects 2+ yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7063,7 +7063,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7123,7 +7123,7 @@
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7156,7 +7156,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 74,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7186,7 +7186,7 @@
       "experience_req": "Expects several yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7218,7 +7218,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7247,7 +7247,7 @@
       "apply_email": "career@btrbc.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7315,7 +7315,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7351,40 +7351,6 @@
       "requires_grad_degree": false,
       "education_req": "No specific degree required",
       "experience_req": "No experience requirement stated"
-    },
-    {
-      "id": "9ccdff3a5caa26",
-      "title": "1st Line Supporttekniker",
-      "company": "NORLA AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "it_support",
-      "source": "Platsbanken",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31856278",
-      "published_at": "2026-12-15T16:23:25",
-      "deadline": "2026-12-29",
-      "employment_type": "Heltid",
-      "description": "Om rollen I rollen som 1st Line Supporttekniker är du ofta användarnas första kontakt vid tekniska problem och IT-relaterade frågor. Du arbetar med felsökning, incidenthantering och användarstöd samt säkerställer att ärenden hanteras effektivt och dokumenteras korrekt. Du samarbetar med andra supportfunktioner och eskalerar mer komplexa ärenden till 2nd Line eller andra tekniska specialister vid behov. Arbetsuppgifter Hantera inkommande supportärenden via olika supportkanaler. Ge teknisk support och vägledning till användare. Felsöka hårdvara, mjukvara, operativsystem och applikationer. Arbeta med användaradministration och behörigheter. Ge support inom macOS och Google Workspace (GWS). Hantera och felsöka problem relaterade till Slack och Atlassian Stack. Ge grundläggande support kopplad till GitHub och GCP. Dokumentera ärenden och lösningar i ärendehanteringssystem. Eskalera mer komplexa ärenden till relevanta tekniska specialistfunktioner. Skallkrav Minst 4 års dokumenterad erfarenhet av 1st Line Support eller motsvarande IT-supportroll. Erfarenhet av support i macOS-miljö. Erfarenhet av Google Workspace (GWS). Erfarenhet av Slack och Atlassian Stack. Grundläggande förståelse för GitHub och GCP. Erfarenhet av felsökning, incidenthantering och användarsupport. God förståelse för IT-miljöer, användarkonton och behörighetshantering. Mycket god kommunikativ förmåga på svenska och engelska. Meriterande Erfarenhet av Classic Tech. Erfarenhet av IT-support i moderna molnbaserade utvecklingsmiljöer. Erfarenhet av att arbeta nära utvecklings- och teknikteam.",
-      "duration": "12 månader · Full-time",
-      "skills": [
-        "GCP",
-        "Git",
-        "Swedish",
-        "English"
-      ],
-      "summary": "Om rollen I rollen som 1st Line Supporttekniker är du ofta användarnas första kontakt vid tekniska problem och IT-relaterade frågor.",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated",
-      "apply_email": "cv@norla.se",
-      "match_score": 74,
-      "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
-      "is_new": false
     },
     {
       "id": "08530e4b8114c6",
@@ -7453,7 +7419,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7481,7 +7447,7 @@
       "experience_req": "Expects 1–2 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7515,7 +7481,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7548,7 +7514,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7580,7 +7546,7 @@
       "experience_req": "Expects 1–2 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7611,7 +7577,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7643,7 +7609,7 @@
       "apply_email": "hr@hykmann.com",
       "match_score": 74,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7675,7 +7641,7 @@
       "apply_email": "recruitment@everlinkip.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7706,7 +7672,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7739,7 +7705,7 @@
       "experience_req": "Expects 5+ yrs experience",
       "match_score": 74,
       "match_reason": "Coding/AI role",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7769,7 +7735,7 @@
       "experience_req": "Expects 3–5 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7803,7 +7769,7 @@
       "apply_email": "workatravionnordic@gmail.com",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7831,7 +7797,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 73,
       "match_reason": "Warehouse/logistics fallback · Entry/internship level",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7863,7 +7829,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7898,7 +7864,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7926,7 +7892,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -7982,7 +7948,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8012,7 +7978,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 70,
       "match_reason": "IT/Tech support",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8043,7 +8009,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8071,7 +8037,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8101,7 +8067,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8134,7 +8100,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8164,7 +8130,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8194,7 +8160,7 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8226,7 +8192,7 @@
       "apply_email": "jobb@moovon.se",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
     },
     {
@@ -8256,8 +8222,38 @@
       "experience_req": "No experience requirement stated",
       "match_score": 66,
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
       "is_new": false
+    },
+    {
+      "id": "455e512058caa2",
+      "title": "Ingenjör inom logistik och underhållslösningar",
+      "company": "Försvarets Materielverk",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "warehouse",
+      "source": "Platsbanken",
+      "url": "https://web103.reachmee.com/ext/I009/632/main?site=5&validator=c6f61e06140a11dea49f645bd32cc38d&lang=SE&rmpage=job&rmjob=7578&utm_medium=talentech_publishing&utm_source=jobtip",
+      "published_at": "2026-12-17T11:01:02",
+      "deadline": "2027-01-07",
+      "employment_type": "Heltid",
+      "description": "Nu söker vi en ingenjör som vill vara med och utveckla system och tjänster som stödjer Försvarsmaktens logistik- och underhållsverksamhet. Hos oss får du arbeta i ett kompetent och engagerat team där du tillsammans med erfarna kollegor bidrar till att skapa förutsättningar för en effektiv, säker och långsiktigt hållbar materiel- och underhållsverksamhet. Om tjänsten Som ingenjör inom logistik och underhållslösningar bidrar du i analyser, utredningar och förbättringsarbete och får en helhetsbild av hur materiel, logistikflöden och underhåll samverkar i verksamheten. Rollen innebär många kontaktytor och ett nära samarbete med både kollegor, Försvarsmakten och externa leverantörer. I rollen ingår att: medverka i projektarbete inom tekniska system och logistik delta i tekniskt analysarbete och kravspecificering för system och tjänster medverka vid tekniska utredningar och utvecklingsuppdrag följa den tekniska utvecklingen inom området delta i upphandling av tjänstestöd samt följa upp avtal bidra till förbättrings- och utvecklingsarbete Tjänsten är placerad i Stockholm. Om dig Vi söker dig som har avslutat eller är på väg att slutföra en utbildning som civilingenjör, högskoleingenjör, officer eller annan utbildning som vi bedömer som likvärdig. Du har mycket goda kunskaper i svenska, både i tal och skrift, samt goda kunskaper i Microsoft Office. Det är meriterande om du har erfarenhet från försvarssektorn, exempelvis genom militärtjänstgöring, sommarjobb, examensarbete eller liknande. Vi ser gärna att du har kunskap om eller erfarenhet av ledningssystem, logistiksystem eller informationssystem. Har du tidigare erfarenhet av drift- och underhållsuppföljning ser vi det som en fördel. För att lyckas i den här rollen ser vi även gärna att du har erfarenhet av att arbeta i projekt. Personliga egenskaper är av stor vikt för oss. Vi välkomnar sökande med olika bakgrund och erfarenheter och söker dig som trivs med att samarbeta med andra människor, är lyhörd och löser problem på ett konstruktivt sätt. Vi ser även att du är självgående, tar egna initiativ och har förmåga att planera och organisera ditt arbete. Du har ett gott omdöme och kan väga samman olika perspektiv för att fatta välgrundade beslut i ditt arbete. FMV – Försvarets materielverk På FMV är du med och bidrar till att göra Sverige och världen säkrare. Vi har i uppdrag att förse det svenska försvaret med den senaste tekniken och kunskapen så att de kan försvara vårt land och våra allierade. Tillsammans med kompetenta och engagerade kollegor får du vara med och utveckla och upphandla det som ibland inte existerar än. Du driver utvecklingen, hela vägen från behov till leverans. Från idé till verklighet. Du kommer att arbeta på vårt verksamhetsområde logistikmateriel som ansvarar för materiel och tjänster inom bland annat logistikstöd, personlig utrustning och fältförplägnadssystem till Försvarsmakten. Hos FMV erbjuds du en trygg anställning med bra förmåner: Kompetensutveckling och karriärmöjligheter Flexibel arbetstid och möjlighet till distansarbete i den mån arbetet tillåter Tjänstepension och friskvårdsbidrag Läs mer om FMV som arbetsgivare och om de förmåner vi erbjuder på vår hemsida: Arbeta på FMV Vill du vara med och utveckla framtidens försvar? Välkommen med din ansökan senast 7 januari 2007. Bra att veta Du ansöker genom att bifoga ditt CV, betyg och intyg på svenska. I ditt CV beskriver du tydligt på vilket sätt du uppfyller efterfrågade kvalifikationer och meriter. För att skap",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "Swedish"
+      ],
+      "summary": "Nu söker vi en ingenjör som vill vara med och utveckla system och tjänster som stödjer Försvarsmaktens logistik- och underhållsverksamhet.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No prior experience required",
+      "match_score": 66,
+      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
+      "first_seen": "2026-12-30",
+      "is_new": true
     }
   ]
 }
