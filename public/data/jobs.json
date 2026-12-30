@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T08:55:39+00:00",
+  "updated_at": "2026-12-30T12:53:46+00:00",
   "total": 260,
   "new_count": 1,
   "sources": [
@@ -6482,6 +6482,37 @@
       "is_new": false
     },
     {
+      "id": "160fa9ca21cee8",
+      "title": "2nd line supporttekniker",
+      "company": "Eccera Professionals AB",
+      "location": "Stockholm",
+      "region": "Stockholms län",
+      "category": "it_support",
+      "source": "Platsbanken",
+      "url": "https://apply.recman.page/job_post.php?id=497199&apply_only&sub_id=1227&path=ams",
+      "published_at": "2026-12-30T10:44:24",
+      "deadline": "2027-02-09",
+      "employment_type": "Heltid",
+      "description": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis. För dig som kandidat innebär vi en trygg partner som erbjuder spännande uppdrag, personlig utveckling och nära kontakt med våra rådgivare. Vi ser till att du får rätt uppdrag för din kompetens och dina ambitioner – alltid med människan i centrum. För våra kunder betyder det att vi är en pålitlig leverantör som snabbt kan matcha rätt kompetens med rätt behov. Utöver vår egen starka konsultorganisation har vi även ett utökat partnernätverk, vilket gör att vi kan erbjuda ännu större flexibilitet och bredd i leveransen. Samarbete och kvalitet präglar allt vi gör, och våra kärnvärden sammanfattas i vårt löfte: Empowering the Nordics through people. Eccera har 300 anställda och kontor i Stockholm, Göteborg, Malmö och Linköping. Vi är medlem i Almega Kompetensföretagen och följer deras tecknade kollektivavtal med Unionen. På Eccera arbetar vi löpande med kunder som behöver förstärka sina IT-team med kompetenta supporttekniker. Därför söker vi nu dig som vill ta nästa steg inom IT-support och arbeta som konsult i spännande uppdrag hos våra kunder i Stockholm. Som konsult på Eccera får du möjlighet att arbeta i varierande IT-miljöer, utveckla din tekniska kompetens och samla värdefull erfarenhet från olika verksamheter. Vi matchar din erfarenhet och dina intressen med uppdrag där du får möjlighet att fortsätta växa i din yrkesroll. Som konsult på Eccera får du en trygg anställning och samlar på dig värdefull arbetslivserfarenhet på uppdrag hos våra kunder. Din konsultchef stöttar dig i din utveckling där du hela tiden fyller på med nya erfarenheter och kunskaper. En utmärkt möjlighet att göra karriär. Dina arbetsuppgifter Som 2nd Line Supporttekniker kommer du att arbeta med felsökning, support och administration i kundernas IT-miljöer. Du hanterar mer avancerade ärenden som eskaleras från 1st line och fungerar som en viktig länk mellan användare och specialistfunktioner. Vanligt förekommande arbetsuppgifter är: Felsökning och hantering av incidenter och serviceärenden Support till användare via telefon, fjärrstyrning och på plats Administration av användare, grupper och behörigheter Arbete i Microsoft 365-miljöer Hantering av Active Directory och Microsoft Entra ID Klienthantering och support av Windows-miljöer Administration och support i Intune Installation, konfiguration och underhåll av datorer och kringutrustning Dokumentation och kunskapsöverföring Samarbete med 3rd line och andra tekniska specialistgrupper Din profil Vi söker dig som har erfarenhet av IT-support och som trivs med att arbeta lösningsorienterat i en roll där service och teknik går hand i hand. Du är nyfiken, strukturerad och har ett genuint intresse för IT. Du tycker om att lösa problem, hjälpa användare och utvecklas inom nya tekniker och arbetssätt. Krav Erfarenhet av arbete inom IT-support, gärna på 2nd line-nivå Erfarenhet av felsökning i Windowsmiljöer Kunskaper inom Microsoft 365 Erfarenhet av Active Directory och/eller Microsoft Entra ID Erfarenhet av ärendehanteringssystem Goda kunskaper i svenska och engelska, både i tal och skrift Erfarenhet av Intune Meriterande Erfarenhet av Azure Kunskap inom Windows Server Grundläggande nätverkskunskaper Erfarenhet av PowerShell Microsoft-certifieringar Vi lägger stor vikt vid dina personliga egenskaper och söker dig som är nyfiken, engagerad, kommunikativ",
+      "duration": "Tills vidare · Full-time",
+      "skills": [
+        "M365 / Windows",
+        "Active Directory"
+      ],
+      "summary": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "Bachelor's / Undergraduate",
+      "experience_req": "No experience requirement stated",
+      "match_score": 74,
+      "match_reason": "IT/Tech support · Stockholm/Remote",
+      "first_seen": "2026-12-30",
+      "is_new": true
+    },
+    {
       "id": "51243d49049a82",
       "title": "IT-tekniker till spännande tillväxtbolag",
       "company": "Academic Work Sweden AB",
@@ -6511,7 +6542,7 @@
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-30",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c5e8c71661bda8",
@@ -7544,38 +7575,6 @@
       "requires_grad_degree": false,
       "education_req": "No specific degree required",
       "experience_req": "No experience requirement stated",
-      "match_score": 74,
-      "match_reason": "IT/Tech support · Stockholm/Remote",
-      "first_seen": "2026-12-30",
-      "is_new": false
-    },
-    {
-      "id": "1d26b13097771b",
-      "title": "IT Support Specialist - macOS & Jamf",
-      "company": "Eccera Professionals AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "it_support",
-      "source": "Platsbanken",
-      "url": "https://apply.recman.page/job_post.php?id=495597&apply_only&sub_id=1227&path=ams",
-      "published_at": "2026-12-10T11:39:03",
-      "deadline": "2027-02-08",
-      "employment_type": "Heltid",
-      "description": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis. För dig som kandidat innebär vi en trygg partner som erbjuder spännande uppdrag, personlig utveckling och nära kontakt med våra rådgivare. Vi ser till att du får rätt uppdrag för din kompetens och dina ambitioner – alltid med människan i centrum. För våra kunder betyder det att vi är en pålitlig leverantör som snabbt kan matcha rätt kompetens med rätt behov. Utöver vår egen starka konsultorganisation har vi även ett utökat partnernätverk, vilket gör att vi kan erbjuda ännu större flexibilitet och bredd i leveransen. Samarbete och kvalitet präglar allt vi gör, och våra kärnvärden sammanfattas i vårt löfte: Empowering the Nordics through people. Eccera har 300 anställda och kontor i Stockholm, Göteborg, Malmö och Linköping. Vi är medlem i Almega Kompetensföretagen och följer deras tecknade kollektivavtal med Unionen. Har du erfarenhet av IT-support och ett intresse för Apple-ekosystemet? Vill du arbeta med moderna klientmiljöer där macOS, Jamf och Microsoft 365 står i fokus? Då kan vi på Eccera hjälpa dig! Vi ser en ökad efterfrågan från våra kunder i Stockholm och söker därför flera IT Support Specialists med erfarenhet av macOS och Jamf. Rollen passar dig som trivs nära användarna samtidigt som du vill arbeta med klienthantering, systemadministration, automation och utveckling av moderna IT-miljöer. Som konsult på Eccera får du en trygg anställning och samlar på dig värdefull arbetslivserfarenhet på uppdrag hos våra kunder. Din konsultchef stöttar dig i din utveckling där du hela tiden fyller på med nya erfarenheter och kunskaper. En utmärkt möjlighet att göra karriär. Dina arbetsuppgifter Som IT Support Specialist kan du komma att arbeta med: Support och felsökning i macOS- och Windows-miljöer Administration av Apple-enheter genom Jamf Pro Hantering av Apple School Manager (ASM) eller Apple Business Manager (ABM) Administration av Microsoft 365, Entra ID, Active Directory och Intune Hantering av datorer, skrivare, AV-utrustning och annan klientnära hårdvara Automatisering av återkommande arbetsuppgifter med PowerShell Integrationer mellan olika IT-system och plattformar Användning av AI-verktyg för felsökning, skriptutveckling och dokumentation Arbete med IT-säkerhet, klienthantering och förbättring av användarupplevelsen Samarbete med verksamheten för att säkerställa en stabil och effektiv IT-miljö Din profil För att lyckas i rollen ser vi att du har ett genuint teknikintresse och gillar att kombinera teknisk problemlösning med god service. Krav Minst 1-2 års erfarenhet av IT-support, Service Desk eller onsite-support Erfarenhet av support och administration i macOS-miljöer Erfarenhet av hantering och administration av Apple-enheter genom Jamf Pro Erfarenhet av Microsoft 365, Entra ID, Active Directory och Intune Erfarenhet av felsökning i Windows och macOS Goda kunskaper inom datorer, skrivare och AV-teknik Erfarenhet av PowerShell eller annan automatisering Erfarenhet av integrationer mellan IT-system Erfarenhet av att använda AI-verktyg i det dagliga IT-arbetet God förståelse för nätverk och IT-säkerhet Eftergymnasial IT-utbildning eller motsvarande erfarenhet Flytande svenska och engelska i tal och skrift Meriterande Erfarenhet av Apple School Manager (ASM) eller Apple Business Manager (ABM) Erfarenhet av Google Workspace for Education och Chromebooks Erfarenhe",
-      "duration": "Tills vidare · Full-time",
-      "skills": [
-        "AI / ML",
-        "M365 / Windows",
-        "Active Directory"
-      ],
-      "summary": "Vi är specialister på bemanning och konsulttjänster inom IT och teknik – från lovande talanger och konsulter med bred kompetens till erfarna specialister med djup expertis.",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "Bachelor's / Undergraduate",
-      "experience_req": "Expects 1–2 yrs experience",
       "match_score": 74,
       "match_reason": "IT/Tech support · Stockholm/Remote",
       "first_seen": "2026-12-30",
