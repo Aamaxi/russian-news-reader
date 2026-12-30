@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T14:56:04+00:00",
+  "updated_at": "2026-12-30T16:57:56+00:00",
   "total": 260,
-  "new_count": 2,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -445,7 +445,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2026-12-30",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "80e2e2fa211908",
@@ -1149,7 +1149,7 @@
       "match_score": 89,
       "match_reason": "Tech/AI internship",
       "first_seen": "2026-12-30",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ddfbe729f56d8f",
