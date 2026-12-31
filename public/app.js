@@ -1397,9 +1397,17 @@
       return;
     }
 
+    function optimizeImageUrl(rawUrl, width = 760) {
+      if (!rawUrl || typeof rawUrl !== "string") return "";
+      if (!/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      return `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=${width}&q=78&output=webp&we`;
+    }
+
     const showCategory = state.filter === "news";
     const fragment = document.createDocumentFragment();
+    let cardPos = 0;
     for (const { article, index } of visible) {
+      const pos = cardPos++;
       const card = document.createElement("a");
       card.href = `#article-${index}`;
       card.className = "article-card";
@@ -1420,20 +1428,38 @@
 
         const img = document.createElement("img");
         img.className = "article-card-hero-img";
-        img.src = article.image;
+        const optimizedSrc = optimizeImageUrl(article.image, 760);
+        img.src = optimizedSrc;
         img.alt = "";
-        img.loading = "lazy";
+        img.loading = pos < 4 ? "eager" : "lazy";
+        img.decoding = "async";
+        if (pos < 2) img.fetchPriority = "high";
         img.referrerPolicy = "no-referrer";
+        let fellBack = false;
         const dropMedia = () => {
           media.remove();
           card.classList.remove("is-hero");
         };
-        img.addEventListener("error", dropMedia);
+        img.addEventListener("error", () => {
+          if (!fellBack && optimizedSrc !== article.image) {
+            fellBack = true;
+            img.src = article.image;
+            return;
+          }
+          dropMedia();
+        });
         img.addEventListener("load", () => {
           if (img.naturalWidth < 200 || img.naturalHeight < 120) {
             dropMedia();
+            return;
           }
+          img.classList.add("is-loaded");
+          media.classList.add("is-loaded");
         });
+        if (img.complete && img.naturalWidth >= 200) {
+          img.classList.add("is-loaded");
+          media.classList.add("is-loaded");
+        }
 
         media.appendChild(img);
         card.appendChild(media);
@@ -1552,10 +1578,20 @@
     }
 
     if (article.image) {
-      els.readerHero.src = article.image;
+      const optimizedReaderSrc = /^https?:\/\//i.test(article.image)
+        ? `https://wsrv.nl/?url=${encodeURIComponent(article.image)}&w=760&q=78&output=webp&we`
+        : article.image;
+      let readerFellBack = false;
+      els.readerHero.decoding = "async";
+      els.readerHero.src = optimizedReaderSrc;
       els.readerHero.alt = article.title || "";
       els.readerHeroWrap.hidden = false;
       els.readerHero.onerror = () => {
+        if (!readerFellBack && optimizedReaderSrc !== article.image) {
+          readerFellBack = true;
+          els.readerHero.src = article.image;
+          return;
+        }
         els.readerHeroWrap.hidden = true;
       };
       els.readerHero.onload = () => {
