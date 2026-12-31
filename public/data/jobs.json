@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T06:53:53+00:00",
+  "updated_at": "2026-12-31T08:56:08+00:00",
   "total": 260,
   "new_count": 1,
   "sources": [
@@ -286,7 +286,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-30",
+      "first_seen": "2026-12-31",
       "is_new": false
     },
     {
@@ -1340,6 +1340,38 @@
       "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
       "first_seen": "2026-12-31",
       "is_new": false
+    },
+    {
+      "id": "0d29199004225b",
+      "title": "Researcher in Video Coding",
+      "company": "Ericsson",
+      "location": "Stockholm,Stockholm,Sweden",
+      "region": "Sweden",
+      "category": "coding_ai",
+      "source": "Ericsson Careers",
+      "url": "https://jobs.ericsson.com/careers/job/563121775441116",
+      "published_at": "2026-12-14T10:30:48",
+      "deadline": "",
+      "employment_type": "",
+      "description": "Grow with us About the Opportunity Ericsson is Europe’s leading network technology company and a global pioneer shaping the 6G era. Our 6G vision will transform business and society in the 2030s through secure, efficient, and sustainable communications. Video already accounts for 75% of mobile data traffic. In an AI-enabled world of immersive experiences, digital twins, autonomous systems, and generative media, advanced video coding is indispensable. To deliver these services on a global scale, video compression and standards must keep advancing in efficiency, flexibility, and sustainability. Join our international team of world-class researchers at the forefront of both advanced signal processing and neural network–based compression. You will invent, implement, and evaluate algorithms that power next-generation video coding standards shaping the technology stack of 6G and AI-native media. What You Will Do • Invent novel video coding tools (signal processing and neural approaches) to improve video coding performance and efficiency as well as invent ways to increase robustness and flexibility of video coding standards. • Implement inventions in software (C++/Python) and run large-scale evaluations. • Contribute to global video coding standardization such as JVET/MPEG, author patents and publications. • Collaborate with researchers and engineers across Ericsson as well as leading industry and academia experts globally. • Be working in a dynamic team with opportunities for learning, taking on new responsibilities, impacting ways of working, and much more. The Skills You Bring We welcome outstanding graduates, postdocs, and experienced researchers passionate about video coding innovation who: • Hold an M.Sc. or Ph.D. in a relevant technical field. • Are exceptional problem solvers with a passion for innovation. • Write high-quality, efficient code and are strong in C++ and/or Python. • Are curious, collaborative, and able to communicate complex ideas clearly. Nice to have: • Experience in video coding and processing. • Experience in signal processing and neural networks applied to compression or video processing. • Familiarity with standards such as H.265/HEVC and H.266/VVC. • Contributions to standardization, publications, or talks at conferences/industry events. Why join Ericsson: • Be part of Europe’s leading tech company at the forefront of 6G and global standards. • Work with a top-tier international research team and have your work validated and recognized on the world stage. • Have a real impact at scale with your innovations targeting billions of devices and a large share of global data traffic. • Grow in a dynamic environment with strong mentorship, learning opportunities, and real impact. • Perform at your best, enabled by a healthy work-life balance and a commitment to long-term, sustainable progress. Location: Stockholm Sweden How to apply: Send your application and describe how your experience and skills will advance state-of-the-art video coding for the AI-enabled 6G world. What happens once you apply? Click Here to find all you need to know about what our typical hiring process looks like.We encourage you to consider applying to jobs where you might not meet all the criteria. We recognize that we all have transferrable skills, and we can support you with the skills that you need to develop.Encouraging a diverse and inclusive organization is core to our values at Ericsson, that's why we champion it in everything we do. We trul",
+      "duration": "Duration not specified",
+      "skills": [
+        "Python",
+        "C / C++",
+        "AI / ML"
+      ],
+      "summary": "Grow with us About the Opportunity Ericsson is Europe’s leading network technology company and a global pioneer shaping the 6G era.",
+      "is_stockholm": true,
+      "is_remote": false,
+      "offers_housing": false,
+      "is_summer": false,
+      "requires_grad_degree": false,
+      "education_req": "Expects PhD student / PhD",
+      "experience_req": "No experience requirement stated",
+      "match_score": 90,
+      "match_reason": "Coding/AI role · AI/Python keywords · Stockholm/Remote",
+      "first_seen": "2026-12-31",
+      "is_new": true
     },
     {
       "id": "cdbcd7a96053a4",
@@ -8222,36 +8254,6 @@
       "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
       "first_seen": "2026-12-31",
       "is_new": false
-    },
-    {
-      "id": "7e2477a5a39da6",
-      "title": "Pokayoke söker duktiga truckförare till Enköping",
-      "company": "Pokayoke AB",
-      "location": "Stockholm",
-      "region": "Stockholms län",
-      "category": "warehouse",
-      "source": "Platsbanken",
-      "url": "https://work.pokayoke.se/jobb/1395/ansok",
-      "published_at": "2026-12-28T15:41:44",
-      "deadline": "2027-01-28",
-      "employment_type": "Heltid",
-      "description": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en erfaren truckförare för heltidsarbete hos våra kunder i Enköping! Arbetet är på heltid och arbetstiderna är förlagda kvällstid, dagtidsarbete kan förekomma. Det är alltså inte arbetstider som du själv väljer, utan du behöver vara flexibel och kunna arbeta utifrån behovet. Tillsättning kan komma att ske löpande - Varmt välkommen med din ansökan! Dina arbetsuppgifter I rollen som truckförare kommer du att arbeta med varierande lageruppgifter där truckkörning av plocktruck är en central del av arbetet. Arbetsuppgifterna kommer innefatta: - Plock och pack - Truckkörning och godshantering - Bidra till ett effektivt lagerflöde tillsammans med teamet - Andra vanligt förekommande lageruppgifter Du ansvarar för att hantera och förflytta gods på ett säkert och effektivt sätt samt bidra till att det dagliga lagerarbetet flyter på. Vad vi söker Vi söker dig som: Har giltigt truckkort med behörighet A1–B4. Har erfarenhet av lagerarbete och truckkörning. Är noggrann, ansvarstagande och säkerhetsmedveten. Trivs med ett fysiskt arbete och kan arbeta i ett högt tempo. Är flexibel och kan anpassa dig efter verksamhetens arbetstider. Har god samarbetsförmåga och en positiv inställning. Meriterande: Erfarenhet av skjutstativtruck samt höglyftande truck. Tidigare erfarenhet av arbete inom lager och logistik. Om Pokayoke Pokayoke är ett kompetensbolag inom logistik med bemanning som kärnverksamhet. Vi består av logistikspecialister och med vår långa erfarenhet i branschen finns det inte en logistikutmaning vi inte stått inför. Detta är en kunskap vi nu vill dela med oss av. Hos oss är alla lika värda. Vi tar hand om varandra och vill ständigt lära varandra och av varandra. Vi är öppna för utveckling och gör alltid vårt bästa i uppdrag och samarbeten vi jobbar med. Inställningen är det viktigaste på Pokayoke!",
-      "duration": "6 månader · Full-time",
-      "skills": [
-        "Truckkort"
-      ],
-      "summary": "Om tjänsten Är du en noggrann och ansvarstagande truckförare som trivs i ett högt tempo? Nu söker vi en erfaren truckförare för heltidsarbete hos våra kunder i Enköping!",
-      "is_stockholm": true,
-      "is_remote": false,
-      "offers_housing": false,
-      "is_summer": false,
-      "requires_grad_degree": false,
-      "education_req": "No specific degree required",
-      "experience_req": "No experience requirement stated",
-      "match_score": 66,
-      "match_reason": "Warehouse/logistics fallback · Stockholm/Remote",
-      "first_seen": "2026-12-31",
-      "is_new": true
     }
   ]
 }
