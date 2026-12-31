@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:55:16+00:00",
+  "updated_at": "2026-12-31T20:51:55+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -683,9 +683,9 @@
       "date": "Dec 31"
     },
     {
-      "name": "Qwen Audio 4",
-      "org": "Alibaba",
-      "date": "Dec 30"
+      "name": "River-1-Base",
+      "org": "River AI",
+      "date": "Dec 31"
     }
   ]
 }
