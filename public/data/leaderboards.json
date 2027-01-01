@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:57:51+00:00",
+  "updated_at": "2027-01-01T20:51:41+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamaxopenaicompare-2027-01-01",
@@ -703,18 +703,18 @@
   ],
   "recent_releases": [
     {
-      "name": "2027 Agnes 3.1 Flash",
+      "name": "27 Neo-Flash-Base and Neo-Lite-Base",
+      "org": "Arcee AI",
+      "date": "Jan 1"
+    },
+    {
+      "name": "Agnes 3.1 Flash",
       "org": "Agnes AI",
       "date": "Dec 31"
     },
     {
       "name": "Agnes 3.1 Pro",
       "org": "Agnes AI",
-      "date": "Dec 31"
-    },
-    {
-      "name": "River-1-Base",
-      "org": "River AI",
       "date": "Dec 31"
     }
   ]
