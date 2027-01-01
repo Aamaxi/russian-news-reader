@@ -1,6 +1,36 @@
 {
-  "updated_at": "2027-01-01T08:57:06+00:00",
+  "updated_at": "2027-01-01T14:57:51+00:00",
   "changelog": [
+    {
+      "key": "leader-ai_math-gptadamaxopenaicompare-2027-01-01",
+      "date": "2027-01-01",
+      "kind": "leader",
+      "text_ru": "Новый лидер в Math: GPT-Ada max OpenAI + Compare (36.8%) обошёл GPT-Ada max."
+    },
+    {
+      "key": "new-ai_math-gpt63astramaxopenaicompare",
+      "date": "2027-01-01",
+      "kind": "new",
+      "text_ru": "В топ Math вошла модель GPT-6.3 Astra max OpenAI + Compare (30.9%)."
+    },
+    {
+      "key": "new-ai_math-gpt62solmaxopenaicompare",
+      "date": "2027-01-01",
+      "kind": "new",
+      "text_ru": "В топ Math вошла модель GPT-6.2 Sol max OpenAI + Compare (11.8%)."
+    },
+    {
+      "key": "new-ai_math-gpt62astramaxopenaicompare",
+      "date": "2027-01-01",
+      "kind": "new",
+      "text_ru": "В топ Math вошла модель GPT-6.2 Astra max OpenAI + Compare (10.3%)."
+    },
+    {
+      "key": "new-ai_math-gemini4neonxhighgooglecompare",
+      "date": "2027-01-01",
+      "kind": "new",
+      "text_ru": "В топ Math вошла модель Gemini 4 Neon xhigh Google + Compare (7.4%)."
+    },
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
       "date": "2026-12-21",
@@ -280,8 +310,8 @@
       "items": [
         {
           "rank": 1,
-          "name": "GPT-Ada max",
-          "org": "OpenAI",
+          "name": "GPT-Ada max OpenAI + Compare",
+          "org": "AI Lab",
           "score": "36.8%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -289,8 +319,8 @@
         },
         {
           "rank": 2,
-          "name": "GPT-6.3 Astra max",
-          "org": "OpenAI",
+          "name": "GPT-6.3 Astra max OpenAI + Compare",
+          "org": "AI Lab",
           "score": "30.9%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -298,8 +328,8 @@
         },
         {
           "rank": 3,
-          "name": "GPT-6.2 Sol max",
-          "org": "OpenAI",
+          "name": "GPT-6.2 Sol max OpenAI + Compare",
+          "org": "AI Lab",
           "score": "11.8%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -307,8 +337,8 @@
         },
         {
           "rank": 4,
-          "name": "GPT-6.2 Astra max",
-          "org": "OpenAI",
+          "name": "GPT-6.2 Astra max OpenAI + Compare",
+          "org": "AI Lab",
           "score": "10.3%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -316,17 +346,17 @@
         },
         {
           "rank": 5,
-          "name": "Gemini 4 Neon xhigh",
-          "org": "Google",
+          "name": "Gemini 4 Neon xhigh Google + Compare",
+          "org": "AI Lab",
           "score": "7.4%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
-          "note_ru": "Решает 7.3% из 68 открытых математических проблем Эрдёша."
+          "note_ru": "Решает 7.4% из 68 открытых математических проблем Эрдёша."
         },
         {
           "rank": 6,
-          "name": "GPT-6.1 Sol max",
-          "org": "OpenAI",
+          "name": "GPT-6.1 Sol max OpenAI + Compare",
+          "org": "AI Lab",
           "score": "4.4%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -334,8 +364,8 @@
         },
         {
           "rank": 7,
-          "name": "Claude Opus 5.5 max",
-          "org": "Anthropic",
+          "name": "Claude Opus 5.5 max Anthropic + Compare",
+          "org": "AI Lab",
           "score": "2.9%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
@@ -343,8 +373,8 @@
         },
         {
           "rank": 8,
-          "name": "Gemini 4 Carbon high",
-          "org": "Google",
+          "name": "Gemini 4 Carbon high Google + Compare",
+          "org": "AI Lab",
           "score": "2.9%",
           "badge": "Closed",
           "url": "https://www.benchleader.com/benchmarks/frontiermath_erdos",
