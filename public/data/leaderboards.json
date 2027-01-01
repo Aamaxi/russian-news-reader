@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T20:51:55+00:00",
+  "updated_at": "2027-01-01T08:57:06+00:00",
   "changelog": [
     {
       "key": "leader-ai_math-gptadamax-2026-12-21",
@@ -673,7 +673,7 @@
   ],
   "recent_releases": [
     {
-      "name": "31 Agnes 3.1 Flash",
+      "name": "2027 Agnes 3.1 Flash",
       "org": "Agnes AI",
       "date": "Dec 31"
     },

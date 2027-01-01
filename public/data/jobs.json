@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T06:53:20+00:00",
+  "updated_at": "2027-01-01T08:57:06+00:00",
   "total": 260,
-  "new_count": 12,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -35,7 +35,7 @@
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4eb32631515e66",
@@ -286,7 +286,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level",
-      "first_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
       "is_new": false
     },
     {
@@ -441,7 +441,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "baf6b73cfc9a81",
@@ -469,7 +469,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "56379b602eae01",
@@ -497,7 +497,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b32d11ed4820b2",
@@ -525,7 +525,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "cd514b1bff1ad6",
@@ -553,7 +553,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a70ae08823ed51",
@@ -581,7 +581,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a6d24f12048c88",
@@ -609,7 +609,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "e0c0d0d71a1b22",
@@ -637,7 +637,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "d040e70364aa59",
@@ -665,7 +665,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c8fc562192bbdf",
@@ -693,7 +693,7 @@
       "match_score": 96,
       "match_reason": "Summer student internship · Entry/internship level",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5f0ee131603ab3",
@@ -5950,7 +5950,7 @@
       "match_score": 78,
       "match_reason": "Coding/AI role · Stockholm/Remote",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "64b85f8ef1d067",
