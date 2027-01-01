@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T14:57:51+00:00",
+  "updated_at": "2027-01-01T16:51:50+00:00",
   "total": 260,
-  "new_count": 2,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -1250,7 +1250,7 @@
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "16ae5f9f0d3ac7",
@@ -1279,7 +1279,7 @@
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2027-01-01",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7a45c2bb6699ca",
