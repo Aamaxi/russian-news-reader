@@ -39,6 +39,12 @@ export async function onRequestGet(context) {
 
   const kvKey = await hashSyncKey(rawKey);
   const saved = await kv.get(kvKey, "json");
+  if (!saved) {
+    return jsonResponse(
+      { error: "Invalid account code. New account registration is disabled." },
+      401
+    );
+  }
   return jsonResponse({
     readMap: saved?.readMap && typeof saved.readMap === "object" ? saved.readMap : {},
     seenMap: saved?.seenMap && typeof saved.seenMap === "object" ? saved.seenMap : {},
@@ -73,17 +79,28 @@ export async function onRequestPost(context) {
   }
 
   const kvKey = await hashSyncKey(rawKey);
-  const existing = (await kv.get(kvKey, "json")) || {};
+  const existing = await kv.get(kvKey, "json");
+  if (!existing) {
+    const adminSecret = String(context.env?.ADMIN_PROVISION_SECRET || "").trim();
+    const providedAdmin = (context.request.headers.get("X-Admin-Secret") || "").trim();
+    if (!adminSecret || providedAdmin !== adminSecret) {
+      return jsonResponse(
+        { error: "Invalid account code. New account registration is disabled." },
+        401
+      );
+    }
+  }
+  const base = existing && typeof existing === "object" ? existing : {};
 
   let record;
   if (body?.jobsOnly) {
     record = {
-      readMap: existing.readMap && typeof existing.readMap === "object" ? existing.readMap : {},
-      seenMap: existing.seenMap && typeof existing.seenMap === "object" ? existing.seenMap : {},
-      cards: existing.cards && typeof existing.cards === "object" ? existing.cards : {},
-      dailyStats: existing.dailyStats && typeof existing.dailyStats === "object" ? existing.dailyStats : {},
-      tutor: existing.tutor && typeof existing.tutor === "object" ? existing.tutor : null,
-      study: existing.study && typeof existing.study === "object" ? existing.study : null,
+      readMap: base.readMap && typeof base.readMap === "object" ? base.readMap : {},
+      seenMap: base.seenMap && typeof base.seenMap === "object" ? base.seenMap : {},
+      cards: base.cards && typeof base.cards === "object" ? base.cards : {},
+      dailyStats: base.dailyStats && typeof base.dailyStats === "object" ? base.dailyStats : {},
+      tutor: base.tutor && typeof base.tutor === "object" ? base.tutor : null,
+      study: base.study && typeof base.study === "object" ? base.study : null,
       jobs: body?.jobs && typeof body.jobs === "object" ? body.jobs : null,
       updatedAt: new Date().toISOString(),
     };
@@ -96,7 +113,7 @@ export async function onRequestPost(context) {
     const study = body?.study && typeof body.study === "object" ? body.study : null;
     const jobs = body?.jobs !== undefined
       ? (body.jobs && typeof body.jobs === "object" ? body.jobs : null)
-      : (existing.jobs && typeof existing.jobs === "object" ? existing.jobs : null);
+      : (base.jobs && typeof base.jobs === "object" ? base.jobs : null);
 
     record = {
       readMap,

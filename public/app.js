@@ -448,7 +448,9 @@
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.error || `Sync failed (HTTP ${response.status}).`);
+      const err = new Error(data.error || `Sync failed (HTTP ${response.status}).`);
+      err.status = response.status;
+      throw err;
     }
 
     state.readMap = { ...(data.readMap || {}), ...state.readMap };
@@ -3747,9 +3749,10 @@
       els.syncSubmitBtn.disabled = true;
       showSyncStatus("Syncing…");
       try {
+        await pullAndMergeState(key, false);
         state.syncKey = key;
         localStorage.setItem(SYNC_KEY, key);
-        await pullAndMergeState(key, true);
+        await pushStateToCloud();
         updateSyncUI();
         showSyncStatus("Synced! Use the same code on your other devices.");
       } catch (err) {
@@ -4896,7 +4899,17 @@
       syncFromHash();
 
       if (state.syncKey) {
-        pullAndMergeState(state.syncKey, false).catch(() => {});
+        pullAndMergeState(state.syncKey, false).catch((err) => {
+          if (err?.status === 401) {
+            state.syncKey = "";
+            localStorage.removeItem(SYNC_KEY);
+            appContentLoaded = false;
+            updateSyncUI();
+            document.documentElement.classList.add("auth-locked");
+            const gateInput = document.getElementById("auth-gate-input");
+            if (gateInput) gateInput.focus();
+          }
+        });
       }
     } catch (error) {
       appContentLoaded = false;
