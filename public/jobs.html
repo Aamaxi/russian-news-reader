@@ -619,13 +619,13 @@
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
     <div class="auth-gate-card">
       <h1 class="auth-gate-brand" id="auth-gate-title">Читалка</h1>
-      <p class="auth-gate-sub">Sign in with your personal sync code to access Jobs Radar and your CV.</p>
+      <p class="auth-gate-sub">Private access. Sign in with your existing account code.</p>
       <form id="auth-gate-form" class="auth-gate-form">
         <input
           type="password"
           id="auth-gate-input"
           class="input"
-          placeholder="Enter your sync code"
+          placeholder="Account code"
           autocomplete="current-password"
           minlength="3"
           required
@@ -991,6 +991,14 @@
           headers: { "X-Sync-Key": app.syncKey },
           cache: "no-store",
         });
+        if (res.status === 401) {
+          app.syncKey = "";
+          localStorage.removeItem(SYNC_KEY);
+          jobsAppLoaded = false;
+          document.documentElement.classList.add("auth-locked");
+          $("auth-gate-input").focus();
+          return;
+        }
         if (!res.ok) return;
         const data = await res.json();
         if (data?.jobs && (data.jobs.updatedAt || 0) > (app.user.updatedAt || 0)) {
