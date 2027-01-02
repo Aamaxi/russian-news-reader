@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02T06:51:37+00:00",
+  "updated_at": "2027-01-02T10:56:04+00:00",
   "total": 260,
-  "new_count": 1,
+  "new_count": 0,
   "sources": [
     "Direct Company Portals (Ericsson, Spotify, Scania, Volvo, Saab, Ashby, SmartRecruiters, Lever, Greenhouse)",
     "Platsbanken (Arbetsförmedlingen)",
@@ -316,7 +316,7 @@
       "experience_req": "No prior experience required",
       "match_score": 98,
       "match_reason": "Summer student internship · Entry/internship level · Stockholm/Remote",
-      "first_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
       "is_new": false
     },
     {
@@ -1248,7 +1248,7 @@
       "match_score": 90,
       "match_reason": "Summer student internship",
       "first_seen": "2027-01-02",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "734f4d9c073f18",
